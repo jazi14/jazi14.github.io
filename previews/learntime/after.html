@@ -6415,7 +6415,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         stepper(wk === monday(today) ? 'This week' : 'Week of ' + short(wk),
           function () { view.week = addDays(wk, -7); drawPanel(); },
           function () { view.week = addDays(wk, 7) >= monday(today) ? null : addDays(wk, 7); drawPanel(); }, wk < monday(today)),
-        el('div', { class: 'lt-sum' }, el('span', { class: 'lt-mid num', text: fmtMin(wkSum) }), el('span', { class: 'small muted', text: short(wk) + ' to ' + short(wkKeys[6]) })),
+        el('div', { class: 'lt-sum' }, el('span', { class: 'lt-mid num', text: fmtMin(wkSum) }), el('span', { class: 'small muted', text: short(wk) + ' to ' + short(wkKeys[6]) + ', minutes each day' })),
         bars(wkKeys, wkKeys.map(function (k) { return DOW1[dow(k)]; }), today)),
       el('section', { class: 'lt-sec' },
         stepper(mo === monthStart(today) ? 'This month' : MON[+mo.slice(5, 7) - 1] + ' ' + mo.slice(0, 4),
