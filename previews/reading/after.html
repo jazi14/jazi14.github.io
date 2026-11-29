@@ -2183,6 +2183,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function paint() {
     if (!root) return;
     var today = H.today(), tasks = H.planFor(today), kids = [];
+    var kid = document.documentElement.getAttribute('data-role') === 'student';
+    function lineOf(t, s) { return kid && s.state !== 'done' && s.state !== 'none' && H.kidLine && H.kidLine[t.kind] ? H.kidLine[t.kind] : s.line; }
     if (H.store.mode === 'local') kids.push(el('div', { class: 'banner', text: 'Not connected, so work on this screen is not saved. Open the hub from your Claude account.' }));
     if (H.store.mode === 'error') kids.push(el('div', { class: 'banner', text: 'The connection dropped. Reload the page before doing more work.' }));
     var list = el('div', { class: 'tlist' }), done = 0, counted = 0, next = null;
@@ -2193,7 +2195,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (!next && s.state !== 'done' && s.state !== 'none' && s.action && !s.action.quiet) next = { t: t, s: s };
       var row = el('div', { class: 'trow ' + (s.state === 'done' ? 'done' : s.state === 'doing' ? 'doing' : ''), 'data-task': t.id },
         el('span', { class: 'mark', 'aria-hidden': 'true', text: s.state === 'done' ? '✓' : '' }),
-        el('div', { class: 'what' }, el('b', { text: s.title || t.label }), s.line ? el('span', { text: s.line }) : null),
+        el('div', { class: 'what' }, el('b', { text: s.title || t.label }), lineOf(t, s) ? el('span', { text: lineOf(t, s) }) : null),
         s.action ? el('button', { class: 'btn' + (s.state === 'done' || s.action.quiet ? ' quiet' : ''), type: 'button', text: s.action.label, onclick: s.action.run }) : el('span'));
       if (openForm === t.id && t.kind === 'book') row.append(formFor(t, today));
       list.append(row);
@@ -2204,7 +2206,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     } else {
       var pct = counted ? Math.round(done / counted * 100) : 0, ring = el('div', { class: 'ring', style: '--p:' + pct, 'aria-label': done + ' of ' + counted + ' done' }, el('b', { text: done + '/' + counted }));
       if (next) kids.push(el('div', { class: 'card hero', id: 'upNext' }, el('div', { class: 'upnext' },
-        el('div', {}, el('div', { class: 'k', text: 'Up next' }), el('div', { class: 't', text: next.s.title || next.t.label }), next.s.line ? el('div', { class: 's', text: next.s.line }) : null),
+        el('div', {}, el('div', { class: 'k', text: 'Up next' }), el('div', { class: 't', text: next.s.title || next.t.label }), lineOf(next.t, next.s) ? el('div', { class: 's', text: lineOf(next.t, next.s) }) : null),
         ring, el('div', { class: 'go' }, el('button', { class: 'btn big', type: 'button', text: next.s.action.label, onclick: next.s.action.run })))));
       else if (counted && done === counted) kids.push(el('div', { class: 'card hero', id: 'upNext' }, el('div', { class: 'alldone' }, ring, el('h2', { text: 'All done for today' }), el('p', { class: 'hint', text: 'Every item on the list is finished. Good work.' }))));
       kids.push(el('div', { class: 'card' }, head, list));
@@ -3515,6 +3517,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     research: 'Research day: ask good questions and find the answers.',
     speed: 'One minute of typing, then one minute copying by hand.'
   };
+  Hub.kidLine = KIDLINE;
   function paintToday(st) {
     var hero = $('#rdToday'), path = $('#rdPath'); if (!hero || !path) return;
     var today = Hub.today(), kinds = ['fluency', 'maze'];
@@ -6672,6 +6675,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       el('button', { class: 'btn quiet', type: 'button', text: 'Start', onclick: function () { H.go('write', { mode: 'speed', from: 'writing' }); } })));
     H.write.card(H.$('#wrCard'));
     var h2 = H.$('#wrCard h2'); if (h2) h2.textContent = 'Your writing';
+    if (!H.$('#wrCard table')) H.$('#wrCard').append(el('p', { class: 'hint', text: 'Finished sets show here with their marks.' }));
   }
   H.views.register('writing', { render: function (r) { wroot = r; }, show: paintWriting, refresh: paintWriting });
 
@@ -6697,6 +6701,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     heroCard(H.$('#scToday'), o);
     H.research.card(H.$('#scCard'));
     var h2 = H.$('#scCard h2'); if (h2) h2.textContent = 'Research';
+    if (!H.$('#scCard .tasks')) H.$('#scCard').append(el('p', { class: 'hint', text: 'Finished units show here with their marks.' }));
   }
   H.views.register('science', { render: function (r) { sroot = r; }, show: paintScience, refresh: paintScience });
 })();
