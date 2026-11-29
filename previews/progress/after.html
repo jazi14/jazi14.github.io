@@ -5712,7 +5712,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       el('span', {}, 'Math ', el('b', { text: H.math.hm(wSec) }), ', ' + wQs + (wQs === 1 ? ' question' : ' questions')),
       el('span', {}, el('b', { text: String(wLes) }), wLes === 1 ? ' lesson finished' : ' lessons finished'),
       el('span', {}, el('b', { text: String(wBooks) }), wBooks === 1 ? ' book task ticked' : ' book tasks ticked'));
-    kids.push(el('div', { class: 'card' }, el('h2', {}, isNow ? 'This week ' : 'Past week ', el('small', { text: range })), step, weekGrid(today, sw), sum,
+    kids.push(el('div', { class: 'card' }, el('h2', { text: 'Week by subject' }), step, weekGrid(today, sw), sum,
       el('p', { class: 'small muted', text: 'Green: done. Yellow: started. Red tint: planned and missed. Dashed: not planned that day.' + (isNow ? '' : ' Past weeks are checked against today\u2019s plan, so a task added to the plan later can show as missed on days before it was added.') }),
       isNow ? null : el('div', {}, el('button', { class: 'linkbtn', type: 'button', text: 'Back to this week', onclick: function () { goWeek(null); } }))));
     var wk = H.weekOf(today), sec = 0, qs = 0;
