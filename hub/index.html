@@ -778,6 +778,77 @@ html:has(nav.tabs[hidden]) .lt-panel{bottom:calc(env(safe-area-inset-bottom,0px)
   .lt-panel{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));width:auto}
 }
 @media print{ .lt-badge,.lt-panel,.lt-shade{display:none} }
+/* ---------- Reading redesign (Nov 29 2026): one clear next step for him, grown-up tools grouped below ---------- */
+.rd-today{margin-bottom:0}
+.rd-path h2.rd-ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:1rem;margin:0 0 6px}
+.rd-path h2.rd-ph small{font-weight:700;color:var(--ink-2);font-size:.85rem}
+.rd-path .trow.next{background:var(--accent-soft);border-radius:12px;padding-inline:10px;margin-inline:-10px;border-top-color:transparent}
+.rd-path .trow.next + .trow{border-top-color:transparent}
+.rd-path .trow .mark.n{color:var(--ink-2)}
+.rd-path .trow .tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.rd-path .rd-wk{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.rd-path .rd-wk > span{font-weight:700;color:var(--ink-2);font-size:.9rem}
+.week .d.full i{background:var(--good);border-color:var(--good)}
+h2.rd-gu{margin:26px 0 4px;padding-top:16px;border-top:2px dashed var(--rule);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+:root[data-role="student"] .rd-adult{display:none!important}
+
+/* Read and write and Research: the same sticky top bar as a math lesson */
+.cw-top .cw-steps{display:flex;gap:4px;flex-wrap:nowrap}
+.cw-top .cw-steps li{flex:1 1 0;min-width:0;border:0;border-radius:0;background:none;padding:6px 0 0;border-top:5px solid var(--rule);color:var(--muted);font-size:.74rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-top .cw-steps li:first-child{border-top-left-radius:3px} .cw-top .cw-steps li:last-child{border-top-right-radius:3px}
+.cw-top .cw-steps li.done{border-top-color:var(--accent);color:var(--ink-2)}
+.cw-top .cw-steps li.now{border-top-color:var(--accent);color:var(--accent);background:none}
+.cw-top .strip button:disabled{opacity:.45;cursor:default}
+@media (max-width:620px){ .cw-top .cw-steps li:not(.now){font-size:0} .cw-top .cw-steps li.now{flex-grow:2.4} }
+.cw-intro h2{margin:0}
+.cw-intro{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.cw-pass{max-width:66ch;margin-inline:auto}
+.cw-dock{position:sticky;bottom:0;z-index:5;background:var(--paper);border-top:1px solid var(--rule);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
+.cw-dock .row{align-items:center;gap:12px;flex-wrap:wrap}
+.cw-meter{height:8px;border-radius:999px;background:var(--shade);overflow:hidden}
+.cw-meter i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;animation:cwfill linear forwards}
+@keyframes cwfill{from{width:0}to{width:100%}}
+.cw-tip{color:var(--ink-2);font-size:.92rem}
+.btn.cw-wait{opacity:.5}
+.cw-closed{display:inline-block;align-self:flex-start;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 12px;margin-bottom:6px}
+.cw-cmp{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){ .cw-cmp{grid-template-columns:1fr 1fr} }
+/* Look back at the passage: a side panel on a wide screen, a bottom sheet on a narrow one */
+.cw-look{position:fixed;z-index:30;background:var(--card);box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:auto;-webkit-overflow-scrolling:touch;
+  left:0;right:0;bottom:0;max-height:55vh;border-radius:18px 18px 0 0;border-top:3px solid var(--accent);padding:0 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.cw-look[hidden]{display:none}
+.cw-lookbar{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;z-index:1}
+.cw-look .passage{border:0;padding:0 2px;font-size:1.2rem}
+@media (min-width:1000px){
+  .cw-look{top:0;left:auto;width:min(44vw,600px);max-height:none;border-radius:0;border-top:0;border-left:3px solid var(--accent);padding-top:env(safe-area-inset-top,0px)}
+  /* the page slides left beside the panel: on a question the pad steps aside, while writing the pad stays */
+  :root:has(.cw-look:not([hidden])) .wrap{max-width:calc(100vw - min(44vw,600px) - 40px);margin-left:16px;margin-right:0}
+  :root:has(.cw-look:not([hidden])) .qlayout{width:auto;margin-left:0}
+  :root:has(.cw-look.q:not([hidden])) .qside{display:none}
+  :root:has(.cw-look.w:not([hidden])) .qmain{display:none}
+  :root:has(.cw-look.w:not([hidden])) .qside{flex:1 1 auto}
+}
+
+/* Subject tabs: Writing and Science and research */
+:root{--c-write:#DB2777;--c-write-soft:#FCE7F3;--c-write-hi:#F472B6;--c-sci:#0D9488;--c-sci-soft:#CCFBF1;--c-sci-hi:#2DD4BF}
+:root[data-theme="dark"]{--c-write:#F9A8D4;--c-write-soft:#3A1A2C;--c-sci:#5EEAD4;--c-sci-soft:#12332F}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--c-write:#F9A8D4;--c-write-soft:#3A1A2C;--c-sci:#5EEAD4;--c-sci-soft:#12332F} }
+:root[data-view="writing"],:root[data-view="write"]{--accent:var(--c-write);--accent-soft:var(--c-write-soft);--accent-hi:var(--c-write-hi)}
+:root[data-view="science"],:root[data-view="research"]{--accent:var(--c-sci);--accent-soft:var(--c-sci-soft);--accent-hi:var(--c-sci-hi)}
+nav.tabs button[data-tab="writing"]{--tc:var(--c-write);--ts:var(--c-write-soft)}
+nav.tabs button[data-tab="science"]{--tc:var(--c-sci);--ts:var(--c-sci-soft)}
+@media (max-width:520px){ nav.tabs button svg{padding:3px 6px} nav.tabs button{font-size:.72rem} }
+:root[data-role="student"] #v-reading > :not(#rdToday):not(#rdPath){display:none!important}
+#v-writing #cwNextSet,#v-science #rsNext{display:none}
+:root[data-role="student"] #v-writing #cwSpeed{display:none}
+.sj-count{display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--card);border:3px solid var(--accent)}
+.sj-count b{font-family:var(--f-read);font-size:1.3rem;line-height:1}
+.sj-count span{font-size:.7rem;color:var(--ink-2);font-weight:700}
+.sj-soon h2{margin-top:0}
+@media (min-width:900px){
+  nav.tabs{gap:2px;justify-content:safe center}
+  nav.tabs button{padding:6px 12px 6px 6px;gap:6px;font-size:.94rem}
+}
 </style>
 </head>
 <body>
@@ -790,12 +861,16 @@ html:has(nav.tabs[hidden]) .lt-panel{bottom:calc(env(safe-area-inset-bottom,0px)
     <button type="button" role="tab" data-tab="today" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><span>Today</span></button>
     <button type="button" role="tab" data-tab="math" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M7.5 8.5h4M9.5 6.5v4M13.5 8.5h3.5M7.5 15.5l3 3M10.5 15.5l-3 3M13.5 15.8h3.5M13.5 18.2h3.5"/></svg><span>Math</span></button>
     <button type="button" role="tab" data-tab="reading" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></svg><span>Reading</span></button>
+    <button type="button" role="tab" data-tab="writing" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L15.6 5a2.1 2.1 0 0 1 3 3L8.2 18.4 4 20z"/><path d="M13.5 7l3.5 3.5M12 20h8"/></svg><span>Writing</span></button>
+    <button type="button" role="tab" data-tab="science" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6.2L5 18.6A1.6 1.6 0 0 0 6.4 21h11.2a1.6 1.6 0 0 0 1.4-2.4L13.5 9.2V3"/><path d="M7.6 15h8.8"/></svg><span>Science</span></button>
     <button type="button" role="tab" data-tab="progress" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></button>
     <button type="button" role="tab" data-tab="parent" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2M15 14.6c2.8-.4 5.2 1.2 6 4.9"/></svg><span>Parent</span></button>
   </nav>
   <section class="view" id="v-today"></section>
   <section class="view" id="v-math" hidden></section>
   <section class="view" id="v-reading" hidden></section>
+  <section class="view" id="v-writing" hidden></section>
+  <section class="view" id="v-science" hidden></section>
   <section class="view" id="v-progress" hidden></section>
   <section class="view" id="v-parent" hidden></section>
   <section class="view" id="v-lesson" hidden></section>
@@ -1981,7 +2056,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 
   // ---------- views and routing ----------
-  var views = {}, TOP = ['today', 'math', 'reading', 'progress', 'parent'], lastArg = {};
+  var views = {}, TOP = ['today', 'math', 'reading', 'writing', 'science', 'progress', 'parent'], lastArg = {};
   Hub.views = {
     current: 'today',
     register: function (id, v) { views[id] = v; },
@@ -2108,6 +2183,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function paint() {
     if (!root) return;
     var today = H.today(), tasks = H.planFor(today), kids = [];
+    var kid = document.documentElement.getAttribute('data-role') === 'student';
+    function lineOf(t, s) { return kid && s.state !== 'done' && s.state !== 'none' && H.kidLine && H.kidLine[t.kind] ? H.kidLine[t.kind] : s.line; }
     if (H.store.mode === 'local') kids.push(el('div', { class: 'banner', text: 'Not connected, so work on this screen is not saved. Open the hub from your Claude account.' }));
     if (H.store.mode === 'error') kids.push(el('div', { class: 'banner', text: 'The connection dropped. Reload the page before doing more work.' }));
     var list = el('div', { class: 'tlist' }), done = 0, counted = 0, next = null;
@@ -2118,7 +2195,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (!next && s.state !== 'done' && s.state !== 'none' && s.action && !s.action.quiet) next = { t: t, s: s };
       var row = el('div', { class: 'trow ' + (s.state === 'done' ? 'done' : s.state === 'doing' ? 'doing' : ''), 'data-task': t.id },
         el('span', { class: 'mark', 'aria-hidden': 'true', text: s.state === 'done' ? '✓' : '' }),
-        el('div', { class: 'what' }, el('b', { text: s.title || t.label }), s.line ? el('span', { text: s.line }) : null),
+        el('div', { class: 'what' }, el('b', { text: s.title || t.label }), lineOf(t, s) ? el('span', { text: lineOf(t, s) }) : null),
         s.action ? el('button', { class: 'btn' + (s.state === 'done' || s.action.quiet ? ' quiet' : ''), type: 'button', text: s.action.label, onclick: s.action.run }) : el('span'));
       if (openForm === t.id && t.kind === 'book') row.append(formFor(t, today));
       list.append(row);
@@ -2129,7 +2206,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     } else {
       var pct = counted ? Math.round(done / counted * 100) : 0, ring = el('div', { class: 'ring', style: '--p:' + pct, 'aria-label': done + ' of ' + counted + ' done' }, el('b', { text: done + '/' + counted }));
       if (next) kids.push(el('div', { class: 'card hero', id: 'upNext' }, el('div', { class: 'upnext' },
-        el('div', {}, el('div', { class: 'k', text: 'Up next' }), el('div', { class: 't', text: next.s.title || next.t.label }), next.s.line ? el('div', { class: 's', text: next.s.line }) : null),
+        el('div', {}, el('div', { class: 'k', text: 'Up next' }), el('div', { class: 't', text: next.s.title || next.t.label }), lineOf(next.t, next.s) ? el('div', { class: 's', text: lineOf(next.t, next.s) }) : null),
         ring, el('div', { class: 'go' }, el('button', { class: 'btn big', type: 'button', text: next.s.action.label, onclick: next.s.action.run })))));
       else if (counted && done === counted) kids.push(el('div', { class: 'card hero', id: 'upNext' }, el('div', { class: 'alldone' }, ring, el('h2', { text: 'All done for today' }), el('p', { class: 'hint', text: 'Every item on the list is finished. Good work.' }))));
       kids.push(el('div', { class: 'card' }, head, list));
@@ -3083,7 +3160,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   'use strict';
   var Hub = window.Hub, $ = Hub.$, $$ = Hub.$$, el = Hub.el;
   var fmt1 = Hub.fmt.n1, mmss = Hub.fmt.mmss, fmtDate = Hub.fmt.date;
-  var DAY = 864e5, TOPS = ['today', 'math', 'reading', 'progress', 'parent'];
+  var DAY = 864e5, TOPS = ['today', 'math', 'reading', 'writing', 'science', 'progress', 'parent'];
 
   // DIBELS 8 cut scores (lower bounds): [Above, At, Below]; anything lower is Well Below.
   var CUTS = {
@@ -3393,12 +3470,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           el('label', { text: 'Maze' }, el('input', { type: 'number', id: 'rdSfMaze', inputmode: 'decimal', min: '0', max: '60', step: '0.5' }))),
         el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', id: 'rdSfSave', text: 'Save score', onclick: saveScore }), el('span', { class: 'small muted', id: 'rdSfMsg' }))));
     root.append(
+      el('div', { class: 'card hero rd-today', id: 'rdToday' }),
+      el('div', { class: 'card rd-path', id: 'rdPath' }),
+      el('h2', { class: 'rd-gu', text: 'For grown-ups' }),
       el('p', { class: 'hint num', id: 'rdCountdown' }),
       el('div', { class: 'card' },
-        el('div', { class: 'row rd-split' }, el('h2', { text: 'Next up' }), el('span', { class: 'small muted', text: 'One step a day in each queue' })),
+        el('div', { class: 'row rd-split' }, el('h2', { text: 'Read aloud and Maze' }), el('span', { class: 'small muted', text: 'How to score, and the passage picker' })),
         el('div', { class: 'tasks', id: 'rdNext' }), picker),
-      el('div', { class: 'card', id: 'rdWrite' }),
-      el('div', { class: 'card', id: 'rdResearch' }),
       el('div', { class: 'card' },
         el('div', { class: 'row rd-split' }, el('h2', { text: 'Where he stands' }), el('span', { class: 'small muted', text: 'Goals are the top band (Above Benchmark)' })),
         el('div', { class: 'board', id: 'rdBoard' })),
@@ -3416,6 +3494,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       detailsBlock('rdPlanScope', 'What this does and does not train'),
       detailsBlock('rdPlanRules', 'Scoring rules for the timed read'));
     $('#rdPlanRulesBody').append.apply($('#rdPlanRulesBody'), scoringRules());
+    Array.prototype.forEach.call(root.children, function (c) { if (c.id !== 'rdToday' && c.id !== 'rdPath') c.classList.add('rd-adult'); });
     Hub.store.ready.then(function () { loaded = true; dirty = true; if (Hub.views.current === 'reading') paint(); });
   }
   function saveScore() {
@@ -3429,6 +3508,56 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     msg.textContent = 'Saving';
     Hub.store.put('scores/' + win + '-' + d, doc).then(function () { msg.textContent = local ? 'Kept for this visit only (not connected).' : 'Saved.'; },
       function () { msg.textContent = 'Could not save. Try again in a moment.'; });
+  }
+  // His reading today: the same task list as the Today tab, in his words, with one big Start (redesign, Nov 2026)
+  var KIDLINE = {
+    fluency: 'Read a passage out loud while a grown-up listens. About 3 minutes.',
+    maze: 'Read and pick the word that fits each gap. 3 minutes, on your own.',
+    comp: 'Read a passage, tell the main idea, answer questions, then write a paragraph.',
+    research: 'Research day: ask good questions and find the answers.',
+    speed: 'One minute of typing, then one minute copying by hand.'
+  };
+  Hub.kidLine = KIDLINE;
+  function paintToday(st) {
+    var hero = $('#rdToday'), path = $('#rdPath'); if (!hero || !path) return;
+    var today = Hub.today(), kinds = ['fluency', 'maze'];
+    var tasks = Hub.planFor(today).filter(function (t) { return kinds.indexOf(t.kind) >= 0; }), extra = !tasks.length;
+    if (extra) tasks = [{ id: 'fluency', kind: 'fluency', label: 'Read aloud' }, { id: 'maze', kind: 'maze', label: 'Maze' }];
+    var rows = [], done = 0, counted = 0, next = null;
+    tasks.forEach(function (t) {
+      var s = Hub.tasks.status(t, today); if (s.hide) return;
+      if (s.state !== 'none') { counted++; if (s.state === 'done') done++; }
+      var r = { t: t, s: s };
+      if (!next && s.state !== 'done' && s.state !== 'none' && s.action && !s.action.quiet) next = r;
+      rows.push(r);
+    });
+    function line(r) { return r.s.state === 'done' || r.s.state === 'none' ? (r.s.line || '') : (KIDLINE[r.t.kind] || r.s.line || ''); }
+    var pct = counted ? Math.round(done / counted * 100) : 0;
+    var ring = el('div', { class: 'ring', style: '--p:' + pct, 'aria-label': done + ' of ' + counted + ' done' }, el('b', { text: done + '/' + counted }));
+    if (next) hero.replaceChildren(el('div', { class: 'upnext' },
+      el('div', {}, el('div', { class: 'k', text: extra ? 'Extra reading' : 'Your reading today' }), el('div', { class: 't', text: next.s.title || next.t.label }), el('div', { class: 's', text: line(next) })),
+      ring, el('div', { class: 'go' }, el('button', { class: 'btn big', type: 'button', id: 'rdGo', text: next.s.action.label, onclick: next.s.action.run }))));
+    else hero.replaceChildren(el('div', { class: 'alldone' }, ring, el('h2', { text: counted ? 'Reading done for today' : 'Nothing to read right now' }),
+      el('p', { class: 'hint', text: counted ? 'Every reading item for today is finished.' : 'New passages arrive with the next build.' })));
+    var list = el('div', { class: 'tlist' });
+    rows.forEach(function (r, i) {
+      var s = r.s, isNext = r === next;
+      var row = el('div', { class: 'trow ' + (s.state === 'done' ? 'done' : s.state === 'doing' ? 'doing' : '') + (isNext ? ' next' : ''), 'data-task': r.t.id },
+        el('span', { class: 'mark' + (s.state === 'done' ? '' : ' n'), 'aria-hidden': 'true', text: s.state === 'done' ? '✓' : String(i + 1) }),
+        el('div', { class: 'what' }, isNext ? el('span', { class: 'tag', text: 'Up next' }) : null, el('b', { text: s.title || r.t.label }), line(r) ? el('span', { text: line(r) }) : null),
+        s.action && !isNext ? el('button', { class: 'btn quiet', type: 'button', text: s.action.label, onclick: s.action.run }) : el('span'));
+      list.append(row);
+    });
+    var days = {};
+    st.sessions.forEach(function (s) { if (s.date) days[s.date] = 1; });
+    Hub.store.col('reading').forEach(function (d) { if (d && d.finishedAt) { try { days[Hub.iso(new Date(d.finishedAt))] = 1; } catch (e) {} } });
+    var wk = el('div', { class: 'week', 'aria-label': 'Reading this week' }), n = 0;
+    Hub.weekOf(today).forEach(function (d) {
+      var on = !!days[d]; if (on) n++;
+      wk.append(el('div', { class: 'd' + (on ? ' full' : '') + (d === today ? ' now' : ''), title: Hub.fmt.dow(d) }, el('i'), Hub.fmt.dow(d).slice(0, 2)));
+    });
+    path.replaceChildren(el('h2', { class: 'rd-ph' }, extra ? 'Extra reading' : 'Today\'s reading', el('small', { text: counted ? done + ' of ' + counted + ' done' : '' })), list,
+      el('div', { class: 'rd-wk' }, el('span', { text: 'Reading this week: ' + n + ' day' + (n === 1 ? '' : 's') }), wk));
   }
   function nextTiles(st) {
     var box = $('#rdNext'), today = Hub.today(); box.replaceChildren();
@@ -3645,7 +3774,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       cd.textContent = days > 0 ? 'Next school check: ' + Hub.fmt.dow(c.checkDate).slice(0, 3) + ' ' + fmtDate(c.checkDate) + ', in ' + days + ' day' + (days === 1 ? '' : 's')
         : days === 0 ? 'School check today' : 'The ' + fmtDate(c.checkDate) + ' school check has passed. Add the scores under School scores.';
     }
-    nextTiles(st); paintPickers(st); paintBoard(st, t);
+    paintToday(st); nextTiles(st); paintPickers(st); paintBoard(st, t);
     var wbox = $('#rdWrite'); if (wbox) { wbox.hidden = !Hub.write; if (Hub.write) Hub.write.card(wbox); }
     var rbox = $('#rdResearch'); if (rbox) { rbox.hidden = !Hub.research; if (Hub.research) Hub.research.card(rbox); }
     var notes = $('#rdNotes'); notes.replaceChildren();
@@ -3995,7 +4124,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 (function () {
   'use strict';
   var H = window.Hub, el = H.el, C = window.NLHCheck;
-  var TOPS = ['today', 'math', 'reading', 'progress', 'parent'];
+  var TOPS = ['today', 'math', 'reading', 'writing', 'science', 'progress', 'parent'];
   var QT = {
     main: 'Main idea', infer: 'Reading between the lines', vocab: 'Word meaning', evidence: 'Finding the proof',
     structure: 'How it is built', purpose: 'Why the author wrote it', detail: 'Key detail', sequence: 'Order of events',
@@ -4146,9 +4275,24 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       }
       leave();
     });
-    return el('div', { class: 'rd-acthead' }, el('span', { class: 'what', text: title }), b);
+    return H.cwTop(title, b);
   }
-  function show(kids) { root.replaceChildren.apply(root, kids.filter(Boolean)); window.scrollTo(0, 0); }
+  // Shared with Research: the sticky top bar of a math lesson (Exit, title, count) with the step bar inside it
+  H.cwTop = function (title, exitBtn) {
+    return el('div', { class: 'ptop cw-top' }, el('div', { class: 'line' }, exitBtn, el('span', { class: 'ttl', text: title }), el('span', { class: 'count' })));
+  };
+  H.cwMount = function (rootEl, kids) {
+    kids = kids.filter(Boolean);
+    var top = kids[0];
+    if (top && top.classList && top.classList.contains('cw-top')) {
+      while (kids[1] && kids[1].classList && (kids[1].classList.contains('cw-steps') || kids[1].classList.contains('cw-qstrip'))) top.append(kids.splice(1, 1)[0]);
+      var qs = top.querySelector('.cw-qstrip'), sb = top.querySelector('.cw-steps'), c = top.querySelector('.count');
+      if (c) c.textContent = (qs && qs.getAttribute('data-count')) || (sb && sb.getAttribute('data-count')) || '';
+    }
+    rootEl.replaceChildren.apply(rootEl, kids); window.scrollTo(0, 0);
+    var cur = rootEl.querySelector('.cw-qstrip button[aria-current="true"]'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+  };
+  function show(kids) { H.cwMount(root, kids); }
   function msg(text) { return el('p', { class: 'small cw-msg', role: 'status', text: text || '' }); }
 
   function passageNode(L, id) {
@@ -4158,9 +4302,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (L.source) a.append(el('p', { class: 'small muted cw-src', text: L.source }));
     return a;
   }
+  function lookPanel(onClose, hidden, kind) {
+    return el('aside', { id: 'cwLook', class: 'cw-look ' + (kind || 'q'), hidden: hidden, 'aria-label': 'The passage' },
+      el('div', { class: 'cw-lookbar' }, el('b', { text: 'The passage' }), el('button', { class: 'btn quiet', type: 'button', id: 'cwLookClose', text: 'Close', onclick: onClose })),
+      passageNode(W.L));
+  }
   function stepBar(n) {
     var bar = el('ol', { class: 'cw-steps', 'aria-label': 'Steps' });
     STEPS.forEach(function (s, i) { bar.append(el('li', { class: i < n ? 'done' : i === n ? 'now' : '', 'aria-current': i === n ? 'step' : null, text: s })); });
+    bar.setAttribute('data-count', 'Step ' + (n + 1) + ' of ' + STEPS.length);
     return bar;
   }
 
@@ -4346,19 +4496,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function stepRead() {
     var minSec = Math.max(30, Math.round(words((W.L.passage || []).join(' ')) / 400 * 60)), early = 0;
     var note = msg(), back = (W.A.resume && W.A.reopen) ? W.A.reopen : null;
+    var spent = Math.max(0, (H.ms() - W.t0) / 1000), left = Math.max(0, minSec - spent);
+    var tip = el('span', { class: 'cw-tip', id: 'cwReadTip', text: left > 0 ? 'Keep reading. The button wakes up when the bar is full.' : 'Ready when you are.' });
+    var meter = el('div', { class: 'cw-meter', 'aria-hidden': 'true' }, el('i', { style: 'animation-duration:' + Math.round(minSec) + 's;animation-delay:-' + Math.round(spent) + 's' }));
+    clearTimeout(W.readTimer);
+    if (left > 0) W.readTimer = setTimeout(function () { var b = H.$('#cwReadDone'); if (b) b.classList.remove('cw-wait'); tip.textContent = 'Ready when you are.'; }, left * 1000);
     show([head(title()), stepBar(0),
       back ? el('div', { class: 'card cw-back', id: 'cwSentBack' },
         el('p', { class: 'rd-strong', text: (back.role === 'tutor' ? 'Your tutor' : 'Your parent') + ' sent you back to the passage.' }),
         el('p', { text: 'Read it again, all the way through. Then you go on from where you stopped.' })) : null,
-      el('div', { class: 'card' },
-        el('h2', { text: 'Step 1: Read' }),
-        el('div', { class: 'howto' },
-          el('p', { text: 'Read the whole passage carefully.' }),
-          el('p', { text: 'In the next step the passage closes and you tell the main idea from memory, so read to understand it, not to finish fast.' }),
-          el('p', { text: 'Reread any part that is not clear.' }))),
+      el('div', { class: 'cw-intro' },
+        el('h2', { text: 'Read the passage' }),
+        el('p', { class: 'hint', text: 'Read to understand it. Next, the passage closes and you tell the main idea from memory. Reread any part that is not clear.' })),
       passageNode(W.L, 'cwPassage'),
-      el('div', { class: 'card' }, note,
-        el('div', { class: 'row' }, el('button', { class: 'btn big', type: 'button', id: 'cwReadDone', text: 'I have read it', onclick: function () {
+      el('div', { class: 'cw-dock' }, meter, note,
+        el('div', { class: 'row' }, el('button', { class: 'btn big' + (left > 0 ? ' cw-wait' : ''), type: 'button', id: 'cwReadDone', text: 'I have read it', onclick: function () {
           var secs = (H.ms() - W.t0) / 1000;
           if (secs < minSec) { early++; note.textContent = 'That was quick. Read the whole passage once more, all the way through, then tap again.'; return; }
           var prev = W.A.read || {}, t = stepTime(), p = addTime('read', t), next = W.A.resume || 'gist';
@@ -4367,7 +4519,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           p.read = { sec: (prev.sec || 0) + t, quick: false, times: (prev.times || (prev.sec != null ? 1 : 0)) + 1, early: (prev.early || 0) + early };
           if (back && !prev.first && prev.sec != null) p.read.first = { sec: prev.sec, quick: !!prev.quick };
           save(p); route();
-        } })))]);
+        } }), tip))]);
   }
 
   // ----- step 2: main idea from memory -----
@@ -4375,7 +4527,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var note = msg();
     show([head(title()), stepBar(1),
       padWrap(el('div', { class: 'card' },
-        el('h2', { text: 'Step 2: The main idea, from memory' }),
+        el('span', { class: 'cw-closed', text: 'The passage is closed now' }),
+        el('h2', { text: 'The main idea, from memory' }),
         el('p', { class: 'qtext', text: 'The passage is closed. On the pad, write one or two sentences: what is this passage mostly about?' }),
         el('p', { class: 'hint', text: 'Not one detail. Tell the big idea of the whole passage, the way you would explain it to a friend who has not read it.' }),
         el('p', { text: 'Your pad is your answer. When you hand it in, it locks.' }),
@@ -4436,7 +4589,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (s.st === 'out') row.append(el('span', { class: 'pmsg', text: 'Answer: ' + C.show(ans) }));
     }
     var why = resolved && q.why ? el('div', { class: 'sol', id: 'cwWhy' }, el('span', { class: 'label', text: 'Why' }), el('p', { class: 'qtext cw-why', text: q.why })) : null;
-    var look = el('div', { id: 'cwLook', hidden: !W.lookOpen }, passageNode(W.L));
+    var look = lookPanel(function () { lookBtn.click(); }, !W.lookOpen);
     var lookBtn = el('button', { class: 'btn ghost', type: 'button', id: 'cwLookBtn', text: W.lookOpen ? 'Close the passage' : 'Look back at the passage', onclick: function () {
       W.lookOpen = !W.lookOpen; look.hidden = !W.lookOpen; lookBtn.textContent = W.lookOpen ? 'Close the passage' : 'Look back at the passage';
       if (W.lookOpen && !qResolved(qState(q)) && !(qState(q) || {}).v1) { W.looked = W.looked || {}; W.looked[q.id] = true; }
@@ -4461,9 +4614,16 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var buttons = el('div', { class: 'row' });
     if (!resolvedNow) buttons.append(el('button', { class: 'btn', type: 'button', id: 'cwCheck', text: s && s.st === 'no' ? 'Check again' : 'Check', onclick: check }));
     else buttons.append(el('button', { class: 'btn', type: 'button', id: 'cwNext', text: W.qi + 1 < qs.length ? 'Next question' : 'Go on', onclick: function () { W.qi++; if (W.qi >= qs.length) finishQs(); else paintQ(); } }));
-    show([head(title()), stepBar(2),
+    var firstOpen = 0; while (firstOpen < qs.length && qResolved(qState(qs[firstOpen]))) firstOpen++;
+    var qstrip = el('div', { class: 'strip cw-qstrip', role: 'tablist', 'aria-label': 'Questions', 'data-count': 'Question ' + (W.qi + 1) + ' of ' + qs.length });
+    qs.forEach(function (qq, k) {
+      var ss = qState(qq), cls = ss && ss.st === 'ok' ? ((ss.tries || 1) <= 1 ? 'first' : 'fixed') : ss && ss.st === 'out' ? 'shown' : '';
+      qstrip.append(el('button', { type: 'button', class: cls, 'aria-current': k === W.qi ? 'true' : 'false', 'aria-label': 'Question ' + (k + 1), text: String(k + 1), disabled: k > firstOpen,
+        onclick: function () { if (k <= firstOpen && k !== W.qi) { W.qi = k; paintQ(); } } }));
+    });
+    show([head(title()), stepBar(2), qstrip,
       padWrap(el('div', { class: 'card' },
-        el('div', { class: 'row rd-split' }, el('h2', { text: 'Step 3: Question ' + (W.qi + 1) + ' of ' + qs.length }), el('span', { class: 'chip at', text: QT[q.type] || 'Question' })),
+        el('div', { class: 'row rd-split' }, el('h2', { text: 'Question ' + (W.qi + 1) }), el('span', { class: 'chip at', text: QT[q.type] || 'Question' })),
         W.qi === 0 && !s ? el('p', { class: 'hint', text: 'Answer from memory first. If you are not sure, look back at the passage before you check. Your first answer is your score.' }) : null,
         el('p', { class: 'qtext', id: 'cwQ', text: q.q }),
         row, note, why, buttons, lookBtn), q.id, 'Question ' + (W.qi + 1), q.q),
@@ -4485,10 +4645,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var g = W.A.gist || {};
     show([head(title()), stepBar(3),
       el('div', { class: 'card' },
-        el('h2', { text: 'Step 4: Check your main idea' }),
-        el('div', { class: 'sol' }, el('span', { class: 'label', text: 'Your main idea' }),
+        el('h2', { text: 'Check your main idea' }),
+        el('div', { class: 'cw-cmp' }, el('div', { class: 'sol' }, el('span', { class: 'label', text: 'Your main idea' }),
           g.pad ? padPic(window.HubScratch && HubScratch.mine('comp-' + W.id + '.gist'), 'cwMyGist') : el('p', { class: 'qtext', id: 'cwMyGist', text: g.text || '' })),
-        el('div', { class: 'sol' }, el('span', { class: 'label', text: 'A strong main idea for this passage' }), el('p', { class: 'qtext', id: 'cwModelGist', text: (W.L.gist && W.L.gist.model) || '' })),
+        el('div', { class: 'sol' }, el('span', { class: 'label', text: 'A strong main idea for this passage' }), el('p', { class: 'qtext', id: 'cwModelGist', text: (W.L.gist && W.L.gist.model) || '' }))),
         W.L.gist && W.L.gist.look ? el('p', { class: 'hint', text: 'A strong main idea ' + W.L.gist.look }) : null,
         el('p', { class: 'qtext', text: 'Does yours say the same big idea?' }),
         el('div', { class: 'row cw-three' }, [['yes', 'Yes'], ['partly', 'Partly'], ['no', 'No, I missed it']].map(function (x) {
@@ -4501,7 +4661,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   // ----- step 5: write -----
   function stepWrite() {
     var wr = W.L.write || {}, note = msg();
-    var look = el('div', { id: 'cwLook', hidden: true }, passageNode(W.L));
+    var look = lookPanel(function () { lookBtn.click(); }, true, 'w');
     var lookBtn = el('button', { class: 'btn ghost', type: 'button', id: 'cwLookBtn', text: 'Look back at the passage', onclick: function () { look.hidden = !look.hidden; lookBtn.textContent = look.hidden ? 'Look back at the passage' : 'Close the passage'; } });
     var plan = el('ol', { class: 'cw-plan' });
     (wr.plan && wr.plan.length ? wr.plan : ['Your answer to the question, in one sentence.', 'A detail from the passage that supports it.', 'Another detail from the passage.', 'How those details prove your answer.', 'A closing sentence.']).forEach(function (x) { plan.append(el('li', { text: x })); });
@@ -4517,7 +4677,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     } }));
     show([head(title()), stepBar(4),
       padWrap(el('div', { class: 'card' },
-        el('h2', { text: 'Step 5: Write' }),
+        el('h2', { text: 'Write your paragraph' }),
         el('p', { class: 'qtext', id: 'cwPrompt', text: wr.prompt || '' }),
         el('div', { class: 'sol' }, el('span', { class: 'label', text: 'Your paragraph should have' }), plan),
         el('p', { text: 'Write your paragraph on the pad. Look back at the passage as often as you like. Your pad is your answer: when you hand it in, it locks.' }),
@@ -4844,7 +5004,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 (function () {
   'use strict';
   var H = window.Hub, el = H.el, C = window.NLHCheck;
-  var TOPS = ['today', 'math', 'reading', 'progress', 'parent'];
+  var TOPS = ['today', 'math', 'reading', 'writing', 'science', 'progress', 'parent'];
   var LADDER = ['Questions worth researching', 'Sources and notes', 'A one-page report', 'A study of his own', 'A short research paper'];
   var ANCHOR = '2026-11-19';   // first research Thursday; then every 14 days (config/plan researchFrom overrides)
 
@@ -4931,14 +5091,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   var root = null, R = null, saveTimer = null;
   function leave() { flush(); H.go((R && R.from) || 'reading'); }
   function head(title) {
-    return el('div', { class: 'rd-acthead' }, el('span', { class: 'what', text: title }), el('button', { class: 'btn quiet', type: 'button', id: 'rsExit', text: 'Exit', onclick: leave }));
+    return H.cwTop(title, el('button', { class: 'btn quiet', type: 'button', id: 'rsExit', text: 'Exit', onclick: leave }));
   }
-  function show(kids) { root.replaceChildren.apply(root, kids.filter(Boolean)); window.scrollTo(0, 0); }
+  function show(kids) { H.cwMount(root, kids); }
   function msg(text) { return el('p', { class: 'small cw-msg', role: 'status', text: text || '' }); }
   function paras(list, cls) { return (list || []).map(function (t) { return el('p', { class: cls || 'rs-read', text: t }); }); }
   function stepBar() {
     var bar = el('ol', { class: 'cw-steps', 'aria-label': 'Steps' }), cur = R.A.step || 0;
-    R.L.steps.forEach(function (s, i) { bar.append(el('li', { class: i < cur ? 'done' : i === cur ? 'now' : '', 'aria-current': i === cur ? 'step' : null, text: (i + 1) + '. ' + (s.short || s.title) })); });
+    R.L.steps.forEach(function (s, i) { bar.append(el('li', { class: i < cur ? 'done' : i === cur ? 'now' : '', 'aria-current': i === cur ? 'step' : null, text: s.short || s.title })); });
+    bar.setAttribute('data-count', 'Step ' + (Math.min(cur, R.L.steps.length - 1) + 1) + ' of ' + R.L.steps.length);
     return bar;
   }
   function stepTime() { var s = (H.ms() - R.t0) / 1000; R.t0 = H.ms(); return Math.round(Math.min(s, 1800)); }
@@ -6468,6 +6629,81 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     (function wait() { if (me().role) start(); else setTimeout(wait, 1000); })();
   });
   H.learntime = { IDLE_SEC: IDLE_SEC, union: union, dayOf: dayOf, daySec: daySec, open: openPanel, close: closePanel, _act: activity, _flush: flush, _local: function () { return local; } };
+})();
+</script>
+<script>
+/* Writing and Science and research tabs (structure proposal, Nov 2026). Today stays the one place he starts a session;
+   each subject tab shows its next step, its progress and its past work. No new data: these read the same
+   Read and write and Research records the Reading tab used to show. */
+(function () {
+  'use strict';
+  var H = window.Hub, el = H.el;
+  function heroCard(box, o) {
+    if (!o) { box.hidden = true; return; }
+    box.hidden = false;
+    if (o.done) { box.replaceChildren(el('div', { class: 'alldone' }, el('div', { class: 'big', 'aria-hidden': 'true', text: '✓' }), el('h2', { text: o.t }), o.s ? el('p', { class: 'hint', text: o.s }) : null)); return; }
+    box.replaceChildren(el('div', { class: 'upnext' },
+      el('div', {}, el('div', { class: 'k', text: o.k }), el('div', { class: 't', text: o.t }), o.s ? el('div', { class: 's', text: o.s }) : null),
+      o.side || el('span'),
+      o.go ? el('div', { class: 'go' }, el('button', { class: 'btn big', type: 'button', id: o.id || null, text: o.go.label, onclick: o.go.run })) : null));
+  }
+  function count(i, n) { return el('div', { class: 'sj-count' }, el('b', { text: String(i) }), el('span', { text: 'of ' + n })); }
+
+  // ---------- Writing ----------
+  var wroot = null;
+  function paintWriting() {
+    if (!wroot || !H.write) return;
+    if (!wroot.firstChild) wroot.append(
+      el('div', { class: 'card hero', id: 'wrToday' }),
+      el('div', { class: 'card', id: 'wrSpeedNow', hidden: true }),
+      el('div', { class: 'card', id: 'wrCard' }));
+    var today = H.today(), s = H.tasks.status({ kind: 'comp', label: 'Read and write' }, today), q = H.write.queue(), fix = H.write.pendingFix();
+    var o = null;
+    if (s.state === 'done') o = { done: true, t: 'Writing done for today', s: s.line || '' };
+    else if (q) o = { k: 'Next writing set', t: q.meta.title, id: 'wrGo',
+      s: (fix ? 'First fix your last paragraph. Then read' : 'Read') + ' a passage, tell the main idea, answer questions, then write a paragraph. About ' + (q.meta.estMin || 35) + ' minutes.',
+      side: count(q.index + 1, q.total),
+      go: { label: q.work && q.work.startedAt ? 'Continue' : 'Start', run: function () { H.go('write', { set: q.meta.id, from: 'writing' }); } } };
+    else if (fix) o = { k: 'Next writing step', t: 'Fix your last paragraph', s: 'About 10 minutes. Use the one fix from your feedback.', id: 'wrGo',
+      go: { label: 'Start', run: function () { H.go('write', { fixOnly: true, from: 'writing' }); } } };
+    else o = { done: true, t: 'No writing set waiting', s: 'New sets arrive with the next build.' };
+    heroCard(H.$('#wrToday'), o);
+    var sp = H.tasks.status({ kind: 'speed', label: 'Speed check' }, today), spBox = H.$('#wrSpeedNow');
+    spBox.hidden = sp.state !== 'todo';
+    if (sp.state === 'todo') spBox.replaceChildren(el('div', { class: 'trow' }, el('span', { class: 'mark', 'aria-hidden': 'true' }),
+      el('div', { class: 'what' }, el('b', { text: 'Speed check (once a month)' }), el('span', { text: 'One minute of typing, then one minute copying by hand. About 5 minutes.' })),
+      el('button', { class: 'btn quiet', type: 'button', text: 'Start', onclick: function () { H.go('write', { mode: 'speed', from: 'writing' }); } })));
+    H.write.card(H.$('#wrCard'));
+    var h2 = H.$('#wrCard h2'); if (h2) h2.textContent = 'Your writing';
+    if (!H.$('#wrCard table')) H.$('#wrCard').append(el('p', { class: 'hint', text: 'Finished sets show here with their marks.' }));
+  }
+  H.views.register('writing', { render: function (r) { wroot = r; }, show: paintWriting, refresh: paintWriting });
+
+  // ---------- Science and research ----------
+  var sroot = null;
+  function paintScience() {
+    if (!sroot || !H.research) return;
+    if (!sroot.firstChild) sroot.append(
+      el('div', { class: 'card hero', id: 'scToday' }),
+      el('div', { class: 'card', id: 'scCard' }),
+      el('div', { class: 'card sj-soon' }, el('h2', { text: 'Science reading' }),
+        el('p', { class: 'hint', text: 'Short science passages with charts and tables, every other Tuesday in the plan. They will show here once they are built.' })));
+    var today = H.today(), q = H.research.queue(), o;
+    if (q) {
+      var nextThu = today; for (var k = 0; k < 15 && !H.research.isWeek(nextThu); k++) nextThu = H.addDays(today, k + 1);
+      var when = H.research.isWeek(today) ? 'Today is a research day.' : H.research.isWeek(nextThu) ? 'Next research day: ' + H.fmt.dow(nextThu) + ' ' + H.fmt.date(nextThu) + '.' : '';
+      var stage = q.meta.stage || 1;
+      o = { k: 'Next research unit', t: q.meta.title, id: 'scGo',
+        s: 'Stage ' + stage + ' of 5: ' + (H.research.LADDER[stage - 1] || '') + '. About ' + (q.meta.estMin || 40) + ' minutes. ' + when,
+        side: count(q.index + 1, q.total),
+        go: { label: q.work && q.work.startedAt ? 'Continue' : 'Start', run: function () { H.go('research', { unit: q.meta.id, from: 'science' }); } } };
+    } else o = { done: true, t: 'No research unit waiting', s: 'New units arrive with the next build.' };
+    heroCard(H.$('#scToday'), o);
+    H.research.card(H.$('#scCard'));
+    var h2 = H.$('#scCard h2'); if (h2) h2.textContent = 'Research';
+    if (!H.$('#scCard .tasks')) H.$('#scCard').append(el('p', { class: 'hint', text: 'Finished units show here with their marks.' }));
+  }
+  H.views.register('science', { render: function (r) { sroot = r; }, show: paintScience, refresh: paintScience });
 })();
 </script>
 <script>Hub.boot();</script>
