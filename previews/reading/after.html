@@ -815,13 +815,18 @@ h2.rd-gu{margin:26px 0 4px;padding-top:16px;border-top:2px dashed var(--rule);fo
 @media (min-width:760px){ .cw-cmp{grid-template-columns:1fr 1fr} }
 /* Look back at the passage: a side panel on a wide screen, a bottom sheet on a narrow one */
 .cw-look{position:fixed;z-index:30;background:var(--card);box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:auto;-webkit-overflow-scrolling:touch;
-  left:0;right:0;bottom:0;max-height:64vh;border-radius:18px 18px 0 0;border-top:3px solid var(--accent);padding:0 14px calc(14px + env(safe-area-inset-bottom,0px))}
+  left:0;right:0;bottom:0;max-height:55vh;border-radius:18px 18px 0 0;border-top:3px solid var(--accent);padding:0 14px calc(14px + env(safe-area-inset-bottom,0px))}
 .cw-look[hidden]{display:none}
 .cw-lookbar{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;z-index:1}
 .cw-look .passage{border:0;padding:0 2px;font-size:1.2rem}
 @media (min-width:1000px){
   .cw-look{top:0;left:auto;width:min(44vw,600px);max-height:none;border-radius:0;border-top:0;border-left:3px solid var(--accent);padding-top:env(safe-area-inset-top,0px)}
-  :root:has(.cw-look:not([hidden])) section.view{padding-right:calc(min(44vw,600px) + 12px)}
+  /* the page slides left beside the panel: on a question the pad steps aside, while writing the pad stays */
+  :root:has(.cw-look:not([hidden])) .wrap{max-width:calc(100vw - min(44vw,600px) - 40px);margin-left:16px;margin-right:0}
+  :root:has(.cw-look:not([hidden])) .qlayout{width:auto;margin-left:0}
+  :root:has(.cw-look.q:not([hidden])) .qside{display:none}
+  :root:has(.cw-look.w:not([hidden])) .qmain{display:none}
+  :root:has(.cw-look.w:not([hidden])) .qside{flex:1 1 auto}
 }
 
 /* Subject tabs: Writing and Science and research */
@@ -4302,8 +4307,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (L.source) a.append(el('p', { class: 'small muted cw-src', text: L.source }));
     return a;
   }
-  function lookPanel(onClose, hidden) {
-    return el('aside', { id: 'cwLook', class: 'cw-look', hidden: hidden, 'aria-label': 'The passage' },
+  function lookPanel(onClose, hidden, kind) {
+    return el('aside', { id: 'cwLook', class: 'cw-look ' + (kind || 'q'), hidden: hidden, 'aria-label': 'The passage' },
       el('div', { class: 'cw-lookbar' }, el('b', { text: 'The passage' }), el('button', { class: 'btn quiet', type: 'button', id: 'cwLookClose', text: 'Close', onclick: onClose })),
       passageNode(W.L));
   }
@@ -4661,7 +4666,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   // ----- step 5: write -----
   function stepWrite() {
     var wr = W.L.write || {}, note = msg();
-    var look = lookPanel(function () { lookBtn.click(); }, true);
+    var look = lookPanel(function () { lookBtn.click(); }, true, 'w');
     var lookBtn = el('button', { class: 'btn ghost', type: 'button', id: 'cwLookBtn', text: 'Look back at the passage', onclick: function () { look.hidden = !look.hidden; lookBtn.textContent = look.hidden ? 'Look back at the passage' : 'Close the passage'; } });
     var plan = el('ol', { class: 'cw-plan' });
     (wr.plan && wr.plan.length ? wr.plan : ['Your answer to the question, in one sentence.', 'A detail from the passage that supports it.', 'Another detail from the passage.', 'How those details prove your answer.', 'A closing sentence.']).forEach(function (x) { plan.append(el('li', { text: x })); });
