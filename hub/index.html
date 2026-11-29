@@ -6421,7 +6421,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 (function () {
   'use strict';
   var H = window.Hub; if (!H) return;
-  var IDLE_SEC = 180;                  // 3 minutes with no activity: the clock stops and those minutes are not counted
+  var IDLE_SEC = 90;                   // 90 seconds with no activity: the clock stops and that time is not counted
   var FLUSH_MS = 30000, TZ = 'America/New_York', COL = 'learntime', LS = 'hub-lt.v1', LIVE_SEC = 75;
   var el = H.el;
 
@@ -6667,7 +6667,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
             el('span', { text: short(w.from) + (w.to !== w.from ? ' to ' + +w.to.slice(8) : '') }),
             el('span', { class: 'num', text: fut ? '' : fmtMin(w.sec) }));
         }))),
-      el('p', { class: 'lt-rule small muted', text: (counting() ? 'Counts' : 'Counts ' + who + '’s') + ' time while the hub is open and in use: taps, typing, writing on the pad, scrolling. After 3 minutes with nothing, the clock stops and those 3 minutes are not counted. It starts again at the next tap. A new day starts at midnight.' }));
+      el('p', { class: 'lt-rule small muted', text: (counting() ? 'Counts' : 'Counts ' + who + '’s') + ' time while the hub is open and in use: taps, typing, writing on the pad, scrolling. After 90 seconds with nothing, the clock stops and those 90 seconds are not counted. It starts again at the next tap. A new day starts at midnight.' }));
     panel.replaceChildren(body);
   }
   function openPanel() {
