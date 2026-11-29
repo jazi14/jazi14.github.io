@@ -292,7 +292,17 @@ input.ans:disabled,textarea:disabled{opacity:1;background:var(--shade);-webkit-t
 
 /* progress */
 .wgrid{display:grid;grid-template-columns:minmax(96px,1.4fr) repeat(7,minmax(26px,1fr));gap:6px 4px;align-items:center;font-size:.85rem}
-.wgrid .h{font-size:.7rem;font-weight:700;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.05em}
+.wgrid .h{font-size:.7rem;font-weight:700;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.05em;line-height:1.15}
+.wgrid .h .dn{display:block;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
+.wgrid .h.now{color:var(--ink)}
+.wkstep{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 12px}
+.wkstep .wkmid{flex:1;text-align:center;min-width:0}
+.wkstep .wkmid b{display:block;font-size:1rem}
+.wkstep .wkmid span{font-size:.85rem;color:var(--muted)}
+.wkarrow{width:44px;height:40px;flex:none;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+.wkarrow:disabled{opacity:.3;cursor:default}
+.wksum{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 4px;font-size:.9rem;color:var(--ink-2)}
+.wksum b{font-variant-numeric:tabular-nums;color:var(--ink)}
 .wgrid .n{font-weight:700;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wgrid .c{height:24px;border-radius:6px;background:var(--shade);display:grid;place-items:center;font-size:.72rem;font-weight:700;color:transparent}
 .wgrid .c.done{background:var(--good);color:var(--card)} .wgrid .c.part{background:var(--hl);color:var(--hl-ink)} .wgrid .c.none{background:transparent;border:1px dashed var(--rule)} .wgrid .c.miss{background:var(--bad-soft)}
@@ -5579,10 +5589,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
 </script>
 <script>
-/* Progress: the parent's week-at-a-glance across every subject, math detail by lesson and by skill. Reading detail lives on the Reading tab. */
+/* Progress: the parent's week-at-a-glance across every subject, math detail by lesson and by skill. Reading detail lives on the Reading tab.
+   The week card steps back to any week since the hub started (Monday to Sunday), read from the data already saved for each day. */
 (function () {
   'use strict';
-  var H = window.Hub, el = H.el, root;
+  var H = window.Hub, el = H.el, root, wkPick = null;   // wkPick: Monday of the week shown, null = this week
 
   function skillNames() {
     var names = {};
@@ -5642,20 +5653,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return out;
   }
 
-  function weekGrid(today) {
-    var week = H.weekOf(today), plan = H.plan(), ids = [], start = H.startDate();
+  function weekGrid(today, week) {
+    var plan = H.plan(), ids = [], start = H.startDate();
+    function onPlan(id, d) { var t = plan.tasks[id]; return !!t && (plan.days[H.dowKey(d)] || []).indexOf(id) >= 0 && !(t.from && d < t.from); }
     week.forEach(function (d) { (plan.days[H.dowKey(d)] || []).forEach(function (id) { if (ids.indexOf(id) < 0 && plan.tasks[id]) ids.push(id); }); });
-    var g = el('div', { class: 'wgrid', role: 'table', 'aria-label': 'This week by subject' });
+    var g = el('div', { class: 'wgrid', role: 'table', 'aria-label': 'Week of ' + H.fmt.date(week[0]) + ' by subject' });
     g.append(el('span', { class: 'h' }));
-    week.forEach(function (d) { g.append(el('span', { class: 'h', text: H.fmt.dow(d).slice(0, 2), style: d === today ? 'color:var(--ink)' : null })); });
+    week.forEach(function (d) { g.append(el('span', { class: 'h' + (d === today ? ' now' : '') }, H.fmt.dow(d).slice(0, 2), el('span', { class: 'dn', text: String(+d.slice(8)) }))); });
     ids.forEach(function (id) {
       var t = Object.assign({ id: id }, plan.tasks[id]);
       g.append(el('span', { class: 'n', text: t.short || t.label }));
       week.forEach(function (d) {
-        var planned = (plan.days[H.dowKey(d)] || []).indexOf(id) >= 0;
+        var planned = onPlan(id, d);
         var s = H.tasks.status(t, d).state, cls = 'c';
-        if (s === 'done') cls += ' done'; else if (s === 'doing') cls += ' part'; else if (!planned || s === 'none' || d < start) cls += ' none'; else if (d < today) cls += ' miss';
-        g.append(el('span', { class: cls, text: s === 'done' ? '✓' : '', title: (t.label) + ', ' + H.fmt.dow(d) + ': ' + (s === 'done' ? 'done' : s === 'doing' ? 'started' : planned ? (d < today ? 'missed' : 'planned') : 'not planned') }));
+        if (s === 'done') cls += ' done'; else if (s === 'doing') cls += ' part'; else if (!planned || s === 'none' || d < start || d > today) cls += ' none'; else if (d < today) cls += ' miss';
+        g.append(el('span', { class: cls, text: s === 'done' ? '✓' : '', title: (t.label) + ', ' + H.fmt.dow(d) + ' ' + H.fmt.date(d) + ': ' + (s === 'done' ? 'done' : s === 'doing' ? 'started' : / miss/.test(cls) ? 'missed' : (planned && s !== 'none' && d >= start && d >= today) ? 'planned' : 'not planned') }));
       });
     });
     return g;
@@ -5671,11 +5683,31 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         n.go ? el('div', {}, el('button', { class: 'linkbtn', type: 'button', text: 'Open the Parent tab', onclick: function () { H.go(n.go); } })) : null));
     });
     kids.push(el('div', { class: 'card' }, el('h2', { text: 'Needs attention' }), at));
-    // week
+    // week (this week, or an earlier one picked with the arrows)
+    var thisMon = H.weekOf(today)[0], firstMon = H.weekOf(H.startDate())[0];
+    if (wkPick && (wkPick >= thisMon || wkPick < firstMon)) wkPick = null;
+    var mon = wkPick || thisMon, isNow = mon === thisMon, sw = H.weekOf(mon);
+    var wSec = 0, wQs = 0, wLes = 0, wBooks = 0, plan0 = H.plan();
+    sw.forEach(function (d) {
+      var ds = H.math.dayStats(d); wSec += ds.sec; wQs += ds.answered;
+      var day = H.store.col('days').get(d); if (day && day.tasks) Object.keys(day.tasks).forEach(function (id) { var e = day.tasks[id]; if (e && e.done && plan0.tasks[id] && plan0.tasks[id].kind === 'book') wBooks++; });
+    });
+    finished().forEach(function (a) { var d = H.iso(new Date(a.finishedAt)); if (a.kind !== 'test' && d >= sw[0] && d <= sw[6]) wLes++; });
+    function goWeek(m) { wkPick = (!m || m >= thisMon) ? null : m; paint(); var c = root && root.querySelector('.wkstep'); if (c) c.scrollIntoView({ block: 'nearest' }); }
+    var range = H.fmt.date(sw[0]) + ' to ' + H.fmt.date(sw[6]);
+    var step = el('div', { class: 'wkstep' },
+      el('button', { type: 'button', class: 'wkarrow', 'aria-label': 'Earlier week', text: '‹', disabled: mon <= firstMon, onclick: function () { goWeek(H.addDays(mon, -7)); } }),
+      el('div', { class: 'wkmid', 'aria-live': 'polite' }, el('b', { text: isNow ? 'This week' : (H.addDays(mon, 7) === thisMon ? 'Last week' : 'Week of ' + H.fmt.date(mon)) }), el('span', { text: range })),
+      el('button', { type: 'button', class: 'wkarrow', 'aria-label': 'Later week', text: '›', disabled: isNow, onclick: function () { goWeek(H.addDays(mon, 7)); } }));
+    var sum = el('div', { class: 'wksum' },
+      el('span', {}, 'Math ', el('b', { text: H.math.hm(wSec) }), ', ' + wQs + (wQs === 1 ? ' question' : ' questions')),
+      el('span', {}, el('b', { text: String(wLes) }), wLes === 1 ? ' lesson finished' : ' lessons finished'),
+      el('span', {}, el('b', { text: String(wBooks) }), wBooks === 1 ? ' book task ticked' : ' book tasks ticked'));
+    kids.push(el('div', { class: 'card' }, el('h2', { text: 'Week by subject' }), step, weekGrid(today, sw), sum,
+      el('p', { class: 'small muted', text: 'Green: done. Yellow: started. Red tint: planned and missed. Dashed: not planned that day.' + (isNow ? '' : ' Past weeks are checked against today\u2019s plan, so a task added to the plan later can show as missed on days before it was added.') }),
+      isNow ? null : el('div', {}, el('button', { class: 'linkbtn', type: 'button', text: 'Back to this week', onclick: function () { goWeek(null); } }))));
     var wk = H.weekOf(today), sec = 0, qs = 0;
     wk.forEach(function (d) { var ds = H.math.dayStats(d); sec += ds.sec; qs += ds.answered; });
-    kids.push(el('div', { class: 'card' }, el('h2', {}, 'This week ', el('small', { text: H.fmt.date(wk[0]) + ' to ' + H.fmt.date(wk[6]) })), weekGrid(today),
-      el('p', { class: 'small muted', text: 'Green: done. Yellow: started. Red tint: planned and missed. Dashed: not planned that day.' })));
     // math
     var fin = finished(), lessons = fin.filter(function (a) { return a.kind !== 'test'; }), q = H.math.queue();
     var recent = lessons.slice(0, 5), f = 0, t = 0; recent.forEach(function (a) { if (a.summary) { f += a.summary.first || 0; t += a.summary.total || 0; } });
@@ -5730,7 +5762,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     kids.push(el('p', { class: 'small muted', text: 'Reading fluency and Maze results, with the 1 Dec goals, are on the Reading tab.' }));
     root.replaceChildren.apply(root, kids);
   }
-  H.views.register('progress', { render: function (r) { root = r; paint(); }, show: paint, refresh: paint });
+  H.views.register('progress', { render: function (r) { root = r; wkPick = null; paint(); }, show: function () { wkPick = null; paint(); }, refresh: paint });
 })();
 
 </script>
