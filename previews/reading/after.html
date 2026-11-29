@@ -823,6 +823,23 @@ h2.rd-gu{margin:26px 0 4px;padding-top:16px;border-top:2px dashed var(--rule);fo
   .cw-look{top:0;left:auto;width:min(44vw,600px);max-height:none;border-radius:0;border-top:0;border-left:3px solid var(--accent);padding-top:env(safe-area-inset-top,0px)}
   :root:has(.cw-look:not([hidden])) section.view{padding-right:calc(min(44vw,600px) + 12px)}
 }
+
+/* Subject tabs: Writing and Science and research */
+:root{--c-write:#DB2777;--c-write-soft:#FCE7F3;--c-write-hi:#F472B6;--c-sci:#0D9488;--c-sci-soft:#CCFBF1;--c-sci-hi:#2DD4BF}
+:root[data-theme="dark"]{--c-write:#F9A8D4;--c-write-soft:#3A1A2C;--c-sci:#5EEAD4;--c-sci-soft:#12332F}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--c-write:#F9A8D4;--c-write-soft:#3A1A2C;--c-sci:#5EEAD4;--c-sci-soft:#12332F} }
+:root[data-view="writing"],:root[data-view="write"]{--accent:var(--c-write);--accent-soft:var(--c-write-soft);--accent-hi:var(--c-write-hi)}
+:root[data-view="science"],:root[data-view="research"]{--accent:var(--c-sci);--accent-soft:var(--c-sci-soft);--accent-hi:var(--c-sci-hi)}
+nav.tabs button[data-tab="writing"]{--tc:var(--c-write);--ts:var(--c-write-soft)}
+nav.tabs button[data-tab="science"]{--tc:var(--c-sci);--ts:var(--c-sci-soft)}
+@media (max-width:520px){ nav.tabs button svg{padding:3px 6px} nav.tabs button{font-size:.72rem} }
+:root[data-role="student"] #v-reading > :not(#rdToday):not(#rdPath){display:none!important}
+#v-writing #cwNextSet,#v-science #rsNext{display:none}
+:root[data-role="student"] #v-writing #cwSpeed{display:none}
+.sj-count{display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--card);border:3px solid var(--accent)}
+.sj-count b{font-family:var(--f-read);font-size:1.3rem;line-height:1}
+.sj-count span{font-size:.7rem;color:var(--ink-2);font-weight:700}
+.sj-soon h2{margin-top:0}
 </style>
 </head>
 <body>
@@ -835,12 +852,16 @@ h2.rd-gu{margin:26px 0 4px;padding-top:16px;border-top:2px dashed var(--rule);fo
     <button type="button" role="tab" data-tab="today" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><span>Today</span></button>
     <button type="button" role="tab" data-tab="math" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M7.5 8.5h4M9.5 6.5v4M13.5 8.5h3.5M7.5 15.5l3 3M10.5 15.5l-3 3M13.5 15.8h3.5M13.5 18.2h3.5"/></svg><span>Math</span></button>
     <button type="button" role="tab" data-tab="reading" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></svg><span>Reading</span></button>
+    <button type="button" role="tab" data-tab="writing" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L15.6 5a2.1 2.1 0 0 1 3 3L8.2 18.4 4 20z"/><path d="M13.5 7l3.5 3.5M12 20h8"/></svg><span>Writing</span></button>
+    <button type="button" role="tab" data-tab="science" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6.2L5 18.6A1.6 1.6 0 0 0 6.4 21h11.2a1.6 1.6 0 0 0 1.4-2.4L13.5 9.2V3"/><path d="M7.6 15h8.8"/></svg><span>Science</span></button>
     <button type="button" role="tab" data-tab="progress" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></button>
     <button type="button" role="tab" data-tab="parent" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2M15 14.6c2.8-.4 5.2 1.2 6 4.9"/></svg><span>Parent</span></button>
   </nav>
   <section class="view" id="v-today"></section>
   <section class="view" id="v-math" hidden></section>
   <section class="view" id="v-reading" hidden></section>
+  <section class="view" id="v-writing" hidden></section>
+  <section class="view" id="v-science" hidden></section>
   <section class="view" id="v-progress" hidden></section>
   <section class="view" id="v-parent" hidden></section>
   <section class="view" id="v-lesson" hidden></section>
@@ -2035,7 +2056,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 
   // ---------- views and routing ----------
-  var views = {}, TOP = ['today', 'math', 'reading', 'progress', 'parent'], lastArg = {};
+  var views = {}, TOP = ['today', 'math', 'reading', 'writing', 'science', 'progress', 'parent'], lastArg = {};
   Hub.views = {
     current: 'today',
     register: function (id, v) { views[id] = v; },
@@ -3137,7 +3158,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   'use strict';
   var Hub = window.Hub, $ = Hub.$, $$ = Hub.$$, el = Hub.el;
   var fmt1 = Hub.fmt.n1, mmss = Hub.fmt.mmss, fmtDate = Hub.fmt.date;
-  var DAY = 864e5, TOPS = ['today', 'math', 'reading', 'progress', 'parent'];
+  var DAY = 864e5, TOPS = ['today', 'math', 'reading', 'writing', 'science', 'progress', 'parent'];
 
   // DIBELS 8 cut scores (lower bounds): [Above, At, Below]; anything lower is Well Below.
   var CUTS = {
@@ -3454,8 +3475,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       el('div', { class: 'card' },
         el('div', { class: 'row rd-split' }, el('h2', { text: 'Read aloud and Maze' }), el('span', { class: 'small muted', text: 'How to score, and the passage picker' })),
         el('div', { class: 'tasks', id: 'rdNext' }), picker),
-      el('div', { class: 'card', id: 'rdWrite' }),
-      el('div', { class: 'card', id: 'rdResearch' }),
       el('div', { class: 'card' },
         el('div', { class: 'row rd-split' }, el('h2', { text: 'Where he stands' }), el('span', { class: 'small muted', text: 'Goals are the top band (Above Benchmark)' })),
         el('div', { class: 'board', id: 'rdBoard' })),
@@ -3498,7 +3517,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
   function paintToday(st) {
     var hero = $('#rdToday'), path = $('#rdPath'); if (!hero || !path) return;
-    var today = Hub.today(), kinds = ['fluency', 'maze', 'comp', 'research', 'speed'];
+    var today = Hub.today(), kinds = ['fluency', 'maze'];
     var tasks = Hub.planFor(today).filter(function (t) { return kinds.indexOf(t.kind) >= 0; }), extra = !tasks.length;
     if (extra) tasks = [{ id: 'fluency', kind: 'fluency', label: 'Read aloud' }, { id: 'maze', kind: 'maze', label: 'Maze' }];
     var rows = [], done = 0, counted = 0, next = null;
@@ -4102,7 +4121,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 (function () {
   'use strict';
   var H = window.Hub, el = H.el, C = window.NLHCheck;
-  var TOPS = ['today', 'math', 'reading', 'progress', 'parent'];
+  var TOPS = ['today', 'math', 'reading', 'writing', 'science', 'progress', 'parent'];
   var QT = {
     main: 'Main idea', infer: 'Reading between the lines', vocab: 'Word meaning', evidence: 'Finding the proof',
     structure: 'How it is built', purpose: 'Why the author wrote it', detail: 'Key detail', sequence: 'Order of events',
@@ -4982,7 +5001,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 (function () {
   'use strict';
   var H = window.Hub, el = H.el, C = window.NLHCheck;
-  var TOPS = ['today', 'math', 'reading', 'progress', 'parent'];
+  var TOPS = ['today', 'math', 'reading', 'writing', 'science', 'progress', 'parent'];
   var LADDER = ['Questions worth researching', 'Sources and notes', 'A one-page report', 'A study of his own', 'A short research paper'];
   var ANCHOR = '2026-11-19';   // first research Thursday; then every 14 days (config/plan researchFrom overrides)
 
@@ -6607,6 +6626,79 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     (function wait() { if (me().role) start(); else setTimeout(wait, 1000); })();
   });
   H.learntime = { IDLE_SEC: IDLE_SEC, union: union, dayOf: dayOf, daySec: daySec, open: openPanel, close: closePanel, _act: activity, _flush: flush, _local: function () { return local; } };
+})();
+</script>
+<script>
+/* Writing and Science and research tabs (structure proposal, Nov 2026). Today stays the one place he starts a session;
+   each subject tab shows its next step, its progress and its past work. No new data: these read the same
+   Read and write and Research records the Reading tab used to show. */
+(function () {
+  'use strict';
+  var H = window.Hub, el = H.el;
+  function heroCard(box, o) {
+    if (!o) { box.hidden = true; return; }
+    box.hidden = false;
+    if (o.done) { box.replaceChildren(el('div', { class: 'alldone' }, el('div', { class: 'big', 'aria-hidden': 'true', text: '✓' }), el('h2', { text: o.t }), o.s ? el('p', { class: 'hint', text: o.s }) : null)); return; }
+    box.replaceChildren(el('div', { class: 'upnext' },
+      el('div', {}, el('div', { class: 'k', text: o.k }), el('div', { class: 't', text: o.t }), o.s ? el('div', { class: 's', text: o.s }) : null),
+      o.side || el('span'),
+      o.go ? el('div', { class: 'go' }, el('button', { class: 'btn big', type: 'button', id: o.id || null, text: o.go.label, onclick: o.go.run })) : null));
+  }
+  function count(i, n) { return el('div', { class: 'sj-count' }, el('b', { text: String(i) }), el('span', { text: 'of ' + n })); }
+
+  // ---------- Writing ----------
+  var wroot = null;
+  function paintWriting() {
+    if (!wroot || !H.write) return;
+    if (!wroot.firstChild) wroot.append(
+      el('div', { class: 'card hero', id: 'wrToday' }),
+      el('div', { class: 'card', id: 'wrSpeedNow', hidden: true }),
+      el('div', { class: 'card', id: 'wrCard' }));
+    var today = H.today(), s = H.tasks.status({ kind: 'comp', label: 'Read and write' }, today), q = H.write.queue(), fix = H.write.pendingFix();
+    var o = null;
+    if (s.state === 'done') o = { done: true, t: 'Writing done for today', s: s.line || '' };
+    else if (q) o = { k: 'Next writing set', t: q.meta.title, id: 'wrGo',
+      s: (fix ? 'First fix your last paragraph. Then read' : 'Read') + ' a passage, tell the main idea, answer questions, then write a paragraph. About ' + (q.meta.estMin || 35) + ' minutes.',
+      side: count(q.index + 1, q.total),
+      go: { label: q.work && q.work.startedAt ? 'Continue' : 'Start', run: function () { H.go('write', { set: q.meta.id, from: 'writing' }); } } };
+    else if (fix) o = { k: 'Next writing step', t: 'Fix your last paragraph', s: 'About 10 minutes. Use the one fix from your feedback.', id: 'wrGo',
+      go: { label: 'Start', run: function () { H.go('write', { fixOnly: true, from: 'writing' }); } } };
+    else o = { done: true, t: 'No writing set waiting', s: 'New sets arrive with the next build.' };
+    heroCard(H.$('#wrToday'), o);
+    var sp = H.tasks.status({ kind: 'speed', label: 'Speed check' }, today), spBox = H.$('#wrSpeedNow');
+    spBox.hidden = sp.state !== 'todo';
+    if (sp.state === 'todo') spBox.replaceChildren(el('div', { class: 'trow' }, el('span', { class: 'mark', 'aria-hidden': 'true' }),
+      el('div', { class: 'what' }, el('b', { text: 'Speed check (once a month)' }), el('span', { text: 'One minute of typing, then one minute copying by hand. About 5 minutes.' })),
+      el('button', { class: 'btn quiet', type: 'button', text: 'Start', onclick: function () { H.go('write', { mode: 'speed', from: 'writing' }); } })));
+    H.write.card(H.$('#wrCard'));
+    var h2 = H.$('#wrCard h2'); if (h2) h2.textContent = 'Your writing';
+  }
+  H.views.register('writing', { render: function (r) { wroot = r; }, show: paintWriting, refresh: paintWriting });
+
+  // ---------- Science and research ----------
+  var sroot = null;
+  function paintScience() {
+    if (!sroot || !H.research) return;
+    if (!sroot.firstChild) sroot.append(
+      el('div', { class: 'card hero', id: 'scToday' }),
+      el('div', { class: 'card', id: 'scCard' }),
+      el('div', { class: 'card sj-soon' }, el('h2', { text: 'Science reading' }),
+        el('p', { class: 'hint', text: 'Short science passages with charts and tables, every other Tuesday in the plan. They will show here once they are built.' })));
+    var today = H.today(), q = H.research.queue(), o;
+    if (q) {
+      var nextThu = today; for (var k = 0; k < 15 && !H.research.isWeek(nextThu); k++) nextThu = H.addDays(today, k + 1);
+      var when = H.research.isWeek(today) ? 'Today is a research day.' : H.research.isWeek(nextThu) ? 'Next research day: ' + H.fmt.dow(nextThu) + ' ' + H.fmt.date(nextThu) + '.' : '';
+      var stage = q.meta.stage || 1;
+      o = { k: 'Next research unit', t: q.meta.title, id: 'scGo',
+        s: 'Stage ' + stage + ' of 5: ' + (H.research.LADDER[stage - 1] || '') + '. About ' + (q.meta.estMin || 40) + ' minutes. ' + when,
+        side: count(q.index + 1, q.total),
+        go: { label: q.work && q.work.startedAt ? 'Continue' : 'Start', run: function () { H.go('research', { unit: q.meta.id, from: 'science' }); } } };
+    } else o = { done: true, t: 'No research unit waiting', s: 'New units arrive with the next build.' };
+    heroCard(H.$('#scToday'), o);
+    H.research.card(H.$('#scCard'));
+    var h2 = H.$('#scCard h2'); if (h2) h2.textContent = 'Research';
+  }
+  H.views.register('science', { render: function (r) { sroot = r; }, show: paintScience, refresh: paintScience });
 })();
 </script>
 <script>Hub.boot();</script>
