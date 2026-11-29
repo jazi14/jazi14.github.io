@@ -2090,7 +2090,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       readpkg: { kind: 'book', label: 'Reading package', short: 'Reading pkg', hint: 'Part 1 on Tuesday, part 2 on Thursday', ask: ['detail', 'score'], detailLabel: 'Title and part' },
       comp: { kind: 'comp', label: 'Read and write', short: 'Read + write' },
       research: { kind: 'research', label: 'Research', short: 'Research' },
-      lab: { kind: 'lab', label: 'Science lab', short: 'Lab' },
+      lab: { kind: 'lab', label: 'Science lab', short: 'Lab', from: '2026-12-06' },
       typing: { kind: 'book', label: 'Typing practice', short: 'Typing', hint: '10 minutes of touch-typing practice', ask: ['minutes'], minutes: 10 },
       speed: { kind: 'speed', label: 'Speed check', short: 'Speed check' },
       roots: { kind: 'book', label: 'Roots packet', short: 'Roots', hint: 'One page', ask: ['detail'], detailLabel: 'Page' },
@@ -2107,7 +2107,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   Hub.startDate = function () { var c = store.col('config').get('hub'); return (c && c.startedOn) || Hub.today(); };   // first day the hub was in use
   Hub.planFor = function (isoDate) {            // [{id, kind, label, ...}] for that date
     var p = Hub.plan(), ids = p.days[Hub.dowKey(isoDate)] || [];
-    return ids.filter(function (id) { return p.tasks[id]; }).map(function (id) { return Object.assign({ id: id }, p.tasks[id]); });
+    return ids.filter(function (id) { return p.tasks[id] && !(p.tasks[id].from && isoDate < p.tasks[id].from); }).map(function (id) { return Object.assign({ id: id }, p.tasks[id]); });
   };
 
   // ---------- task registry ----------
@@ -7246,9 +7246,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     } else o = { done: true, t: 'No research unit waiting', s: 'New units arrive with the next build.' };
     heroCard(H.$('#scToday'), o);
     if (H.lab) {
-      var lq = H.lab.queue(), lu = H.lab.units();
+      var lq = H.lab.queue(), lu = H.lab.units(), lfrom = (H.plan().tasks.lab || {}).from;
+      var lopen = lfrom && H.today() < lfrom ? ' First lab: ' + new Date(lfrom + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '.' : '';
       heroCard(H.$('#scLabToday'), lq ? { k: 'Next experiment', t: lq.meta.title, id: 'scLabGo',
-        s: (lq.meta.question ? lq.meta.question + ' ' : '') + 'With a grown-up. About ' + (lq.meta.estMin || 45) + ' minutes.',
+        s: (lq.meta.question ? lq.meta.question + ' ' : '') + 'With a grown-up. About ' + (lq.meta.estMin || 45) + ' minutes.' + lopen,
         side: count(lq.index + 1, lq.total),
         go: { label: lq.work && lq.work.startedAt ? 'Continue' : 'Start', run: function () { H.go('lab', { unit: lq.meta.id, from: 'science' }); } } }
         : lu.length ? { done: true, t: 'Every experiment is done', s: 'New ones arrive with the next build.' } : null);
