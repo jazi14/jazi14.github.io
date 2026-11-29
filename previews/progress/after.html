@@ -5676,7 +5676,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         var planned = onPlan(id, d);
         var s = H.tasks.status(t, d).state, cls = 'c';
         if (s === 'done') cls += ' done'; else if (s === 'doing') cls += ' part'; else if (!planned || s === 'none' || d < start || d > today) cls += ' none'; else if (d < today) cls += ' miss';
-        g.append(el('span', { class: cls, text: s === 'done' ? '✓' : '', title: (t.label) + ', ' + H.fmt.dow(d) + ': ' + (s === 'done' ? 'done' : s === 'doing' ? 'started' : planned ? (d < today ? 'missed' : 'planned') : 'not planned') }));
+        g.append(el('span', { class: cls, text: s === 'done' ? '✓' : '', title: (t.label) + ', ' + H.fmt.dow(d) + ' ' + H.fmt.date(d) + ': ' + (s === 'done' ? 'done' : s === 'doing' ? 'started' : / miss/.test(cls) ? 'missed' : (planned && s !== 'none' && d >= start && d >= today) ? 'planned' : 'not planned') }));
       });
     });
     return g;
