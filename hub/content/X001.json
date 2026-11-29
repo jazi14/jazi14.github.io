@@ -1,0 +1,275 @@
+{
+ "schema": 1,
+ "id": "X001",
+ "kind": "lab",
+ "strand": "chem",
+ "title": "Particles on the Move",
+ "estMin": 40,
+ "question": "Does food coloring spread faster in hot water or in cold water?",
+ "see": [
+  "A tea bag colors a mug of hot water in a minute, but in cold water it takes far longer. The smell of food cooking reaches the next room without anyone carrying it there.",
+  "Your body uses the same idea every second. Oxygen moves from your lungs into your blood, and medicine moves from your blood into your cells, because tiny particles are always moving and spreading out."
+ ],
+ "safety": [
+  "Wear your safety goggles from the moment you start until everything is put away.",
+  "A grown-up runs the hot water. Use hot water from the tap, never boiling water from a kettle.",
+  "Food coloring stains clothes and tables. Cover the table with a towel or newspaper and wear an old shirt.",
+  "Nothing from an experiment goes in your mouth.",
+  "Wipe up spills right away so nobody slips.",
+  "Wash your hands when you finish."
+ ],
+ "gear": [
+  {
+   "item": "Safety goggles",
+   "note": "One pair for you. They stay on the whole time.",
+   "buy": true
+  },
+  {
+   "item": "3 clear glasses or jars, all the same size",
+   "note": "Clear plastic cups work too."
+  },
+  {
+   "item": "Hot water from the tap",
+   "note": "A grown-up fills this glass."
+  },
+  {
+   "item": "Cold water from the fridge",
+   "note": "No ice cubes in the glass."
+  },
+  {
+   "item": "Water at room temperature",
+   "note": "Fill a jug an hour before so it warms up."
+  },
+  {
+   "item": "Food coloring, one dark color",
+   "note": "Blue or red is easiest to see."
+  },
+  {
+   "item": "Kitchen thermometer",
+   "note": "Optional. Lets you write real temperatures.",
+   "buy": true
+  },
+  {
+   "item": "Paper towels"
+  }
+ ],
+ "steps": [
+  {
+   "id": "p",
+   "type": "predict",
+   "short": "Predict",
+   "title": "Predict",
+   "text": [
+    "You will put one drop of food coloring into hot, room-temperature and cold water, and nobody will stir."
+   ],
+   "boxes": [
+    {
+     "id": "p1",
+     "label": "Which glass will turn one even color first, and which one last? Why do you think so?",
+     "help": "Write: I think the ___ glass will be first because ___."
+    }
+   ]
+  },
+  {
+   "id": "t",
+   "type": "test",
+   "short": "Test",
+   "title": "Do the test",
+   "text": [
+    "Tick each step when you finish it."
+   ],
+   "fair": "Change only one thing: how warm the water is. Use the same glasses, the same amount of water, one drop in each, and no stirring.",
+   "do": [
+    {
+     "t": "Fill the first glass with hot tap water.",
+     "adult": true
+    },
+    "Fill the second glass with room-temperature water and the third with cold water from the fridge. Fill all three to the same height.",
+    "If you have a thermometer, measure each glass and write the temperatures in your table.",
+    "Wait 1 minute so the water stops swirling.",
+    "Add 1 drop of food coloring to each glass, as close to the same moment as you can. Do not stir or bump the table.",
+    "Start the timer on this page. Watch from the side at eye level.",
+    "Look at each glass after 1 minute and after 5 minutes. Write what you see.",
+    "Write the time when each glass looks one even color all the way through. Stop at 20 minutes."
+   ],
+   "record": {
+    "label": "Record what you saw",
+    "help": "Draw this table on your pad and fill it in. Add a quick sketch of each glass at 1 minute.",
+    "table": {
+     "cols": [
+      "Glass",
+      "Temperature",
+      "After 1 minute",
+      "After 5 minutes",
+      "One even color at"
+     ],
+     "rows": [
+      "Hot",
+      "Room",
+      "Cold"
+     ]
+    }
+   },
+   "timer": true
+  },
+  {
+   "id": "e",
+   "type": "write",
+   "short": "Explain",
+   "title": "Explain",
+   "showPrediction": true,
+   "text": [
+    "Look at your table and your prediction."
+   ],
+   "boxes": [
+    {
+     "id": "e1",
+     "label": "Was your prediction right? Tell what happened in each glass and give your times.",
+     "help": "Use the numbers from your table.",
+     "model": "My prediction was right. The hot glass was one color after about 3 minutes and the room glass after about 9 minutes. The cold glass still had a dark layer at the bottom when I stopped at 20 minutes."
+    },
+    {
+     "id": "e2",
+     "label": "Why do you think the warmth of the water made a difference? Use the word particles.",
+     "help": "Explain what the particles were doing in each glass.",
+     "model": "Water is made of tiny particles that are always moving. In hot water they move faster, so they bump the coloring particles around faster and the color spreads sooner. In cold water they move slower, so the color spreads slowly."
+    }
+   ]
+  },
+  {
+   "id": "l",
+   "type": "learn",
+   "short": "The science",
+   "title": "What was going on",
+   "text": [
+    "Everything around you is made of particles far too small to see, even with a magnifying glass: the water, the air, your desk and you. In a liquid the particles slide past each other and never stop moving.",
+    "When you added the drop, the moving water particles kept bumping the coloring particles, so the color spread out with no stirring at all. Spreading out on its own like this is called diffusion.",
+    "Temperature is a measure of how fast the particles are moving. Particles in hot water move faster than particles in cold water, so diffusion is faster in the hot glass."
+   ],
+   "words": [
+    {
+     "w": "Particle:",
+     "d": "a piece of matter far too small to see. Everything is made of them."
+    },
+    {
+     "w": "Diffusion:",
+     "d": "particles spreading out on their own, from where there are many to where there are few."
+    },
+    {
+     "w": "Temperature:",
+     "d": "how hot or cold something is, which tells how fast its particles move."
+    }
+   ],
+   "body": "Oxygen gets from your lungs into your blood by diffusion. There is more oxygen in the tiny air sacs of your lungs than in the blood next to them, so it spreads across. Your body stays near 37 °C, warm enough for this to happen fast."
+  },
+  {
+   "id": "q",
+   "type": "quiz",
+   "short": "Check",
+   "title": "Check your thinking",
+   "intro": "Pick the best answer. Your first answer is your score.",
+   "questions": [
+    {
+     "id": "q1",
+     "q": "You drop a spoonful of sugar into iced tea and into hot tea and do not stir. In which drink will the sugar spread through fastest?",
+     "ans": {
+      "type": "choice",
+      "options": [
+       "The iced tea",
+       "The hot tea",
+       "Both the same"
+      ],
+      "correct": 1
+     },
+     "hint": "Which drink has the faster-moving particles?",
+     "why": "Particles move faster in the hot tea, so the sugar spreads through it sooner."
+    },
+    {
+     "id": "q2",
+     "q": "Find the mistake. Maya used a big bowl of hot water and a small glass of cold water, then dropped coloring in each. What is wrong with her test?",
+     "ans": {
+      "type": "choice",
+      "options": [
+       "Nothing is wrong",
+       "She should have stirred both",
+       "She changed two things, so she cannot tell which one made the difference"
+      ],
+      "correct": 2
+     },
+     "hint": "A fair test changes only one thing.",
+     "why": "She changed the temperature and the size of the container, so her test is not fair."
+    },
+    {
+     "id": "q3",
+     "q": "Why does the color spread even when nobody stirs?",
+     "ans": {
+      "type": "choice",
+      "options": [
+       "The water particles keep moving and bump the color particles around",
+       "Food coloring is heavier than water",
+       "Light from the window pushes it"
+      ],
+      "correct": 0
+     },
+     "hint": "Think about what the particles are always doing.",
+     "why": "Particles in a liquid never stop moving, so they carry the color with them. That is diffusion."
+    }
+   ]
+  }
+ ],
+ "marks": {
+  "rows": [
+   {
+    "k": "predict",
+    "name": "Prediction with a reason",
+    "d": [
+     "No prediction, or no reason.",
+     "A prediction with a reason that does not connect to the test.",
+     "A clear prediction with a sensible reason.",
+     "A clear prediction with a reason that uses what he already knows."
+    ]
+   },
+   {
+    "k": "record",
+    "name": "Careful record",
+    "d": [
+     "Little or nothing written down.",
+     "Some results, with gaps or no times.",
+     "A full table with times for every glass.",
+     "A full, neat table with times, temperatures and sketches."
+    ]
+   },
+   {
+    "k": "explain",
+    "name": "Explanation with evidence",
+    "d": [
+     "Says what happened without a reason.",
+     "Gives a reason but no numbers from the test.",
+     "Gives a reason and uses his own numbers as evidence.",
+     "Gives a reason, uses his numbers, and says whether his prediction held up."
+    ]
+   },
+   {
+    "k": "words",
+    "name": "Science words",
+    "d": [
+     "No science words.",
+     "Uses a science word, but not quite right.",
+     "Uses particles correctly.",
+     "Uses particles and diffusion or temperature correctly."
+    ]
+   }
+  ]
+ },
+ "next": "Next lab: your heart. You will measure your own pulse before and after exercise.",
+ "sources": [
+  {
+   "name": "American Chemical Society, Middle School Chemistry, chapter 5 lesson 6: temperature and dissolving",
+   "url": "https://www.acs.org/content/dam/acsorg/msc/downloads/chapter-5/lesson-6/ch5-l6-lesson-plan.pdf"
+  },
+  {
+   "name": "NGSS 5-PS1-1: matter is made of particles too small to be seen",
+   "url": "https://www.nextgenscience.org/pe/5-ps1-1-matter-and-its-interactions"
+  }
+ ]
+}
