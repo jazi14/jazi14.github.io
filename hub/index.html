@@ -171,6 +171,30 @@ details>div{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
 :root{ --focus:#0B4F66; --shown:#8E6210; --shown-soft:#FAEFD6; --fixed:#1B6884; --fixed-soft:#E1EEF3; --figure:#FFFFFF; --figure-ink:#13212B; --shade:rgba(19,33,43,.06); }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --focus:#8FD0E6; --shown:#E3AE52; --shown-soft:#31260F; --fixed:#5AAFCC; --fixed-soft:#163240; --figure:#F4F7F8; --figure-ink:#13212B; --shade:rgba(229,237,241,.07); }}
 :root[data-theme="dark"]{ --focus:#8FD0E6; --shown:#E3AE52; --shown-soft:#31260F; --fixed:#5AAFCC; --fixed-soft:#163240; --figure:#F4F7F8; --figure-ink:#13212B; --shade:rgba(229,237,241,.07); }
+/* math helper chat */
+.chat-wrap{display:inline-flex;align-items:center;gap:10px}
+.chat-btn{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--shown);background:var(--shown-soft);color:var(--ink);cursor:pointer;padding:0}
+.chat-btn svg{width:22px;height:22px}
+.chat-btn .dot{position:absolute;top:-2px;right:-2px;min-width:12px;height:12px;border-radius:6px;background:var(--shown);border:2px solid var(--paper);font-size:9px;line-height:12px;color:var(--ink);font-weight:700;padding:0 2px}
+.chatp{position:fixed;z-index:40;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(440px,calc(100vw - 24px));max-height:min(78vh,640px);max-height:min(78dvh,640px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1.5px solid var(--shown);border-radius:16px;box-shadow:0 10px 36px rgba(0,0,0,.28);overflow:hidden}
+.chatp[hidden]{display:none}
+.chatp .ch-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--shown-soft);border-bottom:1px solid var(--shown)}
+.chatp .ch-head strong{font-family:var(--f-read)}
+.chatp .ch-x{background:none;border:0;font-size:1.6rem;line-height:1;color:var(--ink);cursor:pointer;padding:0 6px}
+.chatp .ch-body{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.chatp .ch-msg{max-width:88%;padding:8px 11px;border-radius:14px;line-height:1.4;font-size:1.04rem}
+.chatp .ch-msg.me{align-self:flex-end;background:var(--action-soft);border:1px solid var(--rule)}
+.chatp .ch-msg.bot{align-self:flex-start;background:var(--shown-soft);border:1px solid var(--shown)}
+.chatp .ch-msg .linkbtn{font-size:.9rem;margin-top:4px}
+.chatp .ch-meta{font-size:.85rem;color:var(--ink-2)}
+.chatp .ch-foot{border-top:1px solid var(--rule);padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.chatp .ch-row{display:flex;gap:8px;align-items:flex-end}
+.chatp textarea{flex:1;min-height:44px;max-height:120px;resize:none;font:inherit;font-size:1.02rem;padding:8px 10px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.chatp .ch-mic{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.chatp .ch-mic.on{background:var(--bad-soft);border-color:var(--bad)}
+.chatp .ch-mic svg{width:22px;height:22px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chatp .ch-opts{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.88rem;color:var(--ink-2)}
 
 header.top .sync{font-size:.8rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
 header.top .sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
@@ -2814,6 +2838,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var x = P.items[P.idx], it = x.it, L = P.L, A = P.A, Q = A.q[it.id] || { p: {} }, ro = readOnly(), test = P.test;
     var answeredCount = P.items.filter(function (y) { var q = A.q[y.it.id]; return q && q.done; }).length;
     var right = test ? el('span', { class: 'tclock', id: 'testClock', text: '' }) : el('span', { class: 'count', text: answeredCount + ' / ' + P.items.length });
+    if (!test && window.HubNudge) right = HubNudge.withButton(right, { key: P.id + '.' + it.id, lessonId: P.id, qid: it.id, min: it.min || 3, done: ro || !!Q.done, label: 'Question ' + x.n });
     var card = el('div', { class: 'qcard', id: 'qcard' });
     var head = el('div', { class: 'qhead' }, el('span', { class: 'qn', text: 'Question ' + x.n }), el('span', { class: 'pill plain', text: x.sec.name }));
     if (it.real) head.append(el('span', { class: 'pill', text: 'Real job' }));
@@ -7288,6 +7313,272 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 </script>
 <script>Hub.boot();</script>
 <script>
+/* Math helper chat (live since 30 Nov 2026). A round chat icon sits next to the question count in lessons and catch-up
+   sets, never in a test. He opens it when he is stuck: he can tap Help me, type, or talk (the mic, or the keyboard's own
+   dictation), and the replies are read aloud. The pad-nudge function reads his scratch pad and the chat so far and
+   answers with one short coaching question; it never gives or confirms an answer. Up to 5 helper replies per question,
+   saved as nudges/<lessonId>.<qid>.n1 to n5. A parent or the tutor opens the same icon to read his chat and to try the
+   helper on his pad. Every helper reply counts against independence in the morning brief. */
+(function () {
+  'use strict';
+  var PER_Q = 5, state = {}, panel = null, live = null, cur = null;
+  var OOPS = 'The helper could not answer just now. Try the hint, or ask your tutor.';
+  var NET = 'Cannot reach the hub. Check the connection and try again.';
+  var MICTIP = 'To talk, tap in the box and use the mic on the keyboard.';
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
+  var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  var touch = window.matchMedia ? window.matchMedia('(pointer: coarse)').matches : false;
+  function client() { return window.HUB_AUTH && window.HUB_AUTH.client; }
+  function role() { return window.HUB_ME && window.HUB_ME.role; }
+  function adult() { var r = role(); return r === 'parent' || r === 'tutor'; }
+  function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function pref(k, v) { try { if (v === undefined) return localStorage.getItem('nlh.chat.' + k); localStorage.setItem('nlh.chat.' + k, v); } catch (e) { return null; } }
+  function call(body) {
+    var c = client(); if (!c) return Promise.resolve({ ok: false, error: 'Sign in first.' });
+    return c.functions.invoke('pad-nudge', { body: body }).then(function (r) {
+      if (r && r.error) {
+        if (r.error.name === 'FunctionsFetchError') return { ok: false, error: NET };
+        var res = r.error.context;
+        return res && res.json ? res.json().then(function (j) { return j && j.error ? j : { ok: false, error: OOPS }; }, function () { return { ok: false, error: OOPS }; }) : { ok: false, error: OOPS };
+      }
+      return (r && r.data) || { ok: false, error: OOPS };
+    }, function () { return { ok: false, error: NET }; });
+  }
+  // iPad Safari speaks only after a tap: a silent utterance on every tap keeps the voice open for the reply that comes later.
+  function unlockVoice() { try { if (window.speechSynthesis) { var u = new SpeechSynthesisUtterance('.'); u.volume = 0; speechSynthesis.speak(u); } } catch (e) { /* no voice */ } }
+  function speak(t) {
+    try {
+      if (!window.speechSynthesis || !t) return;
+      speechSynthesis.cancel();
+      setTimeout(function () { var u = new SpeechSynthesisUtterance(t); u.rate = 0.92; speechSynthesis.speak(u); }, 60);
+    } catch (e) { /* no voice */ }
+  }
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, micOff = false;
+
+  function load(s) {
+    if (s.loading) return;
+    s.loading = true; s.loadFail = false;
+    call({ action: 'list', lessonId: s.o.lessonId, qid: s.o.qid }).then(function (j) {
+      s.loading = false;
+      if (j && j.ok) { s.list = j.list || []; s.left = j.left; }
+      else { s.loadFail = true; s.msg = (j && j.error) || OOPS; }
+      refresh(s);
+    });
+  }
+  function st(o) {
+    var s = state[o.key] = state[o.key] || { list: null, left: PER_Q, busy: false, loading: false, msg: '', tries: [], firstSeen: Date.now(), stuck: false, unread: false, timer: null, draft: '' };
+    s.o = o;
+    if (!s.list) load(s);
+    if (!adult() && !s.stuck && !s.timer && !o.done) {
+      var ms = Math.max(5, 2 * (Number(o.min) || 3)) * 60000;
+      s.timer = setTimeout(function () { s.timer = null; if (!s.o.done) { s.stuck = true; refresh(s); } }, Math.max(0, ms - (Date.now() - s.firstSeen)));
+    }
+    return s;
+  }
+  function refresh(s) { if (s.btn) paintBtn(s); if (cur === s) paintPanel(); }
+  function paintBtn(s) {
+    var b = s.btn; b.innerHTML = ICON;
+    var n = (s.list || []).length, label;
+    if (adult()) { if (n) b.append(mk('span', 'dot', String(n))); label = 'His chat with the math helper' + (n ? ', ' + n + ' replies' : ''); }
+    else {
+      if ((s.stuck && s.left > 0) || s.unread) b.append(mk('span', 'dot'));
+      label = s.unread ? 'Math helper: a new reply is waiting' : 'Math helper: ask for help';
+    }
+    b.setAttribute('aria-label', label); b.title = label;
+  }
+
+  function withButton(right, o) {
+    if (!role()) return right;
+    if (!adult() && o.done) { if (cur && cur.o.key === o.key) close(); var d = state[o.key]; if (d) { d.o = o; clearTimeout(d.timer); d.timer = null; } return right; }
+    var s = st(o);
+    if (cur && cur !== s) close();
+    var b = mk('button', 'chat-btn'); b.type = 'button';
+    b.onclick = function () { unlockVoice(); open(s); };
+    s.btn = b; paintBtn(s);
+    var w = mk('span', 'chat-wrap'); w.append(right, b);
+    return w;
+  }
+
+  function ensurePanel() {
+    if (panel) return panel;
+    panel = mk('div', 'chatp'); panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Math helper');
+    live = mk('div', 'sr-only'); live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+    document.body.append(panel, live);
+    // iPad: keep the panel above the on-screen keyboard
+    var vv = window.visualViewport;
+    if (vv) {
+      var fit = function () {
+        if (!panel || panel.hidden) return;
+        var gap = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+        panel.style.bottom = (gap + 12) + 'px';
+        panel.style.maxHeight = Math.max(220, Math.min(640, vv.height - 24)) + 'px';
+      };
+      vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); panel._fit = fit;
+    }
+    return panel;
+  }
+  function open(s) {
+    cur = s; ensurePanel().hidden = false; s.stuck = false; s.unread = false; paintBtn(s);
+    if (adult()) { s.list = s.list || null; load(s); }
+    paintPanel(true); if (panel._fit) panel._fit();
+  }
+  function close() {
+    abortMic();
+    var s = cur; cur = null;
+    if (panel) panel.hidden = true;
+    if (s && s.btn && document.body.contains(s.btn)) s.btn.focus({ preventScroll: true });
+  }
+
+  function paintPanel(focus) {
+    var s = cur; if (!s || !panel) return;
+    panel.replaceChildren();
+    var head = mk('div', 'ch-head');
+    var title = mk('strong', '', adult() ? 'His chat with the helper, ' + s.o.label : 'Math helper, ' + s.o.label); title.tabIndex = -1;
+    head.append(title);
+    var x = mk('button', 'ch-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close the helper'); x.onclick = close;
+    head.append(x); panel.append(head);
+    var body = mk('div', 'ch-body');
+    if (!s.list && s.loading) body.append(mk('p', 'ch-meta', 'Loading...'));
+    else if (s.loadFail && !s.list) {
+      var again = mk('button', 'btn ghost', 'Try again'); again.type = 'button'; again.onclick = function () { s.msg = ''; load(s); paintPanel(); };
+      body.append(again);
+    }
+    else if (s.list && !s.list.length && !adult()) body.append(mk('div', 'ch-msg bot', 'Hi! Try the question on your pad first. When you are stuck, tap Help me, or tell me what you are thinking. I will ask you a question to help you find the next step yourself.'));
+    else if (s.list && !s.list.length) body.append(mk('p', 'ch-meta', 'He has not asked the helper on this question.'));
+    (s.list || []).forEach(function (n, i) {
+      body.append(mk('div', 'ch-msg me', n.his || 'Help me.'));
+      var m = mk('div', 'ch-msg bot'); m.append(mk('div', '', n.nudge));
+      var h = mk('button', 'linkbtn', 'Hear it'); h.type = 'button'; h.setAttribute('aria-label', 'Hear reply ' + (i + 1)); h.onclick = function () { unlockVoice(); speak(n.say || n.nudge); };
+      m.append(h); body.append(m);
+    });
+    if (s.busy) body.append(mk('div', 'ch-msg me', s.pending || 'Help me.'));
+    if (s.busy) body.append(mk('div', 'ch-msg bot', adult() ? 'Looking at his pad...' : 'Looking at your pad...'));
+    if (adult()) {
+      body.append(mk('p', 'ch-meta', 'Test chat below: it uses his pad and does not count for him.'));
+      s.tries.forEach(function (t, i) {
+        body.append(mk('div', 'ch-msg me', t.his || 'Help me.'));
+        var m = mk('div', 'ch-msg bot'); m.append(mk('div', '', t.nudge));
+        var th = mk('button', 'linkbtn', 'Hear it'); th.type = 'button'; th.setAttribute('aria-label', 'Hear test reply ' + (i + 1)); th.onclick = function () { unlockVoice(); speak(t.say || t.nudge); };
+        m.append(th);
+        m.append(mk('div', 'ch-meta', (t.model === 'haiku' ? 'Smaller model' : 'Sonnet') + ' test | it read: ' + (t.read || 'nothing') + ' | slip: ' + (t.slip || 'none') + (t.guarded ? ' | broke a rule twice (' + (t.why || '') + '), safe fallback shown' : t.retried ? ' | first reply broke a rule (' + t.why + ')' : '') + (t.ms ? ' | ' + Math.round(t.ms / 1000) + ' s' : '')));
+        body.append(m);
+      });
+    }
+    if (s.msg) body.append(mk('p', 'ch-meta', s.msg));
+    panel.append(body);
+    var foot = mk('div', 'ch-foot');
+    if (s.list || adult()) {
+      var A = adult(), room = A ? true : s.left > 0;
+      var r2 = mk('div', 'ch-row');
+      var ta = mk('textarea'); ta.rows = 2; ta.maxLength = 300; ta.value = s.draft || '';
+      ta.placeholder = room ? (A ? 'Test it: type or talk as he would. Then Send.' : 'Type, or tap the mic and talk. Then Send.') : 'That is all the help for this question.';
+      ta.setAttribute('aria-label', 'Your message to the helper');
+      ta.disabled = s.busy || !room;
+      r2.append(ta);
+      var send = mk('button', 'btn', 'Help me'); send.type = 'button'; send.disabled = s.busy || !room;
+      function label() { send.textContent = ta.value.trim() ? 'Send' : 'Help me'; }
+      ta.oninput = function () { s.draft = ta.value; label(); };
+      if (Rec && !micOff) {
+        var mic = mk('button', 'ch-mic' + (rec ? ' on' : '')); mic.type = 'button'; mic.innerHTML = MIC;
+        mic.setAttribute('aria-label', rec ? 'Stop listening' : 'Talk to the helper'); mic.setAttribute('aria-pressed', rec ? 'true' : 'false');
+        mic.disabled = s.busy || !room;
+        mic.onclick = function () { unlockVoice(); if (rec) stopMic(); else startMic(s, mic, label); };
+        r2.append(mic);
+      }
+      label();
+      send.onclick = function () { unlockVoice(); abortMic(); if (A) tryIt(s, 'sonnet', ta.value); else ask(s, ta.value); };
+      r2.append(send); foot.append(r2);
+      var opts = mk('div', 'ch-opts');
+      var lab = mk('label', ''); var cb = mk('input'); cb.type = 'checkbox'; cb.checked = pref('voice') !== 'off';
+      cb.onchange = function () { pref('voice', cb.checked ? 'on' : 'off'); };
+      lab.append(cb, document.createTextNode(' Read replies aloud'));
+      opts.append(lab, mk('span', '', A ? 'Test turns: ' + s.tries.length : s.left + ' left on this question'));
+      foot.append(opts);
+      if (!Rec || micOff) foot.append(mk('p', 'ch-meta', MICTIP));
+    }
+    panel.append(foot);
+    body.scrollTop = body.scrollHeight;
+    if (focus) {
+      var f = touch ? title : (panel.querySelector('textarea:not([disabled])') || panel.querySelector('.ch-foot button') || x);
+      if (f && f.focus) f.focus({ preventScroll: true });
+    }
+  }
+
+  // Speech to text writes straight into the box on screen; only typing and speech change the draft.
+  function startMic(s, micBtn, label) {
+    var me;
+    try { me = rec = new Rec(); } catch (e) { rec = null; micOff = true; s.msg = MICTIP; paintPanel(); return; }
+    me.lang = 'en-US'; me.interimResults = true; me.continuous = false;
+    var ta = panel.querySelector('textarea'), base = ta && ta.value ? ta.value.replace(/\s*$/, ' ') : '';
+    me.onresult = function (e) {
+      if (rec !== me || cur !== s) return;
+      var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+      var box = panel.querySelector('textarea'); s.draft = (base + t).slice(0, 300);
+      if (box) { box.value = s.draft; label(); }
+    };
+    me.onerror = function (e) {
+      if (rec !== me) return;
+      var code = e && e.error;
+      if (code === 'aborted') return;
+      if (code === 'not-allowed' || code === 'service-not-allowed') { micOff = true; s.msg = 'The mic is turned off for this page. ' + MICTIP; }
+      else if (code === 'no-speech') s.msg = 'I did not hear anything. Tap the mic and try again.';
+      else s.msg = 'The mic did not work. ' + MICTIP;
+    };
+    me.onend = function () { if (rec === me) { rec = null; if (cur === s) paintPanel(); } };
+    s.msg = '';
+    micBtn.classList.add('on'); micBtn.setAttribute('aria-pressed', 'true'); micBtn.setAttribute('aria-label', 'Stop listening');
+    try { me.start(); } catch (e) { rec = null; s.msg = 'The mic did not work. ' + MICTIP; paintPanel(); }
+  }
+  function stopMic() { if (rec) { try { rec.stop(); } catch (e) { /* already stopped */ } } }
+  function abortMic() { var r = rec; rec = null; if (r) { try { r.abort(); } catch (e) { /* already stopped */ } } }
+
+  function ask(s, text) {
+    if (s.busy || s.left <= 0) return;
+    text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+    s.busy = true; s.msg = ''; s.draft = ''; s.pending = text; refresh(s);
+    var flush = window.HubScratch && HubScratch.flush ? HubScratch.flush(s.o.key) : Promise.resolve(null);
+    flush.then(function (fr) {
+      if (fr === 'fail' || fr === 'big') return { ok: false, error: 'Your pad has not reached the hub yet. Check the connection, then try again.' };
+      return call({ action: 'chat', lessonId: s.o.lessonId, qid: s.o.qid, text: text });
+    }).then(function (j) {
+      s.busy = false;
+      var here = cur === s && panel && !panel.hidden;
+      if (j && j.ok) {
+        if (j.free) { s.msg = j.nudge; s.draft = text; }
+        else { s.list.push({ his: text, nudge: j.nudge, say: j.say }); s.left = j.left; }
+        if (here) { if (live) live.textContent = j.nudge; if (pref('voice') !== 'off') speak(j.say || j.nudge); }
+        else s.unread = true;
+      } else {
+        s.msg = (j && j.error) || OOPS; s.draft = text;
+        if (j && typeof j.left === 'number') s.left = j.left;
+        if (here && live) live.textContent = s.msg;
+      }
+      refresh(s);
+    });
+  }
+  function tryIt(s, model, text) {
+    if (s.busy) return;
+    text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+    var hist = s.tries.slice(-4).map(function (t) { return { his: t.his || '', nudge: t.nudge }; });
+    var t0 = panel && panel.querySelector('textarea'); if (t0) t0.value = '';
+    s.busy = true; s.msg = ''; s.draft = ''; s.pending = text; refresh(s);
+    call({ action: 'try', scratchId: s.o.key, model: model, text: text, history: hist }).then(function (j) {
+      s.busy = false;
+      if (j && j.ok) {
+        s.tries.push({ his: text, nudge: j.nudge, say: j.say, read: j.read, slip: j.slip, guarded: j.guarded, retried: j.retried, why: j.why, ms: j.ms, model: model });
+        if (live) live.textContent = j.nudge;
+        if (cur === s && pref('voice') !== 'off') speak(j.say || j.nudge);
+      } else { s.msg = (j && j.error) || OOPS; s.draft = text; }
+      refresh(s);
+    });
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) close(); });
+  window.addEventListener('hashchange', function () { if (cur) close(); });
+  setInterval(function () { if (cur && (!cur.btn || !document.body.contains(cur.btn))) close(); }, 1000);   // left the question screen
+  window.HubNudge = { withButton: withButton, close: close };
+})();
+</script>
+<script>
 /* Scratch pad beside each question.
    His working is kept on this device (localStorage, key nlh.pad.<lessonId>.<qid>) and, when he is signed in as the
    student, also saved to the database as scratch/<lessonId>.<qid> so the tutor and the parent can see it in the answer book.
@@ -8054,6 +8345,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return wrap;
     },
     closeAll: function () { Object.keys(cache).forEach(function (k) { cache[k].close(true); }); },
+    flush: function (key) { var p = cache[key]; return p && p.flush ? Promise.resolve(p.flush()).then(null, function () { return null; }) : Promise.resolve(null); },
     // His work and the tutor's notes for one lesson, keyed by question id.
     lesson: function (lessonId) {
       if (!db()) return Promise.resolve({ mine: localWork(lessonId), tutor: {} });
