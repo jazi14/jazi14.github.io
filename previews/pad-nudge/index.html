@@ -7451,11 +7451,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var h = mk('button', 'linkbtn', 'Hear it'); h.type = 'button'; h.setAttribute('aria-label', 'Hear reply ' + (i + 1)); h.onclick = function () { unlockVoice(); speak(n.say || n.nudge); };
       m.append(h); body.append(m);
     });
-    if (s.busy && !adult()) body.append(mk('div', 'ch-msg me', s.pending || 'Help me.'));
+    if (s.busy) body.append(mk('div', 'ch-msg me', s.pending || 'Help me.'));
     if (s.busy) body.append(mk('div', 'ch-msg bot', adult() ? 'Looking at his pad...' : 'Looking at your pad...'));
     if (adult()) {
-      s.tries.forEach(function (t) {
+      body.append(mk('p', 'ch-meta', 'Test chat below: it uses his pad and does not count for him.'));
+      s.tries.forEach(function (t, i) {
+        body.append(mk('div', 'ch-msg me', t.his || 'Help me.'));
         var m = mk('div', 'ch-msg bot'); m.append(mk('div', '', t.nudge));
+        var th = mk('button', 'linkbtn', 'Hear it'); th.type = 'button'; th.setAttribute('aria-label', 'Hear test reply ' + (i + 1)); th.onclick = function () { unlockVoice(); speak(t.say || t.nudge); };
+        m.append(th);
         m.append(mk('div', 'ch-meta', (t.model === 'haiku' ? 'Smaller model' : 'Sonnet') + ' test | it read: ' + (t.read || 'nothing') + ' | slip: ' + (t.slip || 'none') + (t.guarded ? ' | broke a rule twice (' + (t.why || '') + '), safe fallback shown' : t.retried ? ' | first reply broke a rule (' + t.why + ')' : '') + (t.ms ? ' | ' + Math.round(t.ms / 1000) + ' s' : '')));
         body.append(m);
       });
@@ -7463,37 +7467,32 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (s.msg) body.append(mk('p', 'ch-meta', s.msg));
     panel.append(body);
     var foot = mk('div', 'ch-foot');
-    if (adult()) {
-      var row = mk('div', 'ch-row');
-      [['sonnet', 'Try the helper on his pad'], ['haiku', 'Try the smaller model']].forEach(function (m) {
-        var b = mk('button', 'btn ghost', m[1]); b.type = 'button'; b.disabled = s.busy; b.onclick = function () { tryIt(s, m[0]); }; row.append(b);
-      });
-      foot.append(row);
-    } else if (s.list) {
+    if (s.list || adult()) {
+      var A = adult(), room = A ? true : s.left > 0;
       var r2 = mk('div', 'ch-row');
       var ta = mk('textarea'); ta.rows = 2; ta.maxLength = 300; ta.value = s.draft || '';
-      ta.placeholder = s.left > 0 ? 'Type, or tap the mic and talk. Then Send.' : 'That is all the help for this question.';
+      ta.placeholder = room ? (A ? 'Test it: type or talk as he would. Then Send.' : 'Type, or tap the mic and talk. Then Send.') : 'That is all the help for this question.';
       ta.setAttribute('aria-label', 'Your message to the helper');
-      ta.disabled = s.busy || s.left <= 0;
+      ta.disabled = s.busy || !room;
       r2.append(ta);
-      var send = mk('button', 'btn', 'Help me'); send.type = 'button'; send.disabled = s.busy || s.left <= 0;
+      var send = mk('button', 'btn', 'Help me'); send.type = 'button'; send.disabled = s.busy || !room;
       function label() { send.textContent = ta.value.trim() ? 'Send' : 'Help me'; }
       ta.oninput = function () { s.draft = ta.value; label(); };
       if (Rec && !micOff) {
         var mic = mk('button', 'ch-mic' + (rec ? ' on' : '')); mic.type = 'button'; mic.innerHTML = MIC;
         mic.setAttribute('aria-label', rec ? 'Stop listening' : 'Talk to the helper'); mic.setAttribute('aria-pressed', rec ? 'true' : 'false');
-        mic.disabled = s.busy || s.left <= 0;
+        mic.disabled = s.busy || !room;
         mic.onclick = function () { unlockVoice(); if (rec) stopMic(); else startMic(s, mic, label); };
         r2.append(mic);
       }
       label();
-      send.onclick = function () { unlockVoice(); abortMic(); ask(s, ta.value); };
+      send.onclick = function () { unlockVoice(); abortMic(); if (A) tryIt(s, 'sonnet', ta.value); else ask(s, ta.value); };
       r2.append(send); foot.append(r2);
       var opts = mk('div', 'ch-opts');
       var lab = mk('label', ''); var cb = mk('input'); cb.type = 'checkbox'; cb.checked = pref('voice') !== 'off';
       cb.onchange = function () { pref('voice', cb.checked ? 'on' : 'off'); };
       lab.append(cb, document.createTextNode(' Read replies aloud'));
-      opts.append(lab, mk('span', '', s.left + ' left on this question'));
+      opts.append(lab, mk('span', '', A ? 'Test turns: ' + s.tries.length : s.left + ' left on this question'));
       foot.append(opts);
       if (!Rec || micOff) foot.append(mk('p', 'ch-meta', MICTIP));
     }
@@ -7557,13 +7556,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       refresh(s);
     });
   }
-  function tryIt(s, model) {
+  function tryIt(s, model, text) {
     if (s.busy) return;
-    s.busy = true; s.msg = ''; refresh(s);
-    call({ action: 'try', scratchId: s.o.key, model: model }).then(function (j) {
+    text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+    var hist = s.tries.slice(-4).map(function (t) { return { his: t.his || '', nudge: t.nudge }; });
+    var t0 = panel && panel.querySelector('textarea'); if (t0) t0.value = '';
+    s.busy = true; s.msg = ''; s.draft = ''; s.pending = text; refresh(s);
+    call({ action: 'try', scratchId: s.o.key, model: model, text: text, history: hist }).then(function (j) {
       s.busy = false;
-      if (j && j.ok) { s.tries.push({ nudge: j.nudge, read: j.read, slip: j.slip, guarded: j.guarded, retried: j.retried, why: j.why, ms: j.ms, model: model }); if (live) live.textContent = j.nudge; }
-      else s.msg = (j && j.error) || OOPS;
+      if (j && j.ok) {
+        s.tries.push({ his: text, nudge: j.nudge, say: j.say, read: j.read, slip: j.slip, guarded: j.guarded, retried: j.retried, why: j.why, ms: j.ms, model: model });
+        if (live) live.textContent = j.nudge;
+        if (cur === s && pref('voice') !== 'off') speak(j.say || j.nudge);
+      } else { s.msg = (j && j.error) || OOPS; s.draft = text; }
       refresh(s);
     });
   }
