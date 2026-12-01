@@ -628,6 +628,11 @@ details{border-color:transparent;border-radius:var(--radius);box-shadow:var(--li
 .qlayout{display:flex;flex-direction:column;gap:14px;min-width:0}
 .qmain{min-width:0;display:flex;flex-direction:column}
 .qside{min-width:0}
+html,body{-webkit-tap-highlight-color:transparent}
+a,button,summary,label,select,[role="button"]{-webkit-tap-highlight-color:rgba(0,0,0,.15)}
+.spad,.spad *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.spad textarea,.spad input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+html.spad-drawing body *:not(textarea):not(input){-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 .spad{background:var(--card);border-radius:var(--radius,14px);box-shadow:var(--lift,none);border:1px solid var(--rule);display:flex;flex-direction:column;overflow:hidden;min-width:0}
 .spad-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--rule);background:var(--accent-soft,var(--action-soft))}
 .spad-title{font-weight:800;font-size:.95rem;color:var(--ink);display:flex;align-items:center;gap:6px;white-space:nowrap;min-width:0;overflow:hidden}
@@ -7588,6 +7593,22 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 (function () {
   'use strict';
   var LINE = 56, MARGIN = 80, PRE = 'nlh.pad.', KEEP = 150, BUDGET = 1500000, U = 1000, ERASE_R = 16, SYNC_MS = 1500, MAXWAIT = 4000, LIVE_MS = 3000, MAXB = 300000, CACHE_MAX = 8, LINK_MS = 400, LINK_POLL = 15000, LINK_FRESH = 45000, LINK_PING = 20000, LINK_MAX = 200000, PEN_MS = 8000, ZMIN = 0.5, ZMAX = 4, PINCH_GAP = 350;
+  // iPad Safari treats a Pencil or palm resting on the pad as a long-press and starts selecting the page's text, which then
+  // spreads over the whole page as he writes (Taimoor, 30 Nov 2026). While a stroke is going, and for 1.5 s after the
+  // Pencil was last seen, no selection may start outside a text box, and any selection already made is cleared.
+  var PENAT = 0;
+  function penBusy(on) {
+    var r = document.documentElement;
+    if (!on) { r.classList.remove('spad-drawing'); return; }
+    r.classList.add('spad-drawing');
+    try { var sel = window.getSelection(); if (sel && sel.rangeCount && !sel.isCollapsed) sel.removeAllRanges(); } catch (x) { /* ignore */ }
+  }
+  function inTextBox(t) { var el = t && (t.nodeType === 1 ? t : t.parentElement); return !!(el && el.closest && el.closest('textarea,input,[contenteditable="true"]')); }
+  document.addEventListener('selectstart', function (e) {
+    if (inTextBox(e.target)) return;
+    var t = e.target, el = t && (t.nodeType === 1 ? t : t.parentElement);
+    if (document.documentElement.classList.contains('spad-drawing') || Date.now() - PENAT < 1500 || (el && el.closest && el.closest('.spad'))) e.preventDefault();
+  });
   var cache = {}, tutorPad = null;
   // Where the pad goes. Side by side only on a wide screen with a mouse; on a tablet or phone it sits under the question.
   var root = document.documentElement;
@@ -8026,11 +8047,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           if (pinchStart()) { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } return; }
         }
       }
-      if (e.pointerType === 'pen') { S.penAt = Date.now(); S.pinch = null; S.touches = {}; dropTouch(); }
+      if (e.pointerType === 'pen') { S.penAt = PENAT = Date.now(); S.pinch = null; S.touches = {}; dropTouch(); }
       else if (e.pointerType === 'touch' && Date.now() - S.penAt < PEN_MS) return;
       if (e.button > 0 || S.cur || S.erasing) return;
       e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
-      S.pid = e.pointerId; S.curType = e.pointerType; var p = pt(e);
+      S.pid = e.pointerId; S.curType = e.pointerType; penBusy(true); var p = pt(e);
       if (S.tool === 'eraser') { S.erasing = []; eraseAt(p[0], p[1]); return; }
       S.cur = { c: tutorMode ? 'tutor' : S.tool === 'red' ? 'red' : 'ink', w: 5, p: [p[0], p[1]] }; redraw();
     });
@@ -8039,7 +8060,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (tt) { tt.x = e.clientX; tt.y = e.clientY; if (S.pinch) { e.preventDefault(); pinchMove(); return; } }
       if (S.pan && e.pointerId === S.pan.id) { scrollTo(S.pan.sx - (e.clientX - S.pan.x), S.pan.sy - (e.clientY - S.pan.y)); return; }
       if (e.pointerId !== S.pid || (!S.cur && !S.erasing)) return;
-      if (e.pointerType === 'pen') S.penAt = Date.now();
+      if (e.pointerType === 'pen') S.penAt = PENAT = Date.now();
       var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; if (!evs.length) evs = [e];
       evs.forEach(function (ev) {
         var p = pt(ev);
@@ -8055,8 +8076,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         delete S.touches[e.pointerId];
         if (S.pinch) { S.pinch = Object.keys(S.touches).length ? 'done' : null; return; }   // the other finger lifts without drawing
       }
-      if (e.pointerId !== S.pid) return; S.pid = null; S.curType = '';
-      if (e.pointerType === 'pen') S.penAt = Date.now();
+      if (e.pointerId !== S.pid) return; S.pid = null; S.curType = ''; penBusy(false);
+      if (e.pointerType === 'pen') S.penAt = PENAT = Date.now();
       if (S.erasing) { if (S.erasing.length) { S.undo.push({ a: 'del', items: S.erasing }); save(); } S.erasing = null; fit(); return; }
       if (!S.cur) return;
       S.strokes.push(S.cur); S.cur = null; S.undo.push({ a: 'add' }); fit(); save();
