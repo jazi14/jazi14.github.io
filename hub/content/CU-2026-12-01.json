@@ -1,0 +1,487 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-01",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Facts, then 1 question from Lesson 37",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. Type a fraction like 3/4.",
+ "skills": {
+  "mult-facts": "Multiplication facts",
+  "read-numbers": "Copy numbers exactly",
+  "frac-mult-simplify": "Cancel before you multiply"
+ },
+ "sections": [
+  {
+   "name": "Facts",
+   "desc": "Say the fact to yourself, then type the answer.",
+   "items": [
+    {
+     "id": "f1",
+     "q": "6 × 7",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "42",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "42"
+        ],
+        "no": [
+         "36",
+         "49",
+         "13"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 × 7 = 42"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f2",
+     "q": "3 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "24",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "21",
+         "27",
+         "32",
+         "11"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "3 × 8 = 24"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f3",
+     "q": "7 × 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "63",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "63"
+        ],
+        "no": [
+         "56",
+         "72",
+         "16"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 × 9 = 63"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f4",
+     "q": "8 × 7",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "56",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "56"
+        ],
+        "no": [
+         "48",
+         "63",
+         "15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "8 × 7 = 56"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f5",
+     "q": "9 × 6",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "54",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "54"
+        ],
+        "no": [
+         "45",
+         "60",
+         "15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9 × 6 = 54"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f6",
+     "q": "3 × 7",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "21",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "21"
+        ],
+        "no": [
+         "18",
+         "28",
+         "10"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "3 × 7 = 21"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f7",
+     "q": "7 × 7",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "49",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "49"
+        ],
+        "no": [
+         "42",
+         "56",
+         "14"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 × 7 = 49"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f8",
+     "q": "8 × 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "72",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "72"
+        ],
+        "no": [
+         "64",
+         "81",
+         "17"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "8 × 9 = 72"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f9",
+     "q": "6 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "48",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "48"
+        ],
+        "no": [
+         "42",
+         "56",
+         "14"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 × 8 = 48"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f10",
+     "q": "3 × 12",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "36",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "36"
+        ],
+        "no": [
+         "33",
+         "48",
+         "15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "3 × 12 = 36"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    }
+   ]
+  },
+  {
+   "name": "Copy it, then cancel it",
+   "desc": "Read your copy back first. Every cancel changes two numbers: write both.",
+   "items": [
+    {
+     "id": "k1",
+     "q": "The question says 53/64 × 48/59. Omar's pad says 53/64 × 48/95. Which number did he copy wrong?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "53",
+         "64",
+         "48",
+         "59"
+        ],
+        "correct": 3
+       }
+      }
+     ],
+     "a": [
+      "The question has 59 on the bottom of the second fraction. The pad has 95: the two digits were swapped.",
+      "Answer: 59"
+     ],
+     "skill": "read-numbers",
+     "min": 0.5
+    },
+    {
+     "id": "k2",
+     "q": "In 34/81 × 54/85, the 34 and the 85 share the factor 17. 34 becomes 2. What does 85 become?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "1",
+         "17",
+         "85",
+         "2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Divide the partner by the same factor: 85 ÷ 17 = 5.",
+      "Answer: 5"
+     ],
+     "skill": "frac-mult-simplify",
+     "min": 0.5
+    },
+    {
+     "id": "c1",
+     "q": "Copy each problem onto your pad and read it back against the screen. Then cancel and multiply. Write each answer in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "7/12",
+        "form": "fraction",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "23/42 × 49/46",
+       "tests": {
+        "ok": [
+         "7/12"
+        ],
+        "no": [
+         "7/6",
+         "1/12",
+         "7/14"
+        ],
+        "nudge": [
+         "49/84"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "7/16",
+        "form": "fraction",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "31/72 × 63/62",
+       "tests": {
+        "ok": [
+         "7/16"
+        ],
+        "no": [
+         "7/8",
+         "1/16",
+         "7/18"
+        ],
+        "nudge": [
+         "63/144",
+         "21/48"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5/8",
+        "form": "fraction",
+        "simplest": true
+       },
+       "label": "c",
+       "prompt": "29/60 × 75/58",
+       "tests": {
+        "ok": [
+         "5/8"
+        ],
+        "no": [
+         "5/4",
+         "1/8",
+         "5/6"
+        ],
+        "nudge": [
+         "15/24",
+         "75/120"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 23 and 46 share 23, and 49 and 42 share 7: 23/42 × 49/46 = 1/6 × 7/2 = 7/12",
+      "b) 31 and 62 share 31, and 63 and 72 share 9: 31/72 × 63/62 = 1/8 × 7/2 = 7/16",
+      "c) 29 and 58 share 29, and 75 and 60 share 15: 29/60 × 75/58 = 1/4 × 5/2 = 5/8",
+      "Answers: 7/12, 7/16, 5/8"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Check your copy first, digit by digit. Then cross out one pair and write what is left of both numbers before you look for the next pair.",
+     "min": 6,
+     "from": "L037/q13",
+     "round": 3,
+     "tag": "Back from Lesson 37"
+    }
+   ],
+   "learn": {
+    "title": "Copy it right, then cancel both numbers",
+    "where": [
+     "Pharmacists and nurses read a medicine amount back against the written order before they use it, because one wrong digit changes the answer.",
+     "When a cook makes half or a third of a recipe, the cook multiplies fractions, and writing each new number down stops mistakes."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 186\" width=\"360\" height=\"186\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"186\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"152.7\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">41</text><text x=\"152.7\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">48</text><line x1=\"140.7\" y1=\"44.3\" x2=\"164.8\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"173.0\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"207.3\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">32</text><text x=\"207.3\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">43</text><line x1=\"195.2\" y1=\"44.3\" x2=\"219.3\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"80.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">in the question</text><text x=\"152.1\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">41</text><text x=\"152.1\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">48</text><line x1=\"140.0\" y1=\"122.5\" x2=\"164.2\" y2=\"122.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"172.4\" y=\"129.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"207.3\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">32</text><text x=\"207.3\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">34</text><line x1=\"194.5\" y1=\"122.5\" x2=\"220.0\" y2=\"122.5\" stroke=\"#B9470B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"158.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">on the pad: 43 became 34</text></svg>",
+      "alt": "Two copies of a problem. The question shows 41/48 times 32/43. The pad shows 41/48 times 32/34, with that fraction in orange.",
+      "text": "Before you cancel, read every number on your pad back against the question. Two swapped digits, like 43 written as 34, make every step after it wrong. Try the first question below."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 171\" width=\"360\" height=\"171\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"171\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"142.8\" y=\"45.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">8</text><line x1=\"136.6\" y1=\"47.6\" x2=\"149.0\" y2=\"32.2\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"150.0\" y=\"37.8\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">1</text><text x=\"142.8\" y=\"66.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">45</text><line x1=\"131.4\" y1=\"68.7\" x2=\"154.2\" y2=\"53.2\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"155.2\" y=\"68.9\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">5</text><line x1=\"120.8\" y1=\"49.5\" x2=\"164.8\" y2=\"49.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"173.0\" y=\"56.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"217.2\" y=\"45.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">27</text><line x1=\"205.8\" y1=\"47.6\" x2=\"228.6\" y2=\"32.2\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"229.6\" y=\"37.8\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">3</text><text x=\"217.2\" y=\"66.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">32</text><line x1=\"205.8\" y1=\"68.7\" x2=\"228.6\" y2=\"53.2\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"229.6\" y=\"68.9\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">4</text><line x1=\"195.2\" y1=\"49.5\" x2=\"239.2\" y2=\"49.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"88.8\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">8 and 32 share 8. 27 and 45 share 9.</text><text x=\"130.7\" y=\"127.0\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"130.7\" y=\"148.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"123.8\" y1=\"130.9\" x2=\"137.6\" y2=\"130.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"145.7\" y=\"138.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"174.8\" y=\"127.0\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"174.8\" y=\"148.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"167.9\" y1=\"130.9\" x2=\"181.7\" y2=\"130.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"189.8\" y=\"138.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"224.1\" y=\"127.0\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"224.1\" y=\"148.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">20</text><line x1=\"212.0\" y1=\"130.9\" x2=\"236.2\" y2=\"130.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/></svg>",
+      "alt": "8/45 times 27/32. 8 is crossed out and becomes 1, 32 becomes 4, 27 becomes 3, 45 becomes 5. Then 1/5 times 3/4 equals 3/20.",
+      "text": "Every cancel changes two numbers, one on top and one on the bottom. The slip to watch: crossing out a number and forgetting its partner. Write both new numbers before you move on. Try the second question below."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 326\" width=\"360\" height=\"326\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"326\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"12\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"45.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"51.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"78.0\" y=\"40.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Copy both fractions and</text><text x=\"78.0\" y=\"62.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">read them back</text><path d=\"M180.0,82 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"100\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"133.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"139.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"78.0\" y=\"128.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Cancel a pair: write both</text><text x=\"78.0\" y=\"150.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">new numbers</text><path d=\"M180.0,170 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"188\" width=\"320\" height=\"52\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"214.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"220.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"78.0\" y=\"220.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Look for another pair</text><path d=\"M180.0,244 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"262\" width=\"320\" height=\"52\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"288.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"294.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">4</text><text x=\"78.0\" y=\"294.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Multiply what is left</text></svg>",
+      "alt": "Four steps in boxes: copy both fractions and read them back; cancel a pair and write both new numbers; look for another pair; multiply what is left.",
+      "text": "Do it in this order every time. Then the last question uses all four steps."
+     }
+    ],
+    "example": {
+     "q": "A farm plants a big field of seeds. 16/27 of the seeds are beans, and 9/20 of the beans are a purple kind. What fraction of all the seeds are purple beans?",
+     "steps": [
+      "9/20 of 16/27 means 9/20 × 16/27.",
+      "Read the numbers back against the problem: 9, 20, 16 and 27.",
+      "9 and 27 share 9, so 9 becomes 1 and 27 becomes 3.",
+      "16 and 20 share 4, so 16 becomes 4 and 20 becomes 5.",
+      "Multiply what is left: 1/5 × 4/3 = 4/15."
+     ],
+     "answer": "4/15 of the seeds are purple beans"
+    }
+   }
+  }
+ ]
+}
