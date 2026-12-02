@@ -1,0 +1,385 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-02",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Facts, then 1 question from Lesson 37",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. Type a fraction like 3/4.",
+ "skills": {
+  "mult-facts": "Multiplication facts",
+  "frac-mult-simplify": "Simplify and cancel in fraction products"
+ },
+ "sections": [
+  {
+   "name": "Facts",
+   "desc": "Say the fact to yourself, then type the answer.",
+   "items": [
+    {
+     "id": "f1",
+     "q": "8 × 3",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "24",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "11",
+         "16",
+         "21",
+         "27"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "8 × 3 = 24"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f2",
+     "q": "7 × 6",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "42",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "42"
+        ],
+        "no": [
+         "13",
+         "35",
+         "36",
+         "48"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 × 6 = 42"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f3",
+     "q": "9 × 7",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "63",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "63"
+        ],
+        "no": [
+         "16",
+         "54",
+         "56",
+         "70"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9 × 7 = 63"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f4",
+     "q": "6 × 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "54",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "54"
+        ],
+        "no": [
+         "15",
+         "45",
+         "48",
+         "60"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 × 9 = 54"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f5",
+     "q": "3 × 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "27",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "27"
+        ],
+        "no": [
+         "12",
+         "18",
+         "24",
+         "30"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "3 × 9 = 27"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f6",
+     "q": "8 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "64",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "64"
+        ],
+        "no": [
+         "16",
+         "56",
+         "72"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "8 × 8 = 64"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f7",
+     "q": "7 × 4",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "28",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "28"
+        ],
+        "no": [
+         "11",
+         "21",
+         "24",
+         "32"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 × 4 = 28"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f8",
+     "q": "9 × 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "81",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "81"
+        ],
+        "no": [
+         "18",
+         "72",
+         "90"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9 × 9 = 81"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f9",
+     "q": "6 × 12",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "72",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "72"
+        ],
+        "no": [
+         "18",
+         "60",
+         "66",
+         "78"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 × 12 = 72"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f10",
+     "q": "8 × 6",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "48",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "48"
+        ],
+        "no": [
+         "14",
+         "40",
+         "42",
+         "54"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "8 × 6 = 48"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    }
+   ]
+  },
+  {
+   "name": "Catch-up",
+   "desc": "A new version of a question you missed before, now in a real story. Right on the first try takes it off your list.",
+   "items": [
+    {
+     "id": "c1",
+     "q": "A community garden is split up for planting. 5/8 of the garden is vegetable beds. 4/9 of the vegetable beds grow tomatoes. 3/10 of the tomato beds grow cherry tomatoes.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/12",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of the whole garden grows cherry tomatoes? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "1/12"
+        ],
+        "no": [
+         "12/27",
+         "1/6",
+         "3/10",
+         "4/9"
+        ],
+        "nudge": [
+         "60/720",
+         "5/60",
+         "2/24"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "The whole garden covers 36 square yards. How many square yards grow cherry tomatoes? Write your answer in simplest form.",
+       "unit": "square yards",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "12",
+         "1/12",
+         "9",
+         "33"
+        ],
+        "nudge": [
+         "36/12",
+         "6/2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 3/10 of 4/9 of 5/8 of the garden means 5/8 × 4/9 × 3/10.",
+      "Each top number cancels with a bottom number in another fraction: 5 with 10, 4 with 8, 3 with 9.",
+      "1/2 × 1/3 × 1/2 = 1/12",
+      "Check: 5/8 × 4/9 × 3/10 = 60/720 = 1/12",
+      "b) 1/12 of 36 square yards: 1/12 × 36 = 3",
+      "Answers: 1/12 and 3 square yards"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Each \"of\" means times, so write the three fractions as one product. Before you multiply, pair each top number with any bottom number that shares a factor, and write both new numbers before you look for the next pair.",
+     "min": 6,
+     "from": "L037/q20",
+     "round": 1,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  }
+ ]
+}

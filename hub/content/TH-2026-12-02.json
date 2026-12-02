@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "id": "TH-2026-12-02",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking: work backwards and plan ahead",
+ "instructions": "Each puzzle has one answer. Think first, use your pad, then type the answer and press Check.",
+ "skills": {
+  "think-strategy": "Thinking: strategy (smaller cases, working backwards, games)"
+ },
+ "sections": [
+  {
+   "name": "Strategy puzzles",
+   "desc": "Try a smaller case, or start at the end and work backwards. Check your answer forward.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Lena thinks of a number. She adds 7 to it. Then she doubles the result. She ends with 30. What number did Lena start with?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "53",
+         "23",
+         "22",
+         "16"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Work backwards from the end and undo each step in the reverse order.",
+      "Before doubling she had 30 ÷ 2 = 15.",
+      "Before adding 7 she had 15 − 7 = 8.",
+      "Check: 8 + 7 = 15 and 15 × 2 = 30.",
+      "Answer: 8"
+     ],
+     "skill": "think-strategy",
+     "hint": "What did Lena do last? Start from the end and ask what she had just before that step. Try a smaller case first: a number plus 1, then doubled, makes 10. What was the number?",
+     "min": 2
+    },
+    {
+     "id": "t2",
+     "q": "There are 10 counters on the table. Two players take turns. On each turn a player takes 1 or 2 counters. The player who takes the last counter wins. You go first. How many counters should you take on your first turn so that you can always win, however your friend plays?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1",
+        "form": "integer"
+       },
+       "prompt": "Type 1 or 2.",
+       "unit": "counters",
+       "tests": {
+        "ok": [
+         "1"
+        ],
+        "no": [
+         "2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Look at small cases. With 3 counters left on your friend's turn, your friend loses: whatever they take, you take the rest.",
+      "The same is true with 6 or 9 counters left on your friend's turn: you always take enough to make 3 together with their move.",
+      "So leave 9 counters after your first turn: 10 − 1 = 9.",
+      "Answer: take 1 counter"
+     ],
+     "skill": "think-strategy",
+     "hint": "Who wins when 3 counters are left and it is your friend's turn? Play the game with fewer counters first. What do you notice about the counts that are bad to face?",
+     "min": 3
+    },
+    {
+     "id": "t3",
+     "q": "At a science club meeting, 6 friends each shake hands once with every other friend. How many handshakes happen in all?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "15",
+        "form": "integer"
+       },
+       "unit": "handshakes",
+       "tests": {
+        "ok": [
+         "15"
+        ],
+        "no": [
+         "30",
+         "36",
+         "12",
+         "6",
+         "5"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Try smaller cases: 2 friends make 1 handshake, 3 friends make 3, 4 friends make 6.",
+      "Each new friend shakes hands with everyone already there, so the counts grow by 1, 2, 3, 4, 5.",
+      "For 6 friends: 1 + 2 + 3 + 4 + 5 = 15.",
+      "Answer: 15 handshakes"
+     ],
+     "skill": "think-strategy",
+     "hint": "How many handshakes are there with 2 friends? With 3? With 4? Try these smaller cases first. What do you notice about how the count grows?",
+     "min": 3
+    },
+    {
+     "id": "t4",
+     "q": "A baker sells half of her muffins plus 2 more in the morning. In the afternoon she sells half of the muffins that are left plus 1 more. She has 5 muffins left at closing. How many muffins did she have at the start of the day?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "28",
+        "form": "integer"
+       },
+       "unit": "muffins",
+       "tests": {
+        "ok": [
+         "28"
+        ],
+        "no": [
+         "24",
+         "12",
+         "11",
+         "36",
+         "22"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Work backwards from closing time and undo the afternoon first.",
+      "Before the extra 1 muffin went out she had 5 + 1 = 6, and that was half of what she had after the morning, so 6 × 2 = 12.",
+      "Before the extra 2 muffins went out in the morning she had 12 + 2 = 14, and that was half of the start, so 14 × 2 = 28.",
+      "Check forward: 28 ÷ 2 + 2 = 16 sold, 28 − 16 = 12 left; 12 ÷ 2 + 1 = 7 sold, 12 − 7 = 5 left.",
+      "Answer: 28 muffins"
+     ],
+     "skill": "think-strategy",
+     "hint": "Which sale happened last, and what was the very last muffin or muffins she sold in it? Work from the end of the day back to the morning, one sale at a time.",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "How I found it",
+   "desc": "Tell how you solved one puzzle, in your own words.",
+   "items": [
+    {
+     "id": "t5",
+     "q": "How I found it. Choose the hardest puzzle in this set that you got right, or the one you got furthest on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "Example for the muffin puzzle: I started at the end with 5 muffins and undid the afternoon first. I put back the 1 extra muffin to get 6 and doubled it to get 12. Then I put back the 2 extra and doubled again to get 28. I checked by selling from 28 forward and ended with 5.",
+        "look": "Names the puzzle, says what was noticed or tried first, the steps in order, and how the answer was checked."
+       },
+       "prompt": "Write 2 or 3 sentences: which puzzle, what you noticed or tried first, and how you checked your answer."
+      }
+     ],
+     "a": [
+      "A full answer names the puzzle, the first thing tried, the steps in order and a check.",
+      "Answer: marked by a parent or your tutor"
+     ],
+     "skill": "think-strategy",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}
