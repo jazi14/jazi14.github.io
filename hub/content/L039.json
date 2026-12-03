@@ -1,0 +1,1584 @@
+{
+ "schema": 1,
+ "id": "L039",
+ "kind": "lesson",
+ "subject": "math",
+ "strand": "Algebra",
+ "title": "Coordinate Plane",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4. Type an ordered pair with parentheses and a comma, like (2, 5), and use the minus key for a negative number.",
+ "skills": {
+  "frac-mult-mixed": "Multiply mixed numbers",
+  "int-addsub": "Add and subtract integers",
+  "frac-mult-apply": "Fraction multiplication in real problems",
+  "coord-read": "Read and locate points in all four quadrants",
+  "coord-quad": "Quadrants and axes",
+  "coord-dist": "Distance along a grid line",
+  "coord-shape": "Rectangles on the coordinate plane",
+  "coord-apply": "Coordinates in real problems"
+ },
+ "sections": [
+  {
+   "name": "Part A: Review",
+   "desc": "Three problems from older lessons. Keep every mixed number together, decide the sign before you subtract, and read the last sentence twice.",
+   "items": [
+    {
+     "id": "q1",
+     "q": "Multiply. Write each answer as a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "2 2/3 × 2 1/4",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "4 1/6",
+         "4 2/12",
+         "4",
+         "4 11/12"
+        ],
+        "nudge": [
+         "72/12",
+         "18/3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4 2/5",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "1 5/6 × 2 2/5",
+       "tests": {
+        "ok": [
+         "4 2/5"
+        ],
+        "no": [
+         "2 1/3",
+         "2 10/30",
+         "4 7/30",
+         "2"
+        ],
+        "nudge": [
+         "22/5",
+         "132/30",
+         "4 12/30"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2 2/3 = 8/3 and 2 1/4 = 9/4",
+      "8/3 × 9/4 = 72/12 = 6",
+      "b) 1 5/6 = 11/6 and 2 2/5 = 12/5",
+      "11/6 × 12/5 = 132/30 = 22/5 = 4 2/5",
+      "Answer: a) 6, b) 4 2/5"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "A mixed number is one number. What must you do to each one before you can multiply across?",
+     "tag": "Review of Lesson 37",
+     "min": 5
+    },
+    {
+     "id": "q2",
+     "q": "Find each value. Before you work each one out, decide whether the answer is above 0 or below 0.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "-15"
+       },
+       "label": "a",
+       "prompt": "−8 − 7",
+       "tests": {
+        "ok": [
+         "-15",
+         "−15"
+        ],
+        "no": [
+         "15",
+         "-1",
+         "1"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-16"
+       },
+       "label": "b",
+       "prompt": "−13 + 6 − 9",
+       "tests": {
+        "ok": [
+         "-16",
+         "−16"
+        ],
+        "no": [
+         "16",
+         "2",
+         "-28",
+         "-10"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-23"
+       },
+       "label": "c",
+       "prompt": "In a quiz game, a wrong answer takes points away, so a score can go below zero. A team has −15 points. The team loses 20 more points, then wins 12 points. What is the team's score now? Write an integer.",
+       "unit": "points",
+       "tests": {
+        "ok": [
+         "-23",
+         "−23",
+         "-23 points"
+        ],
+        "no": [
+         "23",
+         "17",
+         "-7",
+         "-47",
+         "7"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Start at −8 and move 7 to the left: −8 − 7 = −15",
+      "b) −13 + 6 = −7, then −7 − 9 = −16",
+      "c) −15 − 20 = −35 after losing 20 points",
+      "−35 + 12 = −23 after winning 12 points",
+      "Answer: a) −15, b) −16, c) −23 points"
+     ],
+     "skill": "int-addsub",
+     "hint": "Picture the number line. Which way does each step move you?",
+     "tag": "Review of Lesson 33",
+     "min": 4
+    },
+    {
+     "id": "q3",
+     "q": "A roll of ribbon holds 4 1/2 meters. Lina uses 2/3 of the ribbon to wrap gifts.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 1/2",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "How many meters of ribbon are left on the roll? Write a whole number or a mixed number in simplest form.",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "1 1/2",
+         "1 1/2 meters",
+         "1 1/2 m"
+        ],
+        "no": [
+         "3",
+         "3 5/6",
+         "7 1/2",
+         "2/3"
+        ],
+        "nudge": [
+         "3/2",
+         "9/6",
+         "1 3/6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "Then Lina uses 1/3 of the ribbon that is left to make a bow. How many meters are left on the roll now? Write a whole number or a mixed number in simplest form.",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "1",
+         "1 meter",
+         "1 m"
+        ],
+        "no": [
+         "1/2",
+         "1 1/6",
+         "2",
+         "1 1/2"
+        ],
+        "nudge": [
+         "2/2",
+         "6/6"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Used for gifts: 2/3 × 4 1/2 = 2/3 × 9/2 = 18/6 = 3",
+      "Left: 4 1/2 − 3 = 1 1/2",
+      "b) Used for the bow: 1/3 × 1 1/2 = 1/3 × 3/2 = 3/6 = 1/2",
+      "Left: 1 1/2 − 1/2 = 1",
+      "Answer: a) 1 1/2 meters, b) 1 meter"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Read the last sentence of each part again. Does it ask for the ribbon that was used or the ribbon that remains?",
+     "tag": "Review of Lesson 37",
+     "min": 5
+    }
+   ]
+  },
+  {
+   "name": "Part B: Points on the plane",
+   "desc": "An ordered pair is (x, y). Start at the origin. The x-coordinate says how far to go right or left, and the y-coordinate says how far to go up or down. The x-coordinate always comes first.",
+   "items": [
+    {
+     "id": "q4",
+     "q": "Use the figure. Each grid square is 1 unit wide, and the axes are numbered by twos.",
+     "parts": [
+      {
+       "ans": {
+        "type": "pair",
+        "x": "-4",
+        "y": "3"
+       },
+       "label": "a",
+       "prompt": "Write the ordered pair for point A.",
+       "tests": {
+        "ok": [
+         "(-4, 3)",
+         "-4,3",
+         "(−4, 3)",
+         "( -4 , 3 )"
+        ],
+        "no": [
+         "(3, -4)",
+         "(4, 3)",
+         "(-4, -3)",
+         "(-3, 4)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "pair",
+        "x": "0",
+        "y": "-3"
+       },
+       "label": "b",
+       "prompt": "Write the ordered pair for point E.",
+       "tests": {
+        "ok": [
+         "(0, -3)",
+         "0,-3",
+         "(0, −3)",
+         "( 0 , -3 )"
+        ],
+        "no": [
+         "(-3, 0)",
+         "(0, 3)",
+         "(3, 0)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "text",
+        "accept": [
+         "D",
+         "point D"
+        ]
+       },
+       "label": "c",
+       "prompt": "Which point is at (−5, −2)? Type its letter.",
+       "tests": {
+        "ok": [
+         "D",
+         "d",
+         "Point D"
+        ],
+        "no": [
+         "C",
+         "B",
+         "A"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "text",
+        "accept": [
+         "F",
+         "point F"
+        ]
+       },
+       "label": "d",
+       "prompt": "Which point has an x-coordinate of 2? Type its letter.",
+       "tests": {
+        "ok": [
+         "F",
+         "f",
+         "Point F"
+        ],
+        "no": [
+         "C",
+         "B",
+         "D"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) A is 4 units left of the y-axis and 3 units above the x-axis, so A is (−4, 3).",
+      "b) E is on the y-axis, so its x-coordinate is 0. It is 3 units below the origin, so E is (0, −3).",
+      "c) For (−5, −2), go 5 left and then 2 down. That is point D. Point C is at (−2, −5), which has the same two numbers in the other order.",
+      "d) An x-coordinate of 2 means 2 units right of the y-axis. Only F, at (2, 5), is there. C has an x-coordinate of −2, and B and D have a y-coordinate of −2.",
+      "Answer: a) (−4, 3), b) (0, −3), c) D, d) F"
+     ],
+     "skill": "coord-read",
+     "hint": "The first number in an ordered pair is always the left or right one. Check which axis you are counting along.",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 404 404\" width=\"404\" height=\"404\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"34\" y1=\"370\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"370\" x2=\"370\" y2=\"370\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"370\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"342\" x2=\"370\" y2=\"342\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"370\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"370\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"370\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"370\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"370\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"370\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"370\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"370\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"370\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"370\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"370\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"370\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"370\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"370\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"370\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"370\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"370\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"370\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"342\" y1=\"370\" x2=\"342\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"370\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"370\" y1=\"370\" x2=\"370\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"370\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"202\" x2=\"380\" y2=\"202\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"202\" y1=\"380\" x2=\"202\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"390.0\" y=\"207.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"202.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"34.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−6</text><text x=\"196.0\" y=\"374.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−6</text><text x=\"90.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"196.0\" y=\"318.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"146.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"196.0\" y=\"262.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"258.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"196.0\" y=\"150.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"314.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"196.0\" y=\"94.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><text x=\"370.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">6</text><text x=\"196.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">6</text><circle cx=\"90\" cy=\"118\" r=\"5\" fill=\"#1F4E79\"/><text x=\"99.0\" y=\"110.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">A</text><circle cx=\"342\" cy=\"258\" r=\"5\" fill=\"#1F4E79\"/><text x=\"351.0\" y=\"250.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">B</text><circle cx=\"146\" cy=\"342\" r=\"5\" fill=\"#1F4E79\"/><text x=\"155.0\" y=\"334.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">C</text><circle cx=\"62\" cy=\"258\" r=\"5\" fill=\"#1F4E79\"/><text x=\"71.0\" y=\"250.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">D</text><circle cx=\"202\" cy=\"286\" r=\"5\" fill=\"#1F4E79\"/><text x=\"211.0\" y=\"278.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">E</text><circle cx=\"258\" cy=\"62\" r=\"5\" fill=\"#1F4E79\"/><text x=\"267.0\" y=\"54.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">F</text></svg>",
+       "alt": "A coordinate plane from −6 to 6 on both axes, with grid lines 1 unit apart and the axes numbered by twos. Six points are marked and labeled A, B, C, D, E and F. Their positions must be read from the grid."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "q": "Start at the origin. Move 6 units left and 4 units up to reach point P. From P, move 9 units right and 6 units down to reach point Q.",
+     "parts": [
+      {
+       "ans": {
+        "type": "pair",
+        "x": "-6",
+        "y": "4"
+       },
+       "label": "a",
+       "prompt": "Write the ordered pair for P.",
+       "tests": {
+        "ok": [
+         "(-6, 4)",
+         "-6,4",
+         "(−6, 4)",
+         "( -6 , 4 )"
+        ],
+        "no": [
+         "(4, -6)",
+         "(6, 4)",
+         "(-6, -4)",
+         "(6, -4)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "pair",
+        "x": "3",
+        "y": "-2"
+       },
+       "label": "b",
+       "prompt": "Write the ordered pair for Q.",
+       "tests": {
+        "ok": [
+         "(3, -2)",
+         "3,-2",
+         "(3, −2)",
+         "( 3 , -2 )"
+        ],
+        "no": [
+         "(-2, 3)",
+         "(3, 2)",
+         "(-15, 10)",
+         "(9, -6)",
+         "(3, 10)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "pair",
+        "x": "-6",
+        "y": "-2"
+       },
+       "label": "c",
+       "prompt": "Point R has the same x-coordinate as P and the same y-coordinate as Q. Write the ordered pair for R.",
+       "tests": {
+        "ok": [
+         "(-6, -2)",
+         "-6,-2",
+         "(−6, −2)",
+         "( -6 , -2 )"
+        ],
+        "no": [
+         "(3, 4)",
+         "(-2, -6)",
+         "(6, 2)",
+         "(-6, 2)"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 6 units left makes the x-coordinate −6, and 4 units up makes the y-coordinate 4. P is (−6, 4).",
+      "b) Right and left change x: −6 + 9 = 3",
+      "Up and down change y: 4 − 6 = −2, so Q is (3, −2)",
+      "c) The x-coordinate of P is −6 and the y-coordinate of Q is −2, so R is (−6, −2).",
+      "Answer: a) (−6, 4), b) (3, −2), c) (−6, −2)"
+     ],
+     "skill": "coord-read",
+     "hint": "Left and right moves change only one coordinate. Up and down moves change the other. Take them one at a time.",
+     "min": 4
+    }
+   ],
+   "learn": {
+    "title": "Two numbers name one point",
+    "where": [
+     "A chessboard names every square with a letter and a number, such as e4. A spreadsheet names a cell the same way, such as C7 for column C and row 7. Two labels are enough to find any spot on a grid.",
+     "The coordinate plane uses two numbers. Game makers use them to place every character on the screen. Map makers use a close cousin, latitude and longitude, to pin down any place on Earth."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><circle cx=\"174\" cy=\"174\" r=\"5\" fill=\"#1F4E79\"/><text x=\"183.0\" y=\"166.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">origin (0, 0)</text><text x=\"269.2\" y=\"213.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">x-axis</text><text x=\"185.2\" y=\"56.4\" font-size=\"14\" text-anchor=\"start\" fill=\"#4E5F69\" font-weight=\"700\">y-axis</text></svg>",
+      "alt": "A coordinate plane from −5 to 5. The horizontal number line is the x-axis and the vertical number line is the y-axis. They cross at a dot labeled origin (0, 0).",
+      "text": "Two number lines cross at 0. The x-axis runs left and right, and the y-axis runs up and down. They cross at the origin, the point (0, 0)."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"174\" y1=\"174\" x2=\"286\" y2=\"174\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><line x1=\"286\" y1=\"174\" x2=\"286\" y2=\"118\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><circle cx=\"286\" cy=\"118\" r=\"5\" fill=\"#1F4E79\"/><text x=\"295.0\" y=\"110.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">(4, 2)</text><text x=\"230.0\" y=\"164.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">4 right</text><text x=\"294.4\" y=\"150.2\" font-size=\"14\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">2 up</text></svg>",
+      "alt": "A path from the origin: 4 units right along the x-axis, then 2 units up, ending at a dot labeled (4, 2).",
+      "text": "To reach (4, 2), start at the origin. The first number, x, says go 4 right. The second number, y, says go 2 up."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"174\" y1=\"174\" x2=\"90\" y2=\"174\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><line x1=\"90\" y1=\"174\" x2=\"90\" y2=\"286\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><circle cx=\"90\" cy=\"286\" r=\"5\" fill=\"#1F4E79\"/><text x=\"81.0\" y=\"278.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#1F4E79\" font-weight=\"700\">(−3, −4)</text><text x=\"132.0\" y=\"164.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">3 left</text><text x=\"81.6\" y=\"224.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#B9470B\" font-weight=\"700\">4 down</text></svg>",
+      "alt": "A path from the origin: 3 units left along the x-axis, then 4 units down, ending at a dot labeled (−3, −4).",
+      "text": "A negative x means go left. A negative y means go down. For (−3, −4), go 3 left and then 4 down."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><circle cx=\"286\" cy=\"118\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"230\" cy=\"62\" r=\"5\" fill=\"#1F4E79\"/><text x=\"295.0\" y=\"110.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">(4, 2)</text><text x=\"239.0\" y=\"54.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">(2, 4)</text></svg>",
+      "alt": "Two different dots on the plane. One is labeled (4, 2) and the other is labeled (2, 4).",
+      "text": "The trap: order matters. (4, 2) and (2, 4) use the same two numbers but are different points. Always read x first, then y."
+     }
+    ],
+    "example": {
+     "q": "On a game screen, the player stands at the origin. A coin is at (−3, 5) and a key is at (5, −3). Which moves take the player to each one?",
+     "steps": [
+      "Coin: the x-coordinate is −3, so go 3 left.",
+      "The y-coordinate is 5, so go 5 up.",
+      "Key: the x-coordinate is 5, so go 5 right.",
+      "The y-coordinate is −3, so go 3 down."
+     ],
+     "answer": "Coin: 3 left, then 5 up. Key: 5 right, then 3 down. The same two numbers in a different order lead to a different place."
+    }
+   }
+  },
+  {
+   "name": "Part C: Quadrants and axes",
+   "desc": "The signs of x and y tell the quadrant: I is (+, +), II is (−, +), III is (−, −) and IV is (+, −). A point with a 0 coordinate is on an axis and is in no quadrant.",
+   "items": [
+    {
+     "id": "q6",
+     "q": "Point P(m, n) is in Quadrant II. You are not told the numbers m and n.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "m is positive and n is negative",
+         "m is negative and n is positive",
+         "m and n are both negative",
+         "m and n are both positive"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "Which is true about m and n?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Quadrant I",
+         "Quadrant II",
+         "Quadrant III",
+         "Quadrant IV",
+         "On the x-axis",
+         "On the y-axis"
+        ],
+        "correct": 3
+       },
+       "label": "b",
+       "prompt": "Where is the point (n, m)?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Quadrant I",
+         "Quadrant II",
+         "Quadrant III",
+         "Quadrant IV",
+         "On the x-axis",
+         "On the y-axis"
+        ],
+        "correct": 4
+       },
+       "label": "c",
+       "prompt": "Where is the point (m, 0)?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Quadrant I",
+         "Quadrant II",
+         "Quadrant III",
+         "Quadrant IV",
+         "On the x-axis",
+         "On the y-axis"
+        ],
+        "correct": 2
+       },
+       "label": "d",
+       "prompt": "Where is the point (m, −5)?"
+      }
+     ],
+     "a": [
+      "a) Quadrant II is left of the y-axis and above the x-axis, so m is negative and n is positive.",
+      "b) (n, m) has a positive x-coordinate and a negative y-coordinate. Right and down is Quadrant IV.",
+      "c) (m, 0) has a y-coordinate of 0, so it is on the x-axis, left of the origin.",
+      "d) (m, −5) has a negative x-coordinate and a negative y-coordinate. Left and down is Quadrant III.",
+      "Answer: a) m is negative and n is positive, b) Quadrant IV, c) on the x-axis, d) Quadrant III"
+     ],
+     "skill": "coord-quad",
+     "hint": "Think about signs only. On which side of each axis is Quadrant II?",
+     "min": 3
+    },
+    {
+     "id": "q7",
+     "q": "Use the clues to find each point. Sketch a small grid on your pad if it helps.",
+     "parts": [
+      {
+       "ans": {
+        "type": "pair",
+        "x": "-2",
+        "y": "-6"
+       },
+       "label": "a",
+       "prompt": "Point T is in Quadrant III. It is 6 units from the x-axis and 2 units from the y-axis. Write the ordered pair for T.",
+       "tests": {
+        "ok": [
+         "(-2, -6)",
+         "-2,-6",
+         "(−2, −6)",
+         "( -2 , -6 )"
+        ],
+        "no": [
+         "(-6, -2)",
+         "(2, 6)",
+         "(-2, 6)",
+         "(2, -6)",
+         "(6, 2)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "pair",
+        "x": "-9",
+        "y": "0"
+       },
+       "label": "b",
+       "prompt": "Point U is on the x-axis, 9 units to the left of the origin. Write the ordered pair for U.",
+       "tests": {
+        "ok": [
+         "(-9, 0)",
+         "-9,0",
+         "(−9, 0)",
+         "( -9 , 0 )"
+        ],
+        "no": [
+         "(0, -9)",
+         "(9, 0)",
+         "(0, 9)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "pair",
+        "x": "3",
+        "y": "0"
+       },
+       "label": "c",
+       "prompt": "Start at T. Move 5 units right and 6 units up. Write the ordered pair for the point where you stop.",
+       "tests": {
+        "ok": [
+         "(3, 0)",
+         "3,0",
+         "(3, 0)",
+         "( 3 , 0 )"
+        ],
+        "no": [
+         "(0, 3)",
+         "(-7, 0)",
+         "(3, -12)",
+         "(7, 12)",
+         "(-1, 4)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Quadrant I",
+         "Quadrant IV",
+         "On the x-axis",
+         "On the y-axis"
+        ],
+        "correct": 2
+       },
+       "label": "d",
+       "prompt": "Where is that stopping point?"
+      }
+     ],
+     "a": [
+      "a) In Quadrant III both coordinates are negative. 6 units from the x-axis means 6 units down, so the y-coordinate is −6. 2 units from the y-axis means 2 units left, so the x-coordinate is −2. T is (−2, −6).",
+      "b) Every point on the x-axis has a y-coordinate of 0. 9 units left of the origin makes the x-coordinate −9. U is (−9, 0).",
+      "c) Right and left change x: −2 + 5 = 3",
+      "Up and down change y: −6 + 6 = 0, so you stop at (3, 0)",
+      "d) The y-coordinate is 0, so the point is on the x-axis. It is in no quadrant.",
+      "Answer: a) (−2, −6), b) (−9, 0), c) (3, 0), d) on the x-axis"
+     ],
+     "skill": "coord-quad",
+     "hint": "A distance from the x-axis is measured straight up or down. Which coordinate does that give you?",
+     "min": 5
+    }
+   ],
+   "learn": {
+    "title": "Four quadrants and two axes",
+    "where": [
+     "When you know which quadrant a point is in, you know the sign of both coordinates before you look at the numbers. In Scratch, the middle of the stage is the point (0, 0), so the signs of x and y tell which quarter of the stage a sprite is in.",
+     "Maps of the Earth do something like it. A place is north or south of the equator, and east or west of the line through Greenwich, in England. That makes four regions, like the four quadrants."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><text x=\"244.0\" y=\"101.2\" font-size=\"26\" text-anchor=\"middle\" fill=\"#1F4E79\" font-weight=\"700\">I</text><text x=\"244.0\" y=\"132.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">(+, +)</text><text x=\"104.0\" y=\"101.2\" font-size=\"26\" text-anchor=\"middle\" fill=\"#1F4E79\" font-weight=\"700\">II</text><text x=\"104.0\" y=\"132.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">(−, +)</text><text x=\"104.0\" y=\"230.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"#1F4E79\" font-weight=\"700\">III</text><text x=\"104.0\" y=\"260.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">(−, −)</text><text x=\"244.0\" y=\"230.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"#1F4E79\" font-weight=\"700\">IV</text><text x=\"244.0\" y=\"260.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">(+, −)</text></svg>",
+      "alt": "The four quadrants of the plane. Quadrant I is upper right with signs (+, +). Quadrant II is upper left with signs (−, +). Quadrant III is lower left with signs (−, −). Quadrant IV is lower right with signs (+, −).",
+      "text": "The axes cut the plane into four quadrants. They are numbered I, II, III and IV, starting at the upper right and going counterclockwise. Each quadrant has its own pair of signs."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><circle cx=\"230\" cy=\"90\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"118\" cy=\"90\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"118\" cy=\"258\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"230\" cy=\"258\" r=\"5\" fill=\"#1F4E79\"/><text x=\"239.0\" y=\"82.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">(2, 3)</text><text x=\"109.0\" y=\"82.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#1F4E79\" font-weight=\"700\">(−2, 3)</text><text x=\"109.0\" y=\"278.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#1F4E79\" font-weight=\"700\">(−2, −3)</text><text x=\"239.0\" y=\"278.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">(2, −3)</text></svg>",
+      "alt": "Four dots, one in each quadrant: (2, 3) in the upper right, (−2, 3) in the upper left, (−2, −3) in the lower left and (2, −3) in the lower right.",
+      "text": "The same two numbers with different signs give four different points, one in each quadrant. A negative x puts a point on the left. A negative y puts it below the x-axis."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><circle cx=\"90\" cy=\"174\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"174\" cy=\"90\" r=\"5\" fill=\"#1F4E79\"/><text x=\"99.0\" y=\"166.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">(−3, 0)</text><text x=\"183.0\" y=\"82.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">(0, 3)</text></svg>",
+      "alt": "Two dots on the axes. The dot (−3, 0) is on the x-axis, left of the origin. The dot (0, 3) is on the y-axis, above the origin.",
+      "text": "A point on an axis is in no quadrant. (−3, 0) has a y-coordinate of 0, so it sits on the x-axis. (0, 3) has an x-coordinate of 0, so it sits on the y-axis."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><circle cx=\"314\" cy=\"258\" r=\"5\" fill=\"#1F4E79\"/><line x1=\"314\" y1=\"174\" x2=\"314\" y2=\"258\" stroke=\"#B9470B\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><line x1=\"174\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#B9470B\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><text x=\"305.0\" y=\"278.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#1F4E79\" font-weight=\"700\">(5, −3)</text><text x=\"305.6\" y=\"218.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#B9470B\" font-weight=\"700\">3 units</text><text x=\"244.0\" y=\"248.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">5 units</text></svg>",
+      "alt": "The dot (5, −3) with two dashed lines. One goes straight up to the x-axis and is marked 3 units. The other goes straight left to the y-axis and is marked 5 units.",
+      "text": "The trap: how far is a point from an axis? (5, −3) is 3 units from the x-axis, because it is 3 units down. It is 5 units from the y-axis. The distance from the x-axis comes from the y-coordinate, and a distance is never negative."
+     }
+    ],
+    "example": {
+     "q": "A campsite map puts the flagpole at the origin. East is the positive x direction and north is the positive y direction. The lake is 40 meters east and 25 meters south of the flagpole. Write the ordered pair for the lake and name its quadrant.",
+     "steps": [
+      "East is the positive x direction, so the x-coordinate is 40.",
+      "South is the negative y direction, so the y-coordinate is −25.",
+      "The ordered pair is (40, −25).",
+      "A positive x and a negative y mean right and down."
+     ],
+     "answer": "(40, −25), in Quadrant IV"
+    }
+   }
+  },
+  {
+   "name": "Part D: Distance along a grid line",
+   "desc": "Same y-coordinate means a horizontal line, so compare the x-coordinates. Same x-coordinate means a vertical line, so compare the y-coordinates. Subtract the smaller coordinate from the larger one and keep every sign. A distance is never negative.",
+   "items": [
+    {
+     "id": "q8",
+     "q": "No figure is given. Sketch the points on your pad if it helps.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "7"
+       },
+       "label": "a",
+       "prompt": "How far apart are the points (−9, 6) and (−2, 6)?",
+       "unit": "units",
+       "tests": {
+        "ok": [
+         "7",
+         "7 units"
+        ],
+        "no": [
+         "11",
+         "-7",
+         "-11",
+         "12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "13"
+       },
+       "label": "b",
+       "prompt": "How far apart are the points (4, −8) and (4, 5)?",
+       "unit": "units",
+       "tests": {
+        "ok": [
+         "13",
+         "13 units"
+        ],
+        "no": [
+         "3",
+         "-3",
+         "-13",
+         "8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "pair",
+        "x": "-8",
+        "y": "-9"
+       },
+       "label": "c",
+       "prompt": "Point A is at (−8, 3). Point B is on the same vertical line as A, 12 units from A, and below the x-axis. Write the ordered pair for B.",
+       "tests": {
+        "ok": [
+         "(-8, -9)",
+         "-8,-9",
+         "(−8, −9)",
+         "( -8 , -9 )"
+        ],
+        "no": [
+         "(-8, 15)",
+         "(-20, 3)",
+         "(4, 3)",
+         "(-9, -8)",
+         "(-8, 9)",
+         "(-8, -15)"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Both points have a y-coordinate of 6, so they are on a horizontal line. Both are left of the y-axis: one is 9 units from it and the other is 2 units from it.",
+      "9 − 2 = 7, or −2 − (−9) = 7",
+      "b) Both points have an x-coordinate of 4, so they are on a vertical line. One is 8 units below the x-axis and the other is 5 units above it.",
+      "8 + 5 = 13, or 5 − (−8) = 13",
+      "c) A vertical line keeps the x-coordinate −8. A is only 3 units above the x-axis, so going down 12 units ends below the axis.",
+      "3 − 12 = −9, so B is (−8, −9)",
+      "Answer: a) 7 units, b) 13 units, c) (−8, −9)"
+     ],
+     "skill": "coord-dist",
+     "hint": "Sketch each pair of points. Are they on the same side of an axis, or on opposite sides of it?",
+     "min": 5
+    },
+    {
+     "id": "q9",
+     "q": "Kai wanted the distance between G(−7, −2) and H(4, −2). His work: \"Both points have a y-coordinate of −2, so I subtract the x-coordinates. 7 − 4 = 3. The distance is 3 units.\" Find the mistake, then fix it.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "He should have used the y-coordinates, not the x-coordinates",
+         "He treated −7 as 7, as if G and H were on the same side of the y-axis",
+         "He subtracted in the wrong order, and 4 − 7 gives the right distance",
+         "There is no mistake"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "What is Kai's mistake?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "11"
+       },
+       "label": "b",
+       "prompt": "What is the correct distance between G and H?",
+       "unit": "units",
+       "tests": {
+        "ok": [
+         "11",
+         "11 units"
+        ],
+        "no": [
+         "3",
+         "-3",
+         "-11",
+         "7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "pair",
+        "x": "1",
+        "y": "-2"
+       },
+       "label": "c",
+       "prompt": "Point M is between G and H, 3 units from H. Write the ordered pair for M.",
+       "tests": {
+        "ok": [
+         "(1, -2)",
+         "1,-2",
+         "(1, −2)",
+         "( 1 , -2 )"
+        ],
+        "no": [
+         "(7, -2)",
+         "(-4, -2)",
+         "(-2, 1)",
+         "(1, 2)",
+         "(4, -5)",
+         "(4, 1)"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) G has an x-coordinate of −7, so it is 7 units left of the y-axis. H is 4 units right of the y-axis. Kai used 7 in place of −7, as if both points were on the same side.",
+      "b) 7 + 4 = 11, or 4 − (−7) = 11",
+      "c) M is on the same horizontal line, 3 units left of H. Its x-coordinate is 4 − 3 = 1, so M is (1, −2).",
+      "Answer: a) Kai treated −7 as 7, b) 11 units, c) (1, −2)"
+     ],
+     "skill": "coord-dist",
+     "hint": "Make a quick sketch of G and H before you judge Kai's work.",
+     "min": 4
+    }
+   ],
+   "learn": {
+    "title": "Distance along a grid line",
+    "where": [
+     "On a street grid, the distance between two corners on the same street is the number of blocks between them. A thermometer works the same way: from −2 degrees up to 7 degrees is a rise of 9 degrees, because you pass through zero.",
+     "Game programs measure how far apart two things in the same row or the same column are in exactly this way."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"202\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><circle cx=\"202\" cy=\"118\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"314\" cy=\"118\" r=\"5\" fill=\"#1F4E79\"/><text x=\"193.0\" y=\"110.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#1F4E79\" font-weight=\"700\">A</text><text x=\"323.0\" y=\"110.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">B</text><text x=\"258.0\" y=\"108.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">4 units</text></svg>",
+      "alt": "Points A(1, 2) and B(5, 2) joined by a horizontal segment marked 4 units. Both points are right of the y-axis.",
+      "text": "A(1, 2) and B(5, 2) have the same y-coordinate, so they are on a horizontal line. Count the units between them, or subtract the x-coordinates: 5 − 1 = 4 units. It works on the left side too: (−5, 2) and (−1, 2) are also 4 units apart, because both are on the same side of the y-axis."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"118\" y1=\"146\" x2=\"286\" y2=\"146\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><circle cx=\"118\" cy=\"146\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"286\" cy=\"146\" r=\"5\" fill=\"#1F4E79\"/><text x=\"109.0\" y=\"138.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#1F4E79\" font-weight=\"700\">A</text><text x=\"295.0\" y=\"138.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">B</text><text x=\"146.0\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">2 units</text><text x=\"230.0\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">4 units</text></svg>",
+      "alt": "Points A(−2, 1) and B(4, 1) joined by a horizontal segment that crosses the y-axis. The part left of the axis is marked 2 units and the part right of it is marked 4 units.",
+      "text": "Now the line crosses the y-axis. A(−2, 1) is 2 units left of the axis and B(4, 1) is 4 units right of it, so the distance is 2 + 4 = 6 units. Subtracting agrees, because taking away a negative adds: 4 − (−2) = 6."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"90\" y1=\"90\" x2=\"90\" y2=\"230\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><circle cx=\"90\" cy=\"90\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"90\" cy=\"230\" r=\"5\" fill=\"#1F4E79\"/><text x=\"81.0\" y=\"82.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#1F4E79\" font-weight=\"700\">A</text><text x=\"81.0\" y=\"250.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#1F4E79\" font-weight=\"700\">B</text><text x=\"98.4\" y=\"134.8\" font-size=\"14\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">3 units</text><text x=\"98.4\" y=\"216.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">2 units</text></svg>",
+      "alt": "Points A(−3, 3) and B(−3, −2) joined by a vertical segment that crosses the x-axis. The part above the axis is marked 3 units and the part below it is marked 2 units.",
+      "text": "A(−3, 3) and B(−3, −2) have the same x-coordinate, so they are on a vertical line: 3 units down to the x-axis and 2 more below it, 3 + 2 = 5 units. The trap is to take 2 from 3 and get 1. Keep the sign: 3 − (−2) = 5."
+     }
+    ],
+    "example": {
+     "q": "On a city map, each unit is 1 block. The bakery is at (−9, −1) and the bank is at (6, −1). How many blocks apart are they?",
+     "steps": [
+      "Both points have a y-coordinate of −1, so they are on the same horizontal street.",
+      "The bakery is 9 blocks left of the y-axis, and the bank is 6 blocks right of it.",
+      "9 + 6 = 15",
+      "Check by subtracting: 6 − (−9) = 15"
+     ],
+     "answer": "15 blocks"
+    }
+   }
+  },
+  {
+   "name": "Part E: Shapes on the plane",
+   "desc": "Corners on a horizontal side share a y-coordinate, and corners on a vertical side share an x-coordinate. Side lengths are distances. Perimeter adds all four sides, and area is length times width.",
+   "items": [
+    {
+     "id": "q10",
+     "q": "Three corners of a rectangle are A(−5, 3), B(3, 3) and C(3, −4), as shown. The sides of the rectangle lie along grid lines.",
+     "parts": [
+      {
+       "ans": {
+        "type": "pair",
+        "x": "-5",
+        "y": "-4"
+       },
+       "label": "a",
+       "prompt": "Write the ordered pair for the fourth corner, D.",
+       "tests": {
+        "ok": [
+         "(-5, -4)",
+         "-5,-4",
+         "(−5, −4)",
+         "( -5 , -4 )"
+        ],
+        "no": [
+         "(-4, -5)",
+         "(-5, 4)",
+         "(5, -4)",
+         "(-5, 3)",
+         "(3, -5)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "8"
+       },
+       "label": "b",
+       "prompt": "How long is side AB?",
+       "unit": "units",
+       "tests": {
+        "ok": [
+         "8",
+         "8 units"
+        ],
+        "no": [
+         "2",
+         "-8",
+         "7",
+         "6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "30"
+       },
+       "label": "c",
+       "prompt": "What is the perimeter of the rectangle?",
+       "unit": "units",
+       "tests": {
+        "ok": [
+         "30",
+         "30 units"
+        ],
+        "no": [
+         "15",
+         "56",
+         "18",
+         "6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "56"
+       },
+       "label": "d",
+       "prompt": "What is the area of the rectangle?",
+       "unit": "square units",
+       "tests": {
+        "ok": [
+         "56",
+         "56 square units"
+        ],
+        "no": [
+         "30",
+         "14",
+         "15",
+         "2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) D is straight below A, so its x-coordinate is −5. D is straight left of C, so its y-coordinate is −4. D is (−5, −4).",
+      "b) A and B are on a horizontal line. A is 5 units left of the y-axis and B is 3 units right of it.",
+      "5 + 3 = 8, or 3 − (−5) = 8",
+      "Side BC is vertical. B is 3 units above the x-axis and C is 4 units below it.",
+      "3 + 4 = 7, or 3 − (−4) = 7",
+      "c) 8 + 7 + 8 + 7 = 30",
+      "d) 8 × 7 = 56",
+      "Answer: a) (−5, −4), b) 8 units, c) 30 units, d) 56 square units"
+     ],
+     "skill": "coord-shape",
+     "hint": "Corners on the same vertical side share one coordinate, and corners on the same horizontal side share the other.",
+     "min": 5,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 404 404\" width=\"404\" height=\"404\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"34\" y1=\"370\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"370\" x2=\"370\" y2=\"370\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"370\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"342\" x2=\"370\" y2=\"342\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"370\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"370\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"370\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"370\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"370\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"370\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"370\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"370\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"370\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"370\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"370\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"370\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"370\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"370\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"370\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"370\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"370\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"370\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"342\" y1=\"370\" x2=\"342\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"370\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"370\" y1=\"370\" x2=\"370\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"370\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"202\" x2=\"380\" y2=\"202\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"202\" y1=\"380\" x2=\"202\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"390.0\" y=\"207.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"202.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"34.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−6</text><text x=\"196.0\" y=\"374.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−6</text><text x=\"90.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"196.0\" y=\"318.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"146.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"196.0\" y=\"262.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"258.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"196.0\" y=\"150.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"314.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"196.0\" y=\"94.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><text x=\"370.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">6</text><text x=\"196.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">6</text><line x1=\"62\" y1=\"118\" x2=\"286\" y2=\"118\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><line x1=\"286\" y1=\"118\" x2=\"286\" y2=\"314\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><circle cx=\"62\" cy=\"118\" r=\"5\" fill=\"#1F4E79\"/><text x=\"71.0\" y=\"110.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">A</text><circle cx=\"286\" cy=\"118\" r=\"5\" fill=\"#1F4E79\"/><text x=\"295.0\" y=\"110.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">B</text><circle cx=\"286\" cy=\"314\" r=\"5\" fill=\"#1F4E79\"/><text x=\"295.0\" y=\"306.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">C</text></svg>",
+       "alt": "A coordinate plane from −6 to 6 on both axes. Points A(−5, 3), B(3, 3) and C(3, −4) are marked. One segment joins A to B and another joins B to C."
+      }
+     ]
+    },
+    {
+     "id": "q11",
+     "q": "A rectangle has its sides along grid lines. Two opposite corners are P(−4, −3) and R(6, 2).",
+     "parts": [
+      {
+       "ans": {
+        "type": "pair",
+        "x": "-4",
+        "y": "2"
+       },
+       "label": "a",
+       "prompt": "Write the ordered pair for the corner straight above P.",
+       "tests": {
+        "ok": [
+         "(-4, 2)",
+         "-4,2",
+         "(−4, 2)",
+         "( -4 , 2 )"
+        ],
+        "no": [
+         "(2, -4)",
+         "(-4, -2)",
+         "(6, -3)",
+         "(4, 2)",
+         "(-4, 3)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "pair",
+        "x": "6",
+        "y": "-3"
+       },
+       "label": "b",
+       "prompt": "Write the ordered pair for the corner straight below R.",
+       "tests": {
+        "ok": [
+         "(6, -3)",
+         "6,-3",
+         "(6, −3)",
+         "( 6 , -3 )"
+        ],
+        "no": [
+         "(-3, 6)",
+         "(6, -2)",
+         "(-4, 2)",
+         "(6, 3)",
+         "(-6, -3)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "50"
+       },
+       "label": "c",
+       "prompt": "What is the area of the rectangle?",
+       "unit": "square units",
+       "tests": {
+        "ok": [
+         "50",
+         "50 square units"
+        ],
+        "no": [
+         "30",
+         "2",
+         "15",
+         "10"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "18"
+       },
+       "label": "d",
+       "prompt": "The x-axis and the y-axis cut the rectangle into four smaller rectangles. What is the area of the piece in Quadrant IV?",
+       "unit": "square units",
+       "tests": {
+        "ok": [
+         "18",
+         "18 square units"
+        ],
+        "no": [
+         "12",
+         "8",
+         "50",
+         "9"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Straight above P keeps the x-coordinate −4. The top side is level with R, so the y-coordinate is 2. The corner is (−4, 2).",
+      "b) Straight below R keeps the x-coordinate 6. The bottom side is level with P, so the y-coordinate is −3. The corner is (6, −3).",
+      "c) Width: 4 + 6 = 10, or 6 − (−4) = 10",
+      "Height: 3 + 2 = 5, or 2 − (−3) = 5",
+      "10 × 5 = 50",
+      "d) The piece in Quadrant IV runs from the y-axis right to the side at 6, and from the x-axis down to the side at −3. It is 6 units wide and 3 units tall.",
+      "6 × 3 = 18",
+      "Answer: a) (−4, 2), b) (6, −3), c) 50 square units, d) 18 square units"
+     ],
+     "skill": "coord-shape",
+     "hint": "Sketch P and R, then the box around them. The axes are the cut lines for the last part.",
+     "min": 6
+    }
+   ],
+   "learn": {
+    "title": "Rectangles on the plane",
+    "where": [
+     "Builders and designers draw rooms, gardens and fields as rectangles on a grid plan. From the corner points they can read every side length. Then they can find how much fence goes around and how much floor or grass goes inside.",
+     "Screens work the same way. A window or a photo on a screen is a rectangle, and the computer keeps track of where its corners are."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"146\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><line x1=\"314\" y1=\"146\" x2=\"314\" y2=\"258\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><circle cx=\"146\" cy=\"146\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"314\" cy=\"146\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"314\" cy=\"258\" r=\"5\" fill=\"#1F4E79\"/><text x=\"137.0\" y=\"138.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#1F4E79\" font-weight=\"700\">A</text><text x=\"323.0\" y=\"138.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">B</text><text x=\"323.0\" y=\"278.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">C</text><text x=\"146.0\" y=\"265.0\" font-size=\"22\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">?</text></svg>",
+      "alt": "Three corners of a rectangle: A(−1, 1), B(5, 1) and C(5, −3), with sides AB and BC drawn. A question mark shows where the fourth corner belongs, straight below A and straight left of C.",
+      "text": "Three corners are A(−1, 1), B(5, 1) and C(5, −3). The missing corner is straight below A, so its x-coordinate is −1. It is straight left of C, so its y-coordinate is −3. The corner is (−1, −3)."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 348\" width=\"348\" height=\"348\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"348\" height=\"348\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"146\" y=\"146\" width=\"168\" height=\"112\" fill=\"#D3E8F0\"/><line x1=\"34\" y1=\"314\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"314\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"314\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"314\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"314\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"314\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"314\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"314\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"314\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"314\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"314\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"314\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"314\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"314\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"314\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"314\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"314\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"314\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"314\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"314\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174\" x2=\"324\" y2=\"174\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"174\" y1=\"324\" x2=\"174\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"334.0\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"174.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"62.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"168.0\" y=\"290.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"118.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"168.0\" y=\"234.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"230.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"122.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"286.0\" y=\"190.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"168.0\" y=\"66.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"146\" y1=\"146\" x2=\"314\" y2=\"146\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><line x1=\"314\" y1=\"146\" x2=\"314\" y2=\"258\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><line x1=\"314\" y1=\"258\" x2=\"146\" y2=\"258\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><line x1=\"146\" y1=\"258\" x2=\"146\" y2=\"146\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><circle cx=\"146\" cy=\"146\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"314\" cy=\"146\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"314\" cy=\"258\" r=\"5\" fill=\"#1F4E79\"/><circle cx=\"146\" cy=\"258\" r=\"5\" fill=\"#1F4E79\"/><text x=\"137.0\" y=\"138.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#1F4E79\" font-weight=\"700\">A</text><text x=\"323.0\" y=\"138.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">B</text><text x=\"323.0\" y=\"278.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">C</text><text x=\"137.0\" y=\"278.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#1F4E79\" font-weight=\"700\">D</text><text x=\"230.0\" y=\"136.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">6 units</text><text x=\"305.6\" y=\"221.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#B9470B\" font-weight=\"700\">4 units</text></svg>",
+      "alt": "The finished rectangle ABCD, shaded. The top side is marked 6 units and the right side is marked 4 units.",
+      "text": "Side lengths are distances. The top side runs from 1 unit left of the y-axis to 5 units right of it: 1 + 5 = 6 units. The right side runs from 1 unit above the x-axis to 3 units below it: 1 + 3 = 4 units."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 148\" width=\"360\" height=\"148\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"148\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"83.1\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"103.7\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"124.9\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"145.4\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"166.7\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"187.2\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"208.4\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"229.0\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"250.2\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">20</text><text x=\"180.0\" y=\"61.2\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">perimeter: add all four sides, in units</text><text x=\"124.9\" y=\"98.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"145.4\" y=\"98.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"166.7\" y=\"98.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"187.2\" y=\"98.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"208.4\" y=\"98.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">24</text><text x=\"180.0\" y=\"120.2\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">area: length times width, in square units</text></svg>",
+      "alt": "Perimeter: 6 plus 4 plus 6 plus 4 equals 20 units. Area: 6 times 4 equals 24 square units.",
+      "text": "Perimeter is the distance around the rectangle: 6 + 4 + 6 + 4 = 20 units. Area is length times width: 6 × 4 = 24 square units."
+     }
+    ],
+    "example": {
+     "q": "A game designer draws a rectangular room with corners at (−8, −2), (2, −2) and (2, 4). Find the fourth corner and the perimeter of the room.",
+     "steps": [
+      "The fourth corner is straight above (−8, −2), so its x-coordinate is −8. It is straight left of (2, 4), so its y-coordinate is 4.",
+      "Width: 8 + 2 = 10, or 2 − (−8) = 10",
+      "Height: 2 + 4 = 6, or 4 − (−2) = 6",
+      "Perimeter: 10 + 6 + 10 + 6 = 32"
+     ],
+     "answer": "The fourth corner is (−8, 4), and the perimeter is 32 units."
+    }
+   }
+  },
+  {
+   "name": "Part F: Real jobs",
+   "desc": "Real decisions. Find each distance or measure from the coordinates, compare, then decide and give your reason.",
+   "items": [
+    {
+     "id": "q12",
+     "q": "A pizza company has two shops on a town map. The map is a coordinate plane, and each unit is 1 block. Riders travel along the streets, which follow the grid lines. The North shop is at N(−4, 4) and the South shop is at S(5, −4). A customer at C(3, 4) orders a pizza.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "7"
+       },
+       "label": "a",
+       "prompt": "How many blocks is the ride from the North shop straight along the street to the customer?",
+       "unit": "blocks",
+       "tests": {
+        "ok": [
+         "7",
+         "7 blocks"
+        ],
+        "no": [
+         "1",
+         "-7",
+         "10",
+         "8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "10"
+       },
+       "label": "b",
+       "prompt": "A rider from the South shop goes straight up the street to the corner at (5, 4), then turns left and rides straight to the customer. How many blocks is that ride in all?",
+       "unit": "blocks",
+       "tests": {
+        "ok": [
+         "10",
+         "10 blocks"
+        ],
+        "no": [
+         "8",
+         "2",
+         "0",
+         "16"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "The North shop",
+         "The South shop",
+         "Either one, because the rides are the same length"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Which shop should send the pizza so that the ride is shorter?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The ride from the North shop is 7 blocks. The ride from the South shop is 8 + 2 = 10 blocks. 7 is less than 10, so the North shop is 3 blocks closer and should send the pizza.",
+        "look": "Names both distances (7 blocks and 10 blocks) and says which is shorter."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use both distances."
+      }
+     ],
+     "a": [
+      "a) N and C are on the same horizontal street. N is 4 blocks left of the y-axis and C is 3 blocks right of it.",
+      "4 + 3 = 7, or 3 − (−4) = 7",
+      "b) Up the street from (5, −4) to (5, 4): 4 + 4 = 8, or 4 − (−4) = 8",
+      "Left along the street from (5, 4) to (3, 4): 5 − 3 = 2",
+      "8 + 2 = 10",
+      "c) 7 is less than 10, so the North shop has the shorter ride.",
+      "Answer: the North shop, because its ride is 7 blocks and the ride from the South shop is 10 blocks."
+     ],
+     "skill": "coord-apply",
+     "hint": "Each straight piece of a ride is a distance along one grid line. Check whether each piece crosses an axis.",
+     "real": true,
+     "min": 7,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 404 404\" width=\"404\" height=\"404\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"34\" y1=\"370\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"370\" x2=\"370\" y2=\"370\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"370\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"342\" x2=\"370\" y2=\"342\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"370\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"370\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"370\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"370\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"370\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"370\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"370\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"370\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"370\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"370\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"370\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"370\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"370\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"370\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"370\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"370\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"370\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"370\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"342\" y1=\"370\" x2=\"342\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"370\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"370\" y1=\"370\" x2=\"370\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"370\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"202\" x2=\"380\" y2=\"202\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"202\" y1=\"380\" x2=\"202\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"390.0\" y=\"207.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"202.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"34.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−6</text><text x=\"196.0\" y=\"374.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−6</text><text x=\"90.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"196.0\" y=\"318.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"146.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"196.0\" y=\"262.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"258.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"196.0\" y=\"150.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"314.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"196.0\" y=\"94.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><text x=\"370.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">6</text><text x=\"196.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">6</text><circle cx=\"90\" cy=\"90\" r=\"5\" fill=\"#1F4E79\"/><text x=\"99.0\" y=\"82.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">N</text><circle cx=\"286\" cy=\"90\" r=\"5\" fill=\"#1F4E79\"/><text x=\"295.0\" y=\"82.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">C</text><circle cx=\"342\" cy=\"314\" r=\"5\" fill=\"#1F4E79\"/><text x=\"351.0\" y=\"306.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">S</text></svg>",
+       "alt": "A town map on a coordinate plane from −6 to 6 on both axes. The North shop N is at (−4, 4), the customer C is at (3, 4) and the South shop S is at (5, −4)."
+      }
+     ]
+    },
+    {
+     "id": "q13",
+     "q": "A school plans a rectangular garden on a grid plan where each unit is 1 meter. Three corners of the garden are at (−6, −2), (4, −2) and (4, 5), and the sides lie along grid lines. The school has 30 meters of fence to go all the way around the garden, and enough grass seed to cover 75 square meters.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "34"
+       },
+       "label": "a",
+       "prompt": "What is the perimeter of the garden?",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "34",
+         "34 meters",
+         "34 m"
+        ],
+        "no": [
+         "17",
+         "70",
+         "18",
+         "26",
+         "10"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "70"
+       },
+       "label": "b",
+       "prompt": "What is the area of the garden?",
+       "unit": "square meters",
+       "tests": {
+        "ok": [
+         "70",
+         "70 square meters"
+        ],
+        "no": [
+         "34",
+         "30",
+         "14",
+         "6",
+         "17"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Enough fence and enough seed",
+         "Enough fence, but not enough seed",
+         "Enough seed, but not enough fence",
+         "Not enough fence and not enough seed"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "What does the school have enough of?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The perimeter is 34 meters, and the school has only 30 meters of fence, so the fence is 4 meters short. The area is 70 square meters, and the seed covers 75 square meters, so there is enough seed.",
+        "look": "Names the perimeter (34 meters) against 30 meters of fence, and the area (70 square meters) against 75 square meters of seed."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use the perimeter and the area."
+      }
+     ],
+     "a": [
+      "Width: the bottom corners are 6 units left and 4 units right of the y-axis.",
+      "6 + 4 = 10, or 4 − (−6) = 10",
+      "Height: the right-hand corners are 2 units below and 5 units above the x-axis.",
+      "2 + 5 = 7, or 5 − (−2) = 7",
+      "a) 10 + 7 + 10 + 7 = 34",
+      "b) 10 × 7 = 70",
+      "c) 34 is more than 30, so the fence is 4 meters short. 70 is less than 75, so there is enough seed.",
+      "Answer: enough seed, but not enough fence, because the garden needs 34 meters of fence and 70 square meters of seed."
+     ],
+     "skill": "coord-apply",
+     "hint": "What do you need to know about the garden before you can find anything else? Check whether each side crosses an axis.",
+     "real": true,
+     "min": 7
+    }
+   ],
+   "learn": {
+    "title": "Measure on the grid, then decide",
+    "where": [
+     "Delivery riders, city planners and builders all make decisions from a grid: which place is closer, how much fence to buy, whether there is enough of something. The steps are always the same: measure, compare, decide."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"252\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"12\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"45.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"51.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"78.0\" y=\"40.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Find each distance or</text><text x=\"78.0\" y=\"62.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">length from the coordinates</text><path d=\"M180.0,82 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"100\" width=\"320\" height=\"52\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"126.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"132.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"78.0\" y=\"132.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Compare the numbers</text><path d=\"M180.0,156 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"174\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"207.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"213.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"78.0\" y=\"202.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Decide, and give the reason</text><text x=\"78.0\" y=\"224.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">with the numbers</text></svg>",
+      "alt": "Three boxes joined by arrows: 1 find each distance or length from the coordinates, 2 compare the numbers, 3 decide and give the reason with the numbers.",
+      "text": "Every real job has three moves. Find each number from the coordinates. Compare. Then decide, and say why using the numbers you found."
+     }
+    ],
+    "example": {
+     "q": "On a town map, each unit is 1 block and the streets follow the grid lines. Your home is at (5, −3). A bus stop is at (−7, −3) and a train station is at (5, 6). Which one is the shorter walk from home?",
+     "steps": [
+      "Home and the bus stop have the same y-coordinate, so they are on a horizontal street: 5 − (−7) = 12 blocks.",
+      "Home and the train station have the same x-coordinate, so they are on a vertical street: 6 − (−3) = 9 blocks.",
+      "9 is less than 12."
+     ],
+     "answer": "The train station: 9 blocks, against 12 blocks to the bus stop."
+    },
+    "apply": true
+   }
+  },
+  {
+   "name": "Part G: Stretch",
+   "desc": "Competition-style problems. Sketch a small grid on your pad, and look for a pattern before you count.",
+   "items": [
+    {
+     "id": "q14",
+     "q": "A rectangle has its sides along grid lines. P(−4, −1) and R(x, 5) are opposite corners, and R is in Quadrant I. The area of the rectangle is 48 square units.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "a",
+       "prompt": "Find x.",
+       "tests": {
+        "ok": [
+         "4",
+         "x = 4",
+         "x=4"
+        ],
+        "no": [
+         "8",
+         "12",
+         "-12",
+         "6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "28"
+       },
+       "label": "b",
+       "prompt": "What is the perimeter of the rectangle?",
+       "unit": "units",
+       "tests": {
+        "ok": [
+         "28",
+         "28 units"
+        ],
+        "no": [
+         "48",
+         "14",
+         "20",
+         "24"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-6"
+       },
+       "label": "c",
+       "prompt": "A different rectangle with sides along grid lines also has a corner at P. Its opposite corner is S(k, 5), which is to the left of P. Its area is 12 square units. Find k.",
+       "tests": {
+        "ok": [
+         "-6",
+         "−6",
+         "k = -6",
+         "k=−6"
+        ],
+        "no": [
+         "2",
+         "-2",
+         "6",
+         "-16"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Both rectangles reach from the bottom side at −1 up to the top side at 5.",
+      "Height: 1 + 5 = 6, or 5 − (−1) = 6",
+      "a) Width: 48 ÷ 6 = 8",
+      "R is to the right of P, so x = −4 + 8 = 4",
+      "b) 8 + 6 + 8 + 6 = 28",
+      "c) Width: 12 ÷ 6 = 2",
+      "S is to the left of P, so k = −4 − 2 = −6",
+      "Answer: a) x = 4, b) 28 units, c) k = −6"
+     ],
+     "skill": "coord-shape",
+     "hint": "Area ties the two side lengths together. Which side can you find right away?",
+     "stretch": true,
+     "min": 6
+    },
+    {
+     "id": "q15",
+     "q": "A robot starts at the origin. Each move takes it 1 unit left, right, up or down along the grid lines. Call a point a 4-move point if the shortest trip from the origin to that point takes exactly 4 moves.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5"
+       },
+       "label": "a",
+       "prompt": "What is the smallest number of moves the robot needs to reach (−3, 2)?",
+       "unit": "moves",
+       "tests": {
+        "ok": [
+         "5",
+         "5 moves"
+        ],
+        "no": [
+         "1",
+         "-1",
+         "6",
+         "3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3"
+       },
+       "label": "b",
+       "prompt": "How many 4-move points are in Quadrant I?",
+       "tests": {
+        "ok": [
+         "3",
+         "3 points"
+        ],
+        "no": [
+         "5",
+         "4",
+         "2",
+         "6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "16"
+       },
+       "label": "c",
+       "prompt": "How many 4-move points are there in all? Count the ones on the axes too.",
+       "tests": {
+        "ok": [
+         "16",
+         "16 points"
+        ],
+        "no": [
+         "12",
+         "20",
+         "15",
+         "4",
+         "8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The robot must go 3 units left and 2 units up, in any order: 3 + 2 = 5",
+      "b) In Quadrant I the moves right and the moves up must add to 4, with at least 1 of each: (1, 3), (2, 2) and (3, 1). That is 3 points.",
+      "c) Each of the four quadrants has 3 points like these: 4 × 3 = 12",
+      "The axes add 4 more: (4, 0), (−4, 0), (0, 4) and (0, −4).",
+      "12 + 4 = 16",
+      "Answer: a) 5 moves, b) 3 points, c) 16 points"
+     ],
+     "skill": "coord-dist",
+     "hint": "Try a smaller case on your pad first. Which points take exactly 2 moves?",
+     "stretch": true,
+     "min": 7
+    }
+   ],
+   "learn": {
+    "title": "Work backward, and count with a pattern",
+    "where": [
+     "Contest problems often give you a result, such as an area, and ask you to work backward to a coordinate. Others ask you to count the points that fit a rule. A quick sketch and a small case first save a lot of work."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 404 404\" width=\"404\" height=\"404\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"404\" height=\"404\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"34\" y1=\"370\" x2=\"34\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"370\" x2=\"370\" y2=\"370\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"62\" y1=\"370\" x2=\"62\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"342\" x2=\"370\" y2=\"342\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"90\" y1=\"370\" x2=\"90\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"314\" x2=\"370\" y2=\"314\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"118\" y1=\"370\" x2=\"118\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"286\" x2=\"370\" y2=\"286\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"146\" y1=\"370\" x2=\"146\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"258\" x2=\"370\" y2=\"258\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"174\" y1=\"370\" x2=\"174\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"230\" x2=\"370\" y2=\"230\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"202\" y1=\"370\" x2=\"202\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"202\" x2=\"370\" y2=\"202\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"230\" y1=\"370\" x2=\"230\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"174\" x2=\"370\" y2=\"174\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"258\" y1=\"370\" x2=\"258\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"146\" x2=\"370\" y2=\"146\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"286\" y1=\"370\" x2=\"286\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"118\" x2=\"370\" y2=\"118\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"314\" y1=\"370\" x2=\"314\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"90\" x2=\"370\" y2=\"90\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"342\" y1=\"370\" x2=\"342\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"62\" x2=\"370\" y2=\"62\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"370\" y1=\"370\" x2=\"370\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"34\" y1=\"34\" x2=\"370\" y2=\"34\" stroke=\"#C9D3DA\" stroke-width=\"1\"/><line x1=\"24\" y1=\"202\" x2=\"380\" y2=\"202\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"202\" y1=\"380\" x2=\"202\" y2=\"24\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"390.0\" y=\"207.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"202.0\" y=\"18.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text><text x=\"34.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−6</text><text x=\"196.0\" y=\"374.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−6</text><text x=\"90.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><text x=\"196.0\" y=\"318.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−4</text><text x=\"146.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><text x=\"196.0\" y=\"262.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">−2</text><text x=\"258.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"196.0\" y=\"150.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">2</text><text x=\"314.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"196.0\" y=\"94.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">4</text><text x=\"370.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#13212B\">6</text><text x=\"196.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#13212B\">6</text><line x1=\"202\" y1=\"202\" x2=\"34\" y2=\"202\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><line x1=\"34\" y1=\"202\" x2=\"34\" y2=\"146\" stroke=\"#1F4E79\" stroke-width=\"2.5\"/><circle cx=\"34\" cy=\"146\" r=\"5\" fill=\"#1F4E79\"/><text x=\"43.0\" y=\"138.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#1F4E79\" font-weight=\"700\">(−6, 2)</text><text x=\"140.4\" y=\"192.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">6 moves</text><text x=\"42.4\" y=\"169.8\" font-size=\"14\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">2 moves</text></svg>",
+      "alt": "A path along grid lines from the origin: 6 units left along the x-axis, then 2 units up, ending at a dot labeled (−6, 2).",
+      "text": "Along grid lines, the shortest trip uses only the moves you need. To reach (−6, 2), that is 6 moves left and 2 moves up: 6 + 2 = 8 moves. Going up first and then left takes 8 moves too."
+     }
+    ],
+    "example": {
+     "q": "A game designer wants a rectangular wall with an area of 63 squares. One corner is at (2, −4) and the opposite corner is at (x, 5), to the right. Find x.",
+     "steps": [
+      "Height: 4 + 5 = 9, or 5 − (−4) = 9",
+      "Area is width times height, so the width is 63 ÷ 9 = 7",
+      "The opposite corner is 7 units to the right of 2, so x = 2 + 7 = 9"
+     ],
+     "answer": "x = 9"
+    },
+    "apply": true
+   }
+  }
+ ],
+ "n": 39,
+ "note": "An ordered pair (x, y) names one point. Start at the origin: x says how far to go right (positive) or left (negative), then y says how far to go up (positive) or down (negative). Two points on the same horizontal or vertical line are as far apart as the difference of the coordinates that change.",
+ "scene": {
+  "title": "Where you will see this",
+  "text": [
+   "A chessboard, a spreadsheet and a paper map all name a place with two labels. In chess, the square e4 is in column e and row 4. In a spreadsheet, cell C7 is in column C and row 7. The coordinate plane does the same job with two numbers: the first says how far left or right, and the second says how far up or down.",
+   "Video games use coordinates to place every character on the screen and to work out how far apart two things are. Builders and designers draw plans on a grid so they can read a length or an area from the corner points. Latitude and longitude, the two numbers that pin down any place on Earth, are a close cousin of the same idea."
+  ],
+  "ask": "Before you start: find a chessboard, a spreadsheet or the grid on a paper map at home. Pick one square or cell and say its two labels. Then ask someone to find it using only those two labels."
+ },
+ "scene_key": "Not graded. Any grid with two labels works: a chessboard, a spreadsheet, a map grid, or a seating chart with a row and a seat. Look for both labels given in the agreed order, and ask what would go wrong if the two labels were swapped.",
+ "min_questions": 12
+}
