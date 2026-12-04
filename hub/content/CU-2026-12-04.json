@@ -1,0 +1,746 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-04",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Facts, then practice from Lesson 37",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. Type a fraction like 3/4. If an answer is a whole number, type just the number.",
+ "skills": {
+  "mult-facts": "Multiplication facts",
+  "frac-mult-simplify": "Simplify and cancel in fraction products",
+  "frac-mult-compare": "Compare a product with a factor"
+ },
+ "sections": [
+  {
+   "name": "Facts",
+   "desc": "Say the fact to yourself, then type the answer.",
+   "items": [
+    {
+     "id": "f1",
+     "q": "3 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "24",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "11",
+         "16",
+         "21",
+         "27"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "3 × 8 = 24"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f2",
+     "q": "7 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "56",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "56"
+        ],
+        "no": [
+         "15",
+         "48",
+         "49",
+         "63"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 × 8 = 56"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f3",
+     "q": "8 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "64",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "64"
+        ],
+        "no": [
+         "16",
+         "56",
+         "72"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "8 × 8 = 64"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f4",
+     "q": "6 × 7",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "42",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "42"
+        ],
+        "no": [
+         "13",
+         "35",
+         "36",
+         "48"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 × 7 = 42"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f5",
+     "q": "3 × 12",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "36",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "36"
+        ],
+        "no": [
+         "15",
+         "24",
+         "33",
+         "39"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "3 × 12 = 36"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f6",
+     "q": "9 × 4",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "36",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "36"
+        ],
+        "no": [
+         "13",
+         "27",
+         "32",
+         "40"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9 × 4 = 36"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f7",
+     "q": "8 × 4",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "32",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "32"
+        ],
+        "no": [
+         "12",
+         "24",
+         "28",
+         "36"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "8 × 4 = 32"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f8",
+     "q": "7 × 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "63",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "63"
+        ],
+        "no": [
+         "16",
+         "54",
+         "56",
+         "70"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 × 9 = 63"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f9",
+     "q": "9 × 6",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "54",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "54"
+        ],
+        "no": [
+         "15",
+         "45",
+         "48",
+         "60"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9 × 6 = 54"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f10",
+     "q": "6 × 6",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "36",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "36"
+        ],
+        "no": [
+         "12",
+         "30",
+         "42"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 × 6 = 36"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    }
+   ]
+  },
+  {
+   "name": "Whole numbers and three factors",
+   "desc": "Write a whole number over 1, cancel every pair you can, then multiply what is left.",
+   "items": [
+    {
+     "id": "a1",
+     "q": "Write the whole number over 1 first: 3/4 × 2/5 × 10 is the same as 3/4 × 2/5 × 10/1. Now cancel any top number with any bottom number that shares a factor, then multiply. Write your answer in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "60",
+         "6/20",
+         "3/2"
+        ],
+        "nudge": [
+         "60/20",
+         "6/2",
+         "3/1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "3/4 × 2/5 × 10/1: the 2 cancels with the 4 to give 1 and 2, and the 10 cancels with the 5 to give 2 and 1.",
+      "Then the 2 on top cancels with the 2 on the bottom: 3/1 × 1/1 × 1/1 = 3",
+      "Check: 3 × 2 × 10 = 60 and 4 × 5 = 20, and 60/20 = 3",
+      "Answer: 3"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "After you cancel, look at what is left on top and on the bottom before you multiply.",
+     "min": 1.6
+    },
+    {
+     "id": "a2",
+     "q": "Multiply. Write your answer in simplest form.\n7/10 × 5/14 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "280",
+         "1/2",
+         "40"
+        ],
+        "nudge": [
+         "280/140",
+         "4/2",
+         "2/1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Write 8 as 8/1: 7/10 × 5/14 × 8/1.",
+      "7 cancels with 14 to give 1 and 2. 5 cancels with 10 to give 1 and 2.",
+      "Then the 8 cancels with both 2s: 1/1 × 1/1 × 2/1 = 2",
+      "Check: 7 × 5 × 8 = 280 and 10 × 14 = 140, and 280/140 = 2",
+      "Answer: 2"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Where does the 8 go: on top or on the bottom? Write it as a fraction before you cancel.",
+     "min": 1.6
+    },
+    {
+     "id": "a4",
+     "q": "Multiply. Write your answer in simplest form.\n6/7 × 14/15 × 5",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "420",
+         "4/5",
+         "12"
+        ],
+        "nudge": [
+         "420/105",
+         "8/2",
+         "4/1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Write 5 as 5/1: 6/7 × 14/15 × 5/1.",
+      "14 cancels with 7 to give 2 and 1. 6 cancels with 15 to give 2 and 5. Then the 5 on top cancels with that 5.",
+      "2/1 × 2/1 × 1/1 = 4",
+      "Check: 6 × 14 × 5 = 420 and 7 × 15 = 105, and 420/105 = 4",
+      "Answer: 4"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "After your first cancels, look again: a new pair can appear.",
+     "min": 1.6
+    },
+    {
+     "id": "a6",
+     "q": "Multiply. Write your answer in simplest form.\n9/10 × 5/12 × 16",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "720",
+         "3/8",
+         "96"
+        ],
+        "nudge": [
+         "720/120",
+         "12/2",
+         "6/1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Write 16 as 16/1: 9/10 × 5/12 × 16/1.",
+      "5 cancels with 10 to give 1 and 2. 9 cancels with 12 to give 3 and 4. 16 cancels with the 4 to give 4 and 1, then that 4 cancels with the 2 to give 2 and 1.",
+      "3/1 × 1/1 × 2/1 = 6",
+      "Check: 9 × 5 × 16 = 720 and 10 × 12 = 120, and 720/120 = 6",
+      "Answer: 6"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Write the whole number as a fraction, then find a partner for each top number.",
+     "min": 1.6
+    },
+    {
+     "id": "a3",
+     "q": "Multiply. Write your answer in simplest form.\n2/9 × 3/8 × 6/5",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/10",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "1/10"
+        ],
+        "no": [
+         "1/5",
+         "6/10",
+         "10"
+        ],
+        "nudge": [
+         "36/360",
+         "6/60",
+         "2/20"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "2/9 × 3/8 × 6/5: the 2 cancels with the 8 to give 1 and 4. The 3 cancels with the 9 to give 1 and 3.",
+      "Next the 6 cancels with that 3 to give 2 and 1. Then that 2 cancels with the 4 to give 1 and 2.",
+      "1/1 × 1/2 × 1/5 = 1/10",
+      "Check: 2 × 3 × 6 = 36 and 9 × 8 × 5 = 360, and 36/360 = 1/10",
+      "Answer: 1/10"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Every top number has a partner somewhere on the bottom. Write both new numbers each time you cancel.",
+     "min": 1.6
+    },
+    {
+     "id": "a5",
+     "q": "Multiply. Write each answer in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "7/13",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "7/8 × 8/11 × 11/13",
+       "tests": {
+        "ok": [
+         "7/13"
+        ],
+        "no": [
+         "13/7",
+         "7/8",
+         "1/13"
+        ],
+        "nudge": [
+         "616/1144",
+         "56/104",
+         "77/143"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "5/12 × 8/15 × 9",
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "360",
+         "1/2",
+         "18"
+        ],
+        "nudge": [
+         "360/180",
+         "4/2",
+         "2/1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 7/8 × 8/11 × 11/13: the 8s cancel and the 11s cancel.",
+      "7/1 × 1/1 × 1/13 = 7/13",
+      "Check: 7 × 8 × 11 = 616 and 8 × 11 × 13 = 1144, and 616/1144 = 7/13",
+      "b) Write 9 as 9/1: 5/12 × 8/15 × 9/1.",
+      "5 cancels with 15 to give 1 and 3, 8 cancels with 12 to give 2 and 3, then 9 cancels with the two 3s.",
+      "1/1 × 2/1 × 1/1 = 2",
+      "Check: 5 × 8 × 9 = 360 and 12 × 15 = 180, and 360/180 = 2",
+      "Answers: 7/13 and 2"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Write any whole number over 1, then pair each top number with a bottom number that shares a factor.",
+     "min": 3,
+     "from": "L037/q20",
+     "round": 2,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  },
+  {
+   "name": "Bigger or smaller, without multiplying",
+   "desc": "Times a number less than 1 gives less. Times 1 gives the same. Times a number more than 1 gives more.",
+   "items": [
+    {
+     "id": "b1",
+     "q": "In 7/9 × 5/6, the second factor 5/6 is less than 1. So is the product less than, equal to, or greater than 7/9? Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Less than 7/9",
+         "Equal to 7/9",
+         "Greater than 7/9"
+        ],
+        "correct": 0
+       }
+      }
+     ],
+     "a": [
+      "Multiplying by a number less than 1 takes only part of 7/9.",
+      "So 7/9 × 5/6 is less than 7/9.",
+      "Answer: less than 7/9"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Compare the second factor with 1 first.",
+     "min": 1
+    },
+    {
+     "id": "b2",
+     "q": "Is 4/7 × 9/8 less than, equal to, or greater than 4/7? Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Less than 4/7",
+         "Equal to 4/7",
+         "Greater than 4/7"
+        ],
+        "correct": 2
+       }
+      }
+     ],
+     "a": [
+      "9/8 is more than 8/8, so it is greater than 1.",
+      "Multiplying by a number greater than 1 gives more than 4/7.",
+      "Answer: greater than 4/7"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Is 9/8 more or less than one whole?",
+     "min": 1
+    },
+    {
+     "id": "b3",
+     "q": "Is 5/9 × 6/6 less than, equal to, or greater than 5/9? Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Less than 5/9",
+         "Equal to 5/9",
+         "Greater than 5/9"
+        ],
+        "correct": 1
+       }
+      }
+     ],
+     "a": [
+      "6/6 is 1 whole.",
+      "5/9 × 1 = 5/9, so the product is equal to 5/9.",
+      "Answer: equal to 5/9"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Compare 6/6 with 1.",
+     "min": 1
+    },
+    {
+     "id": "b4",
+     "q": "Which number, put in the blank, makes 2/5 × ___ greater than 2/5?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "3/4",
+         "7/7",
+         "9/10",
+         "5/4"
+        ],
+        "correct": 3
+       }
+      }
+     ],
+     "a": [
+      "3/4 and 9/10 are less than 1, and 7/7 = 1.",
+      "5/4 is the only one greater than 1.",
+      "Answer: 5/4"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Sort the four numbers: less than 1, equal to 1, or more than 1.",
+     "min": 1.3
+    },
+    {
+     "id": "b5",
+     "q": "Tap every product that is greater than 4/9. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "4/9 × 2 1/3",
+         "4/9 × 5/8",
+         "4/9 × 11/10",
+         "4/9 × 3/3",
+         "4/9 × 1/6"
+        ],
+        "correct": [
+         0,
+         2
+        ]
+       }
+      }
+     ],
+     "a": [
+      "2 1/3 and 11/10 are greater than 1, so those products are greater than 4/9.",
+      "5/8 and 1/6 are less than 1, and 3/3 = 1, so those products are not greater than 4/9.",
+      "Answer: 4/9 × 2 1/3 and 4/9 × 11/10"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Check each second factor against 1. Watch for one that is exactly 1.",
+     "min": 1.5
+    },
+    {
+     "id": "b6",
+     "q": "Tap every product that is less than 5/7. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "5/7 × 9/10",
+         "5/7 × 6/5",
+         "5/7 × 3/3",
+         "5/7 × 2/9",
+         "5/7 × 1 1/4"
+        ],
+        "correct": [
+         0,
+         3
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9/10 and 2/9 are less than 1, so those two products are less than 5/7.",
+      "6/5 and 1 1/4 are greater than 1, so those two products are greater than 5/7.",
+      "3/3 = 1, so 5/7 × 3/3 is equal to 5/7.",
+      "Answer: 5/7 × 9/10 and 5/7 × 2/9"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Look only at the second factor. Is it less than 1, equal to 1, or greater than 1?",
+     "min": 1.5,
+     "from": "L037/q27",
+     "round": 1,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  }
+ ]
+}
