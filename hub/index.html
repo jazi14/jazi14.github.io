@@ -2696,10 +2696,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (!GUIDES[id]) GUIDES[id] = H.store.get('guides/' + id).then(function (g) {
       setTimeout(function () { delete GUIDES[id]; }, g ? 600000 : 60000);   // the next question opened after 1 minute (no row) or 10 minutes reads it again
       var w = WAITING[id]; delete WAITING[id];                              // panels that failed for this lesson load now
-      if (w) setTimeout(function () { w.forEach(function (f) { f(); }); }, 0);
+      if (w) setTimeout(function () { w.forEach(function (x) { x.f(); }); }, 0);
       return g || null;
-    }, function () { delete GUIDES[id]; return { error: true }; });        // a failed read is not "no guide": try again next time
+    }, function () {                                                        // a failed read is not "no guide"; held 5 s so repaints
+      setTimeout(function () { delete GUIDES[id]; }, 5000);                 // do not read again at once (Try again reads at once)
+      return { error: true };
+    });
     return GUIDES[id];
+  }
+  function guideUsable(e) {
+    if (!e || typeof e !== 'object') return false;
+    function s(x) { return typeof x === 'string' && !!x; }
+    function a(x) { return Array.isArray(x) ? x.some(s) : s(x); }
+    return s(e.idea) || s(e.picture) || s(e.stuck) || a(e.ask) || a(e.watch) || a(e.his);
   }
   function guideParts(e, g, note) {
     function arr(x) { return Array.isArray(x) ? x.filter(function (t) { return typeof t === 'string' && t; }) : typeof x === 'string' && x ? [x] : []; }
@@ -2713,7 +2722,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (ask.length) out.push(lab('Ask him, in this order'), list('ol', ask));
     if (watch.length) out.push(lab('Watch for'), list('ul', watch));
     if (his.length) {
-      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec((g && (g.asOf || g.at)) || ''), when = m && MONTHS[+m[2] - 1] ? ', as of ' + (+m[3]) + ' ' + MONTHS[+m[2] - 1] : '';
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec((g && (g.asOf || g.at)) || ''), ok = m && MONTHS[+m[2] - 1] && +m[3] >= 1 && +m[3] <= new Date(+m[1], +m[2], 0).getDate(), when = ok ? ', as of ' + (+m[3]) + ' ' + MONTHS[+m[2] - 1] : '';
       out.push(el('div', { class: 'ghis' }, lab('From his saved work' + when), list('ul', his)));
     }
     if (typeof e.stuck === 'string' && e.stuck) out.push(lab('If he is stuck'), el('p', { text: e.stuck }));
@@ -2730,16 +2739,20 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (store[key]) d.open = true;
     d.addEventListener('toggle', function () { store[key] = d.open; });
     function show(nodes) { body.replaceChildren.apply(body, nodes); }
+    var queued = false;
     function retry() { show([el('p', { class: 'small muted', text: 'Loading the guide.' })]); load(); }
     function fail(id) {
-      (WAITING[id] = WAITING[id] || []).push(retry);                     // reloads by itself when another panel's read succeeds
+      // reloads by itself when another panel's read succeeds: one entry per panel, and panels no longer on the page are dropped
+      var list = (WAITING[id] || []).filter(function (x) { return x.d.isConnected; });
+      if (!queued) { queued = true; list.push({ d: d, f: function () { queued = false; if (d.isConnected) retry(); } }); }
+      WAITING[id] = list;
       show([el('p', { class: 'small muted', text: 'Could not load the guide. Check the connection, then tap Try again.' }),
-        el('button', { class: 'btn ghost', type: 'button', text: 'Try again', onclick: retry })]);
+        el('button', { class: 'btn ghost', type: 'button', text: 'Try again', onclick: function () { delete GUIDES[id]; retry(); } })]);
     }
     function load() { guideFor(lessonId).then(function (g) {
       if (g && g.error) { fail(lessonId); return null; }
       var e = g && g.q && g.q[qid];
-      if (e && typeof e === 'object') { show(guideParts(e, g)); return null; }
+      if (guideUsable(e)) { show(guideParts(e, g)); return null; }        // an empty entry of its own falls back to the source guide
       var src = String(from || '').split('/');
       if (src.length !== 2) { show(guideParts(null)); return null; }
       return guideFor(src[0]).then(function (g2) {
