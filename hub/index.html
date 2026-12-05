@@ -762,7 +762,14 @@ html.spad-lock,html.spad-lock body{overflow:hidden}
 .heredot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c-today)}
 .herebar.was .heredot{background:transparent;border:2px dashed var(--c-today)}
 .herebar .btn{min-height:38px;padding:4px 14px;font-size:.92rem}
-.aq{scroll-margin-top:150px}
+.herebar.fixed{height:50px;box-sizing:border-box;flex-wrap:nowrap}
+.herebar.fixed .heretxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.herebar.fixed .btn{flex:none;white-space:nowrap}
+.herebar .btn[hidden]{display:none}
+.herebar .btn .sm{display:none}
+.herebar.none{background:var(--shade);color:var(--muted);font-weight:500}
+.herebar.none .heredot{background:transparent;border:2px solid var(--rule)}
+@media (max-width:520px){.herebar.fixed{font-size:.86rem;gap:8px;padding-left:10px}.herebar.fixed .btn{padding:4px 10px;font-size:.84rem}.herebar .btn .lg{display:none}.herebar .btn .sm{display:inline}}
 .aq.here{outline:3px solid var(--c-today);outline-offset:3px}
 .aq.herewas{outline:2px dashed var(--c-today);outline-offset:3px}
 .pill.heretag{background:var(--c-today);color:var(--card)}
@@ -2632,7 +2639,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function openLesson(arg) {
     stopTicker();
     var id = arg && arg.id, m = H.store.col('lessons').get(id);
-    P = null; H.openSet = id;
+    P = null; hereWatch(); H.openSet = id;
     root.replaceChildren(el('div', { class: 'ptop' }, el('div', { class: 'line' }, el('button', { class: 'btn quiet', type: 'button', text: 'Back', onclick: function () { H.go((arg && arg.from) || 'today'); } }), el('span', { class: 'ttl', text: 'Opening' }))),
       el('div', { class: 'empty' }, el('span', { text: 'Loading the lesson.' })));
     if (!m) { fail('This lesson is not in the hub any more.', arg); return; }
@@ -2640,7 +2647,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var L = r[0], A = r[1];
       if (!L) { fail('The questions for this lesson have not finished loading. Try again in a minute.', arg); return; }
       var local = H.ls.get('att.' + id), resync = false;
-      if (local && local.lessonId === id && (!A || (local.rev || 0) > (A.rev || 0))) { A = local; resync = true; }
+      if (local && local.lessonId === id && !adultView() && (!A || (local.rev || 0) > (A.rev || 0))) { A = local; resync = true; }
       var fresh = !A;
       A = A ? H.clone(A) : newAttempt(Object.assign({ id: id }, m), L);
       A.q = A.q || {}; A.days = A.days || {};
@@ -2661,7 +2668,20 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   // ----- saving -----
   function touchDay() { var d = H.today(); P.A.days[d] = P.A.days[d] || { sec: 0, answered: 0 }; return P.A.days[d]; }
+  /* Parent and tutor: their lesson page shows his lesson and his pad, but it never writes his attempt. Their copy is
+     only a snapshot of his, so a save from it (time on the page, an idea card, a test answer locking as they move
+     between questions) would write old values over his newer ones (independent review, 4 Dec 2026). */
+  function adultView() { var r = (window.HUB_ME || {}).role; return r === 'parent' || r === 'tutor'; }
+  function adultFresh() {                  // his newest saved attempt, before an adult moves to another question
+    if (!adultView() || !P) return;
+    var f = att(P.id); if (!f) return;
+    P.A = H.clone(f); P.A.q = P.A.q || {}; P.A.days = P.A.days || {};
+  }
   function save(qids, extra) {
+    if (adultView()) {
+      if (qids && qids.length && !P.toldAdult) { P.toldAdult = true; H.toast('Shown for you only. Answers typed on a parent or tutor account do not save to his record.'); }
+      return Promise.resolve();
+    }
     var A = P.A, d = H.today();
     H.lastSave = { id: P.id, t: Date.now(), q: (qids || []).slice() };   // read by the progress module's winning moments
     A.rev = (A.rev || 0) + 1; A.updatedAt = nowISO(); A.summary = summarize(P.L, A);
@@ -2688,6 +2708,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (!P) return stopTicker();
     var now = H.ms(), dt = (now - P.lastMs) / 1000; P.lastMs = now;
     if (P.test) { paintClock(); return; }
+    if (adultView()) return;                                                      // her time is not his time
     if ((P.mode !== 'q' && P.mode !== 'learn') || document.visibilityState !== 'visible' || P.A.finishedAt) return;
     if (dt <= 0 || dt > 5 * (window.__HUB_SPEED__ || 1)) return;                 // tab was asleep
     if (now - P.lastTouch > 150000 * 1) return;                                   // idle for 2.5 minutes: stop counting
@@ -2722,14 +2743,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     P.items.forEach(function (x, i) {
       if (x.si !== lastSec && lastSec >= 0) strip.append(el('span', { class: 'gap' }));
       lastSec = x.si;
-      strip.append(el('button', { type: 'button', class: qState(x), 'data-qid': x.it.id, text: String(x.n), 'aria-current': (P.mode === 'q' && i === P.idx) ? 'true' : null, 'aria-label': 'Question ' + x.n, onclick: function () { leaveQuestion(); P.idx = i; P.mode = 'q'; paint(); } }));
+      strip.append(el('button', { type: 'button', class: qState(x), 'data-qid': x.it.id, text: String(x.n), 'aria-current': (P.mode === 'q' && i === P.idx) ? 'true' : null, 'aria-label': 'Question ' + x.n, onclick: function () { leaveQuestion(); adultFresh(); P.idx = i; P.mode = 'q'; paint(); } }));
     });
     var bar = el('div', { class: 'ptop' },
       el('div', { class: 'line' },
         el('button', { class: 'btn quiet', type: 'button', text: 'Exit', onclick: exit }),
         el('span', { class: 'ttl', text: title }), right || null),
       strip);
-    if (hereWatch()) { strip.classList.add('watching'); bar.append(el('div', { class: 'herebar noprint', id: 'hereBar', role: 'status', 'aria-live': 'polite', hidden: true })); hereShow(bar); }
+    if (hereWatch()) { strip.classList.add('watching'); bar.append(el('div', { class: 'herebar fixed noprint', id: 'hereBar', role: 'status', 'aria-live': 'polite' })); hereShow(bar); }
     return bar;
   }
   /* ----- Where he is, for the parent and tutor (4 Dec 2026) -----
@@ -2756,18 +2777,25 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       b.setAttribute('aria-label', 'Question ' + b.textContent + (on ? (v.fresh ? ', he is working here' : ', where he was last') : ''));
     });
     var bar = H.$('#hereBar', scope); if (!bar) return;
-    bar.hidden = !show; bar.replaceChildren(); if (!show) return;
-    var x = P.items[i], same = P.mode === 'q' && P.idx === i, name = same ? 'this question' : 'Question ' + x.n;
-    bar.className = 'herebar noprint' + (v.fresh ? '' : ' was') + (v.fresh && v.moved ? ' moved' : '') + (v.fresh && v.writing ? ' writing' : '');
-    bar.append(el('span', { class: 'heredot', 'aria-hidden': 'true' }),
-      el('span', { class: 'heretxt' }, v.fresh ? (v.moved ? 'He just moved to ' : 'He is on ') + name + '.' : 'He was last on ' + name + ', ' + v.agoText + '.',
-        v.fresh && v.writing ? el('b', { class: 'herenow', 'aria-hidden': 'true', text: ' Writing now.' }) : null));
-    if (!same) bar.append(el('button', { class: 'btn ghost', type: 'button', id: 'hereGo', text: 'Go to Question ' + x.n, onclick: function () { leaveQuestion(); P.idx = i; P.mode = 'q'; paint(); } }));
+    var x = show ? P.items[i] : null, same = !!x && P.mode === 'q' && P.idx === i, name = !x ? '' : same ? 'this question' : 'Question ' + x.n;
+    var say = !v ? 'Checking where he is.' : !show ? 'He is not working in this lesson right now.'
+      : v.fresh ? (v.moved ? 'He just moved to ' : 'He is on ') + name + '.'
+      : v.left ? 'He left ' + name + '.'
+      : v.saved ? 'He last wrote on ' + name + ', ' + v.agoText + '.'
+      : 'He was last on ' + name + ', ' + v.agoText + '.';
+    bar.className = 'herebar fixed noprint' + (!show ? ' none' : v.fresh ? '' : ' was') + (show && v.fresh && v.moved ? ' moved' : '') + (show && v.fresh && v.writing ? ' writing' : '');
+    bar.replaceChildren(el('span', { class: 'heredot', 'aria-hidden': 'true' }),
+      el('span', { class: 'heretxt' }, say, show && v.fresh && v.writing ? el('b', { class: 'herenow', 'aria-hidden': 'true', text: ' Writing now.' }) : null));
+    // the line has a fixed height, so showing or hiding the button never moves the pad below
+    var go = el('button', { class: 'btn ghost', type: 'button', id: 'hereGo', 'aria-label': x ? 'Go to Question ' + x.n : 'Go', onclick: function () { if (i < 0 || !P) return; adultFresh(); P.idx = i; P.mode = 'q'; paint(); } },
+      el('span', { class: 'lg', text: x ? 'Go to Question ' + x.n : 'Go' }), el('span', { class: 'sm', text: 'Go there' }));
+    if (!x || same) go.hidden = true;
+    bar.append(go);
   }
   function exit() { leaveQuestion(); flushTime(); stopTicker(); var from = P ? P.from : 'today'; P = null; hereWatch(); H.go(from); }
   function paint() {
     if (!P) return;
-    if (P.mode === 'q' && !P.test && !readOnly()) {
+    if (P.mode === 'q' && !P.test && !readOnly() && !adultView()) {
       var cx = P.items[P.idx];
       if (cx && cx.sec.learn && !learnSeen(cx.si)) { leaveQuestion(); P.mode = 'learn'; P.lv = { si: cx.si, step: 0, ex: 0, back: null }; countOpen(cx.si); }
     }
@@ -2896,6 +2924,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function readOnly() { return !!P.A.finishedAt; }
   function leaveQuestion() {
     if (!P || P.mode !== 'q') return;
+    if (adultView()) return;
     if (P.test) lockTestAnswers();
     var x = P.items[P.idx]; if (!x) return;
     var add = P.qsec && P.qsec[x.it.id];
@@ -6198,19 +6227,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       c.classList.toggle('here', on && v.fresh); c.classList.toggle('herewas', on && !v.fresh);
       if (!on) { if (tag) tag.remove(); return; }
       if (!tag) { tag = el('span', { class: 'pill heretag noprint' }); var hd = H.$('.qhead', c); if (hd) hd.insertBefore(tag, hd.children[1] || null); }
-      tag.textContent = v.fresh ? (v.writing ? 'He is writing here now' : 'He is here now') : 'He was here ' + v.agoText;
+      tag.textContent = v.fresh ? (v.writing ? 'He is writing here now' : 'He is here now') : v.left ? 'He just left this question' : v.saved ? 'He last wrote here ' + v.agoText : 'He was here ' + v.agoText;
     });
     var hb = H.$('#hereBarA', root); if (!hb) return;
     hb.hidden = !show; hb.replaceChildren(); if (!show) return;
     hb.className = 'herebar noprint' + (v.fresh ? '' : ' was') + (v.fresh && v.moved ? ' moved' : '') + (v.fresh && v.writing ? ' writing' : '');
     hb.append(el('span', { class: 'heredot', 'aria-hidden': 'true' }),
-      el('span', { class: 'heretxt' }, v.fresh ? (v.moved ? 'He just moved to Question ' : 'He is on Question ') + x.n + '.' : 'He was last on Question ' + x.n + ', ' + v.agoText + '.',
+      el('span', { class: 'heretxt' }, v.fresh ? (v.moved ? 'He just moved to Question ' : 'He is on Question ') + x.n + '.' : v.left ? 'He left Question ' + x.n + '.' : v.saved ? 'He last wrote on Question ' + x.n + ', ' + v.agoText + '.' : 'He was last on Question ' + x.n + ', ' + v.agoText + '.',
         v.fresh && v.writing ? el('b', { class: 'herenow', 'aria-hidden': 'true', text: ' Writing now.' }) : null),
       el('button', { class: 'btn ghost', type: 'button', id: 'hereShow', text: 'Show Question ' + x.n, onclick: function () {
         var q = here.v && here.v.qid; if (!q) return;
         function find() { return H.$$('.aq[data-q]', root).filter(function (c) { return c.getAttribute('data-q') === q; })[0]; }
-        if (!find() && onlyMiss) { onlyMiss = false; paint(true); }
-        var c = find(); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start' });
+        if (!find() && onlyMiss) { onlyMiss = false; paint(true); H.toast('Showing all questions, so his question is on the list.'); }
+        var c = find(); if (!c) return;
+        var top = H.$('.ptop', root), off = (top ? top.getBoundingClientRect().height : 0) + 12;
+        window.scrollTo(0, Math.max(0, c.getBoundingClientRect().top + window.scrollY - off));
       } }));
   }
   function keyText(p) {
@@ -8869,9 +8900,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       tnote.hidden = !String(t).trim(); sizeIt();
     }
     function live() {
+      if (S.said && (!el.isConnected || !el.getClientRects().length)) bye();
       if (liveBusy || !path || !db() || !el.isConnected || !el.getClientRects().length) return;
       if (lined && liveOnce) return;    // writing pads are not watched: the other layer is read once, when the pad opens
-      if (sendTo && sendTo.up() && !locked && Date.now() - S.sentAt > LINK_PING) { S.sentAt = Date.now(); sendTo.send({ qid: o.qid, ping: 1 }); }
+      if (sendTo && sendTo.up() && !locked && Date.now() - S.sentAt > LINK_PING) { S.sentAt = Date.now(); if (!tutorMode) S.said = true; sendTo.send({ qid: o.qid, ping: 1 }); }
       if (liveOnce && Date.now() - S.heard < LINK_FRESH && Date.now() - S.polled < LINK_POLL) return;   // the live link is bringing changes: read only now and then
       S.polled = Date.now();
       liveBusy = true;
@@ -8906,7 +8938,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     }
     function heard(layer, m) {
       if (!m || m.qid !== o.qid) return;
-      S.heard = Date.now(); if (m.ping) return;
+      S.heard = Date.now(); if (m.ping || (m.bye && !m.s)) return;
       var at = +m.at || Date.now();
       if (layer === 'his') {
         if (!tutorMode || at <= S.hisAt) return; S.hisAt = at;
@@ -8934,10 +8966,20 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     function unlink() { clearTimeout(S.ltimer); S.ltimer = null; links.forEach(function (l) { l.close(); }); links = []; sendTo = null; }
     // His pad tells the people watching which question he has open as soon as it opens, not only at the next ping,
     // so the parent and tutor see the question he moved to marked at once (HubScratch.where).
-    function hello() {
-      if (tutorMode || view || locked || !sendTo) return;
-      S.sentAt = 0;                                                           // link not up yet: the next live() pings
-      if (sendTo.up()) { S.sentAt = Date.now(); sendTo.send({ qid: o.qid, ping: 1 }); }
+    function hello(n) {
+      if (tutorMode || view || locked || !sendTo || !el.isConnected) return;
+      S.sentAt = 0;                                                           // so live() pings too if this never gets through
+      if (sendTo.up()) { S.sentAt = Date.now(); S.said = true; sendTo.send({ qid: o.qid, ping: 1 }); }
+      else if ((n || 0) < 20) setTimeout(function () { hello((n || 0) + 1); }, 300);   // the link is still joining
+    }
+    /* When his pad leaves the screen (another question, an idea card, the end of the lesson) it says so, so the people
+       watching do not see him "on" a question he has left. It carries his current working like any live message, so a
+       page that does not know "bye" just shows the same pad again. */
+    function bye() {
+      if (!S.said || tutorMode || view || !sendTo) return;
+      S.said = false; if (!sendTo.up()) return;
+      var m = { qid: o.qid, s: S.strokes.concat(S.cur ? [S.cur] : []), t: textNow(), at: Date.now(), bye: 1 };
+      sendTo.send(JSON.stringify(m).length < LINK_MAX ? m : { qid: o.qid, ping: 1, bye: 1 });
     }
 
     // His final answer: once he hands in the step this pad belongs to, it is shown as it was and cannot change.
@@ -8970,7 +9012,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       isLocked: function () { return locked; },
       close: function (drop) {
         if ((!tutorMode || inline) && el.classList.contains('full')) full(false);
-        if (S.timer) saveLocal(); push(); if (drop) { unlink(); release(); }
+        if (S.timer) saveLocal(); push(); if (drop) { bye(); unlink(); release(); }
       }
     };
   }
@@ -9057,7 +9099,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       // The live link brings each change as he (or the tutor) writes it; the reads below then only check now and then.
       function hear(layer) {
         return function (m) {
-          if (stop || !m || !m.qid) return; heard = Date.now(); if (m.ping) return;
+          if (stop || !m || !m.qid) return; heard = Date.now(); if (m.ping || (m.bye && !m.s)) return;
           var ms = +m.at || Date.now(); if (ms <= (at[layer][m.qid] || 0)) return; at[layer][m.qid] = ms;
           var cur = now(); if (!cur || tutorPad) return;                     // not showing yet: the next read brings it
           var k = layer === 'his' ? 'mine' : 'tutor', d = { mine: cur.mine, tutor: cur.tutor };
@@ -9098,35 +9140,51 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
        30 minutes. Returns a stop function. Nothing is written: this only listens and reads. */
     where: function (lessonId, onChange) {
       var r = role(); if ((r !== 'tutor' && r !== 'parent') || !db() || !lessonId) return function () {};
-      var stop = false, qid = null, at = 0, wrote = 0, movedAt = 0, heardAt = 0, polledAt = 0, busy = false, last = '', t = null;
-      function agoText(sec) { return Math.max(1, Math.round(sec / 60)) + ' min ago'; }
+      var stop = false, cur = { qid: null, at: 0, src: '', left: false }, wrote = 0, movedAt = 0, heardAt = 0, polledAt = 0, busy = false, last = '', t = null;
       function emit() {
         if (stop) return;
-        var now = Date.now(), ago = qid ? Math.max(0, Math.round((now - at) / 1000)) : 0;
-        var v = { qid: qid, fresh: !!qid && now - at < HERE_FRESH, writing: !!qid && now - wrote < HERE_WRITE, moved: !!qid && now - movedAt < HERE_MOVED, ago: ago };
-        v.show = !!qid && (v.fresh || ago * 1000 < HERE_KEEP); v.agoText = agoText(ago);
-        var k = [v.qid, v.fresh, v.writing, v.moved, v.show, v.fresh ? '' : v.agoText].join('|');
+        var now = Date.now(), q = cur.qid, ago = q ? Math.max(0, Math.round((now - cur.at) / 1000)) : 0;
+        var live = cur.src === 'link' && !cur.left && now - cur.at < HERE_FRESH;
+        var v = { qid: q, fresh: live, writing: live && now - wrote < HERE_WRITE, moved: live && now - movedAt < HERE_MOVED,
+          left: cur.src === 'link' && cur.left && ago < 60, saved: cur.src === 'saved', ago: ago };
+        v.show = !!q && (live || ago * 1000 < HERE_KEEP);
+        v.agoText = ago < 60 ? 'less than a minute ago' : Math.round(ago / 60) + ' min ago';
+        var k = [v.qid, v.fresh, v.writing, v.moved, v.left, v.saved, v.show, v.fresh ? '' : v.agoText].join('|');
         if (k === last) return; last = k;
         try { onChange(v); } catch (e) { /* the page's own error stays there */ }
       }
-      function seen(q, ms, stroke) {
-        if (!q || ms < at) return;
-        if (qid && q !== qid && Date.now() - at < HERE_FRESH) movedAt = Date.now();
-        qid = q; at = ms; if (stroke) wrote = ms;
+      // From his pad, as it happens: the question he opened (ping), his strokes, or that he left it (bye)
+      function fromLink(m) {
+        var now = Date.now(), q = String(m.qid);
+        heardAt = now;
+        if (m.bye) { if (cur.src === 'link' && q === cur.qid) { cur.left = true; cur.at = now; } emit(); return; }
+        if (cur.src === 'link' && cur.qid && q !== cur.qid && now - cur.at < HERE_FRESH) movedAt = now;
+        if (q !== cur.qid) wrote = 0;
+        cur = { qid: q, at: now, src: 'link', left: false };
+        if (!m.ping) wrote = now;
         emit();
       }
-      var l = link('pad:his:' + lessonId, function (m) { if (stop || !m || !m.qid) return; heardAt = Date.now(); seen(String(m.qid), Date.now(), !m.ping); });
+      var l = link('pad:his:' + lessonId, function (m) { if (!stop && m && m.qid) fromLink(m); });
+      /* While the link is quiet: the question of his newest saved pad, by the database's own clock (updated_at), so the
+         time on his iPad does not matter. This says only where he last wrote, never that he is there now. */
+      function newest() {
+        var A = window.HUB_AUTH;
+        if (A && A.rest) return A.rest('GET', 'docs?select=id,qid:data->>qid,updated_at&col=eq.scratch&' + encodeURIComponent('data->>lessonId') + '=eq.' + encodeURIComponent(lessonId) + '&order=updated_at.desc&limit=1')
+          .then(function (rows) { var x = rows && rows[0]; return x ? { qid: x.qid || (x.data && x.data.qid), ms: Date.parse(x.updated_at) || 0 } : null; });
+        var d = db();
+        return d.collection('scratch').where('lessonId', '==', lessonId).orderBy('updatedAt', 'desc').limit(1).get()
+          .then(function (snap) { var x = snap.docs[0], v = x && x.data(); return v ? { qid: v.qid, ms: msOf(v) } : null; });
+      }
       function poll() {
         if (stop) return;
-        var now = Date.now(), d = db();
-        if (d && !busy && document.visibilityState !== 'hidden' && now - heardAt >= LINK_FRESH && now - polledAt >= HERE_POLL) {
+        var now = Date.now();
+        if (!busy && document.visibilityState !== 'hidden' && now - heardAt >= LINK_FRESH && now - polledAt >= HERE_POLL) {
           busy = true; polledAt = now;
-          d.collection('scratch').where('lessonId', '==', lessonId).orderBy('updatedAt', 'desc').limit(1).get().then(function (snap) {
-            busy = false; if (stop) return;
-            // After the link has spoken, a saved pad counts only if it is clearly newer: the pad he just left can finish
-            // saving a moment after he opened the next question, and must not pull the mark back to it.
-            var x = snap.docs[0], v = x && x.data(), ms = v ? Math.min(msOf(v), Date.now()) : 0;
-            if (v && v.qid && ms > at + (heardAt ? HERE_GRACE : 0)) seen(String(v.qid), ms, false);
+          newest().then(function (row) {
+            busy = false; if (stop || !row || !row.qid) return;
+            var ms = Math.min(row.ms, Date.now());
+            if (ms > cur.at + (cur.src === 'link' ? HERE_GRACE : 0)) { cur = { qid: String(row.qid), at: ms, src: 'saved', left: false }; wrote = 0; }
+            emit();
           }, function () { busy = false; });
         }
         emit();
