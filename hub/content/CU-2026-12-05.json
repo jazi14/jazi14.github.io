@@ -1,0 +1,649 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-05",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Facts, then practice from Lesson 38",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number.",
+ "skills": {
+  "mult-facts": "Multiplication facts",
+  "ooo-exp": "Order of operations with exponents",
+  "par-names": "Name angle pairs at a transversal"
+ },
+ "sections": [
+  {
+   "name": "Facts",
+   "desc": "Say the fact to yourself, then type the answer.",
+   "items": [
+    {
+     "id": "f1",
+     "q": "3 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "24",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "21",
+         "32"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "3 × 8 = 24"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f2",
+     "q": "7 × 4",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "28",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "28"
+        ],
+        "no": [
+         "21",
+         "32"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 × 4 = 28"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f3",
+     "q": "8 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "64",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "64"
+        ],
+        "no": [
+         "56",
+         "72"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "8 × 8 = 64"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f4",
+     "q": "9 × 7",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "63",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "63"
+        ],
+        "no": [
+         "54",
+         "70"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9 × 7 = 63"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f5",
+     "q": "6 × 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "54",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "54"
+        ],
+        "no": [
+         "48",
+         "63"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 × 9 = 54"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f6",
+     "q": "8 × 6",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "48",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "48"
+        ],
+        "no": [
+         "40",
+         "54"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "8 × 6 = 48"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f7",
+     "q": "9 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "72",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "72"
+        ],
+        "no": [
+         "63",
+         "80"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9 × 8 = 72"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f8",
+     "q": "7 × 7",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "49",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "49"
+        ],
+        "no": [
+         "42",
+         "56"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 × 7 = 49"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f9",
+     "q": "6 × 7",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "42",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "42"
+        ],
+        "no": [
+         "36",
+         "49"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 × 7 = 42"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    },
+    {
+     "id": "f10",
+     "q": "9 × 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "81",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "81"
+        ],
+        "no": [
+         "72",
+         "90"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9 × 9 = 81"
+     ],
+     "skill": "mult-facts",
+     "min": 0.2
+    }
+   ]
+  },
+  {
+   "name": "Order of operations: keep the sign",
+   "desc": "Do brackets and powers first. Before the last step, look again at the sign between the two pieces: + adds, − subtracts.",
+   "items": [
+    {
+     "id": "s1",
+     "q": "Find the mistake. Ali worked out (14 − 6)² + 2 × 3³ like this:\nStep 1: (14 − 6)² = 8² = 64\nStep 2: 2 × 3³ = 2 × 27 = 54\nStep 3: 64 − 54 = 10\nHis first two steps are right. What is the right value of the whole expression?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "118",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "118"
+        ],
+        "no": [
+         "10",
+         "-10",
+         "64",
+         "54"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Steps 1 and 2 are right: the two pieces are 64 and 54.",
+      "The sign between the pieces in the question is +, so the pieces are added, not subtracted.",
+      "64 + 54 = 118",
+      "Answer: 118"
+     ],
+     "skill": "ooo-exp",
+     "hint": "Look back at the question. Which sign sits between the two pieces?",
+     "min": 2
+    },
+    {
+     "id": "s2",
+     "q": "Find each value. Follow the order of operations.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "56",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "12 + 11 × 2²",
+       "tests": {
+        "ok": [
+         "56"
+        ],
+        "no": [
+         "92",
+         "496",
+         "34"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3151",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "8 × 20² − 7²",
+       "tests": {
+        "ok": [
+         "3151",
+         "3,151"
+        ],
+        "no": [
+         "3249",
+         "25551",
+         "3186"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "89",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "(13 − 6)² + 5 × 2³",
+       "tests": {
+        "ok": [
+         "89"
+        ],
+        "no": [
+         "9",
+         "432",
+         "79"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2² = 4, then 11 × 4 = 44, then 12 + 44 = 56",
+      "b) 20² = 400, so 8 × 400 = 3,200",
+      "7² = 49, then 3,200 − 49 = 3,151",
+      "c) 13 − 6 = 7 and 7² = 49",
+      "2³ = 8 and 5 × 8 = 40",
+      "49 + 40 = 89",
+      "Answers: a) 56, b) 3,151, c) 89"
+     ],
+     "skill": "ooo-exp",
+     "hint": "Brackets, then every power, then multiply, then add and subtract. Before the last step, check the sign between the pieces.",
+     "min": 4,
+     "from": "L038/q2",
+     "round": 1,
+     "tag": "Back from Lesson 38"
+    }
+   ]
+  },
+  {
+   "name": "Naming angle pairs",
+   "desc": "Vertical: same crossing, across the point. Corresponding: same corner, other crossing. Alternate: other side of t. Interior: between the lines; exterior: outside them.",
+   "items": [
+    {
+     "id": "p1",
+     "q": "Lines m and n are parallel, and line t crosses them. Use the figure. Vertical angles are at the same crossing, across the point from each other, like the opposite corners of an X. Angle 1 is the upper left corner at the top crossing. Which angle is vertical to angle 1? Type the number of the angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "2",
+         "3",
+         "5",
+         "8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Angle 1 is upper left at the top crossing.",
+      "Going straight through the crossing point from upper left lands on lower right at the same crossing.",
+      "The lower right corner at the top crossing is angle 4.",
+      "Answer: 4"
+     ],
+     "skill": "par-names",
+     "hint": "Stay at the top crossing. Slide from angle 1 straight through the point where the lines meet.",
+     "min": 2,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30\" y1=\"95\" x2=\"430\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444\" y=\"101\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polyline points=\"56,101 64,95 56,89\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"30\" y1=\"205\" x2=\"430\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444\" y=\"211\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polyline points=\"56,211 64,205 56,199\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"161.9\" y1=\"22\" x2=\"298.1\" y2=\"278\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"147.9\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"161.3\" y=\"77.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">1</text><text x=\"216.2\" y=\"75.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">2</text><text x=\"185.3\" y=\"126.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">3</text><text x=\"240.2\" y=\"124.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">4</text><text x=\"219.8\" y=\"187.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">5</text><text x=\"274.7\" y=\"185.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">6</text><text x=\"243.8\" y=\"236.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">7</text><text x=\"298.7\" y=\"234.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">8</text></svg>",
+       "alt": "Parallel lines m and n cut by a line t that leans to the left. The angles are numbered 1 to 8: at the top crossing 1 upper left, 2 upper right, 3 lower left, 4 lower right; at the bottom crossing 5 upper left, 6 upper right, 7 lower left, 8 lower right."
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "q": "Lines m and n are parallel, and line t crosses them. Use the figure. Which angle is vertical to angle 8? Type the number of the angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "4",
+         "6",
+         "7"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Angle 8 is lower right at the bottom crossing.",
+      "Vertical angles stay at the same crossing, across the point: lower right is across from upper left.",
+      "The upper left corner at the bottom crossing is angle 5.",
+      "Answer: 5"
+     ],
+     "skill": "par-names",
+     "hint": "Which crossing is angle 8 at? Its vertical partner is at that same crossing.",
+     "min": 2,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30\" y1=\"95\" x2=\"430\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444\" y=\"101\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polyline points=\"56,101 64,95 56,89\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"30\" y1=\"205\" x2=\"430\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444\" y=\"211\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polyline points=\"56,211 64,205 56,199\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"161.9\" y1=\"22\" x2=\"298.1\" y2=\"278\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"147.9\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"161.3\" y=\"77.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">1</text><text x=\"216.2\" y=\"75.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">2</text><text x=\"185.3\" y=\"126.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">3</text><text x=\"240.2\" y=\"124.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">4</text><text x=\"219.8\" y=\"187.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">5</text><text x=\"274.7\" y=\"185.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">6</text><text x=\"243.8\" y=\"236.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">7</text><text x=\"298.7\" y=\"234.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">8</text></svg>",
+       "alt": "Parallel lines m and n cut by a line t that leans to the left. The angles are numbered 1 to 8: at the top crossing 1 upper left, 2 upper right, 3 lower left, 4 lower right; at the bottom crossing 5 upper left, 6 upper right, 7 lower left, 8 lower right."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "q": "Lines m and n are parallel, and line t crosses them. Use the figure. Which angle corresponds to angle 3? Type the number of the angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "7",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "7"
+        ],
+        "no": [
+         "2",
+         "6",
+         "4",
+         "5"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Angle 3 is lower left at the top crossing.",
+      "Corresponding angles sit in the same corner at the other crossing.",
+      "The lower left corner at the bottom crossing is angle 7.",
+      "Answer: 7"
+     ],
+     "skill": "par-names",
+     "hint": "Name the corner angle 3 sits in. Then find that same corner at the other crossing.",
+     "min": 2,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30\" y1=\"95\" x2=\"430\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444\" y=\"101\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polyline points=\"56,101 64,95 56,89\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"30\" y1=\"205\" x2=\"430\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444\" y=\"211\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polyline points=\"56,211 64,205 56,199\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"161.9\" y1=\"22\" x2=\"298.1\" y2=\"278\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"147.9\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"161.3\" y=\"77.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">1</text><text x=\"216.2\" y=\"75.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">2</text><text x=\"185.3\" y=\"126.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">3</text><text x=\"240.2\" y=\"124.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">4</text><text x=\"219.8\" y=\"187.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">5</text><text x=\"274.7\" y=\"185.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">6</text><text x=\"243.8\" y=\"236.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">7</text><text x=\"298.7\" y=\"234.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">8</text></svg>",
+       "alt": "Parallel lines m and n cut by a line t that leans to the left. The angles are numbered 1 to 8: at the top crossing 1 upper left, 2 upper right, 3 lower left, 4 lower right; at the bottom crossing 5 upper left, 6 upper right, 7 lower left, 8 lower right."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "q": "Lines m and n are parallel, and line t crosses them. Use the figure. What kind of pair do angle 1 and angle 8 make?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Corresponding",
+         "Vertical",
+         "Alternate interior",
+         "Alternate exterior"
+        ],
+        "correct": 3
+       }
+      }
+     ],
+     "a": [
+      "Angle 1 is upper left at the top crossing, outside the parallel lines.",
+      "Angle 8 is lower right at the bottom crossing, also outside the parallel lines.",
+      "They are at different crossings, both outside the lines, on opposite sides of t.",
+      "Answer: alternate exterior"
+     ],
+     "skill": "par-names",
+     "hint": "For each angle ask: which crossing, inside or outside the lines, and which side of t?",
+     "min": 2,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30\" y1=\"95\" x2=\"430\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444\" y=\"101\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polyline points=\"56,101 64,95 56,89\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"30\" y1=\"205\" x2=\"430\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444\" y=\"211\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polyline points=\"56,211 64,205 56,199\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"161.9\" y1=\"22\" x2=\"298.1\" y2=\"278\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"147.9\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"161.3\" y=\"77.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">1</text><text x=\"216.2\" y=\"75.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">2</text><text x=\"185.3\" y=\"126.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">3</text><text x=\"240.2\" y=\"124.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">4</text><text x=\"219.8\" y=\"187.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">5</text><text x=\"274.7\" y=\"185.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">6</text><text x=\"243.8\" y=\"236.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">7</text><text x=\"298.7\" y=\"234.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">8</text></svg>",
+       "alt": "Parallel lines m and n cut by a line t that leans to the left. The angles are numbered 1 to 8: at the top crossing 1 upper left, 2 upper right, 3 lower left, 4 lower right; at the bottom crossing 5 upper left, 6 upper right, 7 lower left, 8 lower right."
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "q": "Lines m and n are parallel, and line t crosses them. Use the figure. Type the number of the angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "Which angle corresponds to angle 6?",
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "7",
+         "3",
+         "5",
+         "8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Which angle is the alternate interior partner of angle 5?",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "3",
+         "1",
+         "8",
+         "6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "Which angle is vertical to angle 7?",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "3",
+         "5",
+         "8",
+         "2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Angle 6 is upper right at the bottom crossing. The upper right corner at the top crossing is angle 2.",
+      "b) Angle 5 is between the lines, left of t, at the bottom crossing. Its alternate interior partner is between the lines, right of t, at the top crossing: angle 4.",
+      "c) Angle 7 is lower left at the bottom crossing. Across the point from it, at the same crossing, is the upper right angle, angle 6.",
+      "Answers: a) 2, b) 4, c) 6"
+     ],
+     "skill": "par-names",
+     "hint": "For each part, first say the corner the angle sits in. Then use the pair name: same corner at the other crossing, or across the same point, or inside on the other side of t.",
+     "min": 6,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30\" y1=\"95\" x2=\"430\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444\" y=\"101\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polyline points=\"56,101 64,95 56,89\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"30\" y1=\"205\" x2=\"430\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444\" y=\"211\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polyline points=\"56,211 64,205 56,199\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"161.9\" y1=\"22\" x2=\"298.1\" y2=\"278\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"147.9\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"161.3\" y=\"77.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">1</text><text x=\"216.2\" y=\"75.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">2</text><text x=\"185.3\" y=\"126.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">3</text><text x=\"240.2\" y=\"124.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">4</text><text x=\"219.8\" y=\"187.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">5</text><text x=\"274.7\" y=\"185.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">6</text><text x=\"243.8\" y=\"236.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">7</text><text x=\"298.7\" y=\"234.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">8</text></svg>",
+       "alt": "Parallel lines m and n cut by a line t that leans to the left. The angles are numbered 1 to 8: at the top crossing 1 upper left, 2 upper right, 3 lower left, 4 lower right; at the bottom crossing 5 upper left, 6 upper right, 7 lower left, 8 lower right."
+      }
+     ],
+     "from": "L038/q3",
+     "round": 1,
+     "tag": "Back from Lesson 38"
+    }
+   ]
+  }
+ ]
+}
