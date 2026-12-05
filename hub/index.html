@@ -749,6 +749,33 @@ html.spad-lock,html.spad-lock body{overflow:hidden}
 .spad-jump{position:absolute;z-index:4;bottom:44px;left:12px;min-height:36px;padding:4px 14px;border-radius:999px;border:0;background:var(--spad-tutor,#7c3aed);color:#fff;font:600 14px/1 system-ui,-apple-system,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:pointer}
 .spad-touch .spad-jump{min-height:44px;font-size:15px}
 .spad-jump[hidden],.spad-back[hidden]{display:none}
+/* Where he is (parent and tutor only, 4 Dec 2026): his question in the strip, a line under the strip, his card in the
+   answer book. Orange, so it never looks like the blue ring on the question the adult has open. */
+.strip.watching{padding-block:5px}
+.strip button.here{background:var(--c-today);border-color:var(--c-today);color:var(--card)}
+.strip button.herewas{border:2px dashed var(--c-today);color:var(--c-today)}
+.herebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 8px 6px 12px;border-radius:12px;background:var(--c-today-soft);color:var(--ink);font-weight:600;font-size:.95rem;line-height:1.3}
+.herebar[hidden]{display:none}
+.herebar.was{background:var(--shade);color:var(--ink-2);font-weight:500}
+.herebar .heretxt{flex:1 1 12em;min-width:0}
+.herebar .herenow{color:var(--c-today);font-weight:700}
+.heredot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c-today)}
+.herebar.was .heredot{background:transparent;border:2px dashed var(--c-today)}
+.herebar .btn{min-height:38px;padding:4px 14px;font-size:.92rem}
+.aq{scroll-margin-top:150px}
+.aq.here{outline:3px solid var(--c-today);outline-offset:3px}
+.aq.herewas{outline:2px dashed var(--c-today);outline-offset:3px}
+.pill.heretag{background:var(--c-today);color:var(--card)}
+.aq.herewas .pill.heretag{background:transparent;color:var(--c-today);box-shadow:inset 0 0 0 1.5px var(--c-today)}
+@media (prefers-reduced-motion:no-preference){
+  .herebar.writing .heredot{animation:herepulse 1.1s ease-in-out infinite}
+  .herebar.moved{animation:hereflash 1.4s ease-out 2}
+  .strip button.heremoved{animation:herepop .7s ease-out 3}
+}
+@keyframes herepulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
+@keyframes hereflash{0%{background:var(--c-today);color:var(--card)}100%{background:var(--c-today-soft);color:var(--ink)}}
+@keyframes herepop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media print{.aq.here,.aq.herewas{outline:0}}
 .spad-back{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:600 .78rem/1.2 system-ui,-apple-system,sans-serif;cursor:pointer}
 .spad-touch .spad-back{min-height:40px;font-size:.9rem}
 @supports not (background:color-mix(in srgb,red 50%,blue)){.spad-touch .spad-thumb,.spad-touch .spad-thumb:hover:not(.on){background:rgba(66,83,96,.6)}}
@@ -2695,16 +2722,49 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     P.items.forEach(function (x, i) {
       if (x.si !== lastSec && lastSec >= 0) strip.append(el('span', { class: 'gap' }));
       lastSec = x.si;
-      strip.append(el('button', { type: 'button', class: qState(x), text: String(x.n), 'aria-current': (P.mode === 'q' && i === P.idx) ? 'true' : null, 'aria-label': 'Question ' + x.n, onclick: function () { leaveQuestion(); P.idx = i; P.mode = 'q'; paint(); } }));
+      strip.append(el('button', { type: 'button', class: qState(x), 'data-qid': x.it.id, text: String(x.n), 'aria-current': (P.mode === 'q' && i === P.idx) ? 'true' : null, 'aria-label': 'Question ' + x.n, onclick: function () { leaveQuestion(); P.idx = i; P.mode = 'q'; paint(); } }));
     });
     var bar = el('div', { class: 'ptop' },
       el('div', { class: 'line' },
         el('button', { class: 'btn quiet', type: 'button', text: 'Exit', onclick: exit }),
         el('span', { class: 'ttl', text: title }), right || null),
       strip);
+    if (hereWatch()) { strip.classList.add('watching'); bar.append(el('div', { class: 'herebar noprint', id: 'hereBar', role: 'status', 'aria-live': 'polite', hidden: true })); hereShow(bar); }
     return bar;
   }
-  function exit() { leaveQuestion(); flushTime(); stopTicker(); var from = P ? P.from : 'today'; P = null; H.go(from); }
+  /* ----- Where he is, for the parent and tutor (4 Dec 2026) -----
+     The question he has open or is writing on is orange in the question strip, and a line under the strip says where he
+     is ("He just moved to Question 7." for a few seconds after he moves), with a button to go there. Never on his screen. */
+  var here = { id: null, stop: null, v: null };
+  function hereWatch() {
+    var r = (window.HUB_ME || {}).role, want = P && (r === 'parent' || r === 'tutor') && window.HubScratch && HubScratch.where ? P.id : null;
+    if (here.id !== want) {
+      if (here.stop) here.stop();
+      here = { id: want, stop: null, v: null };
+      if (want) here.stop = HubScratch.where(want, function (v) { if (P && P.id === want) { here.v = v; hereShow(); } });
+    }
+    return !!want;
+  }
+  function hereShow(scope) {
+    scope = scope || root; if (!scope || !P) return;
+    var v = here.v, i = -1;
+    if (v && v.qid) for (var k = 0; k < P.items.length; k++) if (P.items[k].it.id === v.qid) { i = k; break; }
+    var show = i >= 0 && v.show;
+    H.$$('.strip button[data-qid]', scope).forEach(function (b) {
+      var on = show && b.getAttribute('data-qid') === v.qid;
+      b.classList.toggle('here', on && v.fresh); b.classList.toggle('herewas', on && !v.fresh); b.classList.toggle('heremoved', on && v.fresh && v.moved);
+      b.setAttribute('aria-label', 'Question ' + b.textContent + (on ? (v.fresh ? ', he is working here' : ', where he was last') : ''));
+    });
+    var bar = H.$('#hereBar', scope); if (!bar) return;
+    bar.hidden = !show; bar.replaceChildren(); if (!show) return;
+    var x = P.items[i], same = P.mode === 'q' && P.idx === i, name = same ? 'this question' : 'Question ' + x.n;
+    bar.className = 'herebar noprint' + (v.fresh ? '' : ' was') + (v.fresh && v.moved ? ' moved' : '') + (v.fresh && v.writing ? ' writing' : '');
+    bar.append(el('span', { class: 'heredot', 'aria-hidden': 'true' }),
+      el('span', { class: 'heretxt' }, v.fresh ? (v.moved ? 'He just moved to ' : 'He is on ') + name + '.' : 'He was last on ' + name + ', ' + v.agoText + '.',
+        v.fresh && v.writing ? el('b', { class: 'herenow', 'aria-hidden': 'true', text: ' Writing now.' }) : null));
+    if (!same) bar.append(el('button', { class: 'btn ghost', type: 'button', id: 'hereGo', text: 'Go to Question ' + x.n, onclick: function () { leaveQuestion(); P.idx = i; P.mode = 'q'; paint(); } }));
+  }
+  function exit() { leaveQuestion(); flushTime(); stopTicker(); var from = P ? P.from : 'today'; P = null; hereWatch(); H.go(from); }
   function paint() {
     if (!P) return;
     if (P.mode === 'q' && !P.test && !readOnly()) {
@@ -3265,7 +3325,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   H.views.register('lesson', {
     render: function (r) { root = r; },
     show: openLesson,
-    hide: function () { if (P) { leaveQuestion(); flushTime(); captureDrafts(); } stopTicker(); H.wake.release(); P = null; }
+    hide: function () { if (P) { leaveQuestion(); flushTime(); captureDrafts(); } stopTicker(); H.wake.release(); P = null; hereWatch(); }
   });
 })();
 
@@ -6113,11 +6173,45 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   H.answers = { allowed: adult };
 
   function back() { var from = (cur && cur.from) || 'parent'; H.go(from); }
-  function bar(title) {
+  function bar(title, watch) {
     return el('div', { class: 'ptop' }, el('div', { class: 'line' },
       el('button', { class: 'btn quiet', type: 'button', text: 'Back', onclick: back }),
       el('span', { class: 'ttl', text: title }),
-      el('button', { class: 'btn quiet noprint', type: 'button', text: 'Print', onclick: function () { window.print(); } })));
+      el('button', { class: 'btn quiet noprint', type: 'button', text: 'Print', onclick: function () { window.print(); } })),
+      watch ? el('div', { class: 'herebar noprint', id: 'hereBarA', role: 'status', 'aria-live': 'polite', hidden: true }) : null);
+  }
+  // Where he is now (4 Dec 2026): the question he has open or is writing on, while this lesson's answers are open.
+  var here = { id: null, stop: null, v: null };
+  function hereWatch(id) {
+    if (here.id === id) return;
+    if (here.stop) here.stop();
+    here = { id: id, stop: null, v: null };
+    if (id && window.HubScratch && HubScratch.where) here.stop = HubScratch.where(id, function (v) { if (cur && cur.id === id) { here.v = v; hereMark(); } });
+  }
+  function hereMark() {
+    if (!root || !cur || !cur.L) return;
+    var v = here.v, x = null;
+    if (v && v.qid) H.math.flat(cur.L).forEach(function (y) { if (y.it.id === v.qid) x = y; });
+    var show = !!x && v.show;
+    H.$$('.aq[data-q]', root).forEach(function (c) {
+      var on = show && c.getAttribute('data-q') === v.qid, tag = H.$('.heretag', c);
+      c.classList.toggle('here', on && v.fresh); c.classList.toggle('herewas', on && !v.fresh);
+      if (!on) { if (tag) tag.remove(); return; }
+      if (!tag) { tag = el('span', { class: 'pill heretag noprint' }); var hd = H.$('.qhead', c); if (hd) hd.insertBefore(tag, hd.children[1] || null); }
+      tag.textContent = v.fresh ? (v.writing ? 'He is writing here now' : 'He is here now') : 'He was here ' + v.agoText;
+    });
+    var hb = H.$('#hereBarA', root); if (!hb) return;
+    hb.hidden = !show; hb.replaceChildren(); if (!show) return;
+    hb.className = 'herebar noprint' + (v.fresh ? '' : ' was') + (v.fresh && v.moved ? ' moved' : '') + (v.fresh && v.writing ? ' writing' : '');
+    hb.append(el('span', { class: 'heredot', 'aria-hidden': 'true' }),
+      el('span', { class: 'heretxt' }, v.fresh ? (v.moved ? 'He just moved to Question ' : 'He is on Question ') + x.n + '.' : 'He was last on Question ' + x.n + ', ' + v.agoText + '.',
+        v.fresh && v.writing ? el('b', { class: 'herenow', 'aria-hidden': 'true', text: ' Writing now.' }) : null),
+      el('button', { class: 'btn ghost', type: 'button', id: 'hereShow', text: 'Show Question ' + x.n, onclick: function () {
+        var q = here.v && here.v.qid; if (!q) return;
+        function find() { return H.$$('.aq[data-q]', root).filter(function (c) { return c.getAttribute('data-q') === q; })[0]; }
+        if (!find() && onlyMiss) { onlyMiss = false; paint(true); }
+        var c = find(); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start' });
+      } }));
   }
   function keyText(p) {
     var a = p.ans;
@@ -6239,7 +6333,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return;
     }
     if (cur.L === false) { root.replaceChildren(bar(title), el('div', { class: 'banner', text: 'The questions for this lesson could not be loaded. Check the connection and try again.' })); return; }
-    var L = cur.L, A = H.math.attempt(cur.id), test = L.kind === 'test', kids = [bar(title)];
+    var L = cur.L, A = H.math.attempt(cur.id), test = L.kind === 'test', kids = [bar(title, true)];
     loadWork(false);
     cuNow = H.math.catchupState();
     var head = el('div', { class: 'card' }, el('h1', { text: L.title }));
@@ -6269,13 +6363,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (!shown) kids.push(el('div', { class: 'empty' }, el('b', { text: 'No misses so far' }), el('span', { text: 'Every answered question was right on the first try.' })));
     var y = window.scrollY;
     root.replaceChildren.apply(root, kids);
+    hereWatch(cur.id); hereMark();
     if (!force) window.scrollTo(0, y);
   }
   H.views.register('answers', {
     render: function (r) { root = r; (H.math.WHY || []).forEach(function (w) { WHYTXT[w[0]] = w[1]; }); },
     show: function (arg) { cur = { id: arg && arg.id, from: (arg && arg.from) || 'parent', L: null }; onlyMiss = false; openQ = null; sig = ''; paint(true); },
     refresh: function () { var a = document.activeElement; if (a && root && root.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; paint(false); },
-    hide: function () { cur = null; sig = ''; work = null; if (stopLive) { stopLive(); stopLive = null; } }
+    hide: function () { cur = null; sig = ''; work = null; if (stopLive) { stopLive(); stopLive = null; } hereWatch(null); }
   });
 })();
 
@@ -8162,7 +8257,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
    only the tutor writes scratchtutor. Strokes use a 1000-unit-wide space so a drawing scales with the pad. Never graded. */
 (function () {
   'use strict';
-  var LINE = 56, MARGIN = 80, PRE = 'nlh.pad.', KEEP = 150, BUDGET = 1500000, U = 1000, ERASE_R = 16, SYNC_MS = 1500, MAXWAIT = 4000, LIVE_MS = 3000, MAXB = 300000, CACHE_MAX = 8, LINK_MS = 400, LINK_POLL = 15000, LINK_FRESH = 45000, LINK_PING = 20000, LINK_MAX = 200000, PEN_MS = 8000, ZMIN = 0.5, ZMAX = 4, PINCH_GAP = 350;
+  var LINE = 56, MARGIN = 80, PRE = 'nlh.pad.', KEEP = 150, BUDGET = 1500000, U = 1000, ERASE_R = 16, SYNC_MS = 1500, MAXWAIT = 4000, LIVE_MS = 3000, MAXB = 300000, CACHE_MAX = 8, LINK_MS = 400, LINK_POLL = 15000, LINK_FRESH = 45000, LINK_PING = 20000, LINK_MAX = 200000, HERE_FRESH = 50000, HERE_WRITE = 6000, HERE_MOVED = 8000, HERE_KEEP = 1800000, HERE_POLL = 15000, HERE_GRACE = 5000, PEN_MS = 8000, ZMIN = 0.5, ZMAX = 4, PINCH_GAP = 350;
   // iPad Safari treats a Pencil or palm resting on the pad as a long-press and starts selecting the page's text, which then
   // spreads over the whole page as he writes (Taimoor, 30 Nov 2026). While a stroke is going, and for 1.5 s after the
   // Pencil was last seen, no selection may start outside a text box, and any selection already made is cleared.
@@ -8825,7 +8920,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (!el.isConnected) return;
       if (S.cur) redraw(); else fit();
     }
-    if (!lined && path && (sync || tutorMode)) {
+    // Moving to another question closes this pad's link; going back to the question opens it again (linkUp in refresh).
+    function linkUp() {
+      if (links.length || lined || !path || !(sync || tutorMode)) return;
       var meL = tutorMode ? 'tut' : 'his';
       ['his', 'tut'].forEach(function (layer) {
         var mine = layer === meL && !view, hear = view || layer !== meL;
@@ -8833,7 +8930,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         if (!l) return; links.push(l); if (mine) sendTo = l;
       });
     }
+    linkUp();
     function unlink() { clearTimeout(S.ltimer); S.ltimer = null; links.forEach(function (l) { l.close(); }); links = []; sendTo = null; }
+    // His pad tells the people watching which question he has open as soon as it opens, not only at the next ping,
+    // so the parent and tutor see the question he moved to marked at once (HubScratch.where).
+    function hello() {
+      if (tutorMode || view || locked || !sendTo) return;
+      S.sentAt = 0;                                                           // link not up yet: the next live() pings
+      if (sendTo.up()) { S.sentAt = Date.now(); sendTo.send({ qid: o.qid, ping: 1 }); }
+    }
 
     // His final answer: once he hands in the step this pad belongs to, it is shown as it was and cannot change.
     var lockNote = div('spad-locknote', o.answer === false ? 'This question is done. Your working is kept as it is.' : 'Handed in. This is your final answer for this step.'); lockNote.hidden = true; el.insertBefore(lockNote, surf);
@@ -8854,8 +8959,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return {
       el: el,
       setQuestion: function (label, text) { q.textContent = (label ? label + '. ' : '') + (text || ''); },
-      refresh: function () { liveOnce = false; return loadRemote.apply(null, arguments); },
+      refresh: function () { liveOnce = false; linkUp(); return loadRemote.apply(null, arguments); },
       live: live,
+      hello: hello,
       size: place,
       watch: watch,
       flush: function () { if (S.timer) saveLocal(); return push(); },
@@ -8933,7 +9039,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var side = div('qside'); side.append(pad.el);
       var wrap = div('qlayout'); wrap.append(main, side);
       pad.watch(card, wrap);
-      requestAnimationFrame(function () { pad.size(); });
+      requestAnimationFrame(function () { pad.size(); if (pad.hello) pad.hello(); });
       return wrap;
     },
     closeAll: function () { Object.keys(cache).forEach(function (k) { cache[k].close(true); }); },
@@ -8983,6 +9089,51 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return function () { stop = true; clearTimeout(t); links.forEach(function (l) { l.close(); }); };
     },
     canTutor: function () { return role() === 'tutor' && !!db(); },
+    /* Where he is in a lesson, for a parent or tutor watching it (Taimoor, 4 Dec 2026: "whenever he moves to the next
+       question and starts working on it, that question should immediately get highlighted"). His pad tells the lesson's
+       live link which question it is on the moment it opens and every 20 seconds while it stays open, and sends each
+       stroke as he writes. While the link is quiet, his newest saved pad for the lesson is read every 15 seconds instead.
+       onChange gets { qid, fresh, writing, moved, show, ago, agoText } when any of it changes: fresh means heard from in
+       the last 50 seconds, writing a stroke in the last 6, moved a new question in the last 8, show anything in the last
+       30 minutes. Returns a stop function. Nothing is written: this only listens and reads. */
+    where: function (lessonId, onChange) {
+      var r = role(); if ((r !== 'tutor' && r !== 'parent') || !db() || !lessonId) return function () {};
+      var stop = false, qid = null, at = 0, wrote = 0, movedAt = 0, heardAt = 0, polledAt = 0, busy = false, last = '', t = null;
+      function agoText(sec) { return Math.max(1, Math.round(sec / 60)) + ' min ago'; }
+      function emit() {
+        if (stop) return;
+        var now = Date.now(), ago = qid ? Math.max(0, Math.round((now - at) / 1000)) : 0;
+        var v = { qid: qid, fresh: !!qid && now - at < HERE_FRESH, writing: !!qid && now - wrote < HERE_WRITE, moved: !!qid && now - movedAt < HERE_MOVED, ago: ago };
+        v.show = !!qid && (v.fresh || ago * 1000 < HERE_KEEP); v.agoText = agoText(ago);
+        var k = [v.qid, v.fresh, v.writing, v.moved, v.show, v.fresh ? '' : v.agoText].join('|');
+        if (k === last) return; last = k;
+        try { onChange(v); } catch (e) { /* the page's own error stays there */ }
+      }
+      function seen(q, ms, stroke) {
+        if (!q || ms < at) return;
+        if (qid && q !== qid && Date.now() - at < HERE_FRESH) movedAt = Date.now();
+        qid = q; at = ms; if (stroke) wrote = ms;
+        emit();
+      }
+      var l = link('pad:his:' + lessonId, function (m) { if (stop || !m || !m.qid) return; heardAt = Date.now(); seen(String(m.qid), Date.now(), !m.ping); });
+      function poll() {
+        if (stop) return;
+        var now = Date.now(), d = db();
+        if (d && !busy && document.visibilityState !== 'hidden' && now - heardAt >= LINK_FRESH && now - polledAt >= HERE_POLL) {
+          busy = true; polledAt = now;
+          d.collection('scratch').where('lessonId', '==', lessonId).orderBy('updatedAt', 'desc').limit(1).get().then(function (snap) {
+            busy = false; if (stop) return;
+            // After the link has spoken, a saved pad counts only if it is clearly newer: the pad he just left can finish
+            // saving a moment after he opened the next question, and must not pull the mark back to it.
+            var x = snap.docs[0], v = x && x.data(), ms = v ? Math.min(msOf(v), Date.now()) : 0;
+            if (v && v.qid && ms > at + (heardAt ? HERE_GRACE : 0)) seen(String(v.qid), ms, false);
+          }, function () { busy = false; });
+        }
+        emit();
+      }
+      poll(); t = setInterval(poll, 2000);
+      return function () { stop = true; clearInterval(t); if (l) l.close(); };
+    },
     // What is on his pad for this key now (the pad on screen, or what this device kept), or null.
     mine: function (key) {
       var p = cache[key]; if (p && p.snap) { var v = p.snap(); return has(v) ? v : null; }
