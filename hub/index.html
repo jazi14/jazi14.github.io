@@ -784,6 +784,18 @@ html.spad-lock,html.spad-lock body{overflow:hidden}
 @keyframes hereflash{0%{background:var(--c-today);color:var(--card)}100%{background:var(--c-today-soft);color:var(--ink)}}
 @keyframes herepop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
 @media print{.aq.here,.aq.herewas{outline:0}}
+/* Tutor guide (parent and tutor only, 4 Dec 2026) */
+details.guide{margin-top:14px;border:1.5px solid var(--c-parent);border-radius:14px;background:var(--c-parent-soft);color:var(--ink)}
+details.guide>summary{cursor:pointer;padding:11px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:44px;box-sizing:border-box}
+details.guide>summary .gtitle{font-weight:700;color:var(--c-parent)}
+details.guide>summary .gnote{font-size:.82rem;color:var(--ink-2)}
+details.guide .gbody{padding:0 16px 14px}
+details.guide .glabel{display:block;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--c-parent);margin-top:12px}
+details.guide p,details.guide li{margin:4px 0;line-height:1.5;font-size:1rem}
+details.guide ol,details.guide ul{margin:4px 0;padding-left:22px}
+details.guide .ghis{margin-top:12px;padding:2px 12px 8px;border-radius:10px;background:var(--card)}
+details.guide .gfrom{font-size:.9rem;color:var(--ink-2);font-style:italic}
+@media print{details.guide{break-inside:avoid}}
 .spad-back{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:600 .78rem/1.2 system-ui,-apple-system,sans-serif;cursor:pointer}
 .spad-touch .spad-back{min-height:40px;font-size:.9rem}
 @supports not (background:color-mix(in srgb,red 50%,blue)){.spad-touch .spad-thumb,.spad-touch .spad-thumb:hover:not(.on){background:rgba(66,83,96,.6)}}
@@ -2673,6 +2685,74 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
      only a snapshot of his, so a save from it (time on the page, an idea card, a test answer locking as they move
      between questions) would write old values over his newer ones (independent review, 4 Dec 2026). */
   function adultView() { var r = (window.HUB_ME || {}).role; return r === 'parent' || r === 'tutor'; }
+  /* Tutor guides (Taimoor, 4 Dec 2026): for each question, how to explain it simply with a real-world example, what
+     to ask him in order, what to watch for and what his saved work shows. Rows guides/<lessonId> in the database,
+     which his account cannot read; they are never in the public lesson files. Only a parent or tutor page asks for
+     them. A practice question with no guide of its own shows the guide of the question it came back from. */
+  var GUIDES = {}, WAITING = {}, guideOpen = { lesson: false };
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function guideFor(id) {
+    if (!adultView() || !id) return Promise.resolve(null);
+    if (!GUIDES[id]) GUIDES[id] = H.store.get('guides/' + id).then(function (g) {
+      setTimeout(function () { delete GUIDES[id]; }, g ? 600000 : 60000);   // the next question opened after 1 minute (no row) or 10 minutes reads it again
+      var w = WAITING[id]; delete WAITING[id];                              // panels that failed for this lesson load now
+      if (w) setTimeout(function () { w.forEach(function (f) { f(); }); }, 0);
+      return g || null;
+    }, function () { delete GUIDES[id]; return { error: true }; });        // a failed read is not "no guide": try again next time
+    return GUIDES[id];
+  }
+  function guideParts(e, g, note) {
+    function arr(x) { return Array.isArray(x) ? x.filter(function (t) { return typeof t === 'string' && t; }) : typeof x === 'string' && x ? [x] : []; }
+    function lab(t) { return el('span', { class: 'glabel', text: t }); }
+    function list(tag, xs) { return el(tag, {}, xs.map(function (t) { return el('li', { text: t }); })); }
+    var out = [];
+    e = e && typeof e === 'object' ? e : {};                               // no entry: say there is no guide yet
+    if (typeof e.idea === 'string' && e.idea) out.push(lab('The idea'), el('p', { text: e.idea }));
+    if (typeof e.picture === 'string' && e.picture) out.push(lab('Picture it'), el('p', { text: e.picture }));
+    var ask = arr(e.ask), watch = arr(e.watch), his = arr(e.his);
+    if (ask.length) out.push(lab('Ask him, in this order'), list('ol', ask));
+    if (watch.length) out.push(lab('Watch for'), list('ul', watch));
+    if (his.length) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec((g && (g.asOf || g.at)) || ''), when = m && MONTHS[+m[2] - 1] ? ', as of ' + (+m[3]) + ' ' + MONTHS[+m[2] - 1] : '';
+      out.push(el('div', { class: 'ghis' }, lab('From his saved work' + when), list('ul', his)));
+    }
+    if (typeof e.stuck === 'string' && e.stuck) out.push(lab('If he is stuck'), el('p', { text: e.stuck }));
+    if (!out.length) return [el('p', { class: 'small muted', text: 'No guide for this question yet.' })];
+    return note ? [el('p', { class: 'gfrom', text: note })].concat(out) : out;
+  }
+  // key: where to remember whether it is open (the lesson page keeps one setting for every question).
+  // from: "L038/q3" on a practice question that came back from a lesson question.
+  function guideBlock(lessonId, qid, key, store, from) {
+    if (!adultView()) return document.createDocumentFragment();          // never drawn on his page, whoever calls it
+    store = store || guideOpen;
+    var d = el('details', { class: 'guide noprint', 'data-guide': qid }), body = el('div', { class: 'gbody' }, el('p', { class: 'small muted', text: 'Loading the guide.' }));
+    d.append(el('summary', {}, el('span', { class: 'gtitle', text: 'How to guide him' }), el('span', { class: 'gnote', text: 'For you only. He never sees this.' })), body);
+    if (store[key]) d.open = true;
+    d.addEventListener('toggle', function () { store[key] = d.open; });
+    function show(nodes) { body.replaceChildren.apply(body, nodes); }
+    function retry() { show([el('p', { class: 'small muted', text: 'Loading the guide.' })]); load(); }
+    function fail(id) {
+      (WAITING[id] = WAITING[id] || []).push(retry);                     // reloads by itself when another panel's read succeeds
+      show([el('p', { class: 'small muted', text: 'Could not load the guide. Check the connection, then tap Try again.' }),
+        el('button', { class: 'btn ghost', type: 'button', text: 'Try again', onclick: retry })]);
+    }
+    function load() { guideFor(lessonId).then(function (g) {
+      if (g && g.error) { fail(lessonId); return null; }
+      var e = g && g.q && g.q[qid];
+      if (e && typeof e === 'object') { show(guideParts(e, g)); return null; }
+      var src = String(from || '').split('/');
+      if (src.length !== 2) { show(guideParts(null)); return null; }
+      return guideFor(src[0]).then(function (g2) {
+        if (g2 && g2.error) { fail(src[0]); return; }
+        var e2 = g2 && g2.q && g2.q[src[1]];
+        if (!e2 || typeof e2 !== 'object') { show(guideParts(null)); return; }
+        var n = (/^L0*(\d+)$/.exec(src[0]) || [])[1], qn = (/^q(\d+)$/.exec(src[1]) || [])[1];
+        show(guideParts(e2, g2, 'This is the guide for the question this one came back from' + (n && qn ? ' (Lesson ' + n + ', question ' + qn + ')' : '') + '. The numbers here are different.'));
+      });
+    }).then(null, function () { show([el('p', { class: 'small muted', text: 'The guide for this question could not be shown.' })]); }); }
+    load();
+    return d;
+  }
   function adultFresh() {                  // his newest saved attempt, before an adult moves to another question
     if (!adultView() || !P) return;
     var f = att(P.id); if (!f) return;
@@ -2951,6 +3031,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     card.append(partsBox);
     var sym = el('div', { class: 'symbar', id: 'symbar', hidden: true }); card.append(sym);
     var fb = el('div', { id: 'qfb' }); card.append(fb);
+    if (adultView() && !test) card.append(guideBlock(P.id, it.id, 'lesson', null, it.from));
     var kids = [topBar(label(P.m) + (L.title ? ': ' + L.title : ''), right)];
     if (!test && x.sec.learn) {
       kids.push(el('div', {}, el('button', { class: 'linkbtn', type: 'button', id: 'learnAgain', text: 'See the idea for ' + shortPart(x.sec) + ' again', onclick: function () { openLearn(x.si, P.idx); } })));
@@ -3355,6 +3436,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     });
   }
 
+  H.guides = { block: guideBlock };
   H.math = { queue: queue, metas: metas, attempt: att, content: content, flat: flat, summarize: summarize, review: review, dayStats: dayStats, label: label, hm: hm, partOk: partOk, pkey: pkey, WHY: WHY, DEC: DEC, recommend: recommend, catchupState: catchupState, learnBody: learnBody, figBlock: figBlock, qFirst: qFirst, qAllOk: qAllOk };
   H.views.register('lesson', {
     render: function (r) { root = r; },
@@ -6215,6 +6297,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       watch ? el('div', { class: 'herebar fixed none noprint', id: 'hereBarA', role: 'status', 'aria-live': 'polite' }, el('span', { class: 'heredot', 'aria-hidden': 'true' }), el('span', { class: 'heretxt', text: 'Checking where he is.' })) : null);
   }
   // Where he is now (4 Dec 2026): the question he has open or is writing on, while this lesson's answers are open.
+  var guideOpenA = {};
   var here = { id: null, stop: null, v: null };
   function hereWatch(id) {
     if (here.id === id) return;
@@ -6316,6 +6399,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       box.append(row);
     });
     box.append(el('div', { class: 'sol' }, el('span', { class: 'label', text: 'Method' }), el('ol', {}, (it.a || []).map(function (t) { return el('li', { text: t }); }))));
+    if (H.guides && window.HUB_CFG && !test) box.append(H.guides.block(cur.id, it.id, cur.id + '/' + it.id, guideOpenA, it.from));
     var meta = [];
     if (it.hint) meta.push('Hint he sees after a first miss: ' + it.hint);
     if (Q && Q.sec) meta.push('Time on this question: ' + mins(Q.sec) + '.');
