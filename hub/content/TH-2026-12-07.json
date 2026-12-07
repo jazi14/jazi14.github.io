@@ -1,0 +1,216 @@
+{
+ "schema": 1,
+ "id": "TH-2026-12-07",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking: hidden digits and magic totals",
+ "instructions": "Each puzzle has one answer. Think first, use your pad, then type the answer and press Check.",
+ "skills": {
+  "think-number": "Thinking: number puzzles (targets, magic squares, missing digits)"
+ },
+ "sections": [
+  {
+   "name": "Number puzzles",
+   "desc": "Look for the place that has only one possible answer and start there. Check your answer in the whole puzzle.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Each box hides one digit from 0 to 9. The sum in the picture is correct. Find the two hidden digits.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "The hidden digit in the top number is",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "5",
+         "7",
+         "4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "The hidden digit in the second number is",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "4",
+         "6",
+         "3"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Ones column: 7 and the hidden digit must end in 2, so the hidden digit is 5 (7 + 5 = 12). Write 2 and carry 1.",
+      "Tens column: the hidden digit + 6 + 1 must end in 3, so the hidden digit is 6 (6 + 6 + 1 = 13). Write 3 and carry 1.",
+      "Hundreds column: 4 + 2 + 1 = 7, which matches.",
+      "Check: 467 + 265 = 732",
+      "Answer: a) 6, b) 5"
+     ],
+     "skill": "think-number",
+     "hint": "What do you notice about the ones column? Find that box first, and watch for a carry into the next column.",
+     "min": 2,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 192 148\" width=\"192\" height=\"148\" font-family=\"Arial, Helvetica, sans-serif\"><text x=\"77.0\" y=\"40\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">4</text><rect x=\"98.0\" y=\"14\" width=\"26\" height=\"32\" rx=\"4\" fill=\"none\" stroke=\"#1B6884\" stroke-width=\"2.5\"/><text x=\"145.0\" y=\"40\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">7</text><text x=\"77.0\" y=\"80\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"111.0\" y=\"80\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">6</text><rect x=\"132.0\" y=\"54\" width=\"26\" height=\"32\" rx=\"4\" fill=\"none\" stroke=\"#1B6884\" stroke-width=\"2.5\"/><text x=\"34\" y=\"80\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">+</text><line x1=\"22\" y1=\"94\" x2=\"182\" y2=\"94\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"77.0\" y=\"130\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">7</text><text x=\"111.0\" y=\"130\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"145.0\" y=\"130\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">2</text></svg>",
+       "alt": "A column addition: 4, box, 7 plus 2, 6, box equals 732. Each box hides one digit."
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "q": "Put a + or a × sign in each box so the number sentence is true. Use the order of operations.\n4 □ 5 □ 3 = 23",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "first box +, second box +",
+         "first box +, second box ×",
+         "first box ×, second box +",
+         "first box ×, second box ×"
+        ],
+        "correct": 2
+       },
+       "prompt": "Which signs make it true?"
+      }
+     ],
+     "a": [
+      "Try each pair of signs, doing × before +.",
+      "4 + 5 + 3 = 12",
+      "4 + 5 × 3 = 4 + 15 = 19",
+      "4 × 5 + 3 = 20 + 3 = 23",
+      "4 × 5 × 3 = 60",
+      "Only × then + gives 23.",
+      "Answer: first box ×, second box +"
+     ],
+     "skill": "think-number",
+     "hint": "Is 23 a big answer or a small answer for these three numbers? Try one pair of signs at a time, and remember which sign goes first.",
+     "min": 2
+    },
+    {
+     "id": "t3",
+     "q": "This is a magic square. It uses each whole number from 2 to 10 once. Every row, every column and both diagonals add up to the same total, 18. Some numbers are hidden. What number goes in the shaded square marked A?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "10",
+         "4",
+         "9",
+         "8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Top row: the two numbers shown are 5 and 3, so the top middle is 18 − 8 = 10.",
+      "Middle column: 10 + 6 + A = 18, so A = 18 − 16 = 2.",
+      "Check: the whole square is 5, 10, 3 in the top row, 4, 6, 8 in the middle row and 9, 2, 7 in the bottom row, and every row, column and diagonal adds to 18.",
+      "Answer: 2"
+     ],
+     "skill": "think-number",
+     "hint": "Which row, column or diagonal already shows two numbers? Fill that one first, then look again.",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 250\" width=\"250\" height=\"250\" font-family=\"Arial, Helvetica, sans-serif\"><rect x=\"20\" y=\"20\" width=\"70\" height=\"70\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"55.0\" y=\"65.0\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">5</text><rect x=\"90\" y=\"20\" width=\"70\" height=\"70\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"160\" y=\"20\" width=\"70\" height=\"70\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"195.0\" y=\"65.0\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">3</text><rect x=\"20\" y=\"90\" width=\"70\" height=\"70\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"90\" y=\"90\" width=\"70\" height=\"70\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"125.0\" y=\"135.0\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">6</text><rect x=\"160\" y=\"90\" width=\"70\" height=\"70\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"20\" y=\"160\" width=\"70\" height=\"70\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"90\" y=\"160\" width=\"70\" height=\"70\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"125.0\" y=\"205.0\" font-size=\"28\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">A</text><rect x=\"160\" y=\"160\" width=\"70\" height=\"70\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"195.0\" y=\"205.0\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">7</text></svg>",
+       "alt": "A 3 by 3 grid. Top row: 5, empty, 3. Middle row: empty, 6, empty. Bottom row: empty, A (shaded), 7."
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "q": "Both boxes hide the same digit. The multiplication in the picture is correct. What is the hidden digit?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "3",
+         "5",
+         "7",
+         "1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Ones: 7 × 3 = 21, so the product ends in 1 and 2 tens are carried.",
+      "Tens: 3 × the digit + 2 must be 1 ten and the same digit, like 1□.",
+      "Try digits: 3 gives 3 × 3 + 2 = 11 (ends in 1, not 3); 4 gives 4 × 3 + 2 = 14 (ends in 4, a match); 5 gives 5 × 3 + 2 = 17 (ends in 7, not 5).",
+      "Check: 47 × 3 = 141",
+      "Answer: 4"
+     ],
+     "skill": "think-number",
+     "hint": "What do you notice about the ones digits? Try a smaller case first: one digit in □ × 3 = 1□, with the same digit in both boxes. Then come back.",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 192 148\" width=\"192\" height=\"148\" font-family=\"Arial, Helvetica, sans-serif\"><rect x=\"98.0\" y=\"14\" width=\"26\" height=\"32\" rx=\"4\" fill=\"none\" stroke=\"#1B6884\" stroke-width=\"2.5\"/><text x=\"145.0\" y=\"40\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">7</text><text x=\"145.0\" y=\"80\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"34\" y=\"80\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">×</text><line x1=\"22\" y1=\"94\" x2=\"182\" y2=\"94\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"77.0\" y=\"130\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">1</text><rect x=\"98.0\" y=\"104\" width=\"26\" height=\"32\" rx=\"4\" fill=\"none\" stroke=\"#1B6884\" stroke-width=\"2.5\"/><text x=\"145.0\" y=\"130\" font-size=\"28\" text-anchor=\"middle\" fill=\"#13212B\">1</text></svg>",
+       "alt": "A column multiplication: box 7 times 3 equals 1, box, 1. Both boxes hide the same digit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "How I found it",
+   "desc": "Tell how you solved one puzzle, in your own words.",
+   "items": [
+    {
+     "id": "t5",
+     "q": "How I found it. Choose the hardest puzzle in this set that you got right, or the one you got furthest on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "Example for the multiplication puzzle: I looked at the ones first. 7 times 3 is 21, so the answer ends in 1 and I carry 2. Then I tried digits for the box: 4 times 3 plus 2 is 14, which ends in 4, the same digit. I checked 47 × 3 = 141.",
+        "look": "Names the puzzle, says what was noticed or tried first, the steps in order, and how the answer was checked."
+       },
+       "prompt": "Write 2 or 3 sentences: which puzzle, what you noticed or tried first, and how you checked your answer."
+      }
+     ],
+     "a": [
+      "A full answer names the puzzle, the first thing tried, the steps in order and a check.",
+      "Answer: marked by a parent or your tutor"
+     ],
+     "skill": "think-number",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}
