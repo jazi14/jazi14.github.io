@@ -1,0 +1,193 @@
+{
+ "schema": 1,
+ "id": "TH-2026-12-09",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking: turns, cubes, nets and folds",
+ "instructions": "Each puzzle has one answer. Think first, use your pad, then type the answer and press Check.",
+ "skills": {
+  "think-spatial": "Thinking: shape and space puzzles (turns, cubes, nets, folds)"
+ },
+ "sections": [
+  {
+   "name": "Shape and space puzzles",
+   "desc": "Picture the shape moving in your head, then check one part of it at a time. Your pad can help: draw it, turn it, fold it.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Look at the shape at the top. It is turned a quarter turn clockwise, the way the hands of a clock move. Which picture shows the shape after the turn?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "correct": 2
+       },
+       "prompt": "Which picture?"
+      }
+     ],
+     "a": [
+      "A quarter turn clockwise moves the top of the shape to the right side.",
+      "The long left column becomes the top row, and the bottom row becomes the left column.",
+      "Picture B is the shape flipped, not turned. Picture A is a quarter turn the other way. Picture D is a half turn.",
+      "Answer: C"
+     ],
+     "skill": "think-spatial",
+     "hint": "Look at one part of the shape, such as the long column on the left. After a quarter turn clockwise, where does it end up: top, bottom, left or right?",
+     "min": 2,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 248\" width=\"360\" height=\"248\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"248\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"180.0\" y=\"24.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">The shape</text><rect x=\"135\" y=\"34\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"135\" y=\"64\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"135\" y=\"94\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"165\" y=\"34\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"165\" y=\"64\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"165\" y=\"94\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"195\" y=\"34\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"195\" y=\"64\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"195\" y=\"94\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"135\" y=\"64\" width=\"30\" height=\"30\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"165\" y=\"94\" width=\"30\" height=\"30\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"135\" y=\"34\" width=\"30\" height=\"30\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"135\" y=\"94\" width=\"30\" height=\"30\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"195\" y=\"94\" width=\"30\" height=\"30\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"165\" y=\"34\" width=\"30\" height=\"30\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"14\" y=\"150\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"14\" y=\"172\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"14\" y=\"194\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"36\" y=\"150\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"36\" y=\"172\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"36\" y=\"194\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"58\" y=\"150\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"58\" y=\"172\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"58\" y=\"194\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"14\" y=\"172\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"36\" y=\"194\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"58\" y=\"172\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"58\" y=\"150\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"14\" y=\"194\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"58\" y=\"194\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"47.0\" y=\"238.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">A</text><rect x=\"102\" y=\"150\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"102\" y=\"172\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"102\" y=\"194\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"124\" y=\"150\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"124\" y=\"172\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"124\" y=\"194\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"146\" y=\"150\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"146\" y=\"172\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"146\" y=\"194\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"124\" y=\"194\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"146\" y=\"172\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"146\" y=\"150\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"102\" y=\"194\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"146\" y=\"194\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"124\" y=\"150\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"135.0\" y=\"238.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">B</text><rect x=\"190\" y=\"150\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"190\" y=\"172\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"190\" y=\"194\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"212\" y=\"150\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"212\" y=\"172\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"212\" y=\"194\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"234\" y=\"150\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"234\" y=\"172\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"234\" y=\"194\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"190\" y=\"172\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"234\" y=\"172\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"190\" y=\"150\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"234\" y=\"150\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"190\" y=\"194\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"212\" y=\"150\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"223.0\" y=\"238.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">C</text><rect x=\"278\" y=\"150\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"278\" y=\"172\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"278\" y=\"194\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"300\" y=\"150\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"300\" y=\"172\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"300\" y=\"194\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"322\" y=\"150\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"322\" y=\"172\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"322\" y=\"194\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"300\" y=\"194\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"322\" y=\"172\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"278\" y=\"150\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"322\" y=\"150\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"322\" y=\"194\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"300\" y=\"150\" width=\"22\" height=\"22\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"311.0\" y=\"238.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">D</text></svg>",
+       "alt": "A hook shape made of six squares on a 3 by 3 grid: the whole left column, the whole bottom row, and the middle square of the top row. Below it, four turned or flipped copies labeled A, B, C and D."
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "q": "This stair-shaped stack is built from cubes that are all the same size. It is two cubes deep from front to back, and there are no gaps inside. How many cubes are in the stack?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "12",
+        "form": "integer"
+       },
+       "prompt": "Number of cubes:",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "9",
+         "6",
+         "10",
+         "11"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Count one row from front to back at a time. The front row has 3 + 2 + 1 = 6 cubes.",
+      "The back row is the same shape, so it also has 6 cubes, some of them hidden.",
+      "6 + 6 = 12",
+      "Answer: 12"
+     ],
+     "skill": "think-spatial",
+     "hint": "What do you notice about the row at the back: can you see all of its cubes? Count the front row first.",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 250\" width=\"360\" height=\"250\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"250\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"140.6,142.0 170.0,159.0 170.0,125.0 140.6,108.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"199.4,142.0 170.0,159.0 170.0,125.0 199.4,108.0\" fill=\"#A9CFDE\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"170.0,91.0 199.4,108.0 170.0,125.0 140.6,108.0\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"140.6,108.0 170.0,125.0 170.0,91.0 140.6,74.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"199.4,108.0 170.0,125.0 170.0,91.0 199.4,74.0\" fill=\"#A9CFDE\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"170.0,57.0 199.4,74.0 170.0,91.0 140.6,74.0\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"140.6,74.0 170.0,91.0 170.0,57.0 140.6,40.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"199.4,74.0 170.0,91.0 170.0,57.0 199.4,40.0\" fill=\"#A9CFDE\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"170.0,23.0 199.4,40.0 170.0,57.0 140.6,40.0\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"170.0,159.0 199.4,176.0 199.4,142.0 170.0,125.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"228.9,159.0 199.4,176.0 199.4,142.0 228.9,125.0\" fill=\"#A9CFDE\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"199.4,108.0 228.9,125.0 199.4,142.0 170.0,125.0\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"111.1,159.0 140.6,176.0 140.6,142.0 111.1,125.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"170.0,159.0 140.6,176.0 140.6,142.0 170.0,125.0\" fill=\"#A9CFDE\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"140.6,108.0 170.0,125.0 140.6,142.0 111.1,125.0\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"170.0,125.0 199.4,142.0 199.4,108.0 170.0,91.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"228.9,125.0 199.4,142.0 199.4,108.0 228.9,91.0\" fill=\"#A9CFDE\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"199.4,74.0 228.9,91.0 199.4,108.0 170.0,91.0\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"111.1,125.0 140.6,142.0 140.6,108.0 111.1,91.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"170.0,125.0 140.6,142.0 140.6,108.0 170.0,91.0\" fill=\"#A9CFDE\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"140.6,74.0 170.0,91.0 140.6,108.0 111.1,91.0\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"111.1,91.0 140.6,108.0 140.6,74.0 111.1,57.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"170.0,91.0 140.6,108.0 140.6,74.0 170.0,57.0\" fill=\"#A9CFDE\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"140.6,40.0 170.0,57.0 140.6,74.0 111.1,57.0\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"199.4,176.0 228.9,193.0 228.9,159.0 199.4,142.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"258.3,176.0 228.9,193.0 228.9,159.0 258.3,142.0\" fill=\"#A9CFDE\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"228.9,125.0 258.3,142.0 228.9,159.0 199.4,142.0\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"140.6,176.0 170.0,193.0 170.0,159.0 140.6,142.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"199.4,176.0 170.0,193.0 170.0,159.0 199.4,142.0\" fill=\"#A9CFDE\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"170.0,125.0 199.4,142.0 170.0,159.0 140.6,142.0\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"140.6,142.0 170.0,159.0 170.0,125.0 140.6,108.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"199.4,142.0 170.0,159.0 170.0,125.0 199.4,108.0\" fill=\"#A9CFDE\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"170.0,91.0 199.4,108.0 170.0,125.0 140.6,108.0\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"170.0,193.0 199.4,210.0 199.4,176.0 170.0,159.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"228.9,193.0 199.4,210.0 199.4,176.0 228.9,159.0\" fill=\"#A9CFDE\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"199.4,142.0 228.9,159.0 199.4,176.0 170.0,159.0\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg>",
+       "alt": "A stack of same-size cubes shaped like stairs, two cubes deep. The tall end is three cubes high, the middle two cubes high, and the low end one cube high."
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "q": "This flat shape folds up into a cube. Each square becomes one face of the cube. Which letter ends up on the face opposite T?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "P",
+         "Q",
+         "R",
+         "S",
+         "U"
+        ],
+        "correct": 4
+       },
+       "prompt": "Opposite T is:"
+      }
+     ],
+     "a": [
+      "Fold the row P, Q, R, S into a loop: it makes four sides of the cube, and P ends up opposite R, Q opposite S.",
+      "T folds over one end of the loop to make the top, and U folds over the other end to make the bottom.",
+      "The top and bottom of a cube are opposite.",
+      "Answer: U"
+     ],
+     "skill": "think-spatial",
+     "hint": "Fold the row of four into a ring in your head. Which two squares are left to close the ends of the ring?",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" width=\"360\" height=\"170\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"170\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"88\" y=\"62\" width=\"46\" height=\"46\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"111.0\" y=\"92.0\" font-size=\"20.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">P</text><rect x=\"134\" y=\"62\" width=\"46\" height=\"46\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"157.0\" y=\"92.0\" font-size=\"20.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Q</text><rect x=\"180\" y=\"62\" width=\"46\" height=\"46\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"203.0\" y=\"92.0\" font-size=\"20.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">R</text><rect x=\"226\" y=\"62\" width=\"46\" height=\"46\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"249.0\" y=\"92.0\" font-size=\"20.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">S</text><rect x=\"180\" y=\"16\" width=\"46\" height=\"46\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"203.0\" y=\"46.0\" font-size=\"20.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">T</text><rect x=\"134\" y=\"108\" width=\"46\" height=\"46\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"157.0\" y=\"138.0\" font-size=\"20.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">U</text></svg>",
+       "alt": "A cube net of six squares. A row of four squares P, Q, R, S. Square T is above R. Square U is below Q."
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "q": "A square sheet of paper is folded in half from top to bottom. Then it is folded in half from right to left. Then it is folded in half from top to bottom again. One hole is punched through every layer, in the middle of the folded piece, away from every fold and edge. The paper is opened flat. How many holes does it have?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8",
+        "form": "integer"
+       },
+       "prompt": "Number of holes:",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "3",
+         "4",
+         "6",
+         "1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Each fold doubles the number of layers: 1 layer, then 2, then 4, then 8.",
+      "The punch goes through every layer, so it makes one hole in each layer.",
+      "When the paper is opened, each layer is a different part of the sheet, so there are 8 holes.",
+      "Answer: 8"
+     ],
+     "skill": "think-spatial",
+     "hint": "How many layers of paper are there after the first fold? Try it with a real sheet: fold once, punch, open. Then think about the next fold.",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 140\" width=\"360\" height=\"140\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"140\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"10\" y=\"20\" width=\"80\" height=\"80\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"10\" y1=\"60.0\" x2=\"90\" y2=\"60.0\" stroke=\"#B9470B\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"50.0\" y=\"128.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">1</text><rect x=\"110\" y=\"40\" width=\"80\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"150.0\" y1=\"40\" x2=\"150.0\" y2=\"80\" stroke=\"#B9470B\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"150.0\" y=\"128.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">2</text><rect x=\"215\" y=\"40\" width=\"40\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"215\" y1=\"60.0\" x2=\"255\" y2=\"60.0\" stroke=\"#B9470B\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"235.0\" y=\"128.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">3</text><rect x=\"290\" y=\"50\" width=\"40\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"310.0\" y=\"128.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">4</text><circle cx=\"310\" cy=\"60\" r=\"4\" fill=\"#FFFFFF\" stroke=\"#13212B\" stroke-width=\"2\"/></svg>",
+       "alt": "Four small pictures numbered 1 to 4: a square sheet with a fold line across the middle; the half sheet with a fold line down the middle; the quarter sheet with a fold line across the middle; the small folded piece with one hole punched in its middle."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "How I found it",
+   "desc": "Tell how you solved one puzzle, in your own words.",
+   "items": [
+    {
+     "id": "t5",
+     "q": "How I found it. Choose the hardest puzzle in this set that you got right, or the one you got furthest on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "Example for the cube puzzle: I counted the front row first, 3 and 2 and 1 is 6. I noticed the back row is the same staircase even though I can only see its tops, so it is also 6. I checked by counting each column of two: 3 columns of 3, 2 and 1, times two."
+       },
+       "prompt": "Write 2 or 3 sentences: which puzzle, what you noticed or tried first, and how you checked your answer."
+      }
+     ],
+     "a": [
+      "Any clear answer that names the puzzle, the first thing noticed or tried, and a check."
+     ],
+     "skill": "think-spatial",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}
