@@ -527,6 +527,26 @@ html.gated .wrap{visibility:hidden}
 :root[data-view="reading"],:root[data-view="activity"],:root[data-view="write"],:root[data-view="research"]{--accent:var(--c-read);--accent-soft:var(--c-read-soft);--accent-hi:var(--c-read-hi)}
 :root[data-view="progress"]{--accent:var(--c-prog);--accent-soft:var(--c-prog-soft);--accent-hi:var(--c-prog-hi)}
 :root[data-view="parent"],:root[data-view="answers"]{--accent:var(--c-parent);--accent-soft:var(--c-parent-soft);--accent-hi:var(--c-parent-hi)}
+/* Highlights first (9 Dec 2026): the Tutor tab, and the parent's and tutor's Today cards */
+:root{--c-tutor:#7E22CE;--c-tutor-soft:#F1E4FF;--c-tutor-hi:#C084FC}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--c-tutor:#D8B4FE;--c-tutor-soft:#2E1A47;--c-tutor-hi:#C084FC} }
+:root[data-theme="dark"]{--c-tutor:#D8B4FE;--c-tutor-soft:#2E1A47;--c-tutor-hi:#C084FC}
+:root[data-view="tutor"]{--accent:var(--c-tutor);--accent-soft:var(--c-tutor-soft);--accent-hi:var(--c-tutor-hi)}
+.nx-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nx-bar{height:10px;border-radius:6px;background:var(--rule);overflow:hidden}
+.nx-bar i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.nx-note{background:var(--paper);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.nx-note.hi{background:var(--c-tutor-soft)}
+.nx-note.hi .nx-k{color:var(--c-tutor);font-weight:700}
+.nx-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.nx-num b{display:block;font-size:1.6rem;line-height:1.15}
+.nx-num span{font-size:.8rem;color:var(--muted)}
+.nx-count{display:inline-block;min-width:1.6em;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--card);font-size:.8rem;text-align:center;vertical-align:middle}
+.nx-list{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.nx-box{display:flex;flex-direction:column;gap:6px}
+.nx-lines p{margin:0 0 4px}
+.card.nx-now,.card.nx-session{border:2px solid var(--accent)}
+.anote.tutor{border-left-color:var(--c-tutor);background:var(--c-tutor-soft);border-radius:0 10px 10px 0}
 
 body{background:var(--paper)}
 .wrap{padding-bottom:calc(var(--botnav) + env(safe-area-inset-bottom,0px) + 28px)}
@@ -555,6 +575,9 @@ nav.tabs button[data-tab="math"]{--tc:var(--c-math);--ts:var(--c-math-soft)}
 nav.tabs button[data-tab="reading"]{--tc:var(--c-read);--ts:var(--c-read-soft)}
 nav.tabs button[data-tab="progress"]{--tc:var(--c-prog);--ts:var(--c-prog-soft)}
 nav.tabs button[data-tab="parent"]{--tc:var(--c-parent);--ts:var(--c-parent-soft)}
+nav.tabs button[data-tab="tutor"]{--tc:var(--c-tutor);--ts:var(--c-tutor-soft);display:none}
+:root[data-role="tutor"] nav.tabs button[data-tab="tutor"]{display:flex}
+:root[data-role="tutor"] nav.tabs button[data-tab="parent"]{display:none}
 nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom:0}
 nav.tabs button[aria-selected="true"] svg{background:var(--ts)}
 :root[data-role="student"] nav.tabs button[data-tab="parent"]{display:none}
@@ -1008,6 +1031,7 @@ nav.tabs button[data-tab="science"]{--tc:var(--c-sci);--ts:var(--c-sci-soft)}
     <button type="button" role="tab" data-tab="science" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6.2L5 18.6A1.6 1.6 0 0 0 6.4 21h11.2a1.6 1.6 0 0 0 1.4-2.4L13.5 9.2V3"/><path d="M7.6 15h8.8"/></svg><span>Science</span></button>
     <button type="button" role="tab" data-tab="progress" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></button>
     <button type="button" role="tab" data-tab="parent" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2M15 14.6c2.8-.4 5.2 1.2 6 4.9"/></svg><span>Parent</span></button>
+    <button type="button" role="tab" data-tab="tutor" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 9h6M7 12h4"/></svg><span>Tutor</span></button>
   </nav>
   <section class="view" id="v-today"></section>
   <section class="view" id="v-math" hidden></section>
@@ -1016,6 +1040,7 @@ nav.tabs button[data-tab="science"]{--tc:var(--c-sci);--ts:var(--c-sci-soft)}
   <section class="view" id="v-science" hidden></section>
   <section class="view" id="v-progress" hidden></section>
   <section class="view" id="v-parent" hidden></section>
+  <section class="view" id="v-tutor" hidden></section>
   <section class="view" id="v-lesson" hidden></section>
   <section class="view" id="v-activity" hidden></section>
   <section class="view" id="v-write" hidden></section>
@@ -2074,14 +2099,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var body = Hub.clone(data);
     return track(chain(path, function () { return withRetry(function () { return store._db.doc(path).set(body); }); }));
   };
-  store.patch = function (path, data) {
+  store.patch = function (path, data, opt) {      // opt.noCreate: never fall back to writing the whole record
     var p = split(path), m = store.col(p.col), cur = m.get(p.id);
     var merged = Hub.merge(Hub.clone(cur || {}), Hub.clone(data)); m.set(p.id, merged); emit(p.col);
     if (!store._db) return Promise.resolve();
     var body = Hub.clone(data);
     return track(chain(path, function () {
       return withRetry(function () { return store._db.doc(path).update(body); }).catch(function (e) {
-        if (e && e.code === 'invalid_argument') return store._db.doc(path).set(Hub.clone(store.col(p.col).get(p.id) || body));   // document did not exist yet
+        if (e && e.code === 'invalid_argument' && !(opt && opt.noCreate)) return store._db.doc(path).set(Hub.clone(store.col(p.col).get(p.id) || body));   // document did not exist yet
         throw e;
       });
     }));
@@ -2201,14 +2226,22 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   };
 
   // ---------- views and routing ----------
-  var views = {}, TOP = ['today', 'math', 'reading', 'writing', 'science', 'progress', 'parent'], lastArg = {};
+  var views = {}, TOP = ['today', 'math', 'reading', 'writing', 'science', 'progress', 'parent', 'tutor'], lastArg = {};
   Hub.views = {
     current: 'today',
     register: function (id, v) { views[id] = v; },
     get: function (id) { return views[id]; }
   };
   Hub.parent = { unlocked: false };
+  function routeFor(id) {   // the tutor's Parent tab is her Tutor tab; nobody else has a Tutor tab
+    var rr = window.HUB_CFG ? (window.HUB_ME || {}).role : (window.HUB_PREVIEW || {}).as;
+    if (id === 'parent' && rr === 'tutor') return 'tutor';
+    if (id === 'tutor' && rr && rr !== 'tutor') return rr === 'parent' ? 'parent' : 'today';
+    return id;
+  }
   function showView(id, arg) {
+    id = routeFor(id);
+    if (TOP.indexOf(id) >= 0 && location.hash && location.hash.slice(1) !== id && TOP.indexOf(location.hash.slice(1)) >= 0) { try { history.replaceState(null, '', '#' + id); } catch (e) { /* keep going */ } }
     if (!views[id]) id = 'today';
     if (!views[id]) return;
     var prev = views[Hub.views.current];
@@ -2224,6 +2257,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     window.scrollTo(0, 0);
   }
   Hub.go = function (id, arg) {
+    id = routeFor(id);
     if (TOP.indexOf(id) >= 0 && location.hash.slice(1) !== id) {
       lastArg[id] = arg;
       try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = id; }
@@ -2236,6 +2270,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     (window.requestAnimationFrame || setTimeout)(function () { refreshQueued = false; Hub.refresh(); });
   }
   Hub.refresh = function () {
+    var r2 = window.HUB_CFG ? (window.HUB_ME || {}).role : (window.HUB_PREVIEW || {}).as;
+    if (r2 && routeFor(Hub.views.current) !== Hub.views.current) { showView(Hub.views.current); return; }
     var v = views[Hub.views.current];
     paintDate();
     if (Hub.design) Hub.design.role();
@@ -2329,6 +2365,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (!root) return;
     var today = H.today(), tasks = H.planFor(today), kids = [];
     var kid = document.documentElement.getAttribute('data-role') === 'student';
+    var adult = /^(parent|tutor)$/.test(document.documentElement.getAttribute('data-role') || '');
     function lineOf(t, s) { return kid && s.state !== 'done' && s.state !== 'none' && H.kidLine && H.kidLine[t.kind] ? H.kidLine[t.kind] : s.line; }
     if (H.store.mode === 'local') kids.push(el('div', { class: 'banner', text: 'Not connected, so work on this screen is not saved. Open the hub from your Claude account.' }));
     if (H.store.mode === 'error') kids.push(el('div', { class: 'banner', text: 'The connection dropped. Reload the page before doing more work.' }));
@@ -2350,11 +2387,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       kids.push(el('div', { class: 'card' }, head, el('div', { class: 'empty' }, el('b', { text: 'Rest day' }), el('span', { text: 'Nothing is planned today. Catch up on a missed day from the Math or Reading tab if you like.' }))));
     } else {
       var pct = counted ? Math.round(done / counted * 100) : 0, ring = el('div', { class: 'ring', style: '--p:' + pct, 'aria-label': done + ' of ' + counted + ' done' }, el('b', { text: done + '/' + counted }));
-      if (next) kids.push(el('div', { class: 'card hero', id: 'upNext' }, el('div', { class: 'upnext' },
+      if (adult) kids.push(el('div', { class: 'card', id: 'todayList' }, el('h2', {}, 'Today\'s list', el('span', { class: 'foldsub', text: counted ? done + ' of ' + counted + ' done' : '' })), weekStrip(today), list));
+      else if (next) kids.push(el('div', { class: 'card hero', id: 'upNext' }, el('div', { class: 'upnext' },
         el('div', {}, el('div', { class: 'k', text: 'Up next' }), el('div', { class: 't', text: next.s.title || next.t.label }), lineOf(next.t, next.s) ? el('div', { class: 's', text: lineOf(next.t, next.s) }) : null),
         ring, el('div', { class: 'go' }, el('button', { class: 'btn big', type: 'button', text: next.s.action.label, onclick: next.s.action.run })))));
       else if (counted && done === counted) kids.push(el('div', { class: 'card hero', id: 'upNext' }, el('div', { class: 'alldone' }, ring, el('h2', { text: 'All done for today' }), el('p', { class: 'hint', text: 'Every item on the list is finished. Good work.' }))));
-      kids.push(el('div', { class: 'card' }, head, list));
+      if (!adult) kids.push(el('div', { class: 'card' }, head, list));
     }
     (H.todayCards || []).forEach(function (fn) { try { fn(kids, { kid: kid, today: today }); } catch (e) { console.error(e); } });   // extra cards (progress, mission)
     root.replaceChildren.apply(root, kids);
@@ -2791,7 +2829,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       p = H.store.patch('attempts/' + P.id, delta);
     }
     P.unsavedTime = 0;
-    return p.then(function () { var l = H.ls.get('att.' + P.id); if (l && P && l.rev === P.A.rev && P.A.finishedAt) H.ls.del('att.' + P.id); }, function () { /* toast already shown; local copy keeps the work */ });
+    var sid = P.id, srev = P.A.rev, sfin = !!P.A.finishedAt;   // as of this save: it can finish after he left the lesson
+    return p.then(function () { var l = H.ls.get('att.' + sid); if (l && l.rev === srev && sfin) H.ls.del('att.' + sid); }, function () { /* toast already shown; local copy keeps the work */ });
   }
   function startTicker() {
     stopTicker(); P.lastMs = H.ms(); P.lastTouch = H.ms();
@@ -3406,7 +3445,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     H.wake.release(); H.beep();
     P.saved = true; A.rev = (A.rev || 0) + 1; A.updatedAt = nowISO(); A.summary = summarize(P.L, A);
     H.ls.set('att.' + P.id, A);
-    H.store.put('attempts/' + P.id, A).then(function () { H.ls.del('att.' + (P ? P.id : '')); }, function () { /* local copy stays */ });
+    var fid = P.id, frev = A.rev;                     // as of this save: another lesson may be open when it finishes
+    H.store.put('attempts/' + fid, A).then(function () { var l = H.ls.get('att.' + fid); if (l && l.rev === frev) H.ls.del('att.' + fid); }, function () { /* local copy stays */ });
     P.mode = 'end'; paint();
   }
   function paintTestEnd() {
@@ -3425,28 +3465,87 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
 
   // ---------- parent review hooks ----------
+  // Parent tab review (fix B, 5 Dec 2026, after two independent reviews). Each review reads his record fresh and sends
+  // only the marks it changes, so a copy on this page that is older than his work can never put an old answer back (the
+  // database also refuses anything but marks from a parent or tutor page). Reviews of one lesson run one after another,
+  // so quick clicks cannot read the same record twice. A review does not raise rev: only his page counts his saves.
+  // The chain waits for each review to finish for real, so the next review of the lesson never reads his record before
+  // the last one's write has landed or failed (independent review 10, 9 Dec 2026). Only the person who clicked hears
+  // back after 25 s; a slow review still saves when the connection answers.
+  var reviewChain = {};
   function review(lessonId, qid, key, verdict) {     // verdict: 'ok' | 'no' for a self part; 'accept' | 'keep' for a flagged question
-    return content(lessonId).then(function (L) {
-      var A = H.clone(att(lessonId)); if (!L || !A) return;
-      var x = flat(L).find(function (y) { return y.it.id === qid; }); if (!x) return;
-      var Q = A.q[qid]; if (!Q) return;
-      if (verdict === 'ok' || verdict === 'no') { if (Q.p && Q.p[key]) Q.p[key].rv = verdict; }
-      else {
-        Q.flagDone = true;
-        if (verdict === 'accept') x.it.parts.forEach(function (p) { var ps = Q.p[pkey(p)]; if (ps && p.ans.type !== 'self' && ps.st !== 'ok') { ps.st = 'ok'; ps.tries = 1; ps.ov = true; } });
-        if (verdict === 'accept') Q.shown = false;
-      }
-      Q.first = qFirst(x.it, Q);
-      A.rev = (A.rev || 0) + 1; A.updatedAt = nowISO(); A.summary = summarize(L, A);
-      var patch = { rev: A.rev, updatedAt: A.updatedAt, summary: A.summary, q: {}, review: { status: (A.summary.pending || A.summary.flags) ? 'pending' : 'done', at: nowISO() } };
-      patch.q[qid] = Q;
-      if (A.test && A.test.result) {                  // a parent override can change a test result
-        var right = flat(L).filter(function (y) { return A.q[y.it.id] && A.q[y.it.id].first; }).length;
-        A.test.right = right; A.test.result = testResult(L, A, { right: right, total: flat(L).length }, { usedSec: A.test.usedSec });
-        patch.test = A.test;
-      }
-      return H.store.patch('attempts/' + lessonId, patch);
+    function run() { return Promise.resolve(H.store._chains['attempts/' + lessonId]).then(function () { return reviewOnce(lessonId, qid, key, verdict); }); }
+    var p = (reviewChain[lessonId] || Promise.resolve()).then(run, run);
+    reviewChain[lessonId] = p.then(null, function () { /* keep the chain alive */ });
+    var slow = new Promise(function (r) { setTimeout(function () { r('slow'); }, 25000); });
+    return Promise.race([p, slow]).then(function (v) {
+      if (v === 'slow') { H.toast('Not saved yet: the connection is slow. It will save when the connection answers; look at Needs you again in a minute.', 'warn'); return false; }
+      return v;
     });
+  }
+  // Put back each value a failed review wrote into this page's copy, as it was read, where the copy still holds that
+  // value. Anything that changed meanwhile (his newer work arriving) is kept.
+  function unpatch(cur, was, wrote) {
+    Object.keys(wrote).forEach(function (k) {
+      var w = wrote[k], b = was && typeof was === 'object' ? was[k] : undefined, c = cur[k];
+      if (w && typeof w === 'object' && !Array.isArray(w)) {
+        if (!c || typeof c !== 'object' || Array.isArray(c)) return;
+        unpatch(c, b, w);
+        if (b === undefined && !Object.keys(c).length) delete cur[k];     // an object only this review made, now empty
+        return;
+      }
+      if (JSON.stringify(c) !== JSON.stringify(w)) return;
+      if (b === undefined) delete cur[k]; else cur[k] = H.clone(b);
+    });
+  }
+  function reviewOnce(lessonId, qid, key, verdict) {
+    return content(lessonId).then(function (L) {
+      if (!L) return false;
+      return H.store.get('attempts/' + lessonId).then(function (A) {
+        if (!A) {                                    // his record is gone (a reset): drop this page's copy so the card goes
+          H.toast('Not saved: this set\'s saved work is no longer there, so there is nothing to mark.', 'warn');
+          H.store.col('attempts').delete(lessonId);
+          (H.store._fns.attempts || []).forEach(function (fn) { try { fn(); } catch (x2) { /* a listener failed */ } });
+          H.refresh(); return false;
+        }
+        if (!A.q) return false;
+        var x = flat(L).find(function (y) { return y.it.id === qid; }); if (!x) return false;
+        var Q = A.q[qid]; if (!Q) return false;
+        var before = H.clone(A), pq = { p: {} };
+        if (verdict === 'ok' || verdict === 'no') {
+          if (!(Q.p && Q.p[key])) return false;
+          Q.p[key].rv = verdict; pq.p[key] = { rv: verdict };
+        } else {
+          Q.flagDone = true; pq.flagDone = true;
+          if (verdict === 'accept') {
+            x.it.parts.forEach(function (p) {
+              var k = pkey(p), ps = Q.p && Q.p[k];
+              if (ps && p.ans.type !== 'self' && ps.st !== 'ok') { ps.st = 'ok'; ps.tries = 1; ps.ov = true; pq.p[k] = { st: 'ok', tries: 1, ov: true }; }
+            });
+            Q.shown = false; pq.shown = false;
+          }
+        }
+        if (!Object.keys(pq.p).length) delete pq.p;   // a question with no parts gets no empty p
+        Q.first = qFirst(x.it, Q); pq.first = Q.first;
+        A.updatedAt = nowISO(); A.summary = summarize(L, A);
+        var patch = { updatedAt: A.updatedAt, summary: A.summary, q: {}, review: { status: (A.summary.pending || A.summary.flags) ? 'pending' : 'done', at: nowISO() } };
+        patch.q[qid] = pq;
+        if (A.test && A.test.result) {                  // a parent override can change a test result
+          var right = flat(L).filter(function (y) { return A.q[y.it.id] && A.q[y.it.id].first; }).length;
+          patch.test = { right: right, result: testResult(L, A, { right: right, total: flat(L).length }, { usedSec: A.test.usedSec }) };
+        }
+        return H.store.patch('attempts/' + lessonId, patch, { noCreate: true }).then(function () { return true; }, function (e) {
+          // the page's own copy took this review's values before sending: put them back and repaint, so the card comes back
+          var m = H.store.col('attempts'), now = m.get(lessonId);
+          if (now) { var cur = H.clone(now); unpatch(cur, before, patch); m.set(lessonId, cur); }
+          (H.store._fns.attempts || []).forEach(function (fn) { try { fn(); } catch (x2) { /* a listener failed */ } });
+          H.refresh();
+          if (e && e.code === 'permission_denied') H.toast('Not saved: his work changed while this page was open. Wait a few seconds and try again.', 'warn');
+          else H.toast('Not saved. Check the connection, then try again.', 'warn');
+          return false;
+        });
+      });
+    }).then(null, function () { H.toast('Could not read his work. Check the connection, then try again.', 'warn'); return false; });
   }
 
   H.guides = { block: guideBlock };
@@ -5870,7 +5969,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   function attention() {
     var out = [], today = H.today(), names = skillNames();
-    var pend = 0; H.store.col('attempts').forEach(function (a) { if (a && a.summary) pend += (a.summary.pending || 0) + (a.summary.flags || 0); });
+    var pend = 0;                       // the same count as Needs you and Today: from his answers, in sets he can no longer change
+    if (H.parent && H.parent.needs) pend = H.parent.needs().n;
+    else H.store.col('attempts').forEach(function (a) { if (a && a.summary) pend += (a.summary.pending || 0) + (a.summary.flags || 0); });
     if (pend) out.push({ tone: 'info', title: pend + (pend === 1 ? ' answer is' : ' answers are') + ' waiting for you to check', body: 'Written answers and any "I think my answer is right" marks are on the Parent tab.', go: 'parent' });
     var fin = finished().filter(function (a) { return a.kind !== 'test'; });
     if (fin.length) {
@@ -6010,7 +6111,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* Parent: answers to check, requests for Claude, the builder's last note, and a simple PIN gate. */
 (function () {
   'use strict';
-  var H = window.Hub, el = H.el, C = window.NLHCheck, root, reviewCache = {}, loading = {}, pinMsg = '', sent = '', visited = false, genDraft = '';
+  var H = window.Hub, el = H.el, C = window.NLHCheck, root, reviewCache = {}, loading = {}, pinMsg = '', sent = '', visited = false, genDraft = '', reqDraft = '', reqKind = '';
   function loaded() { return H.store.mode === 'local' || !!H.store._first.config; }
 
   function pinDoc() { return H.store.col('config').get('parent') || {}; }
@@ -6018,20 +6119,52 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function hosted() { return window.HUB_CFG ? (window.HUB_ME || {}) : null; }
   function locked() { if (hosted()) return false; var p = pinDoc().pin; return !!p && !H.parent.unlocked; }
 
+  // What waits for a parent or tutor, counted from his answers (the saved summary comes from his page's copy, which
+  // never holds adult marks, so it can be too high or too low). The summary is used only when there are no answers.
+  function waitCount(a) {
+    if (!a) return 0;
+    if (!a.q || typeof a.q !== 'object') return a.summary ? (a.summary.pending || 0) + (a.summary.flags || 0) : 0;
+    var n = 0;
+    Object.keys(a.q).forEach(function (k) {
+      var Q = a.q[k]; if (!Q || typeof Q !== 'object' || !Q.done) return;
+      if (Q.flag && !Q.flagDone) n++;
+      Object.keys(Q.p || {}).forEach(function (pk) { var ps = Q.p[pk]; if (ps && /^self-|^pending$/.test(ps.st || '') && !ps.rv) n++; });
+    });
+    return n;
+  }
+  function waiting(a) { return waitCount(a) > 0; }
+  // Cards only for sets he has finished: his page saves whole questions from its own copy, so an Accept made while he
+  // is still in the set is undone by his next save of that question (independent review 10).
+  // A set he can no longer open counts as finished too: archived (a corrected copy replaced it) or gone from the list.
+  function finishedSet(id) {
+    var a = H.store.col('attempts').get(id); if (!a) return false;
+    if (a.finishedAt) return true;
+    var m = H.store.col('lessons').get(id);
+    return !!(H.store._first && H.store._first.lessons) && (!m || m.status === 'archived');
+  }
+  function needs() {
+    var n = 0, later = 0;
+    H.store.col('attempts').forEach(function (a, id) { var k = waitCount(a); if (finishedSet(id)) n += k; else later += k; });
+    return { n: n, later: later };
+  }
   function pending() {                 // attempts that have something for a parent to check
     var out = [];
-    H.store.col('attempts').forEach(function (a, id) { if (a && a.summary && ((a.summary.pending || 0) + (a.summary.flags || 0)) > 0) out.push(id); });
+    H.store.col('attempts').forEach(function (a, id) { if (waiting(a)) out.push(id); });
     return out;
   }
   function ensureContent(ids) {
     ids.forEach(function (id) {
       if (reviewCache[id] || loading[id]) return;
       loading[id] = true;
-      H.math.content(id).then(function (L) { loading[id] = false; if (L) { reviewCache[id] = L; paint(); } }, function () { loading[id] = false; });
+      H.math.content(id).then(function (L) { loading[id] = false; if (L) { reviewCache[id] = L; paint(); if (H.views.current === 'tutor') H.refresh(); } }, function () { loading[id] = false; });
     });
   }
-  function reviewCards() {
-    var cards = [], ids = pending();
+  function lockCard(ev) {              // one decision per card: the card is drawn again once the review lands or fails
+    var box = ev && ev.currentTarget && ev.currentTarget.parentNode;
+    if (box) Array.prototype.forEach.call(box.querySelectorAll('button'), function (b) { b.disabled = true; });
+  }
+  function reviewCards(only) {
+    var cards = [], ids = pending().filter(function (id) { return typeof only !== 'function' || only(id); });
     ensureContent(ids);
     ids.forEach(function (id) {
       var L = reviewCache[id], A = H.math.attempt(id); if (!L || !A) return;
@@ -6046,8 +6179,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
             el('span', { class: 'label', text: 'He wrote (and marked it as ' + (ps.st === 'self-ok' ? 'matching' : 'different') + ')' }), el('div', { class: 'his', text: ps.v || '(nothing written)' }),
             el('span', { class: 'label', text: 'Model answer' }), el('div', { class: 'model', text: p.ans.model + (p.ans.look ? '\nLook for: ' + p.ans.look : '') }),
             el('div', { class: 'actions' },
-              el('button', { class: 'btn', type: 'button', text: 'Accept', onclick: function () { H.math.review(id, x.it.id, k, 'ok'); } }),
-              el('button', { class: 'btn ghost', type: 'button', text: 'Not yet', onclick: function () { H.math.review(id, x.it.id, k, 'no'); } }))));
+              el('button', { class: 'btn', type: 'button', text: 'Accept', onclick: function (ev) { lockCard(ev); H.math.review(id, x.it.id, k, 'ok'); } }),
+              el('button', { class: 'btn ghost', type: 'button', text: 'Not yet', onclick: function (ev) { lockCard(ev); H.math.review(id, x.it.id, k, 'no'); } }))));
         });
         if (Q.flag && !Q.flagDone) {
           var lines = x.it.parts.filter(function (p) { return p.ans.type !== 'self'; }).map(function (p) {
@@ -6061,8 +6194,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
             el('div', { class: 'qq', text: x.it.q }),
             el('div', { class: 'his', text: lines.join('\n') }),
             el('div', { class: 'actions' },
-              el('button', { class: 'btn', type: 'button', text: 'Accept his answer', onclick: function () { H.math.review(id, x.it.id, null, 'accept'); } }),
-              el('button', { class: 'btn ghost', type: 'button', text: 'Keep as marked', onclick: function () { H.math.review(id, x.it.id, null, 'keep'); } }))));
+              el('button', { class: 'btn', type: 'button', text: 'Accept his answer', onclick: function (ev) { lockCard(ev); H.math.review(id, x.it.id, null, 'accept'); } }),
+              el('button', { class: 'btn ghost', type: 'button', text: 'Keep as marked', onclick: function (ev) { lockCard(ev); H.math.review(id, x.it.id, null, 'keep'); } }))));
         }
       });
     });
@@ -6072,6 +6205,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function requestsCard() {
     var ta = el('textarea', { id: 'reqText', placeholder: 'For example: he found negative answers hard, give more of those. Or: no lessons next week, we are away.', maxlength: '800' });
     var kind = el('select', { id: 'reqKind' }, el('option', { value: 'note', text: 'A note for the next build' }), el('option', { value: 'hardening', text: 'Extra practice on a skill' }), el('option', { value: 'pause', text: 'Pause or change the schedule' }));
+    ta.value = reqDraft; ta.addEventListener('input', function () { reqDraft = ta.value; });
+    if (reqKind) kind.value = reqKind; kind.addEventListener('change', function () { reqKind = kind.value; });
     var list = el('div', { class: 'notes' }), reqs = [];
     H.store.col('requests').forEach(function (r, id) { reqs.push(Object.assign({ id: id }, r)); });
     reqs.sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
@@ -6085,12 +6220,28 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       el('div', { class: 'actions' }, el('button', { class: 'btn', type: 'button', text: 'Send', onclick: function () {
         var t = ta.value.trim(); if (!t) { H.toast('Type the request first.'); return; }
         H.store.add('requests', { kind: kind.value, text: t.slice(0, 800), status: 'queued', createdAt: H.now().toISOString() });
-        sent = 'Sent. It will be picked up at the next build.'; paint();
+        reqDraft = ''; reqKind = ''; sent = 'Sent. It will be picked up at the next build.'; paint();
       } }), sent ? el('span', { class: 'small muted', text: sent }) : null),
       reqs.length ? list : null);
   }
 
   function builderCard() {
+    var b = H.store.col('state').get('builder'), q = H.math.queue(), cur = q.current;
+    var card = el('div', { class: 'card', id: 'buildCard' }, el('h2', { text: 'This morning\'s build' }));
+    if (!b) { card.append(el('p', { class: 'small muted', text: 'No build has been recorded yet.' })); return card; }
+    var note = String(b.note || ''), lines = [], X = H.nx && H.nx.mastery ? H.nx.mastery() : null;
+    if (cur) { var A0 = H.math.attempt(cur.id), s0 = A0 && A0.summary; lines.push('Today\'s set: ' + H.math.label(cur) + ', ' + (cur.count || (s0 && s0.total) || '?') + ' questions' + (cur.estMin ? ', about ' + Math.round(Number(cur.estMin)) + ' min' : '') + (s0 ? ' (' + s0.done + ' done)' : '') + '.'); }
+    if (X && X.gate === 'open') lines.push('Mastery gate: open. New lessons are coming again.');
+    else if (X && X.core != null) lines.push('Mastery: ' + X.core + ' misses left, ' + (X.left == null ? '?' : X.left) + ' skills to pass, ' + X.passed + ' passed.');
+    var rest = note.replace(/^(?:Mastery gate:[\s\S]*?)?Revision today:[\s\S]*?Spare set:[^.]*\.\s*/, ''), first = ((rest.match(/^[\s\S]*?\.(\s|$)/) || [rest])[0] || '').trim();
+    if (first) lines.push(first.length > 220 ? first.slice(0, 217).replace(/\s+\S*$/, '') + '...' : first);
+    card.append(el('div', { class: 'nx-lines' }, lines.map(function (t) { return el('p', { text: t }); })));
+    card.append(el('p', { class: 'small muted', text: 'Last build: ' + (b.lastRunAt ? H.fmt.long(H.iso(new Date(b.lastRunAt))) : 'not recorded') + (b.built && b.built.length ? ' · built ' + b.built.join(', ') : '') }));
+    if (note) { var det = el('details', {}, el('summary', { text: 'Read the full note' }), el('p', { text: note })); if (H.parent.noteOpen) det.open = true;
+      det.addEventListener('toggle', function () { H.parent.noteOpen = det.open; }); card.append(det); }
+    return card;
+  }
+  function builderCardOld() {
     var b = H.store.col('state').get('builder'), q = H.math.queue(), waiting = (q.current ? 1 : 0) + q.waiting.length;
     var card = el('div', { class: 'card' }, el('h2', { text: 'Lesson builder' }));
     card.append(el('p', { class: 'hint', text: waiting + (waiting === 1 ? ' lesson is' : ' lessons are') + ' waiting for him. The builder keeps two ahead, picks review questions from his weakest skills, and adds a practice set first when a lesson goes badly.' }));
@@ -6113,14 +6264,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         var dec = H.store.col('decisions').get(m.id), rec = H.math.recommend(m, a), D = H.math.DEC, code = dec && D[dec.code] ? dec.code : rec.code;
         var pill = code ? el('span', { class: 'pill ' + (code === 'move_on' ? 'good' : code === 'redo' || code === 'retest' ? 'bad' : 'warn'), text: (dec ? '' : 'Suggested: ') + D[code][0] }) : null;
         return el('div', { class: 'lrow' }, el('div', {}, el('div', { class: 't', text: H.math.label(m) + ': ' + m.title }), el('div', { class: 's', text: line }), pill),
-          el('button', { class: 'btn ghost', type: 'button', text: 'Answers', 'data-answers': m.id, onclick: function () { H.go('answers', { id: m.id, from: 'parent' }); } }));
+          el('button', { class: 'btn ghost', type: 'button', text: 'Answers', 'data-answers': m.id, onclick: function () { H.go('answers', { id: m.id, from: H.views.current === 'tutor' ? 'tutor' : 'parent' }); } }));
       })));
   }
 
   function catchupCard() {
     if (!H.math || !H.math.catchupState) return null;
     var cu = H.math.catchupState();
-    var card = el('div', { class: 'card', id: 'cuList' }, el('h2', { text: 'Catch-up list' }),
+    var card = el('div', { class: 'card', id: 'cuList' }, el('h2', { text: 'Practice list' }),
       el('p', { class: 'hint', text: 'Every question he did not get right on the first try. Each morning the builder writes a new version of up to 6 of them (new numbers, or a new story for a word problem), and they come first in his next session. Right on the first try clears it.' }));
     if (!cu.open.length && !cu.cleared.length) { card.append(el('p', { class: 'small muted', text: 'Nothing on the list yet.' })); return card; }
     card.append(el('p', { text: cu.open.length + ' open, ' + cu.cleared.length + ' cleared.' }));
@@ -6138,11 +6289,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var all = [];
     H.store.col('notes').forEach(function (v, id) { if (v) all.push(v); });
     all.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
-    var card = el('div', { class: 'card', id: 'recentRemarks' }, el('h2', { text: 'Remarks' }),
-      el('p', { class: 'hint', text: 'Remarks from the parent and the tutor. Add one about a lesson or a question in the Answer book, or a general one here. The lesson builder reads them before it builds.' }));
+    var tut0 = all.filter(function (v) { return v.role === 'tutor'; })[0]; if (tut0) all = [tut0].concat(all.filter(function (v) { return v !== tut0; }));
+    var card = el('div', { class: 'card', id: 'recentRemarks' }, el('h2', { text: 'Notes' }),
+      el('p', { class: 'hint', text: 'The tutor\'s newest note is first. The morning build reads every note.' }));
     if (!all.length) card.append(el('p', { class: 'small muted', text: 'No remarks yet.' }));
     all.slice(0, 6).forEach(function (v) {
-      card.append(el('div', { class: 'anote' }, el('div', { class: 'small muted', text: v.by + ' (' + v.role + '), ' + H.fmt.date(H.iso(new Date(v.at))) + (v.lessonTitle ? ' · ' + v.lessonTitle + (v.qid ? ', question ' + v.qid.replace(/^q/, '') : '') : ' · general') }), el('p', { text: v.text })));
+      card.append(el('div', { class: 'anote' + (v.role === 'tutor' ? ' tutor' : '') }, el('div', { class: 'small muted', text: v.by + ' (' + v.role + '), ' + H.fmt.date(H.iso(new Date(v.at))) + (v.lessonTitle ? ' · ' + v.lessonTitle + (v.qid ? ', question ' + v.qid.replace(/^q/, '') : '') : ' · general') }), el('p', { text: v.text })));
     });
     var ta = el('textarea', { id: 'genRemark', rows: '2', placeholder: 'A general remark, for example: he is tired on Fridays, keep Friday work light.' });
     ta.value = genDraft; ta.addEventListener('input', function () { genDraft = ta.value; });
@@ -6154,6 +6306,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return card;
   }
 
+  H.parent.reviewCards = reviewCards; H.parent.answersCard = answersCard;   // the tutor's tab shows the same cards
+  H.parent.needs = needs; H.parent.finished = finishedSet;                  // one count for the Parent tab, the Tutor tab and Today
   function settingsCard() {
     var has = !!pinDoc().pin;
     var inp = el('input', { type: 'text', inputmode: 'numeric', id: 'pinNew', maxlength: '6', placeholder: '4 digits', autocomplete: 'off' });
@@ -6185,16 +6339,16 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return;
     }
     if (!pinDoc().pin && visited) H.parent.unlocked = true;
-    var kids = [], cards = reviewCards(), ids = pending();
-    var rv = el('div', { class: 'card' }, el('h2', {}, 'To check ', el('small', { text: cards.length ? String(cards.length) : '' })));
+    var kids = [], cards = reviewCards(finishedSet), ids = pending().filter(finishedSet), nd = needs();
+    var rv = el('div', { class: 'card', id: 'needsYou' }, el('h2', {}, 'Needs you ', el('small', { text: cards.length ? String(cards.length) : '' })));
     if (cards.length) cards.forEach(function (c) { rv.append(c); });
     else if (ids.length) rv.append(el('p', { class: 'small muted', text: 'Loading the answers to check.' }));
     else rv.append(el('div', { class: 'empty' }, el('b', { text: 'Nothing to check' }), el('span', { text: 'Typed answers are checked by the hub. Written reasons, and any answer he believes was marked wrong, wait here for you.' })));
-    kids.push(rv);
+    if (nd.later) rv.append(el('p', { class: 'small muted', text: nd.later + (nd.later === 1 ? ' more answer waits' : ' more answers wait') + ' until he finishes the set he is on.' }));
+    kids.push(rv, builderCard(), remarksCard());
     var ab = answersCard(); if (ab) kids.push(ab);
     var cc = catchupCard(); if (cc) kids.push(cc);
-    kids.push(remarksCard());
-    kids.push(requestsCard(), builderCard());
+    kids.push(requestsCard());
     if (hosted()) (H.parent.cards || []).forEach(function (fn) { var c = fn(paint); if (c) kids.push(c); });
     else kids.push(settingsCard());
     kids.push(el('details', {}, el('summary', { text: 'How the hub works' }), el('div', { class: 'small' },
@@ -6623,7 +6777,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     math: { hero: ['Now'], fold: ['Finished', 'Coming next'] },
     reading: { hero: ['Next up'], fold: ['Where he stands', 'What to work on', 'Timed read', 'Maze score', 'School scores', 'All sessions'], label: ['Where he stands', 'Scores and history'], group: 'Plan and coaching' },
     progress: { fold: ['Why he missed', 'Books and reading log'] },
-    parent: { fold: ['Catch-up list', 'Lesson builder', 'People', 'Check setup', 'Parent PIN'], more: 'Settings and notes' }
+    parent: { fold: ['Answer book', 'Practice list', 'Tell Claude', 'People', 'Check setup', 'Parent PIN'], more: 'More (tap to open)' },
+    today: { fold: ['Today\'s list', 'This week\'s plan', 'Weekly numbers', 'See his card'], more: 'More (tap to open)' },
+    tutor: { hero: ['Today\'s session'], fold: ['This week\'s plan', 'Answer book', 'Weekly brief', 'How the hub works'], more: 'More (tap to open)' }
   };
   function title(c) { var h = c.querySelector('h2,h3'); return h ? h.textContent.replace(/\s+/g, ' ').trim() : ''; }
   function hit(list, t) { return (list || []).some(function (n) { return t.indexOf(n) === 0; }); }
@@ -6655,7 +6811,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       }
     }
     if (moved.length) {
-      var lab = root.querySelector('.foldgroup-label') || H.el('p', { class: 'foldgroup-label', text: cfg.more });
+      var lab = root.querySelector('.foldgroup-label[data-more]') || H.el('p', { class: 'foldgroup-label', 'data-more': '1', text: cfg.more });
       var tail = Array.prototype.filter.call(root.children, function (n) { return n.tagName === 'DETAILS'; });
       root.append(lab); moved.forEach(function (c) { root.append(c); }); tail.forEach(function (d) { root.append(d); });
     }
@@ -7970,6 +8126,25 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (me === 'parent' && any.doc) foot.append(el('a', { class: 'linkbtn', href: any.doc, target: '_blank', rel: 'noopener', text: 'Full weekly report' }));
     return [foot, kc.hidden ? el('p', { class: 'small muted', text: 'He does not see his mission card or pop-ups right now.' }) : null];
   }
+  function adultCards(c) {
+    var X = H.nx || {}, P = H.store.col('state').get('progress'), out = [];
+    function push(fn) { var x = safe(fn); if (x) out.push(x); }
+    push(function () { return X.rightNow ? X.rightNow('today') : null; });
+    push(function () { return X.needsCard ? X.needsCard() : null; });
+    push(function () { return X.notesCard ? X.notesCard('today') : null; });
+    push(function () { return X.masteryCard ? X.masteryCard() : null; });
+    push(function () { var box = focusSection(c.today); if (!box) return null; var h = box.querySelector('h3'); if (h) h.remove();
+      return el('div', { class: 'card', id: 'pgFocus' }, el('h2', { text: 'This week\'s plan' }), box); });
+    push(function () {
+      var card = el('div', { class: 'card pg-adult', id: 'pgAdult' }, el('h2', { text: 'Weekly numbers' }));
+      function add(x) { if (x == null) return; (Array.isArray(x) ? x : [x]).forEach(function (n) { if (n) card.append(n); }); }
+      if (P) { add(safe(function () { return paceSection(P); })); add(safe(function () { return chartsSection(P); })); }
+      else add(el('p', { class: 'small muted', text: 'The weekly numbers will show here after the first weekly run.' }));
+      return card;
+    });
+    push(function () { var card = el('div', { class: 'card', id: 'pgKid' }, el('h2', { text: 'See his card' })); (footSection() || []).forEach(function (n) { if (n) card.append(n); }); return card; });
+    return out;
+  }
   function adultCard(c) {
     var P = H.store.col('state').get('progress'), card = el('div', { class: 'card pg-adult', id: 'pgAdult' });
     function add(x) { if (x == null) return; (Array.isArray(x) ? x : [x]).forEach(function (n) { if (n) card.append(n); }); }
@@ -7987,7 +8162,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var at = 0;
     while (at < kids.length && kids[at].classList && kids[at].classList.contains('banner')) at++;
     if (isAdult()) {
-      var c = counted(compute(ctx.today)), cards = [adultCard(c)];
+      var c = counted(compute(ctx.today)), cards = adultCards(c);
       if (showKid) cards.push(el('p', { class: 'foldgroup-label', text: 'What ' + studentName() + ' sees on his Today page (his own device also keeps every point he has earned)' }), missionCard(c, true));
       kids.splice.apply(kids, [at, 0].concat(cards));
       return;
@@ -8117,6 +8292,246 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   document.head.appendChild(el('style', { id: 'pgStyle', text: css }));
 
   H.progress = { compute: function (d) { return counted(compute(d)); }, forKid: forKid, missionCard: missionCard, adultCard: adultCard, readWeeks: readWeeks, PTS: PTS };
+})();
+</script>
+<script>
+/* Highlights first (Taimoor, 9 Dec 2026): the parent's and tutor's Today cards, and the Tutor tab, which the tutor sees
+   in place of the Parent tab. Visual and read-only, apart from one write: a note (col notes), the same shape the old
+   note boxes saved. Mastery numbers come from the first line of the builder's note (rule G7 of the builder prompt). */
+(function () {
+  'use strict';
+  var H = window.Hub, el = H.el;
+  function role() { return (window.HUB_CFG ? (window.HUB_ME || {}).role : (window.HUB_PREVIEW || {}).as) || ''; }
+  function st(id) { return H.store.col('state').get(id) || null; }
+  function nyDay(iso) { try { return iso ? H.iso(new Date(iso)) : ''; } catch (e) { return ''; } }
+  function pct(v) { return v == null ? '' : Math.round(v * 100) + '%'; }
+  function skillName(k) {
+    var nm = null;
+    H.store.col('lessons').forEach(function (m) { if (!nm && m && m.skills && m.skills[k]) nm = m.skills[k]; });
+    return typeof nm === 'string' ? nm : String(k);
+  }
+  // Answers waiting for an adult: written reasons and "I think my answer is right" flags (the Parent tab's own count).
+  function needsCount() {                // answers to check in sets he has finished, counted the same way as the Parent tab
+    if (H.parent && H.parent.needs) return H.parent.needs().n;
+    var n = 0;
+    H.store.col('attempts').forEach(function (a) { var s = a && a.summary; if (s && a.finishedAt) n += (s.pending || 0) + (s.flags || 0); });
+    return n;
+  }
+  function mastery() {
+    var b = st('builder') || {}, note = String(b.note || ''), M = b.mastery || {}, passed = 0;
+    var m = note.match(/Open misses (\d+) \(core (\d+)\)/), s = note.match(/skills left to pass: ([^.]*)\./);
+    Object.keys(M.skills || {}).forEach(function (k) { if (M.skills[k] && M.skills[k].passed) passed++; });
+    var left = s ? s[1].split(',').map(function (x) { return x.trim(); }).filter(function (x) { return x && !/^none/i.test(x); }).length : null;
+    var C = M.counts || {}, closed = M.gate === 'closed';
+    return { gate: M.gate || null, open: C.open != null ? C.open : (closed && m ? Number(m[1]) : null), core: C.core != null ? C.core : (closed && m ? Number(m[2]) : null),
+      left: C.left != null ? C.left : (closed ? left : null), passed: passed };
+  }
+  function notes() {
+    var out = [];
+    H.store.col('notes').forEach(function (v) { if (v && v.text) out.push(v); });
+    out.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+    return out;
+  }
+  function tutorNoteToday() { var d = H.today(); return notes().some(function (v) { return v.role === 'tutor' && nyDay(v.at) === d; }); }
+  function mins() {
+    var d = H.today(), s = H.math ? H.math.dayStats(d).sec : 0, g = H.mathGoal ? H.mathGoal(d) : 0;
+    return { min: Math.floor(s / 60), goal: g };
+  }
+  function current() {
+    var q = H.math ? H.math.queue() : {}, m = q.current || null;
+    return { m: m, a: m ? H.math.attempt(m.id) : null };
+  }
+  function bar(v, of) {
+    var p = of ? Math.max(0, Math.min(100, Math.round(v / of * 100))) : 0;
+    return el('div', { class: 'nx-bar', role: 'img', 'aria-label': v + ' of ' + of + ' minutes' }, el('i', { style: 'width:' + p + '%' }));
+  }
+  function num(v, lab) { return el('div', { class: 'nx-num' }, el('b', { text: v == null ? '?' : String(v) }), el('span', { text: lab })); }
+  function nums(x) {
+    return el('div', { class: 'nx-nums' }, num(x.core, x.core === 1 ? 'miss left' : 'misses left'), num(x.left, 'skills to pass'), num(x.passed, x.passed === 1 ? 'skill passed' : 'skills passed'));
+  }
+  function noteLine(v, hi) {
+    var who = (v.by || (v.role === 'tutor' ? 'Tutor' : 'Parent')) + (v.role ? ' (' + v.role + ')' : '') + ' · ' + H.fmt.date(nyDay(v.at));
+    return el('div', { class: 'nx-note' + (hi ? ' hi' : '') }, el('div', { class: 'small ' + (hi ? 'nx-k' : 'muted'), text: who + (v.lessonTitle ? ' · ' + v.lessonTitle : '') }), el('div', { text: v.text }));
+  }
+  var drafts = {}, saving = {};
+  function noteBox(key, label, ph) {
+    var me = role(), ta = el('textarea', { id: 'nx-' + key, rows: '2', placeholder: ph }); ta.value = drafts[key] || '';
+    ta.addEventListener('input', function () { drafts[key] = ta.value; });
+    var btn = el('button', { class: 'btn', type: 'button', id: 'nxSave-' + key, text: saving[key] ? 'Saving' : 'Save', disabled: !!saving[key], onclick: function () {
+      var t = String(ta.value || '').trim(); if (!t) { H.toast('Write it first.'); return; }
+      if (saving[key]) return;
+      var m = window.HUB_ME || {}; saving[key] = true; btn.disabled = true; btn.textContent = 'Saving';
+      H.store.add('notes', { lessonId: null, qid: null, kind: me === 'tutor' ? 'session' : 'idea', text: t.slice(0, 2000), by: m.name || (me === 'tutor' ? 'Tutor' : 'Parent'), role: m.role || me || 'parent', at: new Date().toISOString() })
+        .then(function () { saving[key] = false; drafts[key] = ''; H.toast('Saved. The next morning build reads it.'); H.refresh(); },
+          function () { saving[key] = false; H.toast('Not saved. Try again.'); H.refresh(); });
+    } });
+    return el('div', { class: 'nx-box' }, el('label', { for: 'nx-' + key, class: 'small muted', text: label }), ta, el('div', { class: 'row' }, btn));
+  }
+  function focusOn(id) { var t = document.getElementById(id); if (t) { t.scrollIntoView({ block: 'center' }); t.focus(); } }
+
+  // ---------- the adults' Today cards ----------
+  function rightNow(from) {
+    var t = mins(), c = current(), s = c.a && c.a.summary;
+    var line = !c.m ? 'Nothing waiting in his math list.' : H.math.label(c.m) + ': ' + (c.m.title || '') + (s ? ' · ' + s.done + ' of ' + s.total + ' done · ' + s.first + ' right first try' : ' · not started yet');
+    return el('div', { class: 'card nx-now', id: 'nxNow' }, el('h2', { text: 'Right now' }),
+      el('div', { class: 'nx-row' }, el('b', { text: 'Math today' }), el('b', { text: t.min + ' of ' + t.goal + ' min' })),
+      bar(t.min, t.goal), el('p', { class: 'small', text: line }),
+      c.m ? el('div', { class: 'actions' },
+        el('button', { class: 'btn', type: 'button', id: 'nxWatch', text: 'Watch him live', onclick: function () { H.go('lesson', { id: c.m.id, from: from }); } }),
+        el('button', { class: 'btn ghost', type: 'button', id: 'nxBook', text: 'Answer book', onclick: function () { H.go('answers', { id: c.m.id, from: from }); } })) : null);
+  }
+  function needsCard() {
+    var me = role(), n = needsCount(), rows = [];
+    if (n) rows.push(el('div', { class: 'nx-row' }, el('span', { text: n + (n === 1 ? ' answer to check' : ' answers to check') }),
+      el('button', { class: 'btn ghost', type: 'button', id: 'nxMark', text: 'Mark', onclick: function () { H.go(me === 'tutor' ? 'tutor' : 'parent'); } })));
+    if (me === 'tutor' && !tutorNoteToday()) rows.push(el('div', { class: 'nx-row' }, el('span', { text: 'Leave today\'s 1-minute note' }),
+      el('button', { class: 'btn ghost', type: 'button', text: 'Write', onclick: function () { focusOn('nx-today'); } })));
+    if (!rows.length) return null;
+    return el('div', { class: 'card nx-need', id: 'nxNeed' }, el('h2', {}, 'Needs you ', el('span', { class: 'nx-count', text: String(rows.length) })), rows);
+  }
+  function notesCard(key) {
+    var all = notes(), tut = all.filter(function (v) { return v.role === 'tutor'; })[0], rest = all.filter(function (v) { return v !== tut; }).slice(0, tut ? 1 : 2);
+    var card = el('div', { class: 'card nx-notes', id: 'nxNotes' }, el('h2', { text: 'Notes' }));
+    card.append(tut ? noteLine(tut, true) : el('p', { class: 'small muted', text: 'No note from the tutor yet.' }));
+    rest.forEach(function (v) { card.append(noteLine(v, false)); });
+    card.append(noteBox(key, 'Note for tomorrow\'s build', role() === 'tutor' ? 'Worked on, stuck on, try next' : 'Anything that should change: pace, a skill, how a question is asked'));
+    return card;
+  }
+  function masteryCard() {
+    var x = mastery();
+    if (x.gate === 'open') return el('div', { class: 'card nx-mastery', id: 'nxMastery' }, el('h2', { text: 'Mastery' }), el('p', { text: 'The gate is open: new lessons are coming again. Revision keeps going every day.' }));
+    if (x.core == null && !x.passed) return null;
+    return el('div', { class: 'card nx-mastery', id: 'nxMastery' }, el('h2', { text: 'Mastery' }), nums(x),
+      x.gate === 'closed' ? el('p', { class: 'small muted', text: 'New lessons start when misses and skills to pass reach zero.' }) : null);
+  }
+
+  // ---------- the Tutor tab ----------
+  var root = null, cache = {}, loading = {}, tries = 0, timer = null;
+  function soft() {
+    clearTimeout(timer); timer = null;
+    if (!root || H.views.current !== 'tutor') return;
+    var a = document.activeElement;
+    if (a && root.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { timer = setTimeout(soft, 1500); return; }
+    paint();
+  }
+  function sectionsLine(m) {
+    if (!m || !H.math) return null;
+    var L = cache[m.id];
+    if (!L) {
+      if (!loading[m.id]) { loading[m.id] = true; H.math.content(m.id).then(function (x) { loading[m.id] = false; if (x) { cache[m.id] = x; soft(); } }, function () { loading[m.id] = false; }); }
+      return null;
+    }
+    var names = (L.sections || []).map(function (s) { return s.name; }).filter(Boolean);
+    return names.length ? 'In it: ' + names.slice(0, 5).join(' · ') + (names.length > 5 ? ', and ' + (names.length - 5) + ' more' : '') : null;
+  }
+  function focusLine() {
+    var b = st('builder') || {}, T = b.tutorToday || {}, wf = st('weekly-focus') || {}, tt = wf.tutor || {};
+    if (T.focus) return String(T.focus);
+    var f = Array.isArray(tt.focusSkills) ? tt.focusSkills.filter(Boolean).map(skillName) : [];
+    return f.length ? 'Skills to work on this week: ' + f.join(', ') + '.' : null;
+  }
+  function watchList() {
+    var b = st('builder') || {}, T = b.tutorToday || {}, wf = st('weekly-focus') || {};
+    var w = Array.isArray(T.watch) && T.watch.length ? T.watch : (Array.isArray(wf.slipsToTarget) ? wf.slipsToTarget : []);
+    return w.filter(Boolean).slice(0, 3).map(String);
+  }
+  function heldList() {
+    var M = (st('builder') || {}).misses || {}, d = H.today(), out = [];
+    Object.keys(M).forEach(function (k) { var h = M[k] && M[k].holdUntil; if (h && String(h).slice(0, 10) >= d) out.push(k); });
+    return out.map(function (k) { var p = k.split('/'), n = (String(p[0]).match(/^L0*(\d+)/) || [])[1]; return (n ? 'Lesson ' + n : p[0]) + ', question ' + String(p[1] || '').replace(/^q/, ''); });
+  }
+  function sessionCard() {
+    var t = mins(), c = current(), s = c.a && c.a.summary, sl = sectionsLine(c.m), f = focusLine();
+    var card = el('div', { class: 'card nx-session', id: 'tuSession' }, el('h2', { text: 'Today\'s session' }));
+    card.append(el('p', {}, el('b', { text: c.m ? H.math.label(c.m) + ': ' + (c.m.title || '') + (c.m.estMin ? ', about ' + Math.round(Number(c.m.estMin)) + ' min' : '') : 'Nothing waiting in his math list.' })));
+    if (sl) card.append(el('p', { class: 'small', text: sl }));
+    if (f) card.append(el('div', { class: 'nx-note hi' }, el('div', { class: 'small nx-k', text: 'Your focus' }), el('div', { text: f })));
+    card.append(el('div', { class: 'nx-row' }, el('span', { class: 'small', text: 'Math today: ' + t.min + ' of ' + t.goal + ' min' }),
+      el('span', { class: 'small', text: s ? s.done + ' of ' + s.total + ' done · ' + s.first + ' right first try' : (c.m ? 'not started yet' : '') })), bar(t.min, t.goal));
+    if (c.m) card.append(el('div', { class: 'actions' },
+      el('button', { class: 'btn', type: 'button', id: 'tuPad', text: 'Go to his pad', onclick: function () { H.go('lesson', { id: c.m.id, from: 'tutor' }); } }),
+      el('button', { class: 'btn ghost', type: 'button', id: 'tuGuide', text: 'How to guide him', onclick: function () { H.go('answers', { id: c.m.id, from: 'tutor' }); } })));
+    return card;
+  }
+  function watchCard() {
+    var w = watchList(); if (!w.length) return null;
+    return el('div', { class: 'card', id: 'tuWatch' }, el('h2', { text: 'Watch for' }), el('ul', { class: 'nx-list' }, w.map(function (x) { return el('li', { text: x }); })));
+  }
+  // Only sets he has finished: his page saves whole questions from its own copy, so an Accept made while he is still in
+  // the set is undone by his next save of that question. Counted the same way as the Parent tab (from his answers).
+  function finished(id) { if (H.parent && H.parent.finished) return H.parent.finished(id); var a = H.math.attempt(id); return !!(a && a.finishedAt); }
+  function needsFinished() {
+    if (H.parent && H.parent.needs) return H.parent.needs();
+    var n = 0, later = 0; H.store.col('attempts').forEach(function (a) { var s = a && a.summary, k = s ? (s.pending || 0) + (s.flags || 0) : 0; if (a && a.finishedAt) n += k; else later += k; }); return { n: n, later: later };
+  }
+  function tutorNeeds() {
+    var nf = needsFinished(), n = nf.n, held = heldList(), done = tutorNoteToday(), cards = n && H.parent && H.parent.reviewCards ? H.parent.reviewCards(finished) : [];
+    if (!n && !nf.later && !held.length && done) return null;
+    var card = el('div', { class: 'card nx-need', id: 'tuNeed' }, el('h2', {}, 'Needs you ', el('span', { class: 'nx-count', text: String((n ? 1 : 0) + (held.length ? 1 : 0) + (done ? 0 : 1)) })));
+    if (n) {
+      card.append(el('p', { class: 'small', text: n + (n === 1 ? ' answer to check' : ' answers to check') + '. Accept or not, right here.' }));
+      cards.forEach(function (x) { card.append(x); });
+      if (cards.length < n) { card.append(el('p', { class: 'small muted', text: 'Loading the answers to check.' })); if (tries < 20 && !timer) { tries++; timer = setTimeout(soft, 1500); } }
+    }
+    if (nf.later) card.append(el('p', { class: 'small muted', text: nf.later + (nf.later === 1 ? ' more answer waits' : ' more answers wait') + ' until he finishes the set he is on.' }));
+    held.forEach(function (h) { card.append(el('div', { class: 'nx-row' }, el('span', { text: h + ': saved for a sitting with you' }))); });
+    if (!done) card.append(el('div', { class: 'nx-row' }, el('span', { text: 'Leave today\'s 1-minute note' }),
+      el('button', { class: 'btn ghost', type: 'button', text: 'Write', onclick: function () { focusOn('nx-tutor'); } })));
+    return card;
+  }
+  function progressCard() {
+    var x = mastery(), P = st('progress'), w = P && P.weeks && P.weeks.length ? P.weeks[P.weeks.length - 1] : null;
+    var card = el('div', { class: 'card', id: 'tuProgress' }, el('h2', { text: 'His progress' }), x.gate === 'open' ? el('p', { text: 'The mastery gate is open: new lessons are coming again.' }) : nums(x));
+    if (w) {
+      var bits = [w.mathDays != null ? w.mathDays + ' math days' : '', w.lessonFirstTry != null ? pct(w.lessonFirstTry) + ' right first try' : '', w.independence != null ? pct(w.independence) + ' solved alone' : ''].filter(Boolean);
+      if (bits.length) card.append(el('p', { class: 'small', text: 'Week of ' + H.fmt.date(w.start) + ': ' + bits.join(' · ') }));
+    }
+    if (x.gate === 'closed') card.append(el('p', { class: 'small muted', text: 'New lessons start when misses and skills to pass reach zero.' }));
+    return card;
+  }
+  function tutorNoteCard() {
+    var all = notes(), mine = all.filter(function (v) { return v.role === 'tutor'; })[0], par = all.filter(function (v) { return v.role === 'parent'; })[0];
+    var card = el('div', { class: 'card', id: 'tuNote' }, el('h2', { text: 'Session note' }), noteBox('tutor', 'Worked on, stuck on, try next (1 minute)', 'Today\'s note'));
+    if (par) card.append(noteLine(par, false));
+    if (mine) card.append(noteLine(mine, true));
+    return card;
+  }
+  function planCard() {
+    var wf = st('weekly-focus') || {}, T = wf.tutor || {}, tasks = Array.isArray(T.sessionTasks) ? T.sessionTasks.filter(Boolean) : [], f = Array.isArray(T.focusSkills) ? T.focusSkills.filter(Boolean).map(skillName) : [];
+    var card = el('div', { class: 'card', id: 'tuPlan' }, el('h2', {}, 'This week\'s plan', tasks.length ? el('span', { class: 'foldsub', text: tasks.length + (tasks.length === 1 ? ' activity' : ' activities') }) : null));
+    if (wf.week) card.append(el('p', { class: 'small muted', text: 'Set by the weekly review for the week of ' + H.fmt.date(wf.week) + '.' }));
+    if (f.length) card.append(el('p', { text: 'Skills to work on: ' + f.join(', ') + '.' }));
+    if (tasks.length) card.append(el('ol', { class: 'pg-tasks' }, tasks.map(function (t) { return el('li', { text: t }); })));
+    if (!f.length && !tasks.length) card.append(el('p', { class: 'small muted', text: 'The Monday weekly review sets this.' }));
+    return card;
+  }
+  function bookCard() { var c = H.parent && H.parent.answersCard ? H.parent.answersCard() : null; if (c) c.id = 'tuBook'; return c; }
+  function briefCard() {
+    var T = (st('weekly-focus') || {}).tutor || {}; if (!T.brief || !/^https:\/\//.test(String(T.brief))) return null;   // only a plain https link
+    return el('div', { class: 'card', id: 'tuBrief' }, el('h2', { text: 'Weekly brief' }), el('p', { class: 'small', text: 'Written each Monday for you: what we are working on and why.' }),
+      el('a', { class: 'linkbtn', href: String(T.brief), target: '_blank', rel: 'noopener', text: 'Open the weekly brief' }));
+  }
+  function howCard() {
+    return el('div', { class: 'card', id: 'tuHow' }, el('h2', { text: 'How the hub works' }),
+      el('p', { class: 'small', text: 'He works each question on his pad or in his notebook and types only the final answer. His first try is his score; a wrong first try gets a hint and one more try.' }),
+      el('p', { class: 'small', text: 'Your purple pen writes on his pad live. He cannot erase your notes, and you cannot erase his working.' }),
+      el('p', { class: 'small', text: 'Every morning the builder reads his answers, his pads and your notes, then builds the day\'s practice. Your 1-minute note shapes the next morning.' }),
+      el('p', { class: 'small', text: 'Tests have no hints and no help. Each test day is a 75-minute sitting.' }));
+  }
+  function paint() {
+    if (!root || !H.math) return;
+    var me = role();
+    if (!window.HUB_CFG && H.answers && H.answers.allowed && !H.answers.allowed()) { root.replaceChildren(el('div', { class: 'card', id: 'tuLocked' }, el('h2', { text: 'Tutor' }), el('p', { class: 'hint', text: 'Open the Parent tab and enter the PIN first.' }))); return; }
+    if (me && me !== 'tutor' && me !== 'parent') { root.replaceChildren(el('div', { class: 'card', id: 'tuLocked' }, el('h2', { text: 'Tutor' }), el('p', { class: 'hint', text: 'This part is for the tutor.' }))); return; }
+    var kids = [];
+    [sessionCard, watchCard, tutorNeeds, progressCard, tutorNoteCard, planCard, bookCard, briefCard, howCard].forEach(function (fn) { try { var c = fn(); if (c) kids.push(c); } catch (e) { console.error(e); } });
+    root.replaceChildren.apply(root, kids);
+  }
+  H.views.register('tutor', {
+    render: function (r) { root = r; paint(); }, show: function () { tries = 0; paint(); },
+    refresh: function () { var a = document.activeElement; if (a && root && root.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; paint(); }
+  });
+  H.nx = { role: role, mastery: mastery, needsCount: needsCount, notes: notes, rightNow: rightNow, needsCard: needsCard, notesCard: notesCard, masteryCard: masteryCard };
 })();
 </script>
 <script>Hub.boot();</script>
