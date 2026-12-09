@@ -1,0 +1,1337 @@
+{
+ "schema": 1,
+ "id": "CK-2026-12-08",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Check-up: measurement, data and more",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 2/5 and a mixed number like 1 2/3.",
+ "skills": {
+  "place-value": "Place value of digits",
+  "round-whole": "Rounding whole numbers to any place",
+  "patterns-rule": "Patterns from a rule",
+  "tenths-hundredths": "Tenths and hundredths as fractions and decimals",
+  "mult-compare": "Times as many: comparing with multiplication",
+  "remainders": "Word problems where the remainder matters",
+  "factors-primes": "Factor pairs, primes and composites",
+  "conv-units": "Converting measurement units",
+  "meas-word": "Measurement word problems",
+  "area-perim": "Area and perimeter of rectangles",
+  "line-plot": "Line plots with fractions",
+  "symmetry": "Lines of symmetry"
+ },
+ "sections": [
+  {
+   "name": "Place value, rounding and patterns",
+   "desc": "Read each number carefully, place by place.",
+   "items": [
+    {
+     "id": "k1",
+     "q": "Look at the number 7,777. Each digit is a 7, but each 7 is worth a different amount.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "10"
+       },
+       "label": "a",
+       "prompt": "The 7 in the hundreds place is worth how many times as much as the 7 in the tens place?",
+       "tests": {
+        "ok": [
+         "10"
+        ],
+        "no": [
+         "7",
+         "70",
+         "100"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "100"
+       },
+       "label": "b",
+       "prompt": "The 7 in the thousands place is worth how many times as much as the 7 in the tens place?",
+       "tests": {
+        "ok": [
+         "100"
+        ],
+        "no": [
+         "10",
+         "1000",
+         "7000"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 7 in the tens place is worth 70, the 7 in the hundreds place 700, and the 7 in the thousands place 7,000.",
+      "a) 700 ÷ 70 = 10, so it is worth 10 times as much.",
+      "b) 7,000 ÷ 70 = 100, so the answer is 100 times as much."
+     ],
+     "skill": "place-value",
+     "hint": "Write what each 7 is worth in the number, then compare two of them.",
+     "min": 2
+    },
+    {
+     "id": "k2",
+     "q": "Round 486,529 to the nearest ten thousand, thousand and hundred. Type each answer without commas.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "490000"
+       },
+       "label": "a",
+       "prompt": "to the nearest ten thousand",
+       "tests": {
+        "ok": [
+         "490000"
+        ],
+        "no": [
+         "480000",
+         "500000",
+         "486000"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "487000"
+       },
+       "label": "b",
+       "prompt": "to the nearest thousand",
+       "tests": {
+        "ok": [
+         "487000"
+        ],
+        "no": [
+         "486000",
+         "490000",
+         "486500"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "486500"
+       },
+       "label": "c",
+       "prompt": "to the nearest hundred",
+       "tests": {
+        "ok": [
+         "486500"
+        ],
+        "no": [
+         "486600",
+         "487000",
+         "486530"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The ten thousands digit is 8 and the digit after it is 6, which is 5 or more, so round up: 490,000.",
+      "b) The thousands digit is 6 and the digit after it is 5, so round up: 487,000.",
+      "c) The hundreds digit is 5 and the digit after it is 2, which is less than 5, so keep it: the answer is 486,500."
+     ],
+     "skill": "round-whole",
+     "hint": "Find the digit in the place you are rounding to. Which digit tells you whether it stays or goes up?",
+     "min": 3
+    },
+    {
+     "id": "k3",
+     "q": "A pattern follows this rule: start at 5 and add 4 each time.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "41"
+       },
+       "label": "a",
+       "prompt": "What is the 10th number in the pattern?",
+       "tests": {
+        "ok": [
+         "41"
+        ],
+        "no": [
+         "45",
+         "37",
+         "40"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Every number is even.",
+         "Every number is odd.",
+         "The numbers go odd, even, odd, even."
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Which is true about every number in this pattern?"
+      }
+     ],
+     "a": [
+      "The pattern is 5, 9, 13, 17, 21, 25, 29, 33, 37, 41.",
+      "a) The 10th number is 41.",
+      "b) Starting at an odd number and adding an even number always gives an odd number, so every number is odd. Answer: every number is odd."
+     ],
+     "skill": "patterns-rule",
+     "hint": "Write the first five numbers. What do you notice about them?",
+     "min": 3
+    },
+    {
+     "id": "k4",
+     "q": "Tenths and hundredths.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/4",
+        "form": "fraction",
+        "simplest": false
+       },
+       "label": "a",
+       "prompt": "Add 3/10 + 45/100. Type the sum as a fraction.",
+       "tests": {
+        "ok": [
+         "75/100",
+         "3/4"
+        ],
+        "no": [
+         "48/100",
+         "48/110"
+        ],
+        "nudge": [
+         "0.75"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.75",
+        "form": "decimal"
+       },
+       "label": "b",
+       "prompt": "Write the same sum as a decimal.",
+       "tests": {
+        "ok": [
+         "0.75"
+        ],
+        "no": [
+         "0.48",
+         "7.5",
+         "75"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "0.6",
+         "0.58"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Which is greater?"
+      }
+     ],
+     "a": [
+      "a) 3/10 is the same as 30/100, so 30/100 + 45/100 = 75/100.",
+      "b) 75/100 is 75 hundredths, which is 0.75.",
+      "c) 0.6 is 60 hundredths and 0.58 is 58 hundredths, so the answer is 0.6."
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "How many hundredths are in one tenth?",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "Times as many, and remainders",
+   "desc": "Times as many means multiply or divide. More than means add or subtract. A remainder can mean one more, or what is left over.",
+   "items": [
+    {
+     "id": "k5",
+     "q": "A school book fair has 9 times as many books as a classroom shelf. The shelf has 87 books.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "783"
+       },
+       "label": "a",
+       "prompt": "How many books does the book fair have?",
+       "unit": "books",
+       "tests": {
+        "ok": [
+         "783"
+        ],
+        "no": [
+         "96",
+         "696",
+         "773"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "696"
+       },
+       "label": "b",
+       "prompt": "How many more books does the book fair have than the shelf?",
+       "unit": "books",
+       "tests": {
+        "ok": [
+         "696"
+        ],
+        "no": [
+         "783",
+         "870",
+         "9"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 9 × 87 = 783 books.",
+      "b) 783 − 87 = 696, so the book fair has 696 more books."
+     ],
+     "skill": "mult-compare",
+     "hint": "Is this a times as many question, a how many more question, or both?",
+     "min": 3
+    },
+    {
+     "id": "k6",
+     "q": "A dog weighs 48 pounds. That is 6 times as much as a cat weighs.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8"
+       },
+       "label": "a",
+       "prompt": "How much does the cat weigh?",
+       "unit": "pounds",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "42",
+         "288",
+         "54"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "48 is 6 more than 8.",
+         "48 is 6 times as many as 8.",
+         "8 is 6 times as many as 48.",
+         "48 is 8 more than 6."
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Which sentence matches the equation 6 × 8 = 48?"
+      }
+     ],
+     "a": [
+      "a) 6 times the cat's weight is 48, so the cat weighs 48 ÷ 6 = 8 pounds.",
+      "b) 6 × 8 = 48 says 48 is 6 times as many as 8. Answer: 48 is 6 times as many as 8."
+     ],
+     "skill": "mult-compare",
+     "hint": "Which animal is heavier? Is the dog 6 pounds heavier, or 6 times as heavy?",
+     "min": 2
+    },
+    {
+     "id": "k7",
+     "q": "A van holds 8 students. 61 students are going on a trip. The first vans are filled before the last one.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8"
+       },
+       "label": "a",
+       "prompt": "How many vans are needed so every student gets a seat?",
+       "unit": "vans",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "7",
+         "7.625",
+         "9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3"
+       },
+       "label": "b",
+       "prompt": "How many empty seats are in the last van?",
+       "unit": "seats",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "5",
+         "0",
+         "8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "61 ÷ 8 is 7 with 5 left over: 7 full vans and 5 students still without a seat.",
+      "a) The 5 students still need a van, so 8 vans are needed.",
+      "b) The last van has 5 students in 8 seats, so 8 − 5 = 3 empty seats."
+     ],
+     "skill": "remainders",
+     "hint": "Can a student ride in part of a van?",
+     "min": 3
+    },
+    {
+     "id": "k8",
+     "q": "A baker made 4 trays of 36 muffins. She packs them in boxes of 5 and sells each full box for $9. Muffins that do not fill a box are given away.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "28"
+       },
+       "label": "a",
+       "prompt": "How many full boxes does she pack?",
+       "unit": "boxes",
+       "tests": {
+        "ok": [
+         "28"
+        ],
+        "no": [
+         "29",
+         "7",
+         "144"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "252"
+       },
+       "label": "b",
+       "prompt": "How much money does she get if she sells every full box?",
+       "pre": "$",
+       "tests": {
+        "ok": [
+         "252"
+        ],
+        "no": [
+         "261",
+         "1296",
+         "63"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "c",
+       "prompt": "How many muffins are given away?",
+       "unit": "muffins",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "1",
+         "0",
+         "5"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "4 × 36 = 144 muffins.",
+      "144 ÷ 5 is 28 with 4 left over.",
+      "a) 28 full boxes.",
+      "b) 28 × $9 = $252.",
+      "c) The remainder: 4 muffins are given away."
+     ],
+     "skill": "remainders",
+     "hint": "How many muffins are there in all before any are packed?",
+     "min": 4
+    },
+    {
+     "id": "k9",
+     "q": "Factors and primes.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "9"
+       },
+       "label": "a",
+       "prompt": "List every factor pair of 36 on your pad. How many different factors does 36 have?",
+       "unit": "factors",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "8",
+         "10",
+         "5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "prime",
+         "composite"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Is 51 prime or composite?"
+      }
+     ],
+     "a": [
+      "a) 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6. The factors are 1, 2, 3, 4, 6, 9, 12, 18, 36: that is 9 factors (6 is counted once).",
+      "b) 51 = 3 × 17, so it has factors other than 1 and itself. Answer: composite."
+     ],
+     "skill": "factors-primes",
+     "hint": "For b, does 51 split into equal groups of a small number?",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "Converting units",
+   "desc": "A bigger unit turns into more of a smaller unit. Know how many small units make one big unit.",
+   "items": [
+    {
+     "id": "k10",
+     "q": "Fill in the missing number.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "84"
+       },
+       "label": "a",
+       "prompt": "7 feet = ? inches",
+       "unit": "inches",
+       "tests": {
+        "ok": [
+         "84"
+        ],
+        "no": [
+         "70",
+         "21",
+         "77"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "14"
+       },
+       "label": "b",
+       "prompt": "4 yards 2 feet = ? feet",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "14"
+        ],
+        "no": [
+         "6",
+         "12",
+         "42"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "205"
+       },
+       "label": "c",
+       "prompt": "3 hours 25 minutes = ? minutes",
+       "unit": "minutes",
+       "tests": {
+        "ok": [
+         "205"
+        ],
+        "no": [
+         "325",
+         "185",
+         "180"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 1 foot = 12 inches, so 7 × 12 = 84 inches.",
+      "b) 1 yard = 3 feet, so 4 × 3 = 12 feet, and 12 + 2 = 14 feet.",
+      "c) 1 hour = 60 minutes, so 3 × 60 = 180, and 180 + 25 = 205 minutes."
+     ],
+     "skill": "conv-units",
+     "hint": "Is the new unit bigger or smaller? Should the new number be bigger or smaller?",
+     "min": 3
+    },
+    {
+     "id": "k11",
+     "q": "Fill in the missing number.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6000"
+       },
+       "label": "a",
+       "prompt": "6 kilograms = ? grams",
+       "unit": "grams",
+       "tests": {
+        "ok": [
+         "6000"
+        ],
+        "no": [
+         "600",
+         "60",
+         "6100"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5250"
+       },
+       "label": "b",
+       "prompt": "5 liters 250 milliliters = ? milliliters",
+       "unit": "milliliters",
+       "tests": {
+        "ok": [
+         "5250"
+        ],
+        "no": [
+         "5025",
+         "750",
+         "255"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "540"
+       },
+       "label": "c",
+       "prompt": "9 minutes = ? seconds",
+       "unit": "seconds",
+       "tests": {
+        "ok": [
+         "540"
+        ],
+        "no": [
+         "90",
+         "900",
+         "69"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 1 kilogram = 1,000 grams, so 6 × 1,000 = 6,000 grams.",
+      "b) 1 liter = 1,000 milliliters, so 5,000 + 250 = 5,250 milliliters.",
+      "c) 1 minute = 60 seconds, so 9 × 60 = 540 seconds."
+     ],
+     "skill": "conv-units",
+     "hint": "How many grams are in one kilogram? How many milliliters in one liter?",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "Measurement word problems",
+   "desc": "Change everything to the same unit before you add, subtract, multiply or divide.",
+   "items": [
+    {
+     "id": "k12",
+     "q": "A ribbon is 3 yards long. Maya cuts off 4 pieces, each 18 inches long.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "36"
+       },
+       "prompt": "How many inches of ribbon are left?",
+       "unit": "inches",
+       "tests": {
+        "ok": [
+         "36"
+        ],
+        "no": [
+         "72",
+         "108",
+         "0"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "1 yard = 36 inches, so 3 yards = 108 inches.",
+      "4 × 18 = 72 inches cut off.",
+      "108 − 72 = 36. Answer: 36 inches left."
+     ],
+     "skill": "meas-word",
+     "hint": "Are all the lengths in the same unit?",
+     "min": 3
+    },
+    {
+     "id": "k13",
+     "q": "A movie starts at 6:45 PM and lasts 1 hour 50 minutes. Tickets cost $12.75 each.",
+     "parts": [
+      {
+       "ans": {
+        "type": "text",
+        "accept": [
+         "8:35",
+         "8:35 PM",
+         "8:35 pm",
+         "8:35pm",
+         "8:35PM",
+         "8:35 p.m.",
+         "8:35 p.m",
+         "8:35p.m.",
+         "8:35p.m",
+         "8:35 P.M.",
+         "8:35 P.M"
+        ]
+       },
+       "label": "a",
+       "prompt": "What time does the movie end? Type the time with a colon, like 9:10.",
+       "tests": {
+        "ok": [
+         "8:35",
+         "8:35 PM",
+         "8:35 p.m.",
+         "8:35 P.M.",
+         "8:35p.m."
+        ],
+        "no": [
+         "7:35",
+         "8:95",
+         "8:25"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "11.75",
+        "form": "decimal"
+       },
+       "label": "b",
+       "prompt": "Dad pays for 3 tickets with a $50 bill. How much change does he get?",
+       "pre": "$",
+       "tests": {
+        "ok": [
+         "11.75"
+        ],
+        "no": [
+         "37.25",
+         "38.25",
+         "12.25"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 6:45 PM plus 1 hour is 7:45 PM. Plus 15 more minutes is 8:00 PM, and 35 more minutes is 8:35 PM (15 + 35 = 50). Answer: 8:35.",
+      "b) 3 × $12.75 = $38.25. $50.00 − $38.25 = $11.75 change."
+     ],
+     "skill": "meas-word",
+     "hint": "For a, count on from 6:45 in steps you can picture on a clock.",
+     "min": 4
+    },
+    {
+     "id": "k14",
+     "q": "6 books that all have the same mass have a total mass of 4 kilograms 500 grams.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "750"
+       },
+       "prompt": "What is the mass of one book in grams?",
+       "unit": "grams",
+       "tests": {
+        "ok": [
+         "750"
+        ],
+        "no": [
+         "75",
+         "675",
+         "4500",
+         "0.75"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "4 kilograms = 4,000 grams, so 4 kilograms 500 grams = 4,500 grams.",
+      "4,500 ÷ 6 = 750. Answer: 750 grams."
+     ],
+     "skill": "meas-word",
+     "hint": "Grams are much smaller than kilograms. Which unit does the answer need?",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "Area and perimeter",
+   "desc": "Area counts the square units inside. Perimeter is the distance around the edge.",
+   "items": [
+    {
+     "id": "k15",
+     "q": "A rectangular garden is 14 feet long and 9 feet wide. Fencing costs $3 for each foot.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "126"
+       },
+       "label": "a",
+       "prompt": "What is the area of the garden?",
+       "unit": "square feet",
+       "tests": {
+        "ok": [
+         "126"
+        ],
+        "no": [
+         "46",
+         "23",
+         "136"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "46"
+       },
+       "label": "b",
+       "prompt": "What is the perimeter of the garden?",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "46"
+        ],
+        "no": [
+         "23",
+         "126",
+         "32"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "138"
+       },
+       "label": "c",
+       "prompt": "How much does it cost to put a fence all the way around?",
+       "pre": "$",
+       "tests": {
+        "ok": [
+         "138"
+        ],
+        "no": [
+         "378",
+         "69",
+         "46"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 14 × 9 = 126 square feet.",
+      "b) 14 + 9 + 14 + 9 = 46 feet.",
+      "c) 46 × $3 = $138."
+     ],
+     "skill": "area-perim",
+     "hint": "Which question is about the inside, and which is about the edge?",
+     "min": 4
+    },
+    {
+     "id": "k16",
+     "q": "A rectangle has an area of 96 square meters. One side is 8 meters long.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "12"
+       },
+       "label": "a",
+       "prompt": "How long is the other side?",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "88",
+         "40",
+         "768"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "40"
+       },
+       "label": "b",
+       "prompt": "What is the perimeter of the rectangle?",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "40"
+        ],
+        "no": [
+         "20",
+         "96",
+         "32"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 8 × ? = 96, and 96 ÷ 8 = 12 meters.",
+      "b) 8 + 12 + 8 + 12 = 40 meters."
+     ],
+     "skill": "area-perim",
+     "hint": "Area is one side times the other side. Which side is missing?",
+     "min": 3
+    },
+    {
+     "id": "k17",
+     "q": "A rectangular rug has a perimeter of 30 feet. It is 9 feet long.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "a",
+       "prompt": "How wide is the rug?",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "21",
+         "12",
+         "3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "54"
+       },
+       "label": "b",
+       "prompt": "What is the area of the rug?",
+       "unit": "square feet",
+       "tests": {
+        "ok": [
+         "54"
+        ],
+        "no": [
+         "270",
+         "30",
+         "15"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, she is right.",
+         "No. Two rectangles with the same area can have different perimeters."
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Find the mistake. Ava says a rug 10 feet by 2 feet has the same perimeter as a rug 5 feet by 4 feet, because both have an area of 20 square feet. Is she right?"
+      }
+     ],
+     "a": [
+      "a) The two long sides use 9 + 9 = 18 feet. 30 − 18 = 12 feet for the two short sides, so each is 6 feet.",
+      "b) 9 × 6 = 54 square feet.",
+      "c) 10 + 2 + 10 + 2 = 24 feet, but 5 + 4 + 5 + 4 = 18 feet. Answer: no, same area does not mean same perimeter."
+     ],
+     "skill": "area-perim",
+     "hint": "The perimeter goes around all four sides. How many sides are 9 feet long?",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "Line plots",
+   "desc": "Make the line plot on your pad first: one X for each measurement above its place on the line. Then use it.",
+   "items": [
+    {
+     "id": "k18",
+     "q": "A class measured 10 pencils. The lengths, in inches, are in the table. Make a line plot on your pad from 5 1/2 to 6 1/2, marked in quarter inches.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3"
+       },
+       "label": "a",
+       "prompt": "How many pencils are 6 inches long?",
+       "unit": "pencils",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "2",
+         "6",
+         "1"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1"
+       },
+       "label": "b",
+       "prompt": "How much longer is the longest pencil than the shortest pencil?",
+       "unit": "inches",
+       "tests": {
+        "ok": [
+         "1"
+        ],
+        "no": [
+         "1/2",
+         "12",
+         "6 1/2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "11 1/2",
+        "form": "mixed"
+       },
+       "label": "c",
+       "prompt": "What is the total length of all the pencils that are 5 3/4 inches long? Type a mixed number.",
+       "unit": "inches",
+       "tests": {
+        "ok": [
+         "11 1/2"
+        ],
+        "no": [
+         "10 3/4",
+         "5 3/4"
+        ],
+        "nudge": [
+         "23/2",
+         "11 2/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The line plot has 2 X's at 5 1/2, 2 at 5 3/4, 3 at 6, 2 at 6 1/4 and 1 at 6 1/2.",
+      "a) 3 pencils are 6 inches long.",
+      "b) 6 1/2 − 5 1/2 = 1 inch.",
+      "c) Two pencils are 5 3/4 inches: 5 3/4 + 5 3/4 = 10 6/4 = 11 2/4 = 11 1/2 inches. Answer: 11 1/2."
+     ],
+     "skill": "line-plot",
+     "hint": "On your line plot, which length has the tallest stack of X's?",
+     "min": 6,
+     "table": {
+      "rows": [
+       [
+        "5 1/2",
+        "6",
+        "5 3/4",
+        "6 1/4",
+        "5 1/2"
+       ],
+       [
+        "6",
+        "6 1/4",
+        "5 3/4",
+        "6",
+        "6 1/2"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "k19",
+     "q": "Rain was measured for 8 days. The amounts, in inches, are in the table. Make a line plot on your pad from 0 to 1, marked in quarter inches.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/4"
+       },
+       "label": "a",
+       "prompt": "What was the total rain on the days that had 1/4 inch?",
+       "unit": "inches",
+       "tests": {
+        "ok": [
+         "3/4"
+        ],
+        "no": [
+         "1/4",
+         "3",
+         "1/12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "b",
+       "prompt": "What was the total rain for all 8 days?",
+       "unit": "inches",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "3",
+         "4 1/4",
+         "8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5"
+       },
+       "label": "c",
+       "prompt": "On how many days was there more than 1/4 inch of rain?",
+       "unit": "days",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "3",
+         "4",
+         "8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The line plot has 3 X's at 1/4, 3 at 1/2, 1 at 3/4 and 1 at 1.",
+      "a) 1/4 + 1/4 + 1/4 = 3/4 inch.",
+      "b) 3/4 + (1/2 + 1/2 + 1/2) + 3/4 + 1 = 3/4 + 1 1/2 + 3/4 + 1 = 4 inches.",
+      "c) 3 days at 1/2, 1 day at 3/4 and 1 day at 1: the answer is 5 days."
+     ],
+     "skill": "line-plot",
+     "hint": "Group the X's that are the same before you add.",
+     "min": 5,
+     "table": {
+      "rows": [
+       [
+        "1/4",
+        "1/2",
+        "1/4",
+        "3/4"
+       ],
+       [
+        "1/2",
+        "1/4",
+        "1",
+        "1/2"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Lines of symmetry",
+   "desc": "A line of symmetry is a fold line where both halves match exactly.",
+   "items": [
+    {
+     "id": "k20",
+     "q": "How many lines of symmetry does each shape have?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "a",
+       "prompt": "a square",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "2",
+         "8",
+         "1"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2"
+       },
+       "label": "b",
+       "prompt": "a rectangle that is not a square",
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "4",
+         "1",
+         "0"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3"
+       },
+       "label": "c",
+       "prompt": "a triangle with all three sides equal",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "1",
+         "0",
+         "6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "d",
+       "prompt": "a regular hexagon (6 equal sides and 6 equal angles)",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "3",
+         "12",
+         "2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) A square folds in half across the middle both ways and along both diagonals: 4 lines.",
+      "b) A rectangle folds across the middle both ways, but not along a diagonal: 2 lines.",
+      "c) Each line from a corner to the middle of the opposite side works: 3 lines.",
+      "d) 3 lines through opposite corners and 3 through the middles of opposite sides: the answer is 6 lines."
+     ],
+     "skill": "symmetry",
+     "hint": "Draw each shape on your pad and try every fold: across, up and down, and corner to corner.",
+     "min": 4
+    },
+    {
+     "id": "k21",
+     "q": "Think of the capital letters written in plain block letters.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "H",
+         "N",
+         "T",
+         "Z"
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "Which letter has exactly one line of symmetry?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2"
+       },
+       "label": "b",
+       "prompt": "How many lines of symmetry does the letter H have?",
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "1",
+         "4",
+         "0"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) T folds down the middle only. H has 2 lines, and N and Z have none. Answer: T.",
+      "b) H folds down the middle and across the middle: the answer is 2 lines."
+     ],
+     "skill": "symmetry",
+     "hint": "Draw each letter on your pad and try a fold up and down, then a fold across.",
+     "min": 2
+    }
+   ]
+  }
+ ]
+}
