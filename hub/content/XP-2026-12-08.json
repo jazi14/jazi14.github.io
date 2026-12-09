@@ -1,0 +1,426 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-08",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Geometry",
+ "title": "More practice: angle equations and a Real job",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "par-supp": "Angles that add to 180 at parallel lines",
+  "par-test": "Decide whether lines are parallel",
+  "par-eq": "Angle equations at parallel lines",
+  "par-apply": "Parallel lines in real problems"
+ },
+ "sections": [
+  {
+   "name": "Equal, or add to 180°?",
+   "desc": "Two angles at parallel lines are either the same size or add to 180°. Decide which before you type a number.",
+   "items": [
+    {
+     "id": "y1",
+     "q": "Lines m and n are parallel. Find the angles marked a and b.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "106"
+       },
+       "label": "a",
+       "prompt": "a =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "106",
+         "106°",
+         "106 degrees"
+        ],
+        "no": [
+         "74",
+         "16",
+         "286"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "106"
+       },
+       "label": "b",
+       "prompt": "b =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "106",
+         "106°",
+         "106 degrees"
+        ],
+        "no": [
+         "74",
+         "16",
+         "286"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) a and the 74° angle sit side by side on line m and make a straight line.",
+      "a = 180 − 74 = 106, so a = 106°",
+      "b) b is in the same corner as a, at the other crossing. Corresponding angles are equal, so b = 106°.",
+      "Answers: a = 106°, b = 106°"
+     ],
+     "skill": "par-supp",
+     "hint": "Two angles side by side on a straight line add to 180°.",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30.0\" y1=\"95.0\" x2=\"430.0\" y2=\"95.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"30.0\" y1=\"205.0\" x2=\"430.0\" y2=\"205.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polyline points=\"56.0,101.0 64.0,95.0 56.0,89.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><polyline points=\"56.0,211.0 64.0,205.0 56.0,199.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"191.6\" y1=\"283.8\" x2=\"268.4\" y2=\"16.2\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"282.4\" y=\"22.2\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><path d=\"M263.8,95.0 A18,18 0 0 0 250.7,77.7\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"277.7\" y=\"76.9\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">74°</text><path d=\"M252.9,70.0 A26,26 0 0 0 219.8,95.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"221.7\" y=\"69.1\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text><path d=\"M221.4,180.0 A26,26 0 0 0 188.2,205.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"190.2\" y=\"179.1\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">b</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. 74° at the top crossing, upper right; a at the top crossing, upper left; b at the bottom crossing, upper left."
+      }
+     ],
+     "pool": "L038-pool/q15"
+    },
+    {
+     "id": "y2",
+     "q": "Lines m and n are parallel. Find the angles marked x and y.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "119"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "119",
+         "119°",
+         "119 degrees"
+        ],
+        "no": [
+         "61",
+         "29",
+         "299"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "119"
+       },
+       "label": "b",
+       "prompt": "y =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "119",
+         "119°",
+         "119 degrees"
+        ],
+        "no": [
+         "61",
+         "29",
+         "299"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The 61° angle and x are between the lines, both on the left side of t: same-side interior angles. They add to 180°.",
+      "x = 180 − 61 = 119, so x = 119°",
+      "b) y is across the crossing point from x, so they are vertical angles and y = 119°.",
+      "Answers: x = 119°, y = 119°"
+     ],
+     "skill": "par-supp",
+     "hint": "Which pair are the 61° angle and x? Is that kind of pair equal, or does it add to 180°?",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30.0\" y1=\"95.0\" x2=\"430.0\" y2=\"95.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"30.0\" y1=\"205.0\" x2=\"430.0\" y2=\"205.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polyline points=\"56.0,101.0 64.0,95.0 56.0,89.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><polyline points=\"56.0,211.0 64.0,205.0 56.0,199.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"159.8\" y1=\"276.7\" x2=\"300.2\" y2=\"23.3\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"314.2\" y=\"29.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><path d=\"M242.5,95.0 A18,18 0 0 0 251.8,110.7\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"226.0\" y=\"121.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">61°</text><path d=\"M212.1,182.3 A26,26 0 0 0 173.5,205.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"179.2\" y=\"176.5\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><path d=\"M186.9,227.7 A26,26 0 0 0 225.5,205.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"219.8\" y=\"245.5\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. 61° at the top crossing, lower left; x at the bottom crossing, upper left; y at the bottom crossing, lower right."
+      }
+     ],
+     "pool": "L038-pool/q16"
+    }
+   ]
+  },
+  {
+   "name": "Are the lines parallel?",
+   "desc": "Lines are parallel only when corresponding angles are equal, alternate angles are equal, or same-side interior angles add to 180°. Trust the numbers, not the picture.",
+   "items": [
+    {
+     "id": "y3",
+     "q": "In the figure, lines m and n are not marked parallel. Use the angle measures to decide.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, m and n are parallel",
+         "No, m and n are not parallel"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Angle 2 measures 67° and angle 6 measures 67°."
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, m and n are parallel",
+         "No, m and n are not parallel"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Angle 3 measures 67° and angle 6 measures 69°."
+      }
+     ],
+     "a": [
+      "a) Angles 2 and 6 are corresponding angles, and they are equal. Equal corresponding angles mean the lines are parallel.",
+      "b) Angles 3 and 6 are alternate interior angles. 67° and 69° are not equal, so the lines are not parallel.",
+      "Answers: a) yes, b) no"
+     ],
+     "skill": "par-test",
+     "hint": "Name the pair. For parallel lines, that pair would have to be equal.",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30.0\" y1=\"95.0\" x2=\"430.0\" y2=\"95.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"30.0\" y1=\"205.0\" x2=\"430.0\" y2=\"205.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"162.3\" y1=\"277.4\" x2=\"297.7\" y2=\"22.6\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"311.7\" y=\"28.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"238.6\" y=\"66.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">1</text><text x=\"293.5\" y=\"80.4\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">2</text><text x=\"225.0\" y=\"121.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">3</text><text x=\"279.8\" y=\"135.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">4</text><text x=\"180.2\" y=\"176.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">5</text><text x=\"235.0\" y=\"190.4\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">6</text><text x=\"166.5\" y=\"231.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">7</text><text x=\"221.4\" y=\"245.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">8</text></svg>",
+       "alt": "Two lines m and n, not marked parallel, cut by a line t. The angles are numbered 1 to 8: at the top crossing 1 upper left, 2 upper right, 3 lower left, 4 lower right; at the bottom crossing 5 upper left, 6 upper right, 7 lower left, 8 lower right."
+      }
+     ],
+     "pool": "L038-pool/q29"
+    }
+   ]
+  },
+  {
+   "name": "Equations with angles",
+   "desc": "Write the equation on your pad first: are the two angles equal, or do they add to 180°? Then solve it and check by putting x back in.",
+   "items": [
+    {
+     "id": "y4",
+     "q": "Lines m and n are parallel. Find x, then the angle marked y.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "52"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "52",
+         "x = 52"
+        ],
+        "no": [
+         "78",
+         "26",
+         "60"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "76"
+       },
+       "label": "b",
+       "prompt": "y =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "76",
+         "76°",
+         "76 degrees"
+        ],
+        "no": [
+         "104",
+         "52",
+         "128"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "(x + 24)° and 2x° sit side by side on line m, so they add to 180°.",
+      "x + 24 + 2x = 180",
+      "3x + 24 = 180",
+      "3x = 180 − 24 = 156",
+      "x = 156 ÷ 3 = 52",
+      "The upper right angle at m is 52 + 24 = 76",
+      "y and that angle are alternate exterior angles, so y = 76°.",
+      "Answers: x = 52, y = 76°"
+     ],
+     "skill": "par-eq",
+     "hint": "The two angles with x make a straight line. After you find x, find the upper right angle and match it to y.",
+     "min": 6,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30.0\" y1=\"95.0\" x2=\"430.0\" y2=\"95.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"30.0\" y1=\"205.0\" x2=\"430.0\" y2=\"205.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polyline points=\"56.0,101.0 64.0,95.0 56.0,89.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><polyline points=\"56.0,211.0 64.0,205.0 56.0,199.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"196.4\" y1=\"284.6\" x2=\"263.6\" y2=\"15.4\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"277.6\" y=\"21.4\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><path d=\"M261.7,95.0 A18,18 0 0 0 248.1,77.5\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"303.6\" y=\"54.2\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">(x + 24)°</text><path d=\"M250.0,69.8 A26,26 0 0 0 217.7,95.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"219.1\" y=\"69.5\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">2x°</text><path d=\"M198.3,205.0 A18,18 0 0 0 211.9,222.5\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"184.8\" y=\"235.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. (x + 24)° at the top crossing, upper right; 2x° at the top crossing, upper left; y at the bottom crossing, lower left."
+      }
+     ],
+     "pool": "L038-pool/q26"
+    },
+    {
+     "id": "y5",
+     "q": "Lines m and n are parallel. Find x, then the measure of the larger marked angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "31"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "31",
+         "x = 31"
+        ],
+        "no": [
+         "11",
+         "41",
+         "36"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "100"
+       },
+       "label": "b",
+       "prompt": "The larger marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "100",
+         "100°",
+         "100 degrees"
+        ],
+        "no": [
+         "80",
+         "31",
+         "180"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "(3x + 7)° and (2x + 18)° are same-side interior angles, so they add to 180°.",
+      "3x + 7 + 2x + 18 = 180",
+      "Combine: 5x + 25 = 180",
+      "5x = 180 − 25 = 155",
+      "x = 155 ÷ 5 = 31",
+      "3 × 31 + 7 = 100 and 2 × 31 + 18 = 80",
+      "Answers: x = 31, the larger angle is 100°"
+     ],
+     "skill": "par-eq",
+     "hint": "Which pair are these? After you write the equation, combine the x terms and combine the plain numbers.",
+     "min": 6,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30.0\" y1=\"95.0\" x2=\"430.0\" y2=\"95.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"30.0\" y1=\"205.0\" x2=\"430.0\" y2=\"205.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polyline points=\"56.0,101.0 64.0,95.0 56.0,89.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><polyline points=\"56.0,211.0 64.0,205.0 56.0,199.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"206.1\" y1=\"285.8\" x2=\"253.9\" y2=\"14.2\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"267.9\" y=\"20.2\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><path d=\"M235.2,120.6 A26,26 0 0 0 265.7,95.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"300.8\" y=\"124.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">(3x + 7)°</text><path d=\"M238.3,205.0 A18,18 0 0 0 223.4,187.3\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"303.1\" y=\"180.3\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">(2x + 18)°</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. (3x + 7)° at the top crossing, lower right; (2x + 18)° at the bottom crossing, upper right."
+      }
+     ],
+     "pool": "L038-pool/q28"
+    }
+   ]
+  },
+  {
+   "name": "Real job",
+   "desc": "Work out each number, make the decision, then write a reason that uses the numbers.",
+   "items": [
+    {
+     "id": "y6",
+     "q": "Parking stripes in a lot must be parallel. The straight curb meets every stripe. A painter measures the angle where each stripe meets the curb, in the same corner each time. Stripe 1 meets the curb at 63°. Stripe 2 meets it at 58°. Stripe 3 meets it at 64°. The owner keeps a stripe if its angle is within 2° of stripe 1's angle. Otherwise the stripe is repainted.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5"
+       },
+       "label": "a",
+       "prompt": "How many degrees is stripe 2 off from stripe 1?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "5",
+         "5°"
+        ],
+        "no": [
+         "121",
+         "6",
+         "4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1"
+       },
+       "label": "b",
+       "prompt": "How many degrees is stripe 3 off from stripe 1?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "1",
+         "1°"
+        ],
+        "no": [
+         "127",
+         "6",
+         "2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Only stripe 2",
+         "Only stripe 3",
+         "Both stripes 2 and 3",
+         "Neither stripe"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Which stripes must be repainted?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The angles are corresponding angles, so parallel stripes would all meet the curb at 63°. Stripe 2 is 63 − 58 = 5° off, more than 2°, so it is repainted. Stripe 3 is 64 − 63 = 1° off, within 2°, so it stays.",
+        "look": "Names both differences (5° and 1°) and compares each with the 2° limit."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "The angles are measured in the same corner at each crossing, so they are corresponding angles. Parallel stripes would all match stripe 1.",
+      "a) 63 − 58 = 5",
+      "b) 64 − 63 = 1",
+      "c) 5° is more than 2°, so stripe 2 is repainted. 1° is within 2°, so stripe 3 stays.",
+      "Decision: repaint only stripe 2."
+     ],
+     "skill": "par-apply",
+     "hint": "Compare each stripe's angle with 63°. Is the difference more than 2°?",
+     "real": true,
+     "min": 8,
+     "pool": "L038-pool/q33"
+    }
+   ]
+  }
+ ]
+}
