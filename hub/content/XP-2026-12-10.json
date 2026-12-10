@@ -1,0 +1,382 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-10",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: fractions and angles",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4 and a mixed number like 2 1/2.",
+ "skills": {
+  "frac-mult-compare": "Bigger or smaller without multiplying",
+  "par-supp": "Angles that add to 180 at parallel lines",
+  "par-all": "Find every angle at parallel lines",
+  "frac-mult-apply": "Fraction word problems"
+ },
+ "sections": [
+  {
+   "name": "Bigger or smaller?",
+   "desc": "Look only at the second factor. Less than 1 makes the product smaller, exactly 1 keeps it the same, more than 1 makes it bigger.",
+   "items": [
+    {
+     "id": "x1",
+     "q": "Is 9/10 × 11/12 less than, equal to, or greater than 9/10? Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "less than 9/10",
+         "equal to 9/10",
+         "greater than 9/10"
+        ],
+        "correct": 0
+       }
+      }
+     ],
+     "a": [
+      "The second factor 11/12 is less than 1.",
+      "Taking less than all of 9/10 gives less than 9/10.",
+      "Answer: less than 9/10"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Look only at the second factor. Is it more than 1, exactly 1, or less than 1?",
+     "min": 1
+    },
+    {
+     "id": "x2",
+     "q": "Is 3/4 × 5/3 less than, equal to, or greater than 3/4? Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "less than 3/4",
+         "equal to 3/4",
+         "greater than 3/4"
+        ],
+        "correct": 2
+       }
+      }
+     ],
+     "a": [
+      "The second factor 5/3 has a top bigger than its bottom, so it is more than 1.",
+      "Taking more than all of 3/4 gives more than 3/4.",
+      "Answer: greater than 3/4"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Compare the top and the bottom of the second factor.",
+     "min": 2
+    },
+    {
+     "id": "x3",
+     "q": "Tap every product that is less than 7/8. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "7/8 × 2/3",
+         "7/8 × 9/8",
+         "7/8 × 4/4",
+         "7/8 × 1 1/5",
+         "7/8 × 5/6"
+        ],
+        "correct": [
+         0,
+         4
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Compare each second factor with 1.",
+      "2/3 is less than 1, so 7/8 × 2/3 is less than 7/8.",
+      "9/8 is more than 1, so 7/8 × 9/8 is more than 7/8.",
+      "4/4 is exactly 1, so 7/8 × 4/4 is equal to 7/8, not less.",
+      "1 1/5 is more than 1, so 7/8 × 1 1/5 is more than 7/8.",
+      "5/6 is less than 1, so 7/8 × 5/6 is less than 7/8.",
+      "Answer: 7/8 × 2/3 and 7/8 × 5/6"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "For each one, say whether the second factor is more than 1, exactly 1, or less than 1.",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "Equal, or add to 180°?",
+   "desc": "At parallel lines two angles are either the same size or add to 180°. Decide which before you type a number.",
+   "items": [
+    {
+     "id": "y1",
+     "q": "Lines m and n are parallel, and a line t crosses them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "always have the same measure",
+         "always add to 180°",
+         "always add to 90°"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "Same-side interior angles"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "90"
+       },
+       "label": "b",
+       "prompt": "If one same-side interior angle is 90°, what does its partner measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "90",
+         "90°",
+         "90 degrees"
+        ],
+        "no": [
+         "180",
+         "0",
+         "45"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "always have the same measure",
+         "always add to 180°",
+         "always add to 90°"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Alternate interior angles"
+      }
+     ],
+     "a": [
+      "a) Same-side interior angles always add to 180°.",
+      "b) 180 − 90 = 90, so the partner is also 90°. This only happens when t is perpendicular to the lines.",
+      "c) Alternate interior angles always have the same measure.",
+      "Answers: a) add to 180°, b) 90°, c) same measure"
+     ],
+     "skill": "par-supp",
+     "hint": "Picture the C shape for same-side interior angles and the Z shape for alternate interior angles.",
+     "min": 2,
+     "pool": "L038-pool/q14"
+    },
+    {
+     "id": "y2",
+     "q": "Three parallel lines p, q and r are crossed by one line t, which is not perpendicular to them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "12"
+       },
+       "label": "a",
+       "prompt": "How many angles are formed at the three crossings?",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "8",
+         "4",
+         "6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "b",
+       "prompt": "The acute angle where t crosses p measures 57°. How many of all the angles measure 57°?",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "3",
+         "4",
+         "12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "123"
+       },
+       "label": "c",
+       "prompt": "What do the other angles measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "123",
+         "123°",
+         "123 degrees"
+        ],
+        "no": [
+         "33",
+         "57",
+         "303"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Each crossing makes 4 angles. 3 × 4 = 12",
+      "b) At each crossing, 2 angles are acute and 2 are obtuse, and the acute ones all equal 57° because the lines are parallel.",
+      "3 × 2 = 6",
+      "c) Each obtuse angle makes a straight line with a 57° angle: 180 − 57 = 123",
+      "Answers: a) 12, b) 6, c) 123°"
+     ],
+     "skill": "par-all",
+     "hint": "Start with one crossing. How many angles, and how many of each size?",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30\" y1=\"60\" x2=\"430\" y2=\"60\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"66.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">p</text><polyline points=\"56.0,66.0 64.0,60.0 56.0,54.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"30\" y1=\"150\" x2=\"430\" y2=\"150\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"156.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">q</text><polyline points=\"56.0,156.0 64.0,150.0 56.0,144.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"30\" y1=\"240\" x2=\"430\" y2=\"240\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"246.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">r</text><polyline points=\"56.0,246.0 64.0,240.0 56.0,234.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"145.6\" y1=\"280.0\" x2=\"314.4\" y2=\"20.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"328.4\" y=\"30.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text></svg>",
+       "alt": "Three parallel lines p, q and r cut by one line t."
+      }
+     ],
+     "pool": "L038-pool/q39"
+    }
+   ]
+  },
+  {
+   "name": "What does the question ask?",
+   "desc": "Before you work, read the last words of the part: how many, what fraction of the whole, or how much is left.",
+   "items": [
+    {
+     "id": "z1",
+     "q": "A class has 36 students. 3/4 of the students ride the bus. 2/3 of the bus riders sit in the back of the bus.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "18"
+       },
+       "label": "a",
+       "prompt": "How many students sit in the back of the bus?",
+       "unit": "students",
+       "tests": {
+        "ok": [
+         "18"
+        ],
+        "no": [
+         "27",
+         "24",
+         "9",
+         "12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/2",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "What fraction of the whole class sits in the back of the bus? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "1/2"
+        ],
+        "no": [
+         "2/3",
+         "3/4",
+         "18",
+         "1/4"
+        ],
+        "nudge": [
+         "18/36",
+         "6/12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Bus riders: 3/4 × 36 = 27",
+      "Back of the bus: 2/3 × 27 = 18",
+      "b) The question asks for a fraction of the whole class, not a count: 3/4 × 2/3 = 6/12 = 1/2",
+      "Check: 1/2 × 36 = 18",
+      "Answers: a) 18 students, b) 1/2"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Read the last words of each part. Does it ask how many, or what fraction of the whole class?",
+     "min": 4
+    },
+    {
+     "id": "z2",
+     "q": "A rope is 4 1/2 meters long. Leo cuts off 2/3 of the rope to make a swing.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3"
+       },
+       "label": "a",
+       "prompt": "How long is the piece for the swing?",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "3",
+         "3/1"
+        ],
+        "no": [
+         "2/3",
+         "1 1/2",
+         "6 3/4",
+         "9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 1/2",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "How long is the piece that is left? Write a mixed number.",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "1 1/2"
+        ],
+        "no": [
+         "3",
+         "1/3",
+         "2/3",
+         "4 1/2"
+        ],
+        "nudge": [
+         "3/2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 4 1/2 = 9/2, and 2/3 × 9/2 = 18/6 = 3",
+      "b) Left means what is still there after the cut: 4 1/2 − 3 = 1 1/2",
+      "Check: 1/3 of the rope is left, and 1/3 × 9/2 = 9/6 = 1 1/2",
+      "Answers: a) 3 meters, b) 1 1/2 meters"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Part b asks about the piece that stays. What happens to the rope after Leo cuts off the swing piece?",
+     "min": 4
+    }
+   ]
+  }
+ ]
+}
