@@ -1,0 +1,175 @@
+{
+ "schema": 1,
+ "id": "TH-2026-12-11",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking: what must be true?",
+ "instructions": "Each puzzle has one answer. Think first, use your pad, then type the answer and press Check. The last one is a few sentences that an adult reads.",
+ "skills": {
+  "think-words": "Thinking: reasoning in words (which conclusion follows, find the flaw, which fact is missing)"
+ },
+ "sections": [
+  {
+   "name": "Reasoning in words",
+   "desc": "Use only what the facts say. Before you pick, ask: do the facts really tell me this, or am I guessing?",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Read the two facts.\nFact 1: Every bus on the Green Line stops at the library.\nFact 2: Bus 12 is on the Green Line.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Every bus that stops at the library is on the Green Line.",
+         "Bus 12 stops at the library.",
+         "Bus 12 stops only at the library.",
+         "Bus 12 is the fastest bus on the Green Line."
+        ],
+        "correct": 1
+       },
+       "prompt": "Which sentence must be true?"
+      }
+     ],
+     "a": [
+      "Fact 1 says every Green Line bus stops at the library.",
+      "Fact 2 says Bus 12 is one of those buses, so Bus 12 stops at the library.",
+      "The other sentences say more than the facts tell us: other lines might stop at the library too, Bus 12 can stop at other places, and nothing is said about speed.",
+      "Answer: Bus 12 stops at the library."
+     ],
+     "skill": "think-words",
+     "hint": "What does Fact 1 say about every Green Line bus? Now look at each choice and ask: do the two facts really tell me this, or am I guessing?",
+     "min": 2
+    },
+    {
+     "id": "t2",
+     "q": "Omar has $20. He wants to buy 3 notebooks and 1 pen. The pen costs $4. The store is open until 6 PM. Can Omar pay for everything?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "what time the store closes",
+         "how many pens the store has",
+         "the price of one notebook",
+         "what color the notebooks are"
+        ],
+        "correct": 2
+       },
+       "prompt": "You cannot answer yet. Which one fact do you still need?"
+      }
+     ],
+     "a": [
+      "To know whether $20 is enough, we need the total cost of 3 notebooks and 1 pen.",
+      "We know the pen is $4, but we do not know what a notebook costs.",
+      "The closing time, the number of pens and the color do not change the total cost.",
+      "Answer: the price of one notebook"
+     ],
+     "skill": "think-words",
+     "hint": "What would you have to add up to answer the question? Which of those numbers is not in the story?",
+     "min": 2
+    },
+    {
+     "id": "t3",
+     "q": "Sara says: \"Every cat on my street is black. My neighbor's pet is black. So my neighbor's pet must be a cat.\"",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "A black pet does not have to be a cat. It could be a black dog.",
+         "She should have said that most cats on her street are black.",
+         "Cats are never black.",
+         "Nothing is wrong. Her thinking is correct."
+        ],
+        "correct": 0
+       },
+       "prompt": "What is wrong with Sara's thinking?"
+      }
+     ],
+     "a": [
+      "Sara's first sentence tells us something about cats: each cat on her street is black.",
+      "It does not say that every black animal is a cat. Dogs, birds and rabbits can be black too.",
+      "So knowing the pet is black is not enough to know it is a cat.",
+      "Answer: A black pet does not have to be a cat. It could be a black dog."
+     ],
+     "skill": "think-words",
+     "hint": "What does Sara's first sentence tell you about cats? Does it tell you anything about other black animals? Try a smaller case: every apple in a bowl is red, and a ball is red. Is the ball an apple?",
+     "min": 3
+    },
+    {
+     "id": "t4",
+     "q": "Read the three facts about a school.\nFact 1: Every student who plays chess is in the math club.\nFact 2: No student in the math club is in the drama club.\nFact 3: Ali plays chess.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Ali is in the drama club.",
+         "Everyone in the math club plays chess.",
+         "Ali is the only chess player in the school.",
+         "Ali is not in the drama club."
+        ],
+        "correct": 3
+       },
+       "label": "a",
+       "prompt": "Which sentence must be true?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Bea plays chess.",
+         "Bea is in the math club.",
+         "Bea does not play chess.",
+         "We cannot tell anything about Bea and chess."
+        ],
+        "correct": 2
+       },
+       "label": "b",
+       "prompt": "Bea is in the drama club. Which sentence about Bea must be true?"
+      }
+     ],
+     "a": [
+      "a) Ali plays chess, so by Fact 1 he is in the math club.",
+      "By Fact 2 nobody in the math club is in the drama club, so Ali is not in the drama club.",
+      "Fact 1 does not say every math club member plays chess, and nothing says Ali is the only chess player.",
+      "b) If Bea played chess, Fact 1 would put her in the math club, and Fact 2 says a math club member cannot be in the drama club. But Bea is in the drama club.",
+      "So Bea cannot play chess. She is not in the math club either.",
+      "Answer: a) Ali is not in the drama club. b) Bea does not play chess."
+     ],
+     "skill": "think-words",
+     "hint": "Which club does Fact 1 put Ali in? Follow him one fact at a time. For part b, pretend Bea plays chess and follow the facts. Does anything clash?",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "How I found it",
+   "desc": "Tell how you solved one puzzle, in your own words.",
+   "items": [
+    {
+     "id": "t5",
+     "q": "How I found it. Choose the hardest puzzle in this set that you got right, or the one you got furthest on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "Example for the school clubs puzzle: I followed Ali one fact at a time. Chess put him in the math club, and the math club cannot be in the drama club, so he is not in drama. For Bea I pretended she played chess and saw it clashed with her being in drama. I checked each choice against the facts.",
+        "look": "Names the puzzle, says what was noticed or tried first, the steps in order, and how the answer was checked."
+       },
+       "prompt": "Write 2 or 3 sentences: which puzzle, what you noticed or tried first, and how you checked your answer."
+      }
+     ],
+     "a": [
+      "A full answer names the puzzle, the first thing tried, the steps in order and a check.",
+      "Answer: marked by a parent or your tutor"
+     ],
+     "skill": "think-words",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}
