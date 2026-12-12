@@ -547,6 +547,25 @@ html.gated .wrap{visibility:hidden}
 .nx-lines p{margin:0 0 4px}
 .card.nx-now,.card.nx-session{border:2px solid var(--accent)}
 .anote.tutor{border-left-color:var(--c-tutor);background:var(--c-tutor-soft);border-radius:0 10px 10px 0}
+/* Which set he is in, and which comes first (11 Dec 2026): parent and tutor only */
+.nx-where{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:var(--shade);border:1px solid var(--rule)}
+.nx-where.live{background:var(--good-soft);border-color:var(--good)}
+.nx-wk{display:flex;align-items:center;gap:8px;font-size:.76rem;letter-spacing:.06em;font-weight:700;color:var(--muted);text-transform:uppercase}
+.nx-where.live .nx-wk{color:var(--good)}
+.nx-wd{flex:none;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.nx-where.live .nx-wd{background:var(--good)}
+.nx-wn{font-weight:700;font-size:1.05rem;overflow-wrap:anywhere}
+.nx-first{border-top:1px solid var(--rule);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.nx-first .nx-wk{color:var(--c-today)}
+.nx-warn{background:var(--c-today-soft);border:1px solid var(--c-today);border-radius:12px;padding:8px 12px;font-size:.92rem}
+.nx-li{display:flex;flex-direction:column;gap:0}
+.nx-tags{display:flex;gap:6px;flex-wrap:wrap}
+.nx-tag{font-size:.74rem;font-weight:700;border-radius:10px;padding:2px 8px;background:var(--shade);color:var(--ink-2);white-space:nowrap}
+.nx-tag.first{background:var(--c-today);color:var(--card)}
+.nx-tag.now{background:var(--good);color:var(--card)}
+.herebar.away{background:var(--good-soft);color:var(--ink)}
+.herebar.away .heredot{background:var(--good)}
+.herebar.fixed.away .heretxt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15;font-size:.86rem}
 
 body{background:var(--paper)}
 .wrap{padding-bottom:calc(var(--botnav) + env(safe-area-inset-bottom,0px) + 28px)}
@@ -2443,6 +2462,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (m.kind === 'catchup') return 'Catch-up';
     return m.n ? 'Lesson ' + m.n : 'Lesson';
   }
+  // A set's name for the parent and tutor: its kind and the date in its id (11 Dec 2026)
+  var SETKIND = { CU: 'Daily practice', TH: 'Thinking set', XP: 'More practice', CK: 'Check-up' }, SETMON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function setName(m) {
+    if (!m) return '';
+    var id = String(m.id || ''), k = SETKIND[id.split('-')[0]], d = /(\d{4})-(\d{2})-(\d{2})(?:-R\d+)?$/.exec(id);
+    var name = k || label(m), r = /-R(\d+)$/.exec(id);
+    if (r) name += ', redo ' + r[1];
+    return d && SETMON[+d[2] - 1] ? name + ' \u00b7 ' + (+d[3]) + ' ' + SETMON[+d[2] - 1] : name;
+  }
   function hm(sec) { var m = Math.round(sec / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; }
   function dayStats(date) {
     var sec = 0, answered = 0, finished = [];
@@ -2816,12 +2844,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     }
     var A = P.A, d = H.today();
     H.lastSave = { id: P.id, t: Date.now(), q: (qids || []).slice() };   // read by the progress module's winning moments
-    A.rev = (A.rev || 0) + 1; A.updatedAt = nowISO(); A.summary = summarize(P.L, A);
+    A.rev = (A.rev || 0) + 1; A.updatedAt = nowISO(); A.hisAt = A.updatedAt; A.summary = summarize(P.L, A);   // hisAt: only his page writes it
     H.ls.set('att.' + P.id, A);
     var p;
     if (!P.saved) { P.saved = true; p = H.store.put('attempts/' + P.id, A); }
     else {
-      var delta = { rev: A.rev, updatedAt: A.updatedAt, activeSec: Math.round(A.activeSec), summary: A.summary, days: {}, q: {} };
+      var delta = { rev: A.rev, updatedAt: A.updatedAt, hisAt: A.hisAt, activeSec: Math.round(A.activeSec), summary: A.summary, days: {}, q: {} };
       delta.days[d] = H.clone(touchDay());
       (qids || []).forEach(function (id) { if (A.q[id]) delta.q[id] = H.clone(A.q[id]); });
       if (A.learn) delta.learn = H.clone(A.learn);
@@ -2889,7 +2917,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   /* ----- Where he is, for the parent and tutor (4 Dec 2026) -----
      The question he has open or is writing on is orange in the question strip, and a line under the strip says where he
      is ("He just moved to Question 7." for a few seconds after he moves), with a button to go there. Never on his screen. */
-  var here = { id: null, stop: null, v: null };
+  var here = { id: null, stop: null, v: null }, other = { stop: null, v: null };
+  // His page only: which set and question he has open, for the parent's and tutor's screens (HubScratch.say)
+  function sayWhere(mode) {
+    if (!window.HubScratch || !HubScratch.say || adultView()) return;
+    if (!P) { HubScratch.say(null); return; }
+    mode = mode || P.mode;
+    var x = mode === 'q' ? P.items[P.idx] : null;
+    HubScratch.say({ lessonId: P.id, qid: x ? x.it.id : null, n: x ? x.n : null, of: P.items.length, mode: mode });
+  }
   function hereWatch() {
     var r = (window.HUB_ME || {}).role, want = P && (r === 'parent' || r === 'tutor') && window.HubScratch && HubScratch.where ? P.id : null;
     if (here.id !== want) {
@@ -2897,6 +2933,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       here = { id: want, stop: null, v: null };
       if (want) here.stop = HubScratch.where(want, function (v) { if (P && P.id === want) { here.v = v; hereShow(); } });
     }
+    if (want && !other.stop && HubScratch.whereAny) other.stop = HubScratch.whereAny(function (v) { other.v = v; if (P) hereShow(); }) || null;
+    if (!want && other.stop) { other.stop(); other = { stop: null, v: null }; }
     return !!want;
   }
   function hereShow(scope) {
@@ -2916,16 +2954,24 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       : v.left ? 'He left ' + name + '.'
       : v.saved ? 'He last wrote on ' + name + ', ' + v.agoText + '.'
       : 'He was last on ' + name + ', ' + v.agoText + '.';
-    bar.className = 'herebar fixed noprint' + (!show ? ' none' : v.fresh ? '' : ' was') + (show && v.fresh && v.moved ? ' moved' : '') + (show && v.fresh && v.writing ? ' writing' : '');
+    // he is not in this set but is live in another one: name it, with a button to go there (11 Dec 2026)
+    // he is live in another set and not working in this one now: name it, with a button to go there; he is in this
+    // set but on a page with no pad (first page, idea card, last page): say so (11 Dec 2026)
+    var ov = other.v, ovLive = !!ov && ov.live && !!ov.lessonId, fresh = show && v.fresh;
+    var away = ovLive && ov.lessonId !== P.id && !fresh, inHere = ovLive && ov.lessonId === P.id && !show, om = away ? H.store.col('lessons').get(ov.lessonId) : null;
+    if (away) say = 'Not in this set. He is in ' + (om ? H.math.setName(Object.assign({ id: ov.lessonId }, om)) : 'a set not in his list') + (ov.mode === 'q' && ov.n ? ', question ' + ov.n : '') + '.';
+    else if (inHere) say = 'He is in this set, ' + (ov.mode === 'learn' ? 'reading an idea card' : ov.mode === 'end' ? 'on its last page' : ov.mode === 'q' && ov.n ? 'question ' + ov.n : 'on its first page') + '.';
+    bar.className = 'herebar fixed noprint' + (away ? ' away' : inHere ? '' : !show ? ' none' : v.fresh ? '' : ' was') + (show && v.fresh && v.moved ? ' moved' : '') + (show && v.fresh && v.writing ? ' writing' : '');
     bar.replaceChildren(el('span', { class: 'heredot', 'aria-hidden': 'true' }),
       el('span', { class: 'heretxt' }, say, show && v.fresh && v.writing ? el('b', { class: 'herenow', 'aria-hidden': 'true', text: ' Writing now.' }) : null));
     // the line has a fixed height, so showing or hiding the button never moves the pad below
-    var go = el('button', { class: 'btn ghost', type: 'button', id: 'hereGo', 'aria-label': x ? 'Go to Question ' + x.n : 'Go', onclick: function () { if (i < 0 || !P) return; P.idx = i; P.mode = 'q'; paint(); } },
+    var go = away ? el('button', { class: 'btn ghost', type: 'button', id: 'hereOther', 'aria-label': 'Go to the set he is in', onclick: function () { H.go('lesson', { id: ov.lessonId, from: P ? P.from : 'today' }); } },
+      el('span', { class: 'lg', text: 'Go there' }), el('span', { class: 'sm', text: 'Go there' })) : el('button', { class: 'btn ghost', type: 'button', id: 'hereGo', 'aria-label': x ? 'Go to Question ' + x.n : 'Go', onclick: function () { if (i < 0 || !P) return; P.idx = i; P.mode = 'q'; paint(); } },
       el('span', { class: 'lg', text: x ? 'Go to Question ' + x.n : 'Go' }), el('span', { class: 'sm', text: 'Go there' }));
-    if (!x || same) go.hidden = true;
+    if (!away && (!x || same)) go.hidden = true;
     bar.append(go);
   }
-  function exit() { leaveQuestion(); flushTime(); stopTicker(); var from = P ? P.from : 'today'; P = null; hereWatch(); H.go(from); }
+  function exit() { leaveQuestion(); flushTime(); stopTicker(); var from = P ? P.from : 'today'; P = null; hereWatch(); sayWhere(); H.go(from); }
   function paint() {
     if (!P) return;
     if (adultView() && P.mode === 'q' && P.adultIdx !== P.idx) { adultFresh(); P.adultIdx = P.idx; }   // any way she moves, she sees his newest work
@@ -2933,6 +2979,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var cx = P.items[P.idx];
       if (cx && cx.sec.learn && !learnSeen(cx.si)) { leaveQuestion(); P.mode = 'learn'; P.lv = { si: cx.si, step: 0, ex: 0, back: null }; countOpen(cx.si); }
     }
+    sayWhere();
     if (P.mode === 'learn') return paintLearn();
     if (P.mode === 'intro') return paintIntro();
     if (P.mode === 'end') return paintEnd();
@@ -3370,6 +3417,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       P.mode = 'q'; P.idx = Math.max(0, P.items.findIndex(function (x) { return qState(x) !== 'saved'; })); startTicker(); paint(); return;
     }
     var T = P.L.timed || { minutes: 60, target: 50, day: 1, of: 2 };
+    sayWhere('intro');
     root.replaceChildren(
       el('div', { class: 'ptop' }, el('div', { class: 'line' }, el('button', { class: 'btn quiet', type: 'button', text: 'Back', onclick: exit }), el('span', { class: 'ttl', text: label(P.m) }))),
       el('div', {}, el('h1', { text: P.L.title })),
@@ -3443,7 +3491,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     A.activeSec = tm.usedSec; var d = touchDay(); d.sec += tm.usedSec; d.answered += tm.atLimit.answered;
     A.finishedAt = A.test.finishedAt;
     H.wake.release(); H.beep();
-    P.saved = true; A.rev = (A.rev || 0) + 1; A.updatedAt = nowISO(); A.summary = summarize(P.L, A);
+    P.saved = true; A.rev = (A.rev || 0) + 1; A.updatedAt = nowISO(); A.hisAt = A.updatedAt; A.summary = summarize(P.L, A);
     H.ls.set('att.' + P.id, A);
     var fid = P.id, frev = A.rev;                     // as of this save: another lesson may be open when it finishes
     H.store.put('attempts/' + fid, A).then(function () { var l = H.ls.get('att.' + fid); if (l && l.rev === frev) H.ls.del('att.' + fid); }, function () { /* local copy stays */ });
@@ -3549,11 +3597,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
 
   H.guides = { block: guideBlock };
-  H.math = { queue: queue, metas: metas, attempt: att, content: content, flat: flat, summarize: summarize, review: review, dayStats: dayStats, label: label, hm: hm, partOk: partOk, pkey: pkey, WHY: WHY, DEC: DEC, recommend: recommend, catchupState: catchupState, learnBody: learnBody, figBlock: figBlock, qFirst: qFirst, qAllOk: qAllOk };
+  H.math = { queue: queue, metas: metas, attempt: att, content: content, flat: flat, summarize: summarize, review: review, dayStats: dayStats, label: label, setName: setName, hm: hm, partOk: partOk, pkey: pkey, WHY: WHY, DEC: DEC, recommend: recommend, catchupState: catchupState, learnBody: learnBody, figBlock: figBlock, qFirst: qFirst, qAllOk: qAllOk };
   H.views.register('lesson', {
     render: function (r) { root = r; },
     show: openLesson,
-    hide: function () { if (P) { leaveQuestion(); flushTime(); captureDrafts(); } stopTicker(); H.wake.release(); P = null; hereWatch(); }
+    hide: function () { if (P) { leaveQuestion(); flushTime(); captureDrafts(); } stopTicker(); H.wake.release(); P = null; hereWatch(); sayWhere(); }
   });
 })();
 
@@ -8130,6 +8178,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var X = H.nx || {}, P = H.store.col('state').get('progress'), out = [];
     function push(fn) { var x = safe(fn); if (x) out.push(x); }
     push(function () { return X.rightNow ? X.rightNow('today') : null; });
+    push(function () { return X.listCard ? X.listCard() : null; });
     push(function () { return X.needsCard ? X.needsCard() : null; });
     push(function () { return X.notesCard ? X.notesCard('today') : null; });
     push(function () { return X.masteryCard ? X.masteryCard() : null; });
@@ -8370,15 +8419,117 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function focusOn(id) { var t = document.getElementById(id); if (t) { t.scrollIntoView({ block: 'center' }); t.focus(); } }
 
   // ---------- the adults' Today cards ----------
+  // ---------- which set he is in, and which comes first (11 Dec 2026) ----------
+  var W = { v: null, k: '', on: false };
+  function whereNow() {
+    var r = role();                     // listen only once the page knows it is the parent's or the tutor's
+    if (!W.on && (r === 'parent' || r === 'tutor') && window.HubScratch && HubScratch.whereAny) {
+      W.on = !!HubScratch.whereAny(function (v) { var k = JSON.stringify(v); if (k === W.k) return; W.k = k; W.v = v; setTimeout(whereRepaint, 0); });
+    }
+    return W.v || { live: false, checking: true };
+  }
+  function whereRepaint() {           // only the cards that show where he is; a field being typed in is left alone
+    var a = document.activeElement;
+    [['nxNow', function (o) { return rightNow(o.getAttribute('data-from') || 'today'); }], ['nxList', function () { return listCard(); }], ['tuSession', function () { return sessionCard(); }]].forEach(function (x) {
+      var old = document.getElementById(x[0]); if (!old) return;
+      if (a && old.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+      var neu = null; try { neu = x[1](old); } catch (e) { return; }
+      if (neu) old.replaceWith(neu); else old.remove();
+    });
+  }
+  function meta(id) { var m = id ? H.store.col('lessons').get(id) : null; return m ? Object.assign({ id: id }, m) : null; }
+  function setProgress(m) {
+    var a = m && H.math.attempt(m.id), s = a && a.summary;
+    if (a && a.finishedAt) return 'Finished';
+    if (a && m.kind === 'test') {          // test answers are marked only when the day ends: count what he has typed
+      var n = Object.keys(a.q || {}).filter(function (k) { var Q = a.q[k]; return Q && Q.p && Object.keys(Q.p).some(function (pk) { var ps = Q.p[pk]; return ps && ps.v != null && String(ps.v).trim() !== ''; }); }).length;
+      return n + (s && s.total ? ' of ' + s.total : '') + ' answered';
+    }
+    return s && s.total ? s.done + ' of ' + s.total + ' done' : a ? 'Started' : 'Not started';
+  }
+  // His time, never a parent's or tutor's: hisAt is written by his page only. Older records without it use his own
+  // answer times and the finish time, which an adult's review never writes (independent reviews 12 and 13).
+  function hisTime(a) {
+    if (!a) return null;
+    if (a.hisAt) return a.hisAt;
+    var best = typeof a.finishedAt === 'string' ? a.finishedAt : null;
+    function see(x) { if (typeof x === 'string' && (!best || x > best)) best = x; }
+    Object.keys(a.q || {}).forEach(function (k) { var Q = a.q[k]; if (!Q || typeof Q !== 'object') return; see(Q.at); Object.keys(Q.p || {}).forEach(function (pk) { see(Q.p[pk] && Q.p[pk].at); }); });
+    return best || a.startedAt || null;
+  }
+  function lastWorked() {
+    var best = null;
+    H.store.col('attempts').forEach(function (a, id) { var at = hisTime(a); if (at && (!best || String(at) > String(best.at))) best = { id: id, at: at }; });
+    var m = best && meta(best.id);
+    return m ? { m: m, at: best.at } : null;
+  }
+  function whenText(iso) {
+    var d = new Date(iso); if (isNaN(d)) return '';
+    if (H.iso(d) === H.today()) return 'at ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    return 'on ' + d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  function sinceText(ms) {
+    var d = new Date(ms);
+    return H.iso(d) === H.today() ? d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  function whereBox(w) {
+    if (w.asleep) {
+      var sm = meta(w.lessonId);
+      return el('div', { class: 'nx-where' }, el('div', { class: 'nx-wk' }, el('span', { class: 'nx-wd', 'aria-hidden': 'true' }), 'His screen is off'),
+        el('div', { class: 'small', text: 'Last in' }), el('div', { class: 'nx-wn', text: sm ? H.math.setName(sm) : 'a set that is not in his list' }),
+        w.mode === 'q' && w.n ? el('div', { class: 'small', text: 'Question ' + w.n + (w.of ? ' of ' + w.of : '') }) : null);
+    }
+    if (w.live) {
+      var m = meta(w.lessonId);
+      var pos = w.mode === 'q' && w.n ? 'Question ' + w.n + (w.of ? ' of ' + w.of : '') : w.mode === 'learn' ? 'Reading an idea card' : w.mode === 'end' ? 'On the last page of the set' : 'On the first page of the set';
+      return el('div', { class: 'nx-where live' }, el('div', { class: 'nx-wk' }, el('span', { class: 'nx-wd', 'aria-hidden': 'true' }), 'He is in \u00b7 live'),
+        el('div', { class: 'nx-wn', text: m ? H.math.setName(m) : 'A set that is not in his list' }), m && m.title ? el('div', { class: 'small', text: m.title }) : null,
+        el('div', { class: 'small', text: pos }));
+    }
+    var lw = lastWorked(), head = w.lost ? 'No word from his device since ' + sinceText(w.since) : w.none ? 'No word from his device yet' : w.off ? 'Not in a set right now' : 'Checking where he is';
+    return el('div', { class: 'nx-where' }, el('div', { class: 'nx-wk' }, el('span', { class: 'nx-wd', 'aria-hidden': 'true' }), head),
+      lw ? [el('div', { class: 'small', text: 'Last worked ' + whenText(lw.at) + ' in' }), el('div', { class: 'nx-wn', text: H.math.setName(lw.m) }), el('div', { class: 'small', text: setProgress(lw.m) })]
+        : el('div', { class: 'small', text: 'No math saved yet.' }));
+  }
+  function warnLine(w, first) {
+    if (!w.live || !first || w.lessonId === first.id) return null;
+    var m = meta(w.lessonId), a = m && H.math.attempt(m.id), fn = H.math.setName(first), mn = m ? H.math.setName(m) : '';
+    if (mn && mn === fn) { fn += ' (' + (first.title || first.id) + ')'; mn += ' (' + (m.title || m.id) + ')'; }   // never "X comes before X"
+    var t = !m ? 'He is in a set that is not in his list. ' + fn + ' comes first.'
+      : mn === fn ? 'He is in another copy of the set that comes first. ' + fn + ' comes first.'
+      : a && a.finishedAt ? 'He is looking back at a finished set. ' + fn + ' comes first.'
+      : m.spare ? 'He is in a spare set. ' + fn + ' comes first.'
+      : 'He is not in the set that comes first. ' + fn + ' comes before ' + mn + '.';
+    return el('div', { class: 'nx-warn', text: t });
+  }
   function rightNow(from) {
-    var t = mins(), c = current(), s = c.a && c.a.summary;
-    var line = !c.m ? 'Nothing waiting in his math list.' : H.math.label(c.m) + ': ' + (c.m.title || '') + (s ? ' · ' + s.done + ' of ' + s.total + ' done · ' + s.first + ' right first try' : ' · not started yet');
-    return el('div', { class: 'card nx-now', id: 'nxNow' }, el('h2', { text: 'Right now' }),
-      el('div', { class: 'nx-row' }, el('b', { text: 'Math today' }), el('b', { text: t.min + ' of ' + t.goal + ' min' })),
-      bar(t.min, t.goal), el('p', { class: 'small', text: line }),
-      c.m ? el('div', { class: 'actions' },
-        el('button', { class: 'btn', type: 'button', id: 'nxWatch', text: 'Watch him live', onclick: function () { H.go('lesson', { id: c.m.id, from: from }); } }),
-        el('button', { class: 'btn ghost', type: 'button', id: 'nxBook', text: 'Answer book', onclick: function () { H.go('answers', { id: c.m.id, from: from }); } })) : null);
+    var t = mins(), first = current().m, w = whereNow(), lw = w.live ? null : lastWorked();
+    var target = w.live || w.asleep ? w.lessonId : lw ? lw.m.id : first ? first.id : null;
+    var card = el('div', { class: 'card nx-now', id: 'nxNow', 'data-from': from || 'today' }, el('h2', { text: 'Right now' }),
+      el('div', { class: 'nx-row' }, el('b', { text: 'Math today' }), el('b', { text: t.min + ' of ' + t.goal + ' min' })), bar(t.min, t.goal), whereBox(w));
+    if (target) card.append(el('div', { class: 'actions' },
+      el('button', { class: 'btn', type: 'button', id: 'nxWatch', text: w.live ? 'Watch him live' : 'Open where he stopped', onclick: function () { H.go('lesson', { id: target, from: from }); } }),
+      el('button', { class: 'btn ghost', type: 'button', id: 'nxBook', text: 'Answer book', onclick: function () { H.go('answers', { id: target, from: from }); } })));
+    card.append(first ? el('div', { class: 'nx-first' }, el('div', { class: 'nx-wk', text: w.off ? 'Do first next time' : 'Do first' }),
+      el('div', { class: 'nx-wn', text: H.math.setName(first) }), first.title ? el('div', { class: 'small', text: first.title }) : null, el('div', { class: 'small', text: setProgress(first) }))
+      : el('p', { class: 'small', text: 'Nothing waiting in his math list.' }));
+    var wl = warnLine(w, first); if (wl) card.append(wl);
+    return card;
+  }
+  function listCard() {
+    var q = H.math ? H.math.queue() : null, w = W.v || {}; if (!q) return null;
+    var open = (q.current ? [q.current] : []).concat(q.waiting || []); if (!open.length) return null;
+    var card = el('div', { class: 'card', id: 'nxList' }, el('h2', { text: 'His list, in order' }));
+    open.slice(0, 8).forEach(function (m, i) {
+      var tags = [];
+      if (i === 0) tags.push(el('span', { class: 'nx-tag first', text: 'Do first' }));
+      if (w.live && w.lessonId === m.id) tags.push(el('span', { class: 'nx-tag now', text: 'In now' }));
+      if (i > 0 && m.spare && !tags.length) tags.push(el('span', { class: 'nx-tag', text: 'Spare' }));
+      card.append(el('div', { class: 'nx-li' }, el('div', { class: 'nx-row' }, el('span', {}, el('b', { text: (i + 1) + '. ' }), H.math.setName(m)), el('span', { class: 'nx-tags' }, tags)),
+        el('div', { class: 'small muted', text: (m.title ? m.title + ' \u00b7 ' : '') + setProgress(m) })));
+    });
+    if (open.length > 8) card.append(el('p', { class: 'small muted', text: (open.length - 8) + ' more in his Math tab.' }));
+    return card;
   }
   function needsCard() {
     var me = role(), n = needsCount(), rows = [];
@@ -8442,15 +8593,16 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   function sessionCard() {
     var t = mins(), c = current(), s = c.a && c.a.summary, sl = sectionsLine(c.m), f = focusLine();
-    var card = el('div', { class: 'card nx-session', id: 'tuSession' }, el('h2', { text: 'Today\'s session' }));
-    card.append(el('p', {}, el('b', { text: c.m ? H.math.label(c.m) + ': ' + (c.m.title || '') + (c.m.estMin ? ', about ' + Math.round(Number(c.m.estMin)) + ' min' : '') : 'Nothing waiting in his math list.' })));
+    var r = role(), w = whereNow(), card = el('div', { class: 'card nx-session', id: 'tuSession' }, el('h2', { text: 'Today\'s session' }), r === 'tutor' || r === 'parent' ? whereBox(w) : null);
+    var wl = warnLine(w, c.m); if (wl) card.append(wl);
+    card.append(el('p', {}, el('b', { text: c.m ? (r === 'tutor' || r === 'parent' ? 'Do first: ' : '') + H.math.label(c.m) + ': ' + (c.m.title || '') + (c.m.estMin ? ', about ' + Math.round(Number(c.m.estMin)) + ' min' : '') : 'Nothing waiting in his math list.' })));
     if (sl) card.append(el('p', { class: 'small', text: sl }));
     if (f) card.append(el('div', { class: 'nx-note hi' }, el('div', { class: 'small nx-k', text: 'Your focus' }), el('div', { text: f })));
     card.append(el('div', { class: 'nx-row' }, el('span', { class: 'small', text: 'Math today: ' + t.min + ' of ' + t.goal + ' min' }),
       el('span', { class: 'small', text: s ? s.done + ' of ' + s.total + ' done · ' + s.first + ' right first try' : (c.m ? 'not started yet' : '') })), bar(t.min, t.goal));
     if (c.m) card.append(el('div', { class: 'actions' },
-      el('button', { class: 'btn', type: 'button', id: 'tuPad', text: 'Go to his pad', onclick: function () { H.go('lesson', { id: c.m.id, from: 'tutor' }); } }),
-      el('button', { class: 'btn ghost', type: 'button', id: 'tuGuide', text: 'How to guide him', onclick: function () { H.go('answers', { id: c.m.id, from: 'tutor' }); } })));
+      el('button', { class: 'btn', type: 'button', id: 'tuPad', text: 'Go to his pad', onclick: function () { H.go('lesson', { id: (w.live || w.asleep) && w.lessonId ? w.lessonId : c.m.id, from: 'tutor' }); } }),
+      el('button', { class: 'btn ghost', type: 'button', id: 'tuGuide', text: 'How to guide him', onclick: function () { H.go('answers', { id: (w.live || w.asleep) && w.lessonId ? w.lessonId : c.m.id, from: 'tutor' }); } })));
     return card;
   }
   function watchCard() {
@@ -8531,7 +8683,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     render: function (r) { root = r; paint(); }, show: function () { tries = 0; paint(); },
     refresh: function () { var a = document.activeElement; if (a && root && root.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; paint(); }
   });
-  H.nx = { role: role, mastery: mastery, needsCount: needsCount, notes: notes, rightNow: rightNow, needsCard: needsCard, notesCard: notesCard, masteryCard: masteryCard };
+  H.nx = { role: role, mastery: mastery, needsCount: needsCount, notes: notes, rightNow: rightNow, listCard: listCard, needsCard: needsCard, notesCard: notesCard, masteryCard: masteryCard };
 })();
 </script>
 <script>Hub.boot();</script>
@@ -9581,6 +9733,33 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return wrap;
   }
 
+  var WHERE_TOPIC = 'pad:his:@where', WHERE_PING = 10000, WHERE_FRESH = 30000, WHERE_WAIT = 22000;
+  // d: this page, so two of his devices stay apart. age: how long ago he last used this page (moved to another set or
+  // question, touched it, typed, or came back to it), as a duration on a clock that only counts up, so a device whose
+  // clock is set wrong still ranks right on the adult's side (independent reviews 14 and 15).
+  var WH = { key: '', v: null, link: null, retry: null, changed: performance.now(), d: Math.random().toString(36).slice(2, 10) };
+  function whereUsed() { if (role() === 'student') WH.changed = performance.now(); }
+  document.addEventListener('pointerdown', whereUsed, { passive: true, capture: true });
+  document.addEventListener('keydown', whereUsed, { passive: true, capture: true });
+  function whereMsg() { var age = Math.round(Math.max(0, performance.now() - WH.changed)); return WH.v ? Object.assign({ d: WH.d, age: age }, WH.v) : { idle: 1, d: WH.d, age: age }; }
+  function whereSend(n) {                // his page only, and only while it is on screen
+    clearTimeout(WH.retry); WH.retry = null;
+    if (role() !== 'student' || !db() || document.visibilityState === 'hidden') return;
+    if (!WH.link) WH.link = link(WHERE_TOPIC, null);
+    if (!WH.link) return;
+    if (WH.link.up()) WH.link.send(whereMsg());
+    else if ((n || 0) < 20) WH.retry = setTimeout(function () { whereSend((n || 0) + 1); }, 300);   // the link is still joining
+  }
+  function whereBye() { if (role() === 'student' && WH.link && WH.link.up()) WH.link.send({ bye: 1, d: WH.d }); }
+  var WHT = { wall: Date.now(), perf: performance.now() };
+  setInterval(function () {
+    var w = Date.now(), pf = performance.now(), gap = (w - WHT.wall) - (pf - WHT.perf);
+    if (gap > 5000) WH.changed -= gap;    // the computer slept: that time was not use (independent review 16)
+    WHT.wall = w; WHT.perf = pf;
+    whereSend(0);
+  }, WHERE_PING);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') whereBye(); else { WH.changed = performance.now(); whereSend(0); } });
+  window.addEventListener('pagehide', whereBye);
   window.HubScratch = {
     layout: function (card, o) {
       Object.keys(cache).forEach(function (k) { if (k !== o.key) cache[k].close(true); });
@@ -9664,6 +9843,81 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
        onChange gets { qid, fresh, writing, moved, show, ago, agoText } when any of it changes: fresh means heard from in
        the last 50 seconds, writing a stroke in the last 6, moved a new question in the last 8, show anything in the last
        30 minutes. Returns a stop function. Nothing is written: this only listens and reads. */
+    /* Which set he has open, across the whole hub (11 Dec 2026). His lesson page calls say({ lessonId, qid, n, of,
+       mode }) whenever it paints and say(null) when the set closes. While his page is on screen it reports every 10 s,
+       in a set or not ("idle"), so the parent's and tutor's pages only ever show something he said in the last 30 s;
+       when his page is hidden or closed it says "bye" and goes quiet. Nothing is stored. */
+    say: function (v) {
+      if (role() !== 'student' || !db()) return;
+      var k = v ? [v.lessonId, v.qid, v.n, v.of, v.mode].join('|') : '';
+      if (k === WH.key) return;
+      WH.key = k; WH.changed = performance.now();
+      WH.v = v ? { lessonId: String(v.lessonId), qid: v.qid == null ? null : String(v.qid), n: v.n || null, of: v.of || null, mode: v.mode || 'q' } : null;
+      whereSend(0);
+    },
+    /* For the parent and tutor: onChange(v) whenever what they should show changes. Each of his devices heard in the
+       last 10 minutes is ranked by when he last used it (receive time minus the age it reports; a page without age
+       keeps its place until its report changes). The device he used last decides: in a set and heard in the last
+       30 s: v.live; not in a set and heard in the last 30 s, or its screen went off less than 30 s ago: v.off;
+       anything older: v.lost, with v.since. Nothing heard at all while this page's link has been up and on screen
+       for 22 s: v.none. Otherwise v.checking. Returns null if this page cannot listen. */
+    whereAny: function (onChange) {
+      var r = role(); if ((r !== 'tutor' && r !== 'parent') || !db()) return null;
+      var stop = false, devs = {}, heardAt = 0, upSince = 0, visSince = document.visibilityState === 'hidden' ? 0 : Date.now(), hidAt = 0, wokeAt = 0, last = '', t = null;
+      function emit() {
+        if (stop) return;
+        var now = Date.now(), top = null, up = !!(l && l.up());
+        if (!up) upSince = 0; else if (!upSince) upSince = now;
+        Object.keys(devs).forEach(function (k) {
+          var x = devs[k]; if (now - x.at > 600000) { delete devs[k]; return; }
+          if (!top || x.moved > top.moved || (x.moved === top.moved && k > top.d)) top = x;
+        });
+        var fresh = !!top && now - top.at < WHERE_FRESH;
+        // asleep: the screen of the device he used last went off while a set was open (it may only have locked
+        // while he works on paper), so say that, never "not in a set" (independent review 16)
+        var st = !top ? (heardAt ? 'lost' : up && !!visSince && now - Math.max(upSince, visSince) >= WHERE_WAIT ? 'none' : 'checking')
+          : !fresh ? 'lost' : top.hidden ? (top.lessonId ? 'asleep' : 'off') : top.lessonId ? 'live' : 'off';
+        var best = st === 'live' || st === 'asleep' ? top : null;
+        var v = { live: st === 'live', asleep: st === 'asleep', off: st === 'off', lost: st === 'lost', none: st === 'none', checking: st === 'checking',
+          since: st === 'lost' ? (top ? top.at : heardAt) : null,
+          lessonId: best ? best.lessonId : null, qid: best ? best.qid : null, n: best ? best.n : null, of: best ? best.of : null, mode: best ? best.mode : null };
+        var k = JSON.stringify(v); if (k === last) return; last = k;
+        try { onChange(v); } catch (e) { /* the page's own error stays there */ }
+      }
+      function num(x) { return typeof x === 'number' && isFinite(x) && x > 0 && x < 1000 ? Math.round(x) : null; }
+      var l = link(WHERE_TOPIC, function (m) {
+        if (stop || !m || typeof m !== 'object') return;
+        var d = typeof m.d === 'string' && m.d.length <= 20 ? m.d : '?', now = Date.now(), was = devs[d];
+        if (wokeAt && now - wokeAt < 1500) return;    // held while this page slept: not current; his next report comes within 10 s
+        heardAt = now;
+        var hasAge = typeof m.age === 'number' && isFinite(m.age) && m.age >= 0, age = hasAge ? Math.min(m.age, 7 * 864e5) : 0;
+        if (m.bye) {                    // keeps its place, and the set it had open
+          devs[d] = { d: d, hidden: true, at: now, moved: was ? was.moved : now, lessonId: was && !was.hidden ? was.lessonId : was ? was.lessonId : null,
+            qid: was ? was.qid : null, n: was ? was.n : null, of: was ? was.of : null, mode: was ? was.mode : null };
+          emit(); return;
+        }
+        var x;
+        if (m.idle) x = { d: d, at: now };
+        else {
+          if (typeof m.lessonId !== 'string' || !m.lessonId || m.lessonId.length > 80) return;
+          x = { d: d, lessonId: m.lessonId, qid: typeof m.qid === 'string' ? m.qid : null, n: num(m.n), of: num(m.of), mode: ['q', 'learn', 'intro', 'end'].indexOf(m.mode) >= 0 ? m.mode : 'q', at: now };
+        }
+        var same = was && !was.hidden && was.lessonId === x.lessonId && was.qid === x.qid && was.mode === x.mode;
+        x.moved = hasAge ? now - age : same ? was.moved : now;       // an older page sends no age: it keeps its place until it changes
+        devs[d] = x;
+        emit();
+      });
+      if (!l) return null;
+      function vis() {
+        var now = Date.now(), hidden = document.visibilityState === 'hidden';
+        if (hidden) hidAt = now; else wokeAt = hidAt && now - hidAt >= WHERE_FRESH ? now : 0;
+        visSince = hidden ? 0 : now; emit();
+      }
+      document.addEventListener('visibilitychange', vis);
+      t = setInterval(emit, 2000);
+      setTimeout(emit, 0);
+      return function () { stop = true; clearInterval(t); document.removeEventListener('visibilitychange', vis); l.close(); };
+    },
     where: function (lessonId, onChange) {
       var r = role(); if ((r !== 'tutor' && r !== 'parent') || !db() || !lessonId) return function () {};
       var stop = false, cur = { qid: null, at: 0, src: '', left: false }, wrote = 0, movedAt = 0, heardAt = 0, polledAt = 0, busy = false, last = '', t = null, started = Date.now();
