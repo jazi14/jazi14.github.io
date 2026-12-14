@@ -1,0 +1,323 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-14",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: angle equations and fraction word problems",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number. For an angle, type the number of degrees.",
+ "skills": {
+  "par-eq": "Angle equations at parallel lines",
+  "frac-mult-apply": "Fraction multiplication in real problems"
+ },
+ "sections": [
+  {
+   "name": "Equal, or add to 180°?",
+   "desc": "At parallel lines two angles are either the same size or add to 180°. Decide which before you write the equation.",
+   "items": [
+    {
+     "id": "x1",
+     "q": "Two alternate interior angles at parallel lines measure (5x − 8)° and (3x + 24)°.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "They are equal",
+         "They add to 180°"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Before you write an equation: are these two angles equal, or do they add to 180°?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "16",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "16"
+        ],
+        "no": [
+         "20.5",
+         "2",
+         "4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "72",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "Each angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "72"
+        ],
+        "no": [
+         "108",
+         "16",
+         "90"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Alternate interior angles at parallel lines are equal.",
+      "5x − 8 = 3x + 24",
+      "Take 3x from both sides: 2x − 8 = 24",
+      "Add 8 to both sides: 2x = 32, so x = 16",
+      "5 × 16 − 8 = 72 and 3 × 16 + 24 = 72",
+      "Answers: equal, x = 16, each angle 72°"
+     ],
+     "skill": "par-eq",
+     "hint": "Name the angle pair first. What rule did you learn for that pair?",
+     "min": 4
+    },
+    {
+     "id": "x2",
+     "q": "Two same-side interior angles at parallel lines measure (2x + 10)° and (4x − 10)°.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "They are equal",
+         "They add to 180°"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "Before you write an equation: are these two angles equal, or do they add to 180°?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "30",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "30"
+        ],
+        "no": [
+         "10",
+         "35",
+         "15"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "110",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "The larger angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "110"
+        ],
+        "no": [
+         "70",
+         "30",
+         "90"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Same-side interior angles at parallel lines add to 180°.",
+      "(2x + 10) + (4x − 10) = 180, so 6x = 180",
+      "x = 180 ÷ 6 = 30",
+      "2 × 30 + 10 = 70 and 4 × 30 − 10 = 110. Check: 70 + 110 = 180",
+      "Answers: add to 180°, x = 30, larger angle 110°"
+     ],
+     "skill": "par-eq",
+     "hint": "Name the angle pair first. What rule did you learn for that pair?",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "What does the question ask?",
+   "desc": "Before you work, read the last words of each part: a part of the whole, how many, or how much is left.",
+   "items": [
+    {
+     "id": "z1",
+     "q": "A baker has 5/6 kilogram of flour. She uses 3/5 of it for bread.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "the flour she uses",
+         "the flour that is left",
+         "all the flour she started with"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Read part b first. What does part b ask for?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/2",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "How much flour does she use? Write your answer in simplest form.",
+       "unit": "kg",
+       "tests": {
+        "ok": [
+         "1/2"
+        ],
+        "no": [
+         "1/3",
+         "3/5"
+        ],
+        "nudge": [
+         "15/30"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/3",
+        "form": "fraction"
+       },
+       "label": "c",
+       "prompt": "How much flour is left? Write your answer in simplest form.",
+       "unit": "kg",
+       "tests": {
+        "ok": [
+         "1/3"
+        ],
+        "no": [
+         "1/2",
+         "2/5"
+        ],
+        "nudge": [
+         "10/30"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Part b asks for the flour she uses: 3/5 of 5/6.",
+      "b) 3/5 × 5/6: the 5s cancel and 3 with 6 gives 1 and 2, so 1/1 × 1/2 = 1/2",
+      "c) Left = 5/6 − 1/2 = 5/6 − 3/6 = 2/6 = 1/3",
+      "Answers: the flour she uses; 1/2 kg; 1/3 kg"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Of means times. For what is left, take what she used away from what she had.",
+     "min": 3
+    },
+    {
+     "id": "z2",
+     "q": "A garden has 48 plants. 3/8 of the plants are flowers. 2/3 of the flowers are red.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/4",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of all the plants are red flowers? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "1/4"
+        ],
+        "no": [
+         "2/3",
+         "12"
+        ],
+        "nudge": [
+         "6/24"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "12",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many plants are red flowers?",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "18",
+         "32",
+         "1/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2/3 of 3/8 of all the plants: 2/3 × 3/8. The 3s cancel, and 2 with 8 gives 1 and 4: 1/1 × 1/4 = 1/4",
+      "b) 1/4 of 48 plants: 48 ÷ 4 = 12",
+      "Check: 3/8 of 48 is 18 flowers, and 2/3 of 18 is 12",
+      "Answers: 1/4 and 12"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Part a asks for a fraction of all the plants, not a number of plants. Part b asks how many.",
+     "min": 4
+    },
+    {
+     "id": "z3",
+     "q": "A trail is 2 1/4 miles long. Maya has walked 2/3 of the trail. How many miles does she still have to walk? Write your answer as a fraction or mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/4",
+        "form": "fraction"
+       },
+       "unit": "miles",
+       "tests": {
+        "ok": [
+         "3/4"
+        ],
+        "no": [
+         "1 1/2",
+         "3/2",
+         "1/3",
+         "1 1/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The question asks for what is left, not what she walked.",
+      "Walked: 2/3 × 2 1/4 = 2/3 × 9/4. 3 with 9 gives 1 and 3, 2 with 4 gives 1 and 2: 1/1 × 3/2 = 3/2",
+      "Left: 9/4 − 3/2 = 9/4 − 6/4 = 3/4",
+      "Answer: 3/4 mile"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Read the last words of the question. Is it asking for the part she walked or the part that is left?",
+     "min": 4
+    }
+   ]
+  }
+ ]
+}

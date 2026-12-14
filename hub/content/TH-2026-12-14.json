@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "id": "TH-2026-12-14",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking: find the rule",
+ "instructions": "Each pattern puzzle has one answer. Think first, use your pad, then type the answer and press Check.",
+ "skills": {
+  "think-patterns": "Thinking: patterns (find the rule, predict a far term)"
+ },
+ "sections": [
+  {
+   "name": "Pattern puzzles",
+   "desc": "Find the rule first, test it on every number or figure you can see, then use it to go far ahead.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Here is a number pattern: 81, 72, 63, 54, ... It keeps going the same way. What is the 10th number in the pattern?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "0",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "0"
+        ],
+        "no": [
+         "9",
+         "45",
+         "-9",
+         "18"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Each number is 9 less than the one before.",
+      "The 10th number is 9 steps after the 1st: 9 steps of 9 is 81 less.",
+      "81 − 81 = 0. Check: 81, 72, 63, 54, 45, 36, 27, 18, 9, 0",
+      "Answer: 0"
+     ],
+     "skill": "think-patterns",
+     "hint": "What do you notice about the gaps between the numbers? Try finding the 6th number first.",
+     "min": 2
+    },
+    {
+     "id": "t2",
+     "q": "A row of stickers repeats the same way all along: star, circle, circle, triangle, star, circle, circle, triangle, and so on. What is the 50th sticker?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "star",
+         "circle",
+         "triangle"
+        ],
+        "correct": 1
+       }
+      }
+     ],
+     "a": [
+      "The pattern repeats every 4 stickers: star, circle, circle, triangle.",
+      "48 is 12 groups of 4, so the 48th sticker is the last one of a group: a triangle.",
+      "The 49th starts a new group: star. The 50th is the second of the group: circle.",
+      "Answer: circle"
+     ],
+     "skill": "think-patterns",
+     "hint": "How many stickers are in one repeat? Which sticker ends each repeat: the 4th, the 8th, ...?",
+     "min": 3
+    },
+    {
+     "id": "t3",
+     "q": "Look at the dot figures. Each figure grows the same way. How many dots will Figure 6 have?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "42",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "42"
+        ],
+        "no": [
+         "36",
+         "12",
+         "20",
+         "30"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Figure 1 is 1 row of 2 dots, Figure 2 is 2 rows of 3, Figure 3 is 3 rows of 4.",
+      "So Figure 6 is 6 rows of 7 dots.",
+      "6 × 7 = 42",
+      "Answer: 42"
+     ],
+     "skill": "think-patterns",
+     "hint": "Count the rows and the dots in each row of every figure. What do you notice? Then try Figure 4 first.",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 80\" width=\"360\" height=\"80\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"80\" rx=\"12\" fill=\"#FFFFFF\"/><circle cx=\"169.0\" cy=\"51.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"191.0\" cy=\"51.0\" r=\"7\" fill=\"#1B6884\"/><text x=\"180.0\" y=\"26.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">Figure 1</text></svg>",
+       "alt": "Figure 1: 1 row of 2 dots."
+      },
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 102\" width=\"360\" height=\"102\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"102\" rx=\"12\" fill=\"#FFFFFF\"/><circle cx=\"158.0\" cy=\"51.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"180.0\" cy=\"51.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"202.0\" cy=\"51.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"158.0\" cy=\"73.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"180.0\" cy=\"73.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"202.0\" cy=\"73.0\" r=\"7\" fill=\"#1B6884\"/><text x=\"180.0\" y=\"26.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">Figure 2</text></svg>",
+       "alt": "Figure 2: 2 rows of 3 dots."
+      },
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 124\" width=\"360\" height=\"124\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"124\" rx=\"12\" fill=\"#FFFFFF\"/><circle cx=\"147.0\" cy=\"51.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"169.0\" cy=\"51.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"191.0\" cy=\"51.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"213.0\" cy=\"51.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"147.0\" cy=\"73.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"169.0\" cy=\"73.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"191.0\" cy=\"73.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"213.0\" cy=\"73.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"147.0\" cy=\"95.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"169.0\" cy=\"95.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"191.0\" cy=\"95.0\" r=\"7\" fill=\"#1B6884\"/><circle cx=\"213.0\" cy=\"95.0\" r=\"7\" fill=\"#1B6884\"/><text x=\"180.0\" y=\"26.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">Figure 3</text></svg>",
+       "alt": "Figure 3: 3 rows of 4 dots."
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "q": "What is the next number in this pattern? 2, 5, 11, 23, ...",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "47",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "47"
+        ],
+        "no": [
+         "35",
+         "46",
+         "41",
+         "34"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Gaps: 3, 6, 12. Each gap is double the one before, so the next gap is 24.",
+      "23 + 24 = 47.",
+      "Another way to see it: each number is double the one before, plus 1. 23 × 2 + 1 = 47.",
+      "Answer: 47"
+     ],
+     "skill": "think-patterns",
+     "hint": "What do you notice about the gaps between the numbers? Can you get from 2 to 5, and from 5 to 11, the same way?",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "How I found it",
+   "desc": "Tell how you solved one puzzle, in your own words.",
+   "items": [
+    {
+     "id": "t5",
+     "q": "How I found it. Choose the hardest puzzle in this set that you got right, or the one you got furthest on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "Example for the 2, 5, 11, 23 puzzle: I looked at the gaps first: 3, 6 and 12. Each gap was double the one before, so the next gap was 24. I added 23 + 24 and got 47, then checked that 47 is also 23 doubled plus 1.",
+        "look": "Names the puzzle, says what was noticed or tried first, the steps in order, and how the answer was checked."
+       },
+       "prompt": "Write 2 or 3 sentences: which puzzle, what you noticed or tried first, and how you checked your answer."
+      }
+     ],
+     "a": [
+      "A full answer names the puzzle, the first thing tried, the steps in order and a check.",
+      "Answer: marked by a parent or your tutor"
+     ],
+     "skill": "think-patterns",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}

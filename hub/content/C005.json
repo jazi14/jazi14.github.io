@@ -1,0 +1,236 @@
+{
+ "schema": 1,
+ "id": "C005",
+ "kind": "comp",
+ "title": "The Mosque by the River",
+ "genre": "Biography",
+ "topic": "Fatima al-Fihri and al-Qarawiyyin in Fez",
+ "passage": [
+  "In the early 800s, Fez was a new city. It sat in a green valley in the north of what is now Morocco, on both banks of a small river, and its rulers were eager for it to grow. Newcomers arrived from far away. Around the year 818, many families came from Cordoba, in Spain, and settled on one bank of the river. A few years later, families arrived from Kairouan, a large city far to the east in what is now Tunisia. The people from Kairouan built their homes and shops together on the other bank, and in time their side of the city became known as the quarter of the Qarawiyyin, a name that means \"the people of Kairouan.\"",
+  "Later writers tell us that one of the families from Kairouan was headed by a merchant named Muhammad al-Fihri. He did well in Fez and became rich. He had two daughters, Fatima and Maryam. When he died, the sisters inherited his fortune. According to these writers, Fatima wanted to spend her share on something the whole neighborhood could use. The mosque in the quarter had grown too crowded for all the families now living there. She bought a piece of land nearby and paid for a new, larger mosque to be built on it.",
+  "Building began around the year 859. A story says that Fatima fasted every day, from the day the work started until the day it ended. Another part of the story says she asked the builders to use only sand, clay, and stone dug from her own land, so that nothing in the mosque came from anyone else. Her sister Maryam, the same writers say, paid for a mosque on the other side of the river, in the quarter of the families from Spain.",
+  "How much of this really happened? Historians are not sure. The oldest account of the sisters that survives was written in the 1300s, more than four hundred years after they lived, and earlier writers say little or nothing about them. Some historians think the story was polished and enlarged each time it was retold. A few have even asked whether Fatima was a real person or a legend. Most historians agree that a mosque stood in the Kairouan quarter of Fez by the late 800s, and that it came to be called al-Qarawiyyin, after the people of the quarter.",
+  "In those days, a mosque was not only a place to pray. It was also a place to learn. At al-Qarawiyyin, teachers sat on the floor beside the pillars with circles of students around them, reading aloud from books and explaining them line by line. Students studied religion and law first, and over the centuries also grammar, mathematics, astronomy, and medicine. As Fez grew richer, the mosque grew too. Rulers enlarged it several times, and the biggest rebuilding, in the 1100s, made it one of the largest mosques in North Africa. Students traveled from across North Africa and Spain to learn there. The Jewish scholar Maimonides lived in Fez for several years in the 1160s, and some people say he attended lessons at al-Qarawiyyin, though no one can prove it.",
+  "Books gathered there too. In the 1300s, a sultan of Morocco built a library beside the mosque so that students and teachers could read in it. Over hundreds of years, the collection grew to thousands of handwritten books, and some of them are said to be more than a thousand years old.",
+  "In 1963, al-Qarawiyyin was made part of Morocco's modern system of state universities. Guinness World Records calls it the oldest educational institution in the world that is still running. Some historians point out that for most of its history it was a place of teaching circles, not a university in the modern sense.",
+  "By the early 2000s, the old library was in trouble. Its ceilings were cracked, water leaked into the rooms, and damp air was slowly damaging the pages of its oldest books. Morocco's government asked Aziza Chaouni, an architect who had grown up in Fez, to repair it. Her team fixed the roof and the carved cedar ceilings, laid new tiles, and added equipment to keep the reading rooms cool and dry. In 2016 the library opened again. Among its treasures, news reports said, is a copy of a famous history book that the scholar Ibn Khaldun gave to the library himself, with a note in his own handwriting."
+ ],
+ "words": 740,
+ "gist": {
+  "model": "A story says Fatima al-Fihri used her family's fortune to build a mosque in Fez, and although historians are not sure how much of her story is true, al-Qarawiyyin grew into a place of learning that is still running and still keeps old books today.",
+  "look": "names Fatima al-Fihri or al-Qarawiyyin, says the mosque grew into a place of learning that has lasted to today, and covers the whole passage instead of one detail such as the fasting story or the library repairs."
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "type": "main",
+   "q": "Which sentence best tells what the whole passage is mostly about?",
+   "ans": {
+    "type": "choice",
+    "options": [
+     "An architect repaired an old library in Fez so that damp air would stop ruining its books.",
+     "A mosque that a story says Fatima al-Fihri founded grew into a place of learning still open today.",
+     "Families from Spain and from Kairouan moved to Fez and settled on the two sides of its river.",
+     "Fatima al-Fihri fasted every day while her builders used only clay and stone from her land."
+    ],
+    "correct": 1
+   },
+   "hint": "Pick the answer that fits most of the paragraphs, from the beginning to the end, not just one of them.",
+   "why": "The passage follows the mosque from the story of its founding, through centuries of teaching and books, to today. The other choices are each one detail from a single paragraph."
+  },
+  {
+   "id": "q2",
+   "type": "vocab",
+   "q": "In paragraph 2, the word inherited most nearly means",
+   "ans": {
+    "type": "choice",
+    "options": [
+     "spent on a new building",
+     "shared with their neighbors",
+     "lost in a business deal",
+     "received from someone who died"
+    ],
+    "correct": 3
+   },
+   "hint": "Reread the sentence before it as well. What had just happened to their father?",
+   "why": "The sisters inherited the fortune when their father died: it passed to them. Spending it on a mosque came later, and it was not lost or shared.",
+   "para": [
+    2
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "structure",
+   "q": "How does paragraph 4 connect to paragraphs 2 and 3?",
+   "ans": {
+    "type": "choice",
+    "options": [
+     "It describes the mosque that Maryam paid for across the river.",
+     "It gives more details that prove the story in those paragraphs.",
+     "It asks how much of the story told in those paragraphs is true.",
+     "It tells what happened to Fatima after the mosque was finished."
+    ],
+    "correct": 2
+   },
+   "hint": "Paragraphs 2 and 3 tell a story. What does paragraph 4 say about where that story comes from?",
+   "why": "Paragraph 4 says the oldest account was written hundreds of years later and that historians are not sure how much of it happened. It questions the story instead of adding to it.",
+   "para": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "evidence",
+   "q": "Which two sentences from paragraph 5 best support the idea that al-Qarawiyyin became a center of learning?",
+   "ans": {
+    "type": "multi",
+    "options": [
+     "At al-Qarawiyyin, teachers sat on the floor beside the pillars with circles of students around them, reading aloud from books and explaining them line by line.",
+     "As Fez grew richer, the mosque grew too.",
+     "Rulers enlarged it several times, and the biggest rebuilding, in the 1100s, made it one of the largest mosques in North Africa.",
+     "Students traveled from across North Africa and Spain to learn there."
+    ],
+    "correct": [
+     0,
+     3
+    ]
+   },
+   "hint": "Test each sentence: would it still be true if no one had ever studied at al-Qarawiyyin? Keep the ones that would not.",
+   "why": "Teachers explaining books to circles of students, and students traveling a long way to study, both show learning. The other two sentences tell how the building grew bigger, which could be true of a mosque used only for prayer.",
+   "para": [
+    5
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "purpose",
+   "q": "Why does the author begin paragraph 5 by saying that a mosque was \"not only a place to pray\"?",
+   "ans": {
+    "type": "choice",
+    "options": [
+     "To help readers see how a mosque could also work as a school",
+     "To show that people in Fez stopped praying at the mosque",
+     "To explain why the rulers kept making the mosque larger",
+     "To compare the mosques of Fez with the mosques of Kairouan"
+    ],
+    "correct": 0
+   },
+   "hint": "Read the sentence right after it, then think about what a reader today might expect a mosque to be.",
+   "why": "Many readers think of a mosque only as a place of prayer. The opening tells them that mosques were also places to learn, so the teachers and students that follow make sense.",
+   "para": [
+    5
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "vocab",
+   "q": "According to paragraph 1, what does the name Qarawiyyin mean? Type the words the passage gives.",
+   "ans": {
+    "type": "text",
+    "accept": [
+     "the people of Kairouan",
+     "people of Kairouan",
+     "\"the people of Kairouan\"",
+     "“the people of Kairouan”",
+     "\"people of Kairouan\"",
+     "the people from Kairouan",
+     "people from Kairouan",
+     "the people of Kairowan",
+     "people of Kairowan",
+     "the people of Kairuan",
+     "people of Kairuan",
+     "the people of Kairawan",
+     "people of Kairawan",
+     "the people of Qayrawan",
+     "people of Qayrawan",
+     "the people of Kairouane",
+     "the people of Kiarouan",
+     "people of Kiarouan",
+     "the people of Kairoun",
+     "people of Kairoun",
+     "the people of Kairoan",
+     "people of Kairoan",
+     "the people of kerouan",
+     "people of kerouan",
+     "the people of Qairawan",
+     "people of Qairawan",
+     "the people of Kairouan.",
+     "people of Kairouan.",
+     "“people of Kairouan”",
+     "'the people of Kairouan'",
+     "'people of Kairouan'",
+     "the people of Kairwan",
+     "people of Kairwan",
+     "the people from Kairouan."
+    ]
+   },
+   "hint": "Find the end of paragraph 1, where the author gives the name of the quarter.",
+   "why": "Paragraph 1 says Qarawiyyin is a name that means \"the people of Kairouan,\" the families who settled that side of the river.",
+   "para": [
+    1
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "infer",
+   "q": "In paragraph 7, Guinness World Records calls al-Qarawiyyin the oldest educational institution still running, and then the author tells what some historians point out. What can you conclude?",
+   "ans": {
+    "type": "choice",
+    "options": [
+     "Guinness World Records made a mistake, because teaching at the mosque began in the 1960s.",
+     "Al-Qarawiyyin closed for many centuries and only reopened to students again in 1963.",
+     "Historians believe the oldest university in the world is somewhere else, in Spain or Egypt.",
+     "Teaching there is very old, but it was not a university in today's sense until the 1900s."
+    ],
+    "correct": 3
+   },
+   "hint": "Both sentences can be true at once. What is each one about: how old the teaching is, or what kind of school it was?",
+   "why": "Guinness counts the long history of teaching. The historians agree the teaching is old but say teaching circles are not the same as a modern university, which it became part of in 1963. The passage never says teaching stopped or that another school is older.",
+   "para": [
+    7
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "infer",
+   "q": "A few historians have asked whether Fatima al-Fihri was a real person. Why is her name still known today?",
+   "ans": {
+    "type": "choice",
+    "options": [
+     "She was the first person to teach mathematics and astronomy at al-Qarawiyyin.",
+     "Her name is tied to a place of learning that has lasted for more than a thousand years.",
+     "She designed the library that Aziza Chaouni repaired and opened again in 2016.",
+     "Historians found her own letters, which describe how the mosque was built step by step."
+    ],
+    "correct": 1
+   },
+   "hint": "Think about what has lasted from her story, even if parts of the story may not be true.",
+   "why": "The story of the founder is told because of what the mosque became. Building began around 859, and it is still a place of learning today, more than a thousand years later. The passage says nothing about letters she wrote, lessons she taught, or a library she designed.",
+   "para": [
+    3,
+    4,
+    7
+   ]
+  }
+ ],
+ "write": {
+  "kind": "paragraph",
+  "prompt": "Al-Qarawiyyin began as a neighborhood mosque. How did it become a famous place of learning? Write a paragraph. Use two details from the passage and explain how each detail helped it become famous.",
+  "plan": [
+   "Your answer in one sentence: how did it become a famous place of learning?",
+   "Detail 1 from the passage about the teachers and students.",
+   "Detail 2 from the passage about how the mosque or its library grew.",
+   "Explain how each detail helped it become famous.",
+   "A closing sentence that sums up your answer in new words."
+  ],
+  "minWords": 80,
+  "model": "Al-Qarawiyyin became a famous place of learning because teaching grew inside it and people kept adding to it for centuries. In those days a mosque was \"not only a place to pray\", so teachers sat beside the pillars with circles of students and explained books line by line. Over time they taught grammar, mathematics, astronomy, and medicine as well as religion and law, and students traveled from across North Africa and Spain to learn there. Lessons that drew students from so far away must have had a strong name. Later, a sultan built a library beside the mosque, and the collection grew to thousands of handwritten books. A library that size gave scholars another reason to come. With good teachers and a large library, al-Qarawiyyin kept drawing learners for more than a thousand years.",
+  "look": [
+   "answers how it became famous in the first sentence",
+   "uses one detail about the teachers and students and one about the mosque or library growing",
+   "explains how each detail helped it become famous"
+  ]
+ }
+}

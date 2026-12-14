@@ -1,0 +1,1566 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-14",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Revision, checks, then practice from Lessons 38 and 37",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number. For an angle, type the number of degrees.",
+ "skills": {
+  "ooo-exp": "Order of operations with exponents",
+  "par-names": "Name angle pairs at a transversal",
+  "frac-mult-whole": "Fraction times a whole number",
+  "par-eq": "Angle equations at parallel lines",
+  "par-test": "Decide whether lines are parallel",
+  "par-apply": "Parallel lines in real problems",
+  "par-all": "Find every angle at parallel lines",
+  "frac-mult-simplify": "Simplify and cancel in fraction products",
+  "frac-mult-compare": "Compare a product with its factors",
+  "int-sign": "Signs of integer answers"
+ },
+ "sections": [
+  {
+   "name": "Revision",
+   "desc": "Skills you have already worked hard on. Keep them fresh.",
+   "items": [
+    {
+     "id": "r1",
+     "q": "Find the value. Follow the order of operations. 5 × (2⁴ − 13)² − 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "37",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "37"
+        ],
+        "no": [
+         "7",
+         "17",
+         "441",
+         "45"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Brackets first: 2⁴ = 16, and 16 − 13 = 3",
+      "Then the power: 3² = 9",
+      "Then multiply: 5 × 9 = 45",
+      "Then subtract: 45 − 8 = 37",
+      "Answer: 37"
+     ],
+     "skill": "ooo-exp",
+     "hint": "Work inside the brackets first, and finish the power inside them before you subtract.",
+     "min": 2
+    },
+    {
+     "id": "r2",
+     "q": "Lines m and n are parallel, and line t crosses them. The angles are named with letters in this figure. Type the letter of the angle that is alternate exterior to angle q.",
+     "parts": [
+      {
+       "ans": {
+        "type": "text",
+        "accept": [
+         "f"
+        ]
+       },
+       "tests": {
+        "ok": [
+         "f",
+         "F"
+        ],
+        "no": [
+         "z",
+         "p",
+         "c",
+         "h"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Angle q is at the top crossing, upper left, outside the two lines.",
+      "Alternate exterior angles are both outside the two lines, on opposite sides of t, at different crossings.",
+      "So its partner is at the bottom crossing, lower right: angle f.",
+      "Answer: f"
+     ],
+     "skill": "par-names",
+     "hint": "Say where q is first: which crossing, which side of t, inside or outside the two lines.",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"294.9\" y1=\"28\" x2=\"165.1\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"308.9\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"288.4\" y=\"83.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">k</text><text x=\"241.7\" y=\"71.9\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">q</text><text x=\"230.1\" y=\"118.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">w</text><text x=\"276.8\" y=\"130.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">p</text><text x=\"229.9\" y=\"193.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">h</text><text x=\"183.2\" y=\"181.9\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">z</text><text x=\"171.6\" y=\"228.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">c</text><text x=\"218.3\" y=\"240.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">f</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. At the top crossing the angles are lettered k upper right, q upper left, w lower left, p lower right. At the bottom crossing: h upper right, z upper left, c lower left, f lower right."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "q": "Find 7/8 × 12. Write your answer as a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "10 1/2",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "10 1/2"
+        ],
+        "no": [
+         "7/96",
+         "84",
+         "10"
+        ],
+        "nudge": [
+         "21/2",
+         "84/8",
+         "10 4/8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Write 12 as 12/1. 8 and 12 share 4: 7/8 × 12/1 becomes 7/2 × 3/1.",
+      "7/2 × 3/1 = 21/2",
+      "21 ÷ 2 is 10 with 1 left over, so 21/2 is 10 1/2.",
+      "Answer: 10 1/2"
+     ],
+     "skill": "frac-mult-whole",
+     "hint": "Put the whole number over 1, then look for a top and a bottom that share a factor.",
+     "min": 2
+    }
+   ]
+  },
+  {
+   "name": "Check",
+   "desc": "Questions you got right before, back with new numbers. Right again on the first try means you have it.",
+   "items": [
+    {
+     "id": "k1",
+     "q": "Two same-side interior angles at parallel lines measure (7x + 4)° and (3x + 6)°. A student wrote the equation 7x + 4 = 3x + 6. Find the mistake, then finish the problem the right way.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "The two angles should add to 90°, not be equal",
+         "The two angles should add to 180°, not be equal",
+         "The equation is the right kind, but a number is copied wrong",
+         "There is no mistake"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "What is the mistake?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "17",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "17"
+        ],
+        "no": [
+         "0.5",
+         "1/2",
+         "18",
+         "20"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "123",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "The larger angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "123"
+        ],
+        "no": [
+         "57",
+         "17",
+         "127"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Same-side interior angles at parallel lines add to 180°. They are equal only when both are 90°.",
+      "The right equation is (7x + 4) + (3x + 6) = 180, so 10x + 10 = 180.",
+      "Take 10 from both sides: 10x = 170.",
+      "x = 170 ÷ 10 = 17.",
+      "The angles are 7 × 17 + 4 = 123 and 3 × 17 + 6 = 57. Check: 123 + 57 = 180.",
+      "Answer: the mistake is setting the angles equal; x = 17; the larger angle is 123°."
+     ],
+     "skill": "par-eq",
+     "hint": "Picture the C shape between the two lines. What is true of the two angles inside it?",
+     "min": 6,
+     "from": "L038/q12",
+     "round": 2,
+     "tag": "Back from Lesson 38"
+    },
+    {
+     "id": "k2",
+     "q": "Lines m and n are not marked parallel. For which value of x are they parallel?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "12",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "3.5",
+         "20.75",
+         "14"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "55",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Then each marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "55"
+        ],
+        "no": [
+         "12",
+         "125",
+         "90"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The two marked angles are alternate interior angles. The lines are parallel when these angles are equal.",
+      "2x + 31 = 6x − 17",
+      "Take 2x from both sides: 31 = 4x − 17",
+      "Add 17 to both sides: 48 = 4x",
+      "x = 48 ÷ 4 = 12",
+      "2 × 12 + 31 = 55 and 6 × 12 − 17 = 55",
+      "Answers: x = 12, each angle is 55°"
+     ],
+     "skill": "par-test",
+     "hint": "Which pair are the two marked angles, and what must be true of that pair for parallel lines?",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"315.4\" y1=\"28\" x2=\"144.6\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"329.4\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"188.4\" y=\"125.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">(2x + 31)°</text><text x=\"277.6\" y=\"187.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">(6x − 17)°</text></svg>",
+       "alt": "Two lines m and n, not marked parallel, cut by a line t. Marked: (2x + 31)° at the top crossing, lower left, and (6x − 17)° at the bottom crossing, upper right."
+      }
+     ],
+     "from": "L038/q14",
+     "round": 2,
+     "tag": "Back from Lesson 38"
+    },
+    {
+     "id": "k3",
+     "q": "Elm Street is line m. A tram line, line t, crosses it with a 38° angle in the lower right corner, as shown. The city wants a new road, line n, parallel to Elm Street. Two plans are drawn.\nPlan A: the tram line meets the new road at 38° in the lower left corner.\nPlan B: the tram line meets the new road at 142° in the upper right corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "142",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "If n is parallel to m, what should the upper right corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "142"
+        ],
+        "no": [
+         "38",
+         "52",
+         "128"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "142",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "If n is parallel to m, what should the lower left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "142"
+        ],
+        "no": [
+         "38",
+         "52"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Which plan makes the new road parallel to Elm Street?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "If n is parallel to m, the upper right corner at n is 180 − 38 = 142° and the lower left corner at n is also 142°. Plan A has 38° in the lower left corner, not 142°, so it is not parallel. Plan B has 142° in the upper right corner, so it is parallel.",
+        "look": "Names 142° for both corners and checks each plan against it."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) At m, the upper right corner makes a straight line with the 38° lower right corner: 180 − 38 = 142. The upper right corner at n matches it: 142°",
+      "b) At m, the lower left corner is vertical to the upper right corner, so it is 142°. The lower left corner at n matches it: 142°",
+      "c) Plan A gives 38° in the lower left corner where 142° is needed: no match. Plan B gives 142° in the upper right corner: a match.",
+      "Decision: Plan B, because only its angle matches the 142° a parallel road needs."
+     ],
+     "skill": "par-apply",
+     "hint": "Work out what each corner at n must measure for parallel lines, then check each plan.",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"73.8\" y1=\"28\" x2=\"386.2\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"87.8\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"208.8\" y=\"117.9\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">38°</text></svg>",
+       "alt": "Elm Street m and a planned road n, not marked parallel, cut by a tram line t. 38° at the top crossing, lower right."
+      }
+     ],
+     "from": "L038/q16",
+     "round": 2,
+     "tag": "Back from Lesson 38"
+    },
+    {
+     "id": "k4",
+     "q": "Two same-side interior angles at parallel lines are different sizes. The larger angle is 12° more than three times the smaller angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "42",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "The smaller angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "42",
+         "42°"
+        ],
+        "no": [
+         "56",
+         "45",
+         "138"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "138",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "The larger angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "138",
+         "138°"
+        ],
+        "no": [
+         "135",
+         "180",
+         "42"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Same-side interior angles add to 180°.",
+      "Call the smaller angle s. The larger angle is 3s + 12.",
+      "s + 3s + 12 = 180",
+      "4s = 180 − 12 = 168",
+      "s = 168 ÷ 4 = 42",
+      "3 × 42 + 12 = 138, and 42 + 138 = 180",
+      "Answers: 42° and 138°"
+     ],
+     "skill": "par-eq",
+     "hint": "Call the smaller angle s. How do you write the larger one with s?",
+     "min": 3,
+     "from": "L038/q18",
+     "round": 2,
+     "tag": "Back from Lesson 38"
+    }
+   ]
+  },
+  {
+   "name": "Find every angle: same size or the other size?",
+   "desc": "At two parallel lines every angle is one of two sizes. Before you write a number, say whether the letter is the same size as the given angle or the other size, which is 180 minus it.",
+   "items": [
+    {
+     "id": "s1",
+     "q": "Lines m and n are parallel. Angle a and the 63° angle sit side by side on line m, so together they make a straight line: a + 63 = 180. Find a.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "117",
+        "form": "integer"
+       },
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "117",
+         "117°"
+        ],
+        "no": [
+         "63",
+         "27",
+         "127"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Angles that make a straight line add to 180°.",
+      "a = 180 − 63 = 117",
+      "Answer: 117°"
+     ],
+     "skill": "par-all",
+     "hint": "What do two angles that make a straight line add to?",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"292.2\" y1=\"28\" x2=\"167.8\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"306.2\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"287.0\" y=\"83.2\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">63°</text><text x=\"240.3\" y=\"72.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: 63° at the upper crossing, upper right, a at the upper crossing, upper left."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "q": "Lines m and n are parallel. Find x and y. For each one, first decide: is it the same size as the 48° angle, or the other size?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "48",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "48",
+         "48°"
+        ],
+        "no": [
+         "132",
+         "42"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "132",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "y =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "132",
+         "132°"
+        ],
+        "no": [
+         "48",
+         "142"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 48° angle is lower left at the top crossing.",
+      "a) x is upper right at the bottom crossing. x and the 48° angle are alternate interior angles, so they are equal: x = 48",
+      "b) y is upper left at the bottom crossing. y and x make a straight line: y = 180 − 48 = 132",
+      "Answers: x = 48°, y = 132°"
+     ],
+     "skill": "par-all",
+     "hint": "At parallel lines every angle is one of two sizes. Which size is each letter?",
+     "min": 2,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"339.8\" y1=\"28\" x2=\"120.2\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"353.8\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"232.0\" y=\"122.2\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">48°</text><text x=\"228.0\" y=\"189.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"166.6\" y=\"179.9\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">y</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: 48° at the upper crossing, lower left, x at the lower crossing, upper right, y at the lower crossing, upper left."
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "q": "Lines m and n are parallel. Find the angles marked a, b and c.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "46",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "a =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "46",
+         "46°"
+        ],
+        "no": [
+         "134",
+         "44"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "134",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "b =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "134",
+         "134°"
+        ],
+        "no": [
+         "46",
+         "144"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "134",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "c =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "134",
+         "134°"
+        ],
+        "no": [
+         "46",
+         "144"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 134° angle is upper left at the bottom crossing.",
+      "a) a is upper right at the top crossing. It makes a straight line with the upper left corner there, which matches 134°: a = 180 − 134 = 46",
+      "b) b is upper left at the top crossing, the same corner as the 134° angle: b = 134",
+      "c) c is lower right at the bottom crossing, vertical to the 134° angle: c = 134",
+      "Answers: a = 46°, b = 134°, c = 134°"
+     ],
+     "skill": "par-all",
+     "hint": "For each letter: same size as 134°, or the other size?",
+     "min": 2,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"347.8\" y1=\"28\" x2=\"112.2\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"361.8\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"163.6\" y=\"179.7\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">134°</text><text x=\"331.0\" y=\"80.7\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text><text x=\"269.8\" y=\"69.7\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">b</text><text x=\"190.2\" y=\"242.3\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">c</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: 134° at the lower crossing, upper left, a at the upper crossing, upper right, b at the upper crossing, upper left, c at the lower crossing, lower right."
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "q": "Lines m and n are parallel. Find the angles marked a and b. Then compare them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "82",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "a =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "82",
+         "82°"
+        ],
+        "no": [
+         "98",
+         "8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "98",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "b =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "98",
+         "98°"
+        ],
+        "no": [
+         "82",
+         "92"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "16",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "How many degrees greater is b than a?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "16"
+        ],
+        "no": [
+         "180",
+         "98",
+         "26"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 82° angle is upper left at the top crossing.",
+      "a) a is upper left at the bottom crossing, the same corner as the 82° angle at the top crossing: a = 82",
+      "b) b is lower left at the bottom crossing. It makes a straight line with a: b = 180 − 82 = 98",
+      "c) 98 − 82 = 16",
+      "Answers: a = 82°, b = 98°, c) 16°"
+     ],
+     "skill": "par-all",
+     "hint": "Name the corner of each letter first. Then: same size as 82°, or the other size?",
+     "min": 2,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"212.9\" y1=\"28\" x2=\"247.1\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"226.9\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"196.6\" y=\"78.7\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">82°</text><text x=\"212.1\" y=\"188.7\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text><text x=\"215.4\" y=\"236.7\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">b</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: 82° at the upper crossing, upper left, a at the lower crossing, upper left, b at the lower crossing, lower left."
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "q": "Lines m and n are parallel. Find the angles marked a and b. Then compare.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "104",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "a =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "104",
+         "104°"
+        ],
+        "no": [
+         "76",
+         "14"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "104",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "b =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "104",
+         "104°"
+        ],
+        "no": [
+         "76",
+         "14"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "28",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "How many degrees greater is a than the 76° angle?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "28",
+         "28°"
+        ],
+        "no": [
+         "104",
+         "180",
+         "38"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 76° angle is upper left at the top crossing.",
+      "a) a is lower left at the bottom crossing. The lower left corner at the top crossing makes a straight line with 76°: 180 − 76 = 104. a is in the same corner at n, so a = 104",
+      "b) b is upper right at the bottom crossing, vertical to a, so b = 104",
+      "c) 104 − 76 = 28",
+      "Answers: a = 104°, b = 104°, c) 28°"
+     ],
+     "skill": "par-all",
+     "hint": "For each letter: is it the same size as the 76° angle, or the other size?",
+     "min": 2,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"199.6\" y1=\"28\" x2=\"260.4\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"213.6\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"189.5\" y=\"80.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">76°</text><text x=\"222.8\" y=\"237.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text><text x=\"264.6\" y=\"184.2\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">b</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: 76° at the upper crossing, upper left, a at the lower crossing, lower left, b at the lower crossing, upper right."
+      }
+     ],
+     "from": "L038/q10",
+     "round": 3,
+     "tag": "Back from Lesson 38"
+    }
+   ]
+  },
+  {
+   "name": "Picture walkthrough: cancel across all the factors",
+   "desc": "Write a whole number over 1. Cancel any top number with any bottom number that shares a factor. Then multiply what is left: tops over bottoms.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Picture 1. Which is the same as 3/4 × 5?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "3/4 × 5/1",
+         "3/4 × 1/5",
+         "3/(4 × 5)"
+        ],
+        "correct": 0
+       }
+      }
+     ],
+     "a": [
+      "A whole number is a top number: 5 = 5/1.",
+      "Answer: 3/4 × 5/1"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Is the 5 a top number or a bottom number?",
+     "min": 1
+    },
+    {
+     "id": "t2",
+     "q": "Picture 2. In 5/14 × 7/15, tap every pair that can cancel: one top number and one bottom number that share a factor.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "5 and 15",
+         "7 and 14",
+         "5 and 7",
+         "14 and 15"
+        ],
+        "correct": [
+         0,
+         1
+        ]
+       }
+      }
+     ],
+     "a": [
+      "5 is on top and 15 is on the bottom; they share 5.",
+      "7 is on top and 14 is on the bottom; they share 7.",
+      "5 and 7 are both on top, and 14 and 15 are both on the bottom, so those pairs cannot cancel.",
+      "Answer: 5 and 15, 7 and 14"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "A pair needs one number on top and one on the bottom.",
+     "min": 1
+    },
+    {
+     "id": "t3",
+     "q": "Picture 3. After cancelling, 5/6 × 12 became 5/1 × 2/1. What is the product?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "10",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "10"
+        ],
+        "no": [
+         "5/2",
+         "1/10",
+         "7"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "5/1 × 2/1 = 10/1 = 10",
+      "Answer: 10"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "What is left on top? What is left on the bottom?",
+     "min": 1
+    },
+    {
+     "id": "c1",
+     "q": "Multiply. Write your answer in simplest form.\n3/7 × 7/10",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/10",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "3/10"
+        ],
+        "no": [
+         "10/3",
+         "3/7"
+        ],
+        "nudge": [
+         "21/70"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 on top and 7 on the bottom cancel to 1 and 1.",
+      "3/1 × 1/10 = 3/10",
+      "Answer: 3/10"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Is the same number on top in one fraction and on the bottom in the other?",
+     "min": 2
+    },
+    {
+     "id": "c2",
+     "q": "Multiply. Write your answer in simplest form.\n2/5 × 5/6 × 3/4",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/4",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "1/4"
+        ],
+        "no": [
+         "1/2",
+         "4"
+        ],
+        "nudge": [
+         "30/120"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "5 cancels with 5. 2 and 6 share 2: 1 and 3. Then 3 cancels with the new 3.",
+      "1/1 × 1/1 × 1/4 = 1/4",
+      "Check: 2 × 5 × 3 = 30 and 5 × 6 × 4 = 120, and 30/120 = 1/4",
+      "Answer: 1/4"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Cancel one pair, write the new numbers, then look again.",
+     "min": 3
+    },
+    {
+     "id": "c3",
+     "q": "Multiply. Write your answer in simplest form.\n4/9 × 3/8 × 12",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "1/2",
+         "144",
+         "1/6"
+        ],
+        "nudge": [
+         "2/1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Write 12 as 12/1.",
+      "4 and 8 share 4: 1 and 2. 3 and 9 share 3: 1 and 3. 12 and 3 share 3: 4 and 1. 4 and 2 share 2: 2 and 1.",
+      "2/1 × 1/1 × 1/1 = 2",
+      "Check: 4 × 3 × 12 = 144 and 9 × 8 = 72, and 144/72 = 2",
+      "Answer: 2"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Write 12 over 1. What is left of 12 after cancelling stays on top.",
+     "min": 3
+    },
+    {
+     "id": "c4",
+     "q": "Multiply. Write your answer in simplest form.\n7/12 × 4/21 × 3",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/3",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "1/3"
+        ],
+        "no": [
+         "3",
+         "1/9"
+        ],
+        "nudge": [
+         "84/252"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Write 3 as 3/1.",
+      "7 and 21 share 7: 1 and 3. 4 and 12 share 4: 1 and 3. The 3 on top cancels with one 3 on the bottom.",
+      "1/1 × 1/3 × 1/1 = 1/3",
+      "Check: 7 × 4 × 3 = 84 and 12 × 21 = 252, and 84/252 = 1/3",
+      "Answer: 1/3"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Put 3 over 1. Which bottom number can it cancel with?",
+     "min": 3
+    },
+    {
+     "id": "c6",
+     "q": "Multiply. Write your answer in simplest form.\n10/21 × 7/12 × 18",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "1/5",
+         "1260",
+         "5/2"
+        ],
+        "nudge": [
+         "5/1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Write 18 as 18/1.",
+      "7 and 21 share 7: 1 and 3. 10 and 12 share 2: 5 and 6. 18 with 3 gives 6 and 1, then 6 with 6 gives 1 and 1.",
+      "5/1 × 1/1 × 1/1 = 5",
+      "Check: 10 × 7 × 18 = 1260 and 21 × 12 = 252, and 1260/252 = 5",
+      "Answer: 5"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Keep cancelling until no top and bottom share a factor. What stays on top?",
+     "min": 3
+    },
+    {
+     "id": "c7",
+     "q": "Multiply. Write each answer in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4/11",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "4/5 × 5/9 × 9/11",
+       "tests": {
+        "ok": [
+         "4/11"
+        ],
+        "no": [
+         "11/4",
+         "4/5"
+        ],
+        "nudge": [
+         "180/495"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "5/6 × 9/10 × 4",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "1/3",
+         "180",
+         "3/4"
+        ],
+        "nudge": [
+         "3/1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The 5s cancel and the 9s cancel: 4/1 × 1/1 × 1/11 = 4/11",
+      "b) Write 4 as 4/1. 5 and 10 share 5: 1 and 2. 9 and 6 share 3: 3 and 2. 4 and 2 share 2: 2 and 1. Then 2 and 2 cancel.",
+      "1/1 × 3/1 × 1/1 = 3",
+      "Check: 5 × 9 × 4 = 180 and 6 × 10 = 60, and 180/60 = 3",
+      "Answers: 4/11 and 3"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Write any whole number over 1, then pair each top number with a bottom number that shares a factor.",
+     "min": 3,
+     "from": "L037/q20",
+     "round": 3,
+     "tag": "Back from Lesson 37"
+    }
+   ],
+   "learn": {
+    "title": "Cancel across all the factors",
+    "where": [
+     "Cooks scale a recipe in steps: 2/5 of the recipe, then 1/2 of that batch. Carpenters and nurses do the same with measurements and doses. Cancelling before you multiply keeps every number small, so there is less to go wrong."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 186\" width=\"360\" height=\"186\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"186\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"159.1\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"159.1\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"152.2\" y1=\"44.3\" x2=\"166.0\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"174.2\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"195.4\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">9</text><text x=\"180.0\" y=\"80.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">a whole number in the product</text><text x=\"139.5\" y=\"129.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"168.6\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"168.6\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"161.7\" y1=\"122.5\" x2=\"175.4\" y2=\"122.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"183.6\" y=\"129.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"212.7\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">9</text><text x=\"212.7\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><line x1=\"205.8\" y1=\"122.5\" x2=\"219.5\" y2=\"122.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"158.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">write it over 1: it is a top number</text></svg>",
+      "alt": "2/3 times 9 is the same as 2/3 times 9 over 1.",
+      "text": "A whole number is a top number. Write it over 1 so you can see it sits on top."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 171\" width=\"360\" height=\"171\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"171\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"116.0\" y=\"45.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"109.8\" y1=\"47.6\" x2=\"122.2\" y2=\"32.2\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"123.2\" y=\"37.8\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">1</text><text x=\"116.0\" y=\"66.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"109.8\" y1=\"68.7\" x2=\"122.2\" y2=\"53.2\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"123.2\" y=\"68.9\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">1</text><line x1=\"99.2\" y1=\"49.5\" x2=\"132.8\" y2=\"49.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"141.0\" y=\"56.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"180.0\" y=\"45.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"173.8\" y1=\"47.6\" x2=\"186.2\" y2=\"32.2\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"187.2\" y=\"37.8\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">1</text><text x=\"180.0\" y=\"66.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">8</text><line x1=\"173.8\" y1=\"68.7\" x2=\"186.2\" y2=\"53.2\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"187.2\" y=\"68.9\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">2</text><line x1=\"163.2\" y1=\"49.5\" x2=\"196.8\" y2=\"49.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"205.0\" y=\"56.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"244.0\" y=\"45.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"237.8\" y1=\"47.6\" x2=\"250.2\" y2=\"32.2\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"251.2\" y=\"37.8\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">1</text><text x=\"244.0\" y=\"66.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">9</text><line x1=\"237.8\" y1=\"68.7\" x2=\"250.2\" y2=\"53.2\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"251.2\" y=\"68.9\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">3</text><line x1=\"227.2\" y1=\"49.5\" x2=\"260.8\" y2=\"49.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"88.8\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">3 with 9, 5 with 5, 4 with 8</text><text x=\"95.1\" y=\"138.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"124.1\" y=\"127.0\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"124.1\" y=\"148.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><line x1=\"117.3\" y1=\"130.9\" x2=\"131.0\" y2=\"130.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"139.2\" y=\"138.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"168.2\" y=\"127.0\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"168.2\" y=\"148.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"161.4\" y1=\"130.9\" x2=\"175.1\" y2=\"130.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"183.3\" y=\"138.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"212.3\" y=\"127.0\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"212.3\" y=\"148.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"205.5\" y1=\"130.9\" x2=\"219.2\" y2=\"130.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"227.4\" y=\"138.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"256.8\" y=\"127.0\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">1</text><text x=\"256.8\" y=\"148.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">6</text><line x1=\"249.6\" y1=\"130.9\" x2=\"264.0\" y2=\"130.9\" stroke=\"#1B6884\" stroke-width=\"1.7\"/></svg>",
+      "alt": "3/5 times 5/8 times 4/9: 3 cancels with 9, 5 with 5, 4 with 8, leaving 1/1 times 1/2 times 1/3, which is 1/6.",
+      "text": "Any top number may cancel with any bottom number, even two fractions apart. Write both new numbers before you look for the next pair."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 171\" width=\"360\" height=\"171\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"171\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"148.0\" y=\"45.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"148.0\" y=\"66.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"141.8\" y1=\"68.7\" x2=\"154.2\" y2=\"53.2\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"155.2\" y=\"68.9\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">1</text><line x1=\"131.2\" y1=\"49.5\" x2=\"164.8\" y2=\"49.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"173.0\" y=\"56.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"212.0\" y=\"45.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">9</text><line x1=\"205.8\" y1=\"47.6\" x2=\"218.2\" y2=\"32.2\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"219.2\" y=\"37.8\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">3</text><text x=\"212.0\" y=\"66.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><line x1=\"195.2\" y1=\"49.5\" x2=\"228.8\" y2=\"49.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"88.8\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">3 and 9 share 3</text><text x=\"118.2\" y=\"138.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"147.3\" y=\"127.0\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"147.3\" y=\"148.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><line x1=\"140.4\" y1=\"130.9\" x2=\"154.2\" y2=\"130.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"162.3\" y=\"138.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"191.4\" y=\"127.0\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"191.4\" y=\"148.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><line x1=\"184.5\" y1=\"130.9\" x2=\"198.3\" y2=\"130.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"206.4\" y=\"138.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"227.6\" y=\"138.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#1B6884\" font-weight=\"700\">6</text></svg>",
+      "alt": "2/3 times 9/1: 3 and 9 share 3, leaving 2/1 times 3/1, which is 6.",
+      "text": "The trap: what is left of a top number stays on top. Here 9 becomes 3 and stays on top, so the answer is 6, a whole number, not a fraction."
+     }
+    ],
+    "example": {
+     "q": "A school garden covers 21 square yards. 5/7 of the garden is planted, and 4/15 of the planted part grows beans. How many square yards grow beans?",
+     "steps": [
+      "4/15 of 5/7 of 21 square yards: 4/15 × 5/7 × 21/1",
+      "5 and 15 share 5: they become 1 and 3. 7 and 21 share 7: they become 1 and 3.",
+      "Now the 3 on top and the 3 on the bottom cancel too.",
+      "What is left: 4/1 × 1/1 × 1/1 = 4"
+     ],
+     "answer": "4 square yards"
+    }
+   }
+  },
+  {
+   "name": "Picture walkthrough: bigger or smaller?",
+   "desc": "Do not multiply. Look only at the number you multiply by: less than 1 makes the product smaller, exactly 1 keeps it the same, more than 1 makes it bigger.",
+   "items": [
+    {
+     "id": "u1",
+     "q": "Picture 1. Is 7/9 less than 1, equal to 1, or more than 1?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "less than 1",
+         "equal to 1",
+         "more than 1"
+        ],
+        "correct": 0
+       }
+      }
+     ],
+     "a": [
+      "7 is less than 9, so 7/9 is less than 1.",
+      "Answer: less than 1"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Compare the top number with the bottom number.",
+     "min": 1
+    },
+    {
+     "id": "u2",
+     "q": "Picture 2. Without multiplying: is 8 × 5/4 smaller than 8, equal to 8, or bigger than 8?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "smaller than 8",
+         "equal to 8",
+         "bigger than 8"
+        ],
+        "correct": 2
+       }
+      }
+     ],
+     "a": [
+      "5/4 is more than 1, so the product is bigger than 8.",
+      "Answer: bigger than 8"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Is 5/4 less than 1, equal to 1, or more than 1?",
+     "min": 1
+    },
+    {
+     "id": "u3",
+     "q": "Picture 3. Without multiplying: is 2/3 × 6/6 less than 2/3, equal to 2/3, or greater than 2/3?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "less than 2/3",
+         "equal to 2/3",
+         "greater than 2/3"
+        ],
+        "correct": 1
+       }
+      }
+     ],
+     "a": [
+      "6/6 = 1, and multiplying by 1 keeps the number the same.",
+      "Answer: equal to 2/3"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "What is 6/6 the same as?",
+     "min": 1
+    },
+    {
+     "id": "m1",
+     "q": "Do not multiply. Is 5/8 × 2/3 less than 5/8, equal to 5/8, or greater than 5/8?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "less than 5/8",
+         "equal to 5/8",
+         "greater than 5/8"
+        ],
+        "correct": 0
+       }
+      }
+     ],
+     "a": [
+      "2/3 is less than 1, so the product is less than 5/8.",
+      "Answer: less than 5/8"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Look only at the second factor.",
+     "min": 1
+    },
+    {
+     "id": "m2",
+     "q": "Do not multiply. Is 3/4 × 9/8 less than 3/4, equal to 3/4, or greater than 3/4?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "less than 3/4",
+         "equal to 3/4",
+         "greater than 3/4"
+        ],
+        "correct": 2
+       }
+      }
+     ],
+     "a": [
+      "9/8 is more than 1, so the product is greater than 3/4.",
+      "Answer: greater than 3/4"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Look only at the second factor.",
+     "min": 1
+    },
+    {
+     "id": "m3",
+     "q": "Do not multiply. Tap every product that is greater than 7.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "7 × 5/6",
+         "7 × 6/5",
+         "7 × 1 1/3",
+         "7 × 3/3"
+        ],
+        "correct": [
+         1,
+         2
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6/5 and 1 1/3 are more than 1, so those products are greater than 7.",
+      "5/6 is less than 1, so 7 × 5/6 is less than 7.",
+      "3/3 = 1, so 7 × 3/3 is equal to 7, not greater.",
+      "Answer: 7 × 6/5 and 7 × 1 1/3"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Sort the second factors: less than 1, exactly 1, or more than 1.",
+     "min": 2
+    },
+    {
+     "id": "m5",
+     "q": "Do not multiply. Put these products in order from least to greatest.\nA = 5/6 × 1 1/2\nB = 5/6 × 2/5\nC = 5/6 × 1",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "B, C, A",
+         "A, C, B",
+         "C, B, A",
+         "B, A, C"
+        ],
+        "correct": 0
+       }
+      }
+     ],
+     "a": [
+      "All three start with 5/6, so compare the second factors: 2/5 is less than 1, 1 is 1, and 1 1/2 is more than 1.",
+      "So B is less than 5/6, C equals 5/6, and A is more than 5/6.",
+      "Answer: B, C, A"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Every product starts with 5/6. Which second factor is smallest?",
+     "min": 2
+    },
+    {
+     "id": "m6",
+     "q": "Tap every product that is less than 6/7. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "6/7 × 9/8",
+         "6/7 × 4/5",
+         "6/7 × 5/5",
+         "6/7 × 1/6",
+         "6/7 × 1 2/3"
+        ],
+        "correct": [
+         1,
+         3
+        ]
+       }
+      }
+     ],
+     "a": [
+      "4/5 and 1/6 are less than 1, so those products are less than 6/7.",
+      "9/8 and 1 2/3 are more than 1, so those products are greater.",
+      "5/5 = 1, so 6/7 × 5/5 equals 6/7.",
+      "Answer: 6/7 × 4/5 and 6/7 × 1/6"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Look only at the second factor. Is it less than 1, equal to 1, or more than 1?",
+     "min": 2
+    },
+    {
+     "id": "m7",
+     "q": "Tap every product that is less than 4/9. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "4/9 × 5/6",
+         "4/9 × 3/3",
+         "4/9 × 7/5",
+         "4/9 × 1/3",
+         "4/9 × 2 1/4"
+        ],
+        "correct": [
+         0,
+         3
+        ]
+       }
+      }
+     ],
+     "a": [
+      "5/6 and 1/3 are less than 1, so those two products are less than 4/9.",
+      "7/5 and 2 1/4 are more than 1, so those products are greater.",
+      "3/3 = 1, so 4/9 × 3/3 is equal to 4/9.",
+      "Answer: 4/9 × 5/6 and 4/9 × 1/3"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Look only at the second factor. Is it less than 1, equal to 1, or more than 1?",
+     "min": 2,
+     "from": "L037/q27",
+     "round": 2,
+     "tag": "Back from Lesson 37"
+    }
+   ],
+   "learn": {
+    "title": "Bigger or smaller without multiplying",
+    "where": [
+     "A store that sells a jacket at 7/10 of its price charges less than the full price, and a recipe made 2 1/2 times over needs more of everything. Shoppers and cooks can tell bigger or smaller before doing any math by looking at the number they multiply by."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 184\" width=\"360\" height=\"184\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"184\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"30.0\" y=\"66\" width=\"147.0\" height=\"22\" rx=\"6\" fill=\"#FBE0CF\"/><rect x=\"183.0\" y=\"66\" width=\"147.0\" height=\"22\" rx=\"6\" fill=\"#D3E8F0\"/><text x=\"105.0\" y=\"82.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">product gets smaller</text><text x=\"255.0\" y=\"82.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">product gets bigger</text><line x1=\"30\" y1=\"100\" x2=\"330\" y2=\"100\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"180.0\" y=\"26.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">Multiply by a number that is</text><line x1=\"30.0\" y1=\"92\" x2=\"30.0\" y2=\"108\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"25.3\" y=\"136.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">0</text><line x1=\"105.0\" y1=\"92\" x2=\"105.0\" y2=\"108\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"105.0\" y=\"128.2\" font-size=\"13.3\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"105.0\" y=\"143.1\" font-size=\"13.3\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"100.1\" y1=\"130.9\" x2=\"109.9\" y2=\"130.9\" stroke=\"#13212B\" stroke-width=\"1.5\"/><line x1=\"180.0\" y1=\"92\" x2=\"180.0\" y2=\"108\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"175.3\" y=\"136.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><line x1=\"255.0\" y1=\"92\" x2=\"255.0\" y2=\"108\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"243.5\" y=\"136.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"260.9\" y=\"128.2\" font-size=\"13.3\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"260.9\" y=\"143.1\" font-size=\"13.3\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"256.0\" y1=\"130.9\" x2=\"265.8\" y2=\"130.9\" stroke=\"#13212B\" stroke-width=\"1.5\"/><line x1=\"330.0\" y1=\"92\" x2=\"330.0\" y2=\"108\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"325.3\" y=\"136.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><circle cx=\"180.0\" cy=\"100\" r=\"7\" fill=\"#1F7546\"/><text x=\"180.0\" y=\"170.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#1F7546\" font-weight=\"700\">exactly 1: same</text></svg>",
+      "alt": "A number line from 0 to 2. From 0 up to 1 the product gets smaller. At exactly 1 it stays the same. Above 1 it gets bigger.",
+      "text": "Look only at the number you multiply by. Less than 1 makes the product smaller. More than 1 makes it bigger."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 245\" width=\"360\" height=\"245\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"245\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"130.4\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"150.9\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"180.0\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"180.0\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"173.1\" y1=\"44.3\" x2=\"186.9\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"195.0\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"216.3\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"180.0\" y=\"80.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">1/2 is less than 1: smaller than 6</text><text x=\"131.6\" y=\"117.8\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"152.1\" y=\"117.8\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"173.3\" y=\"117.8\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"193.9\" y=\"117.8\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"215.1\" y=\"117.8\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"180.0\" y=\"139.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">exactly 1: the same</text><text x=\"130.4\" y=\"188.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"150.9\" y=\"188.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"180.0\" y=\"177.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"180.0\" y=\"198.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"173.1\" y1=\"181.5\" x2=\"186.9\" y2=\"181.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"195.0\" y=\"188.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"216.3\" y=\"188.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">9</text><text x=\"180.0\" y=\"217.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">3/2 is more than 1: bigger than 6</text></svg>",
+      "alt": "6 times 1/2 is 3. 6 times 1 is 6. 6 times 3/2 is 9.",
+      "text": "Here is the rule with whole numbers you can check. The same rule works when the first number is a fraction."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 108\" width=\"360\" height=\"108\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"108\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"135.9\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">5</text><text x=\"135.9\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">8</text><line x1=\"129.0\" y1=\"44.3\" x2=\"142.8\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"150.9\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"180.0\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"180.0\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"173.1\" y1=\"44.3\" x2=\"186.9\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"195.0\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"224.1\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">5</text><text x=\"224.1\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">8</text><line x1=\"217.2\" y1=\"44.3\" x2=\"231.0\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"80.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">4/4 is exactly 1</text></svg>",
+      "alt": "5/8 times 4/4 equals 5/8, because 4/4 is 1.",
+      "text": "The trap: a fraction with the same top and bottom, like 4/4, is exactly 1. It keeps the product the same, so it is not less and not more."
+     }
+    ],
+    "example": {
+     "q": "A jacket costs $40. One store sells it for 7/8 of the price and another for 7/6 of the price. Which store charges less than $40?",
+     "steps": [
+      "Look at the number each price is multiplied by.",
+      "7/8 is less than 1, so 40 × 7/8 is less than 40.",
+      "7/6 is more than 1, so 40 × 7/6 is more than 40."
+     ],
+     "answer": "The store that sells it for 7/8 of the price charges less than $40."
+    }
+   }
+  },
+  {
+   "name": "Integer signs: which way do you move?",
+   "desc": "Taking away a positive number moves down the number line. Decide the sign first, then find the size.",
+   "items": [
+    {
+     "id": "i1",
+     "q": "Find the value of −6 − 5. Start at −6 on the number line and move 5 steps down (to the left). Where do you land?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "-11",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "-11",
+         "−11"
+        ],
+        "no": [
+         "-1",
+         "1",
+         "11"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Start at −6. Taking away 5 moves 5 steps to the left.",
+      "−6 − 5 = −11",
+      "Answer: −11"
+     ],
+     "skill": "int-sign",
+     "hint": "Which way do you move when you take away?",
+     "min": 1
+    },
+    {
+     "id": "i2",
+     "q": "Find the value. −13 − 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "-21",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "-21",
+         "−21"
+        ],
+        "no": [
+         "-5",
+         "5",
+         "21"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Start below zero and move 8 more steps down: the answer is negative.",
+      "Add the sizes: 13 + 8 = 21, keep the minus sign.",
+      "−13 − 8 = −21",
+      "Answer: −21"
+     ],
+     "skill": "int-sign",
+     "hint": "Before you work it out: will the answer be positive or negative?",
+     "min": 1
+    },
+    {
+     "id": "i3",
+     "q": "Find the value. 4 − 11",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "-7",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "-7",
+         "−7"
+        ],
+        "no": [
+         "7",
+         "-15",
+         "15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Start at 4 and move 11 steps down: 4 steps reach 0, 7 more steps reach −7.",
+      "4 − 11 = −7",
+      "Answer: −7"
+     ],
+     "skill": "int-sign",
+     "hint": "How many steps does it take to reach 0? How many steps are left after that?",
+     "min": 1
+    },
+    {
+     "id": "i4",
+     "q": "Find the value. −9 − 16",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "-25",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "-25",
+         "−25"
+        ],
+        "no": [
+         "-7",
+         "7",
+         "25"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Start below zero and move 16 more steps down: the answer is negative.",
+      "Add the sizes: 9 + 16 = 25, keep the minus sign.",
+      "−9 − 16 = −25",
+      "Answer: −25"
+     ],
+     "skill": "int-sign",
+     "hint": "Before you work it out: will the answer be positive or negative?",
+     "min": 1
+    }
+   ]
+  }
+ ]
+}
