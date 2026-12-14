@@ -827,6 +827,20 @@ html.spad-lock,html.spad-lock body{overflow:hidden}
 @keyframes herepop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
 @media print{.aq.here,.aq.herewas{outline:0}}
 /* Tutor guide (parent and tutor only, 4 Dec 2026) */
+/* Answers under the question (parent and tutor only, 13 Dec 2026) */
+.anskey{margin-top:14px;border:2px solid var(--c-parent);border-radius:14px;background:var(--c-parent-soft);color:var(--ink);padding:10px 14px 12px}
+.anskey .ahead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.anskey .ahead b{color:var(--c-parent)}
+.anskey .ahead span{font-size:.82rem;color:var(--ink-2)}
+.anskey .arow{display:flex;gap:10px;align-items:baseline;margin-top:6px;font-size:1.02rem;line-height:1.4}
+.anskey .arow .al{flex:none;min-width:1.6em;font-weight:700}
+.anskey .arow .av{font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
+.anskey .arow.model .av{font-weight:400}
+.anskey .arow .mk{color:var(--ink-2);font-size:.88rem}
+.anskey details{margin-top:6px}
+.anskey summary{cursor:pointer;color:var(--c-parent);font-weight:700;min-height:40px;display:flex;align-items:center}
+.anskey ol{margin:2px 0 0;padding-left:22px}
+.anskey li{margin:3px 0;line-height:1.5}
 details.guide{margin-top:14px;border:1.5px solid var(--c-parent);border-radius:14px;background:var(--c-parent-soft);color:var(--ink)}
 details.guide>summary{cursor:pointer;padding:11px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:44px;box-sizing:border-box}
 details.guide>summary .gtitle{font-weight:700;color:var(--c-parent)}
@@ -2756,6 +2770,33 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
      which his account cannot read; they are never in the public lesson files. Only a parent or tutor page asks for
      them. A practice question with no guide of its own shows the guide of the question it came back from. */
   var GUIDES = {}, WAITING = {}, guideOpen = { lesson: false };
+  /* Answers under the question, for the parent and tutor only (Sehrish, 13 Dec 2026): always shown, so she never has
+     to open the answer book for them. The worked steps are one tap away and stay open as she moves between
+     questions, so his pad below is not pushed far down on long questions. */
+  var stepsOpen = false;
+  function answerBox(it) {
+    if (!adultView()) return document.createDocumentFragment();          // never drawn on his page, whoever calls it
+    var box = el('div', { class: 'anskey noprint', 'data-ans': it.id }, el('div', { class: 'ahead' }, el('b', { text: 'Answers' }), el('span', { text: 'For you only. He never sees this.' })));
+    (it.parts || []).forEach(function (p) {
+      var a = p.ans || {}, self = a.type === 'self', v = '';
+      try {
+        v = self ? String(a.model || '') : String(p.show || C.show(a) || '');
+        if (/undefined|^null$|^NaN$/.test(v)) v = '';                     // an odd key: say there is none, never print junk
+        var u = p.unit ? ' ' + String(p.unit) : '';
+        if (v && !self && u && v.slice(-u.length) !== u) v += u;          // a key that already names its unit keeps one
+      } catch (e) { v = ''; }
+      box.append(el('div', { class: 'arow' + (self ? ' model' : '') }, el('span', { class: 'al', text: p.label ? p.label + ')' : '' }),
+        el('span', {}, self ? el('span', { class: 'mk', text: 'Model answer: ' }) : null, el('span', { class: 'av', text: v || 'No key in this question' }))));
+    });
+    var steps = (Array.isArray(it.a) ? it.a : typeof it.a === 'string' && it.a ? [it.a] : []).filter(function (t) { return typeof t === 'string' && t; });
+    if (steps.length) {
+      var d = el('details', { class: 'asteps' }, el('summary', { text: 'How to solve it' }), el('ol', {}, steps.map(function (t) { return el('li', { text: t }); })));
+      if (stepsOpen) d.open = true;
+      d.addEventListener('toggle', function () { stepsOpen = d.open; });
+      box.append(d);
+    }
+    return box;
+  }
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function guideFor(id) {
     if (!adultView() || !id) return Promise.resolve(null);
@@ -3130,6 +3171,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     card.append(partsBox);
     var sym = el('div', { class: 'symbar', id: 'symbar', hidden: true }); card.append(sym);
     var fb = el('div', { id: 'qfb' }); card.append(fb);
+    if (adultView() && (!test || P.A.finishedAt)) {                     // a timed test: only once he has finished the day
+      try { card.append(answerBox(it)); } catch (e) { console.warn('answers box skipped', e); }   // never stops her page
+    }
     if (adultView() && !test) card.append(guideBlock(P.id, it.id, 'lesson', null, it.from));
     var kids = [topBar(label(P.m) + (L.title ? ': ' + L.title : ''), right)];
     if (!test && x.sec.learn) {
