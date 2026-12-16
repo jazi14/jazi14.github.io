@@ -862,6 +862,57 @@ details.guide .gfrom{font-size:.9rem;color:var(--ink-2);font-style:italic}
 .spad-view .spad-surf canvas{touch-action:none;cursor:grab}
 .spad textarea.spad-tnote-in{display:block;width:100%;margin:0;border:0;border-top:1px solid var(--rule);border-radius:0;resize:none;font-family:var(--f-read);font-size:1.02rem;padding:10px 12px;background:var(--card);color:var(--spad-tutor);min-height:3.2em}
 
+/* adults on a phone (16 Dec 2026, for Sehrish): his pad docks to the bottom of the screen, and the question, his answers
+   and How to guide him scroll above it with a finger. Hide, Half and Tall set its height. Never on his pages, a tablet,
+   a computer or a phone on its side: html.spad-dock is set only for a parent or tutor on a touch screen whose short side
+   is 600 px or less, held upright. */
+.spad-dockbar{display:none}
+html.spad-dock{--dock-h:50vh;--dock-hb:50vh}
+html.spad-dock[data-dock="tall"]{--dock-h:min(74vh,calc(100vh - var(--dock-top,180px) - 60px));--dock-hb:min(74vh,calc(100vh - var(--dock-top,120px) - 60px))}
+@supports (height:1dvh){
+  html.spad-dock{--dock-h:50dvh;--dock-hb:50dvh}
+  html.spad-dock[data-dock="tall"]{--dock-h:min(74dvh,calc(100dvh - var(--dock-top,180px) - 60px));--dock-hb:min(74dvh,calc(100dvh - var(--dock-top,120px) - 60px))}
+}
+html.spad-dock[data-dock="hide"]{--dock-h:calc(74px + env(safe-area-inset-bottom,0px))}
+html.spad-dock .qside{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:28;height:var(--dock-h);display:flex;flex-direction:column;min-width:0;
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+html.spad-dock .qside .spad,html.spad-dock body > .spad.full{border-radius:18px 18px 0 0;border:0;box-shadow:0 -8px 28px rgba(19,24,36,.22)}
+html.spad-dock .qside .spad{flex:1 1 auto;min-height:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+html.spad-stack.spad-dock .qside .spad-surf,html.spad-dock .qside .spad-surf,html.spad-dock body > .spad.full .spad-surf{height:auto;min-height:0;flex:1 1 auto}
+html.spad-dock .qmain{padding-bottom:calc(var(--dock-h) + 16px)}
+/* the browser scrolls a tapped or focused item clear of the dock, not under it */
+html.spad-dock:not(.spad-booking):has(.view:not([hidden]) .qside .spad){scroll-padding-bottom:calc(var(--dock-h) + 12px)}
+html.spad-dock.spad-booking{scroll-padding-bottom:calc(var(--dock-hb) + 12px)}
+/* toasts sit above the dock, not over the writing; the learning-time badge is hidden while her pad is docked (it is on Today) */
+html.spad-dock:has(.view:not([hidden]) .qside .spad) .lt-badge,html.spad-dock.spad-booking .lt-badge{display:none}
+html.spad-dock:not(.spad-booking):has(.view:not([hidden]) .qside .spad) .toast{bottom:calc(var(--dock-h) + 14px)}
+html.spad-dock.spad-booking .toast{bottom:calc(var(--dock-hb) + 14px);z-index:61}
+html.spad-dock .spad-dockbar{display:flex;align-items:center;gap:10px;padding:12px 10px 6px;position:relative;flex:none}
+.spad-dockbar::before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:44px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.spad-dockname{flex:1 1 auto;min-width:0;font-weight:800;font-size:.95rem;color:var(--spad-tutor);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spad-dockseg{display:flex;gap:2px;flex:none;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:2px}
+.spad-dockseg button{font:700 .9rem/1 system-ui,-apple-system,sans-serif;min-height:44px;min-width:56px;padding:4px 12px;border-radius:999px;border:0;background:transparent;color:var(--ink-2);cursor:pointer;touch-action:manipulation}
+.spad-dockseg button[aria-pressed="true"]{background:var(--spad-tutor);color:#fff}
+html.spad-dock .spad-tutormode .spad-title,html.spad-dock .spad-tutormode .spad-big{display:none}
+html.spad-dock .spad-tutormode .spad-bar{display:flex;gap:6px;align-items:center;padding:6px 8px}
+html.spad-dock .spad-tutormode.spad-view .spad-bar{display:none}
+html.spad-dock .spad-tutormode .spad-tools{flex:1 1 auto;grid-column:auto;grid-row:auto}
+html.spad-dock .spad-tutormode .spad-acts{flex:none;flex-wrap:nowrap;margin-left:auto}
+html.spad-dock .spad-tutormode .spad-done .lbl{display:inline}
+@media (max-width:400px){ html.spad-dock .spad-tutormode .spad-tools .lbl{display:none} html.spad-dock .spad-tutormode .spad-tools button{padding:6px 12px} }
+html.spad-dock .spad-tutormode textarea.spad-tnote-in{min-height:0;height:46px;padding:10px 12px;font-size:1rem;flex:none}
+html.spad-dock .spad-tutormode .spad-foot{padding:3px 12px;font-size:.72rem;flex:none}
+html.spad-dock[data-dock="hide"] .qside .spad:not(.full) > :not(.spad-dockbar){display:none}
+html.spad-dock .qside .spad.full .spad-dockbar{display:none}
+html.spad-dock .qside:has(.spad.full){z-index:60}
+html.spad-dock .qside .spad.full{border-radius:0}
+/* his own long words (typed on his pad) wrap in the answer book instead of widening the page */
+.awork-text{overflow-wrap:anywhere}
+/* the answer book's "Write on his pad": the same dock (Half or Tall), and the book stays usable above it */
+html.spad-dock body > .spad.full{top:auto;height:var(--dock-hb);padding-top:0;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+html.spad-dock body > .spad.full .spad-question{display:none}
+html.spad-dock.spad-booking body{padding-bottom:calc(var(--dock-hb) + 16px)}
+
 /* his working in the answer book */
 .awork{margin-top:12px;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;background:var(--card)}
 .awork-head{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
@@ -9024,7 +9075,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     // any page where he can write on a pad: his palm rests on the page around the pad too (30 Nov 2026, the Learning today badge)
     if (document.documentElement.classList.contains('spad-drawing') || Date.now() - PENAT < 1500 || (el && el.closest && el.closest('.spad')) || document.querySelector('.spad:not(.spad-view)')) e.preventDefault();
   });
-  var cache = {}, tutorPad = null;
+  var cache = {}, tutorPad = null, tutorShut = null, tutorPath = null;
   // Where the pad goes. Side by side only on a wide screen with a mouse; on a tablet or phone it sits under the question.
   var root = document.documentElement;
   var mqWide = window.matchMedia ? window.matchMedia('(min-width: 960px) and (hover: hover) and (pointer: fine)') : null;
@@ -9035,6 +9086,42 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     root.classList.toggle('spad-touch', force || !!(mqTouch && mqTouch.matches));
   }
   function stacked() { return root.classList.contains('spad-stack'); }
+  // A parent or tutor on a phone (the short side 600 px or less): the pad docks to the bottom of the screen.
+  var DOCK_KEY = 'hub.padDock';
+  function dockSize() { var v = null; try { v = localStorage.getItem(DOCK_KEY); } catch (e) { /* private mode */ } return v === 'hide' || v === 'tall' ? v : 'half'; }
+  function docked() { return root.classList.contains('spad-dock'); }
+  function paintDock() {
+    var sz = root.getAttribute('data-dock') || 'half';
+    [].forEach.call(document.querySelectorAll('.spad-dockseg'), function (g) {
+      var has = !!g.querySelector('[data-size="' + sz + '"]');
+      [].forEach.call(g.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.size === (has ? sz : 'half'))); });
+    });
+  }
+  // A phone, not a window: a touch screen whose short side is 600 px or less (an iPad in Split View is still an iPad),
+  // held upright (on its side there is no room for a dock under the lesson's top bar). Upright is read from the page's
+  // width, which the on-screen keyboard, pinch zoom and a page wider than the screen never change.
+  function dockCheck() {
+    var r = role(), sc = window.screen || {}, side = Math.min(sc.width || 9999, sc.height || 9999);
+    var on = (r === 'tutor' || r === 'parent') && !!db() && side <= 600 && !!(mqTouch && mqTouch.matches) && (root.clientWidth || window.innerWidth || 9999) <= side + 1;
+    root.classList.toggle('spad-dock', on);
+    if (on && !root.getAttribute('data-dock')) root.setAttribute('data-dock', dockSize());
+    // the answer book's pad: docked and the book usable on a phone upright; full screen and the page locked otherwise
+    var book = tutorPad && tutorPad.el && tutorPad.el.isConnected;
+    if (book && on && root.classList.contains('spad-lock')) { root.classList.remove('spad-lock'); root.classList.add('spad-booking'); }
+    if (!on && root.classList.contains('spad-booking')) { root.classList.remove('spad-booking'); if (book) root.classList.add('spad-lock'); }
+    paintDock();
+    return on;
+  }
+  // the top of the dock in Tall stays below the lesson's top bar
+  function dockTop() { var pt = [].filter.call(document.querySelectorAll('.ptop'), function (e) { return !!e.offsetParent; })[0], b = pt ? pt.getBoundingClientRect().bottom : 0; root.style.setProperty('--dock-top', Math.max(0, Math.round(b)) + 'px'); }
+  // the button she tapped last (Safari does not focus a tapped button), so her pad can keep that question in view
+  var lastTap = null;
+  document.addEventListener('click', function (e) { var b = e.target && e.target.closest ? e.target.closest('button') : null; if (b) lastTap = { el: b, at: Date.now() }; }, true);
+  function setDock(sz) {
+    try { localStorage.setItem(DOCK_KEY, sz); } catch (e) { /* private mode */ }
+    root.setAttribute('data-dock', sz); dockTop(); paintDock(); sizeAll();
+    if (tutorPad && tutorPad.size) tutorPad.size();
+  }
   setMode();
   [mqWide, mqTouch].forEach(function (m) { if (m && m.addEventListener) m.addEventListener('change', function () { setMode(); sizeAll(); }); });
   var ICON = {
@@ -9151,6 +9238,22 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var bTut = btn('tutor', 'Tutor', 'spad-tut'); bTut.hidden = true; bTut.title = 'Show or hide your tutor’s notes';
     if (view) acts.append(bBig, bDone); else if (inline) acts.append(bUndo, bClear, bBig, bDone); else if (tutorMode) acts.append(bUndo, bClear, bDone); else acts.append(bTut, bUndo, bClear, bBig, bDone);
     bar.append(title, tools, acts);
+    // on a phone: the pad's name and Hide, Half, Tall (the answer book's pad: Half and Tall, it closes with Done)
+    var dockbar = null, dname = null;
+    if (tutorMode) {
+      dockbar = div('spad-dockbar'); dname = document.createElement('span'); dname.className = 'spad-dockname';
+      dname.textContent = view ? 'His pad, live' : inline ? 'His pad: you write in purple' : 'Your notes on his work';
+      var seg = div('spad-dockseg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Pad size');
+      (inline ? [['hide', 'Hide'], ['half', 'Half'], ['tall', 'Tall']] : [['half', 'Half'], ['tall', 'Tall']]).forEach(function (x) {
+        var b = document.createElement('button'); b.type = 'button'; b.dataset.size = x[0]; b.textContent = x[1];
+        b.title = x[0] === 'hide' ? 'Hide the pad' : x[0] === 'half' ? 'Pad on half the screen' : 'Pad on most of the screen';
+        var cur = root.getAttribute('data-dock') || dockSize(); if (!inline && cur === 'hide') cur = 'half';
+        b.setAttribute('aria-pressed', String(x[0] === cur));
+        b.addEventListener('click', function () { setDock(x[0]); });
+        seg.append(b);
+      });
+      dockbar.append(dname, seg);
+    }
     var q = div('spad-question');
     var tnote = div('spad-tnote'); tnote.hidden = true;
     var surf = div('spad-surf');
@@ -9185,6 +9288,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var bJump = document.createElement('button'); bJump.type = 'button'; bJump.className = 'spad-jump'; bJump.hidden = true;
     bJump.textContent = 'Go to his latest'; if (tutorMode) surf.append(bJump);
     if (view) el.append(bar, q, tnote, surf, foot); else if (tutorMode) el.append(bar, q, surf, tnoteIn, foot); else el.append(bar, q, tnote, surf, foot);
+    if (dockbar) el.insertBefore(dockbar, el.firstChild);
     var ctx = cv.getContext('2d');
     // Finished strokes are drawn once into a second canvas; while he writes, only the stroke in progress is drawn on
     // top of it, once per screen frame, so a full pad stays quick.
@@ -9324,7 +9428,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     // down shows the whole pad.
     function sizeIt() {
       if (tutorMode && !inline) return;
-      if (!stacked() || el.classList.contains('full') || !el.isConnected) { el.style.removeProperty('--spad-h'); return; }
+      if (inline && docked() && el.isConnected) dockTop();
+      if (!stacked() || el.classList.contains('full') || !el.isConnected || (inline && docked())) { el.style.removeProperty('--spad-h'); return; }
       var top = surf.getBoundingClientRect().top + (window.scrollY || 0);
       var h = Math.round(window.innerHeight - top - foot.offsetHeight - (tnoteIn ? tnoteIn.offsetHeight + 8 : 0) - 16);
       if (h < 380) {
@@ -9721,7 +9826,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (sync && saved.pend) { S.dirty = true; S.rtimer = setTimeout(push, SYNC_MS); }   // work not sent last time
     return {
       el: el,
-      setQuestion: function (label, text) { q.textContent = (label ? label + '. ' : '') + (text || ''); },
+      setQuestion: function (label, text) { q.textContent = (label ? label + '. ' : '') + (text || ''); if (dname && tutorMode && !inline && !view) dname.textContent = 'Your notes' + (label ? ' on ' + label : ' on his work'); },
       refresh: function () { liveOnce = false; linkUp(); return loadRemote.apply(null, arguments); },
       live: live,
       hello: hello,
@@ -9829,6 +9934,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var main = div('qmain'); main.append(card);
       var side = div('qside'); side.append(pad.el);
       var wrap = div('qlayout'); wrap.append(main, side);
+      dockCheck();
       pad.watch(card, wrap);
       requestAnimationFrame(function () { pad.size(); if (pad.hello) pad.hello(); });
       return wrap;
@@ -10092,26 +10198,52 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     },
     // The tutor's pad over his work, full screen. Calls back after the last save when the tutor taps Done.
     openTutor: function (o, onClose) {
-      if (tutorPad) return Promise.resolve(tutorPad);                 // already open
-      var path = o.lessonId + '.' + o.qid, pad, opening = { el: null };
-      tutorPad = opening;
+      var path = o.lessonId + '.' + o.qid;
+      if (tutorPad) {
+        // on a phone the book stays usable under her pad: another question's button saves this pad, closes it and opens that one
+        if (tutorPad.el && tutorShut && tutorPath !== path && docked()) return new Promise(function (res) { tutorShut(function () { res(HubScratch.openTutor(o, onClose)); }); });
+        return Promise.resolve(tutorPad);                             // already open
+      }
+      var pad, opening = { el: null }, watcher = null, shutting = false, want, startView = window.Hub && window.Hub.views ? window.Hub.views.current : null;
+      var tapped = lastTap && Date.now() - lastTap.at < 3000 ? lastTap.el : null;
+      tutorPad = opening; tutorPath = path;
       return Promise.all([rGet('scratch/' + path), rGet('scratchtutor/' + path)]).then(function (r) {
         if (r[0] === undefined || r[1] === undefined) {                // a failed read is not an empty pad: do not open over it
-          tutorPad = null;
+          tutorPad = null; tutorPath = null;
           if (window.Hub && window.Hub.toast) window.Hub.toast('Could not load his pad. Check the connection and try again.');
           return null;
         }
-        pad = makePad('tutor:' + path, { mode: 'tutor', lessonId: o.lessonId, qid: o.qid, paper: o.paper, his: r[0] || {}, mine: r[1] || {}, onDone: function () {
+        if (window.Hub && window.Hub.views && window.Hub.views.current !== startView) { tutorPad = null; tutorPath = null; return null; }   // she left before it opened
+        // Done, leaving the page it was opened from, or another question's button: save, then close. A failed save keeps
+        // the pad open (its footer says what to do), and when she was leaving or switching a toast says so too.
+        // A leave or another question asked for while a save is under way is kept: the newest request runs once it is saved.
+        function shut(after) {
+          if (after !== undefined) want = after;
+          if (shutting) return; shutting = true;
           pad.flush().then(function (res) {
-            if (res === 'fail' || res === 'big') return;              // keep the pad open; the footer says what to do
-            document.documentElement.classList.remove('spad-lock'); pad.el.remove(); tutorPad = null;
+            shutting = false; var a = want; want = undefined;
+            if (res === 'fail' || res === 'big') { if (a !== undefined && window.Hub && window.Hub.toast) window.Hub.toast('Your notes on his pad are not saved yet. Tap Done on your pad.'); return; }
+            if (watcher) { watcher.disconnect(); watcher = null; }
+            document.documentElement.classList.remove('spad-lock', 'spad-booking'); pad.el.remove(); tutorPad = null; tutorShut = null; tutorPath = null;
             if (onClose) onClose();
+            if (typeof a === 'function') a();
           });
-        } });
-        tutorPad = pad;
+        }
+        pad = makePad('tutor:' + path, { mode: 'tutor', lessonId: o.lessonId, qid: o.qid, paper: o.paper, his: r[0] || {}, mine: r[1] || {}, onDone: function () { want = undefined; shut(); } });
+        tutorPad = pad; tutorShut = shut;
         pad.setQuestion(o.label, o.text);
-        document.body.append(pad.el); document.documentElement.classList.add('spad-lock');
-        setTimeout(function () { var b = pad.el.querySelector('.spad-done'); if (b) b.focus(); }, 0);
+        if (!tapped || !tapped.isConnected) tapped = document.querySelector('[data-explain="' + o.qid + '"]') || document.activeElement;
+        document.body.append(pad.el);
+        // leaving the page she opened it from (Back, a tab) saves and closes it while it is docked (the phone can be
+        // turned upright after it opened full screen)
+        var from = window.Hub && window.Hub.views ? document.getElementById('v-' + window.Hub.views.current) : null;
+        if (from && window.MutationObserver) { watcher = new MutationObserver(function () { if (from.hidden && tutorPad === pad && docked()) shut(null); }); watcher.observe(from, { attributes: true, attributeFilter: ['hidden'] }); }
+        if (dockCheck()) {
+          document.documentElement.classList.add('spad-booking'); dockTop();
+          // keep the question she tapped in view above her pad
+          if (tapped && tapped !== document.body && tapped.scrollIntoView) setTimeout(function () { try { tapped.scrollIntoView({ block: 'nearest' }); } catch (e) { /* old browser */ } }, 60);
+        } else document.documentElement.classList.add('spad-lock');
+        setTimeout(function () { var b = pad.el.querySelector('.spad-done'); if (b) b.focus({ preventScroll: true }); }, 0);
         return pad;
       });
     }
@@ -10122,9 +10254,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   window.addEventListener('resize', function () {
     var w = window.innerWidth, h = window.innerHeight;
     if (w === lastW && Math.abs(h - lastH) < 100) return;
-    lastW = w; lastH = h; sizeAll();
+    lastW = w; lastH = h; dockCheck(); sizeAll();
   });
-  window.addEventListener('orientationchange', function () { setTimeout(function () { lastW = window.innerWidth; lastH = window.innerHeight; sizeAll(); }, 250); });
+  window.addEventListener('orientationchange', function () { setTimeout(function () { lastW = window.innerWidth; lastH = window.innerHeight; dockCheck(); sizeAll(); }, 250); });
   /* Work saved on this iPad that did not reach the server (the page closed while offline) is sent when the hub next
      opens, and again when the connection comes back, not only when that question is opened again. */
   var swept = false;
