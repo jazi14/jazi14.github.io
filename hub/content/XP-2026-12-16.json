@@ -1,0 +1,431 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-16",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: where do the angles sit, and what is left?",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. For x, type just the number. For an angle, type the number of degrees.",
+ "skills": {
+  "par-eq": "Angle equations at parallel lines",
+  "par-test": "Decide whether lines are parallel",
+  "frac-mult-apply": "Fraction multiplication in real problems",
+  "par-all": "Find every angle at parallel lines"
+ },
+ "sections": [
+  {
+   "name": "Angle equations: where do the two angles sit?",
+   "desc": "First find where the two angles sit. Then decide: equal, or add to 180°? Do that before you write the equation.",
+   "items": [
+    {
+     "id": "x1",
+     "q": "Lines m and n are parallel. Look at the two angles marked with x.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "They are equal",
+         "They add to 180°"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "Before you write an equation: are the two angles marked with x equal, or do they add to 180°?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "40"
+       },
+       "label": "b",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "40",
+         "x = 40"
+        ],
+        "no": [
+         "10",
+         "50",
+         "160"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "120"
+       },
+       "label": "c",
+       "prompt": "The angle marked y measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "120",
+         "120°",
+         "120 degrees"
+        ],
+        "no": [
+         "60",
+         "40",
+         "30"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The two angles are at the same crossing, side by side on line t. Together they make a straight line, so they add to 180°.",
+      "b) 3x + x + 20 = 180",
+      "4x + 20 = 180, so 4x = 180 − 20 = 160",
+      "x = 160 ÷ 4 = 40",
+      "Check: 3 × 40 = 120 and 40 + 20 = 60, and 120 + 60 = 180",
+      "c) y and the (3x)° angle are in the same corner at the two crossings. They are corresponding angles, so y = 120°.",
+      "Answers: a) they add to 180°, b) x = 40, c) y = 120°"
+     ],
+     "skill": "par-eq",
+     "hint": "Are the two angles with x at the same crossing or at different crossings? Put your finger on each one. What shape do they make together?",
+     "min": 5,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"300.4\" y1=\"28\" x2=\"159.6\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"314.4\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"195.0\" y=\"191.0\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(3x)°</text><text x=\"171.9\" y=\"231.0\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(x + 20)°</text><text x=\"258.5\" y=\"81.0\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\" font-weight=\"700\">y</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: (3x)° at the lower crossing, upper left, (x + 20)° at the lower crossing, lower left, y at the upper crossing, upper left."
+      }
+     ]
+    },
+    {
+     "id": "x2",
+     "q": "Lines m and n are parallel. Look at the two angles marked with x.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "They are equal",
+         "They add to 180°"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Before you write an equation: are the two angles marked with x equal, or do they add to 180°?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "28"
+       },
+       "label": "b",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "28",
+         "x = 28"
+        ],
+        "no": [
+         "19.75",
+         "56",
+         "7",
+         "11"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "123"
+       },
+       "label": "c",
+       "prompt": "Each angle marked with x measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "123",
+         "123°",
+         "123 degrees"
+        ],
+        "no": [
+         "57",
+         "28",
+         "140"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The two angles are at the same crossing, across the point from each other. They are vertical angles, so they are equal.",
+      "b) 5x − 17 = 3x + 39",
+      "Take 3x from both sides: 2x − 17 = 39",
+      "Add 17 to both sides: 2x = 56, so x = 28",
+      "c) 5 × 28 − 17 = 123 and 3 × 28 + 39 = 123. Both match.",
+      "Answers: a) they are equal, b) x = 28, c) 123°"
+     ],
+     "skill": "par-eq",
+     "hint": "Are these two angles side by side on one line, or across the point from each other? What do you know about a pair like that?",
+     "min": 5,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"309.2\" y1=\"28\" x2=\"150.8\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"323.2\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"263.2\" y=\"81.0\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(5x − 17)°</text><text x=\"266.9\" y=\"121.0\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(3x + 39)°</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: (5x − 17)° at the upper crossing, upper left, (3x + 39)° at the upper crossing, lower right."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Which x makes the lines parallel?",
+   "desc": "Name the angle pair first. Then use what you know about that pair at parallel lines, and check with your x at the end.",
+   "items": [
+    {
+     "id": "x3",
+     "q": "Lines m and n are not marked parallel. Find the value of x that makes them parallel. Then put your x into both angles to check it.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "15"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "15",
+         "x = 15"
+        ],
+        "no": [
+         "17.2",
+         "4",
+         "30"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "79"
+       },
+       "label": "b",
+       "prompt": "The (4x + 19)° angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "79",
+         "79°",
+         "79 degrees"
+        ],
+        "no": [
+         "69",
+         "15",
+         "60",
+         "89"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "79"
+       },
+       "label": "c",
+       "prompt": "The (6x − 11)° angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "79",
+         "79°",
+         "79 degrees"
+        ],
+        "no": [
+         "101",
+         "15",
+         "90",
+         "81"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The two angles are in the same corner at the two crossings: corresponding angles. The lines are parallel when they are equal.",
+      "a) 4x + 19 = 6x − 11",
+      "Take 4x from both sides: 19 = 2x − 11",
+      "Add 11 to both sides: 30 = 2x, so x = 15",
+      "b) 4 × 15 = 60 and 60 + 19 = 79",
+      "c) 6 × 15 = 90 and 90 − 11 = 79. Both angles match, so x is right.",
+      "Answers: a) x = 15, b) 79°, c) 79°"
+     ],
+     "skill": "par-test",
+     "hint": "Name the pair first. What must be true of that pair for the lines to be parallel? At the end, if your two angles do not match, look at your last adding or taking away again.",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"253.7\" y1=\"28\" x2=\"206.3\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"267.7\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"255.1\" y=\"81.0\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(4x + 19)°</text><text x=\"233.8\" y=\"191.0\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(6x − 11)°</text></svg>",
+       "alt": "Two lines that are not marked parallel, m and n, cut by a line t. Marked angles: (4x + 19)° at the upper crossing, upper right, (6x − 11)° at the lower crossing, upper right."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "What is left?",
+   "desc": "Read the last words of each part. Decide which part of the field it asks about before you work.",
+   "items": [
+    {
+     "id": "y1",
+     "q": "A farmer has a field of 8/9 acre. She plants corn on 3/8 of the field. The rest of the field is grass.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/3",
+        "form": "fraction",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "How many acres are corn? Write your answer in simplest form.",
+       "unit": "acre",
+       "tests": {
+        "ok": [
+         "1/3"
+        ],
+        "no": [
+         "3/8",
+         "5/8",
+         "37/72"
+        ],
+        "nudge": [
+         "24/72",
+         "3/9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5/9",
+        "form": "fraction",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "How many acres are grass? Write your answer in simplest form.",
+       "unit": "acre",
+       "tests": {
+        "ok": [
+         "5/9"
+        ],
+        "no": [
+         "5/8",
+         "1/3",
+         "2/3"
+        ],
+        "nudge": [
+         "15/27"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Corn is 3/8 of 8/9 acre: 3/8 × 8/9. 3 with 9 gives 1 and 3, and 8 with 8 gives 1 and 1: 1/1 × 1/3 = 1/3",
+      "b) Grass is the part of the field that is left: 8/9 − 1/3 = 8/9 − 3/9 = 5/9",
+      "Check: 3/9 + 5/9 = 8/9, the whole field.",
+      "Answers: a) 1/3 acre, b) 5/9 acre"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Draw the whole field as a bar and mark the corn part. Which part of the bar does each question ask about, and how big was the whole field to start with?",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "Stretch: a triangle between parallel lines",
+   "desc": "A side of the triangle crosses both lines, so it makes the same pairs of angles you know.",
+   "items": [
+    {
+     "id": "w1",
+     "q": "Lines m and n are parallel. Triangle ABC has A on line m and B and C on line n. Find the angles marked p, q and x.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "48"
+       },
+       "label": "a",
+       "prompt": "p (angle B of the triangle) =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "48",
+         "48°",
+         "48 degrees"
+        ],
+        "no": [
+         "132",
+         "67",
+         "42"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "67"
+       },
+       "label": "b",
+       "prompt": "q (angle C of the triangle) =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "67",
+         "67°",
+         "67 degrees"
+        ],
+        "no": [
+         "113",
+         "48",
+         "23"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "65"
+       },
+       "label": "c",
+       "prompt": "x (angle A of the triangle) =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "65",
+         "65°",
+         "65 degrees"
+        ],
+        "no": [
+         "115",
+         "180",
+         "63"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The 48° angle and p are alternate interior angles (m, n and side AB), so p = 48°.",
+      "b) The 67° angle and q are alternate interior angles (m, n and side AC), so q = 67°.",
+      "c) The three angles at A make a straight line on m: 48 + x + 67 = 180, so x = 180 − 115 = 65",
+      "Check: the triangle's angles are 48 + 67 + 65 = 180",
+      "Answers: p = 48°, q = 67°, x = 65°"
+     ],
+     "skill": "par-all",
+     "hint": "Each side of the triangle is a transversal of m and n. The three angles at A sit on a straight line.",
+     "stretch": true,
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 270\" width=\"460\" height=\"270\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"20\" y1=\"60\" x2=\"440\" y2=\"60\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"452.0\" y=\"52.0\" font-size=\"17\" text-anchor=\"end\" fill=\"#13212B\" font-weight=\"700\">m</text><polyline points=\"382.0,66.0 390.0,60.0 382.0,54.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"20\" y1=\"225\" x2=\"440\" y2=\"225\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"452.0\" y=\"217.0\" font-size=\"17\" text-anchor=\"end\" fill=\"#13212B\" font-weight=\"700\">n</text><polyline points=\"382.0,231.0 390.0,225.0 382.0,219.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><polygon points=\"190.7,60.0 42.2,225.0 260.8,225.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M168.7,60.0 A22,22 0 0 0 176.0,76.3\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"139.6\" y=\"88.8\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">48°</text><path d=\"M199.3,80.3 A22,22 0 0 0 212.7,60.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"225.8\" y=\"89.2\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">67°</text><path d=\"M64.2,225.0 A22,22 0 0 0 56.9,208.7\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"93.3\" y=\"208.2\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">p</text><path d=\"M252.2,204.7 A22,22 0 0 0 238.8,225.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"225.8\" y=\"207.8\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">q</text><path d=\"M176.0,76.3 A22,22 0 0 0 199.3,80.3\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"183.8\" y=\"107.4\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text><text x=\"190.7\" y=\"48.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">A</text><text x=\"38.2\" y=\"247.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">B</text><text x=\"264.8\" y=\"247.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">C</text></svg>",
+       "alt": "Two parallel lines m and n. Triangle ABC has B and C on line n and A on line m. 48°: at A, between line m on the left and side AB; 67°: at A, between line m on the right and side AC; p: angle B inside the triangle; q: angle C inside the triangle; x: angle A inside the triangle."
+      }
+     ],
+     "pool": "L038-pool/q38"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "schema": 1,
+ "id": "TH-2026-12-16",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking: undo the steps and plan ahead",
+ "instructions": "Each puzzle has one answer. Think first, use your pad, then type the answer and press Check.",
+ "skills": {
+  "think-strategy": "Thinking: strategy (smaller cases, working backwards, games)"
+ },
+ "sections": [
+  {
+   "name": "Strategy puzzles",
+   "desc": "Try a smaller case, or start at the end and work backwards. Then check your answer forward.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Omar had some stickers. First he gave 6 of them to his sister. Then his uncle gave him just enough new stickers to double what he had left. Now Omar has 18 stickers. How many stickers did he have at the start?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "15",
+        "form": "integer"
+       },
+       "unit": "stickers",
+       "tests": {
+        "ok": [
+         "15"
+        ],
+        "no": [
+         "3",
+         "30",
+         "12",
+         "9",
+         "24"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Start at the end and undo each step, last step first.",
+      "Before his uncle doubled them he had 18 ÷ 2 = 9.",
+      "Before he gave 6 away he had 9 + 6 = 15.",
+      "Check forward: 15 − 6 = 9 and 9 × 2 = 18.",
+      "Answer: 15 stickers"
+     ],
+     "skill": "think-strategy",
+     "hint": "What do you notice about the last thing that happened in the story? Try a smaller case first: a boy gave 1 sticker away, then his stickers were doubled, and he ended with 8. How many did he have at the start?",
+     "min": 2
+    },
+    {
+     "id": "t2",
+     "q": "Five players join a chess day. Each player plays one game against every other player. How many games are played in all?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "10",
+        "form": "integer"
+       },
+       "unit": "games",
+       "tests": {
+        "ok": [
+         "10"
+        ],
+        "no": [
+         "20",
+         "25",
+         "5",
+         "4",
+         "15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Try smaller cases: 2 players make 1 game, and 3 players make 3 games.",
+      "Each new player plays everyone who is already there, so the 4th player adds 3 games and the 5th player adds 4 games.",
+      "1 + 2 + 3 + 4 = 10",
+      "Another way: 5 players with 4 games each is 5 × 4 = 20, but that counts every game twice, and 20 ÷ 2 = 10.",
+      "Answer: 10 games"
+     ],
+     "skill": "think-strategy",
+     "hint": "Draw a dot for each player and a line for each game. How many lines are there with 2 players? With 3 players? What do you notice each time one more player joins?",
+     "min": 3
+    },
+    {
+     "id": "t3",
+     "q": "There are 15 counters on the table. Two players take turns. On each turn a player takes 1, 2 or 3 counters. The player who takes the last counter wins. You go first. How many counters should you take on your first turn so that you can always win, however your friend plays?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3",
+        "form": "integer"
+       },
+       "prompt": "Type 1, 2 or 3.",
+       "unit": "counters",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "1",
+         "2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Look at small cases. With 4 counters left on your friend's turn, your friend loses: whatever your friend takes, you can take the rest.",
+      "The same is true with 8 or 12 counters left on your friend's turn: you always take enough to make 4 together with your friend's move.",
+      "So leave 12 counters after your first turn: 15 − 12 = 3.",
+      "Answer: take 3 counters"
+     ],
+     "skill": "think-strategy",
+     "hint": "Play the game with fewer counters first: 5, then 6, then 7. What do you notice about the pile you want to leave for your friend?",
+     "min": 4
+    },
+    {
+     "id": "t4",
+     "q": "A bus leaves the station with some riders. At the first stop, half of the riders get off, and then 3 people get on. At the second stop, half of the riders on the bus get off, and then 4 people get on. Now there are 12 riders. How many riders were on the bus when it left the station?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "26",
+        "form": "integer"
+       },
+       "unit": "riders",
+       "tests": {
+        "ok": [
+         "26"
+        ],
+        "no": [
+         "16",
+         "13",
+         "37",
+         "70",
+         "22"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Start at the end and undo the second stop first.",
+      "Before the 4 people got on there were 12 − 4 = 8 riders. That was half, so there were 8 × 2 = 16 riders when the bus reached the second stop.",
+      "Now undo the first stop. Before the 3 people got on there were 16 − 3 = 13 riders. That was half, so there were 13 × 2 = 26 riders at the start.",
+      "Check forward: 26 ÷ 2 + 3 = 16 and 16 ÷ 2 + 4 = 12.",
+      "Answer: 26 riders"
+     ],
+     "skill": "think-strategy",
+     "hint": "What do you notice about the order of the two things that happened at each stop? Start from the 12 riders and undo one thing at a time. Try a bus with only one stop first.",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "How I found it",
+   "desc": "Tell how you solved one puzzle, in your own words.",
+   "items": [
+    {
+     "id": "t5",
+     "q": "How I found it. Choose the hardest puzzle in this set that you got right, or the one you got furthest on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "Example: The hardest one was the bus puzzle, and I tried starting at the end: 12 − 4 = 8 and 8 × 2 = 16. Next I undid the first stop: 16 − 3 = 13 and 13 × 2 = 26. I checked by going forward: 26 ÷ 2 + 3 = 16 and 16 ÷ 2 + 4 = 12.",
+        "look": "Names the puzzle, says what was tried first, gives the steps in order with numbers, and says how the answer was checked."
+       },
+       "prompt": "Write 3 sentences with numbers in them: which puzzle it was and what you tried first, what you did next, and how you checked your answer."
+      }
+     ],
+     "a": [
+      "A full answer names the puzzle, the first thing tried, the steps in order with numbers, and a check.",
+      "Answer: marked by a parent or your tutor"
+     ],
+     "skill": "think-strategy",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}

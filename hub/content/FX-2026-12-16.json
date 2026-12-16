@@ -1,0 +1,310 @@
+{
+ "schema": 1,
+ "id": "FX-2026-12-16",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Facts round: 10 multiplication facts",
+ "instructions": "Say each fact to yourself, then type the answer and press Check.",
+ "skills": {
+  "mult-facts": "Multiplication facts"
+ },
+ "sections": [
+  {
+   "name": "Facts",
+   "desc": "Say the fact to yourself, then type the answer.",
+   "items": [
+    {
+     "id": "f1",
+     "q": "8 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "64",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "64"
+        ],
+        "no": [
+         "56",
+         "72",
+         "16"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "8 × 8 = 64",
+      "Answer: 64"
+     ],
+     "skill": "mult-facts",
+     "min": 0.3
+    },
+    {
+     "id": "f2",
+     "q": "7 × 4",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "28",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "28"
+        ],
+        "no": [
+         "21",
+         "35",
+         "11"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 × 4 = 28",
+      "Answer: 28"
+     ],
+     "skill": "mult-facts",
+     "min": 0.3
+    },
+    {
+     "id": "f3",
+     "q": "3 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "24",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "21",
+         "27",
+         "11"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "3 × 8 = 24",
+      "Answer: 24"
+     ],
+     "skill": "mult-facts",
+     "min": 0.3
+    },
+    {
+     "id": "f4",
+     "q": "6 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "48",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "48"
+        ],
+        "no": [
+         "42",
+         "54",
+         "14"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 × 8 = 48",
+      "Answer: 48"
+     ],
+     "skill": "mult-facts",
+     "min": 0.3
+    },
+    {
+     "id": "f5",
+     "q": "5 × 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "45",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "45"
+        ],
+        "no": [
+         "40",
+         "50",
+         "14"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "5 × 9 = 45",
+      "Answer: 45"
+     ],
+     "skill": "mult-facts",
+     "min": 0.3
+    },
+    {
+     "id": "f6",
+     "q": "7 × 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "63",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "63"
+        ],
+        "no": [
+         "56",
+         "70",
+         "16"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 × 9 = 63",
+      "Answer: 63"
+     ],
+     "skill": "mult-facts",
+     "min": 0.3
+    },
+    {
+     "id": "f7",
+     "q": "3 × 7",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "21",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "21"
+        ],
+        "no": [
+         "18",
+         "24",
+         "10"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "3 × 7 = 21",
+      "Answer: 21"
+     ],
+     "skill": "mult-facts",
+     "min": 0.3
+    },
+    {
+     "id": "f8",
+     "q": "7 × 6",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "42",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "42"
+        ],
+        "no": [
+         "35",
+         "49",
+         "13"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 × 6 = 42",
+      "Answer: 42"
+     ],
+     "skill": "mult-facts",
+     "min": 0.3
+    },
+    {
+     "id": "f9",
+     "q": "9 × 8",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "72",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "72"
+        ],
+        "no": [
+         "63",
+         "81",
+         "17"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9 × 8 = 72",
+      "Answer: 72"
+     ],
+     "skill": "mult-facts",
+     "min": 0.3
+    },
+    {
+     "id": "f10",
+     "q": "6 × 6",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "36",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "36"
+        ],
+        "no": [
+         "30",
+         "42",
+         "12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 × 6 = 36",
+      "Answer: 36"
+     ],
+     "skill": "mult-facts",
+     "min": 0.3
+    }
+   ]
+  }
+ ]
+}
