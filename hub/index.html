@@ -915,6 +915,19 @@ html.spad-dock.spad-booking body{padding-bottom:calc(var(--dock-hb) + 16px)}
 
 #v-math .lrow.locked { opacity: .62; }
 #v-math .lrow.locked .t { font-weight: 600; }
+/* his typing, live in the adults' Answers box (16 Dec 2026) */
+.anskey .atyping { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; height: 38px; box-sizing: border-box; overflow: hidden; margin: 4px 0 8px 26px; padding: 0 10px; border-radius: 10px; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); font-size: .95rem; }
+.anskey .atyping .lab { flex: none; font-weight: 700; white-space: nowrap; }
+.anskey .atyping .val { flex: 1 1 auto; min-width: 4ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+.anskey .atyping .res { flex: 0 1 auto; min-width: 0; margin-left: auto; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.anskey .atyping.wait .lab { color: var(--ink-2); font-weight: 600; }
+@media (max-width: 480px) { .anskey .atyping { margin-left: 0; gap: 6px; font-size: .88rem; padding: 0 8px; } .anskey .atyping .val { font-size: 1rem; } }
+.anskey .atyping.typing { background: var(--warn-soft); border-color: var(--warn); } .anskey .atyping.typing .lab { color: var(--warn); }
+.anskey .atyping .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--warn); animation: atyblink 1s infinite; }
+@keyframes atyblink { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .anskey .atyping .dot { animation: none; } }
+.anskey .atyping.chk { background: var(--good-soft); border-color: var(--good); } .anskey .atyping.chk .lab { color: var(--good); }
+.anskey .atyping.bad { background: var(--bad-soft); border-color: var(--bad); } .anskey .atyping.bad .lab { color: var(--bad); }
 /* his working in the answer book */
 .awork{margin-top:12px;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;background:var(--card)}
 .awork-head{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
@@ -2817,7 +2830,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     stopTicker();
     var id = arg && arg.id, m = H.store.col('lessons').get(id);
     if (lockedFor(id)) { P = null; H.openSet = null; hereWatch(); sayWhere(); showLocked(arg); return; }
-    lockedArg = null; P = null; hereWatch(); H.openSet = id;
+    lockedArg = null; P = null; hereWatch(); typeWatch(); H.openSet = id;
     root.replaceChildren(el('div', { class: 'ptop' }, el('div', { class: 'line' }, el('button', { class: 'btn quiet', type: 'button', text: 'Back', onclick: function () { H.go((arg && arg.from) || 'today'); } }), el('span', { class: 'ttl', text: 'Opening' }))),
       el('div', { class: 'empty' }, el('span', { text: 'Loading the lesson.' })));
     if (!m) { fail('This lesson is not in the hub any more.', arg); return; }
@@ -2831,6 +2844,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       A = A ? H.clone(A) : newAttempt(Object.assign({ id: id }, m), L);
       A.q = A.q || {}; A.days = A.days || {};
       P = { id: id, m: m, L: L, A: A, items: flat(L), idx: 0, from: (arg && arg.from) || 'today', draft: {}, saved: !fresh, lastMs: H.ms(), lastTouch: H.ms(), unsavedTime: 0, test: L.kind === 'test', teachOpen: false };
+      if (adultView()) P.A0 = H.clone(A);   // his attempt as opened: her own taps on her page change P.A, never this
+      typeWatch();
       if (resync) H.store.put('attempts/' + id, A).catch(function () { /* stays in local copy */ });
       if (P.test) return startTestView();
       var firstOpen = P.items.findIndex(function (x) { var Q = A.q[x.it.id]; return !(Q && Q.done); });
@@ -2893,6 +2908,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       } catch (e) { v = ''; }
       box.append(el('div', { class: 'arow' + (self ? ' model' : '') }, el('span', { class: 'al', text: p.label ? p.label + ')' : '' }),
         el('span', {}, self ? el('span', { class: 'mk', text: 'Model answer: ' }) : null, el('span', { class: 'av', text: v || 'No key in this question' }))));
+      if (P && !P.test) { try { box.append(typingLine(it, p)); } catch (e) { /* the key stays shown */ } }
     });
     var steps = (Array.isArray(it.a) ? it.a : typeof it.a === 'string' && it.a ? [it.a] : []).filter(function (t) { return typeof t === 'string' && t; });
     if (steps.length) {
@@ -2902,6 +2918,110 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       box.append(d);
     }
     return box;
+  }
+  /* His typing, live in the Answers box of the parent's and tutor's lesson page (Taimoor, 16 Dec 2026: "I should be
+     able to see it right away in the answer block"). His page sends each change to an answer and each Check over the
+     live link (HubScratch.typed); nothing is stored by it, his saved attempt stays the record. Lessons and practice
+     sets only, never a test. */
+  function shownAns(p, v) {
+    var ans = p.ans || {};
+    if ((ans.type === 'choice' || ans.type === 'multi') && v !== '' && v != null) return (Array.isArray(v) ? v : [v]).map(function (i) { return String((ans.options || [])[i]); }).join(', ');
+    return v == null ? '' : String(v);
+  }
+  /* Each message carries at (his clock: when he typed it, or when the part was checked, the same time his saved copy
+     keeps), so the adult's page keeps the newest of the live messages and his saved attempt, and age (how long ago he
+     typed it) for "is typing" (review 23). Never lets an error reach his saving. */
+  function tellPart(it, p, v, ps, resend) {
+    try {
+      if (!P || P.test || adultView() || !window.HubScratch || !HubScratch.typed) return;
+      var key = it.id + '|' + pkey(p), now = H.now().getTime(), at;
+      P.typedAt = P.typedAt || {};
+      P.typedSt = P.typedSt || {};
+      if (ps && ps.st && ps.st !== 'nudge') at = Date.parse(ps.at) || now;
+      else if (resend) at = P.typedAt[key] || now;
+      else { at = P.typedAt[key] = now; P.typedSt[key] = ps && ps.st === 'nudge' ? 'nudge' : null; }   // a resend keeps "not graded" (review 24)
+      HubScratch.typed({ lessonId: P.id, qid: it.id, part: pkey(p), v: shownAns(p, v), st: ps ? ps.st : null, tries: ps ? ps.tries || 0 : 0, at: at, age: Math.max(0, now - at) });
+    } catch (e) { /* the live line is a nicety; his work saves regardless */ }
+  }
+  function tellChecked(it, Q) { it.parts.forEach(function (p) { var ps = Q.p && Q.p[pkey(p)]; if (ps && ps.st) tellPart(it, p, ps.v, ps); }); }
+  setInterval(function () {      // an adult page opened while he is mid-answer gets what he has typed within 10 s
+    if (!P || P.test || P.mode !== 'q' || adultView() || document.visibilityState === 'hidden') return;
+    var x = P.items[P.idx], d = x && P.draft[x.it.id]; if (!d) return;
+    var Q = P.A.q[x.it.id] || { p: {} };
+    x.it.parts.forEach(function (p) {
+      var k = pkey(p), ps = (Q.p || {})[k];
+      if (d[k] == null || d[k] === '' || partResolved(ps) || (ps && JSON.stringify(ps.v) === JSON.stringify(d[k]))) return;
+      tellPart(x.it, p, d[k], P.typedSt && P.typedSt[x.it.id + '|' + k] === 'nudge' ? { st: 'nudge', tries: 0 } : null, true);
+    });
+  }, 10000);
+  var TYW = { id: null, stop: null, live: {}, chk: {}, iv: null };
+  function typeWatch() {                   // parent and tutor: listen for his typing in the set they have open
+    try {
+      var want = P && adultView() && !P.test && window.HubScratch && HubScratch.typing ? P.id : null;
+      if (TYW.id === want) return;
+      if (TYW.stop) TYW.stop();
+      clearInterval(TYW.iv);
+      TYW = { id: want, stop: null, live: {}, chk: {}, iv: null };
+      if (!want) return;
+      var listen = function () {
+        TYW.stop = HubScratch.typing(want, function (m) {
+          if (!P || P.id !== want) return;
+          var key = m.qid + '|' + m.part, chk = m.st && m.st !== 'nudge', box = chk ? TYW.chk : TYW.live, old = box[key];
+          if (old && (chk ? later(old, m) : (old.at || 0) > (m.at || 0))) return;     // an older message arriving late never wins
+          m.got = Date.now(); box[key] = m;
+          paintTyping(m.qid);
+        });
+      };
+      listen();
+      TYW.iv = setInterval(function () {      // "is typing" turns to "typed, not checked" after a minute; his saved copy catches up
+        if (!TYW.stop && TYW.id === want) listen();
+        var x = P && P.mode === 'q' && P.items[P.idx]; if (x) paintTyping(x.it.id);
+      }, 15000);
+    } catch (e) { /* the live lines are a nicety; her lesson page opens regardless */ }
+  }
+  // checked states rank by tries first (a part only moves forward: 1st try, then 2nd), then by his clock (review 24)
+  function later(a, b) { return (a.tries || 0) !== (b.tries || 0) ? (a.tries || 0) > (b.tries || 0) : (a.at || 0) > (b.at || 0); }
+  function newerPart(a, b) { return !a ? b : !b ? a : (Date.parse(b.at) || 0) > (Date.parse(a.at) || 0) ? b : a; }
+  function tailOf(v, n) { v = String(v || ''); n = n || 60; return v.length > n ? '…' + v.slice(-n) : v; }
+  function typingLine(it, p) {
+    var k = pkey(p), key = it.id + '|' + k, ans = p.ans || {}, self = ans.type === 'self', choice = ans.type === 'choice' || ans.type === 'multi';
+    var Q0 = P && P.A0 && P.A0.q && P.A0.q[it.id], sA = P && att(P.id), sQ = sA && sA.q && sA.q[it.id];
+    var ps = newerPart(Q0 && Q0.p && Q0.p[k], sQ && sQ.p && sQ.p[k]), psAt = ps ? Date.parse(ps.at) || 0 : 0;   // his saved copies only, never her own taps
+    var lc = TYW.chk[key], lv = TYW.live[key];
+    // the latest of his saved copy and the live messages (reviews 23 and 24: a live message can be lost or late)
+    var saved = ps && ps.st && ps.st !== 'pending' ? { v: shownAns(p, ps.v), st: ps.st, tries: ps.tries || 1, at: psAt, ov: !!ps.ov } : null;
+    var chk = lc && saved ? (later(saved, lc) ? saved : lc) : lc || saved;
+    var typ = lv && lv.v !== '' && (!chk || lv.at > chk.at) ? lv : null;
+    if (!typ && !chk && !lv && ps && !ps.st && ps.v != null && ps.v !== '') typ = { v: shownAns(p, ps.v), st: 'nudge', at: psAt, got: 0, age: 0 };
+    var first = chk && chk.st === 'no' ? tailOf(chk.v, 12) : null;     // his wrong first try stays on the line while he types the second
+    var line = el('div', { class: 'atyping', 'data-ty': key, role: 'status' }), narrow = (window.innerWidth || 1000) < 480;   // short words on a phone (review 24)
+    if (typ) {
+      var fresh = typ.st !== 'nudge' && Date.now() - (typ.got || 0) + (typ.age || 0) < 60000;
+      line.classList.add('typing');
+      if (fresh) line.append(el('span', { class: 'dot', 'aria-hidden': 'true' }));
+      line.append(el('span', { class: 'lab', text: typ.st === 'nudge' ? (narrow ? 'Not graded:' : 'Not graded yet:') : fresh ? (self ? (narrow ? 'Writing:' : 'He is writing:') : choice ? (narrow ? 'Picked:' : 'He picked:') : (narrow ? 'Typing:' : 'He is typing:')) : (narrow ? 'Not checked:' : 'Typed, not checked:') }),
+        el('span', { class: 'val', text: self ? tailOf(typ.v) : typ.v || '' }));
+      if (first != null) line.append(el('span', { class: 'res', text: (narrow ? '1st: ' : '1st try: ') + first }));      // append(null) would print "null"
+      else if (typ.st === 'nudge') line.append(el('span', { class: 'res', text: 'Form to fix' }));
+      return line;
+    }
+    if (!chk) { line.classList.add('wait'); line.append(el('span', { class: 'lab', text: 'Not started yet' })); return line; }
+    var res = chk.ov ? 'Accepted' : chk.st === 'ok' ? ((chk.tries || 1) <= 1 ? 'Right' : 'Right, 2nd try') : chk.st === 'no' ? 'Wrong, 1 try left' : chk.st === 'out' ? 'Wrong twice' : chk.st === 'form' ? 'Wrong form'
+      : chk.st === 'self-ok' ? 'Says it matches' : chk.st === 'self-no' ? 'Says it differs' : '';
+    line.classList.add(chk.ov || chk.st === 'ok' || chk.st === 'self-ok' ? 'chk' : 'bad');
+    line.append(el('span', { class: 'lab', text: self ? (narrow ? 'Wrote:' : 'He wrote:') : (narrow ? 'Checked:' : 'He checked:') }), el('span', { class: 'val', text: self ? tailOf(chk.v) : chk.v || '' }));
+    if (res) line.append(el('span', { class: 'res', text: res }));
+    return line;
+  }
+  function paintTyping(qid) {
+    if (!P || !root) return;
+    var x = P.items.filter(function (y) { return y.it.id === qid; })[0]; if (!x) return;
+    var esc = window.CSS && CSS.escape ? CSS.escape : function (t) { return String(t).split('"').join(''); };
+    x.it.parts.forEach(function (p) {
+      var old = root.querySelector('.atyping[data-ty="' + esc(qid + '|' + pkey(p)) + '"]'); if (!old) return;
+      var nu = typingLine(x.it, p);
+      if (nu.className !== old.className || nu.textContent !== old.textContent) old.replaceWith(nu);   // unchanged lines are left alone
+    });
   }
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function guideFor(id) {
@@ -3316,6 +3436,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         b.addEventListener('click', function () {
           if (ans.type === 'multi') { var j = sel.indexOf(i); if (j >= 0) sel.splice(j, 1); else sel.push(i); d[k] = sel.slice(); }
           else { sel = i; d[k] = i; }
+          tellPart(it, p, d[k]);
           H.$$('button', box).forEach(function (bb, bi) { bb.setAttribute('aria-pressed', (ans.type === 'multi' ? sel.indexOf(bi) >= 0 : sel === bi) ? 'true' : 'false'); });
           if (test) saveTestAnswer(it, p);
         });
@@ -3326,7 +3447,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var waiting = autoOpen && !test;
       var ta = el('textarea', { id: 'ans-' + it.id + '-' + k, placeholder: waiting ? 'Answer the parts above first.' : 'Write your answer here.', disabled: locked || waiting, 'aria-label': 'Your written answer' + (p.label ? ' for part ' + p.label : '') });
       ta.value = String(val || '');
-      ta.addEventListener('input', function () { d[k] = ta.value; });
+      ta.addEventListener('input', function () { d[k] = ta.value; tellPart(it, p, ta.value); });
       if (test) ta.addEventListener('change', function () { saveTestAnswer(it, p); });
       row.append(ta);
       if (!test) {
@@ -3346,7 +3467,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (p.pre) line.append(el('span', { class: 'pre', text: p.pre }));
       var inp = el('input', { class: 'ans', id: 'ans-' + it.id + '-' + k, type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', inputmode: 'text', placeholder: C.describe(ans), disabled: locked, 'aria-label': 'Answer' + (p.label ? ' for part ' + p.label : '') });
       inp.value = String(val == null ? '' : val);
-      inp.addEventListener('input', function () { d[k] = inp.value; var r = inp.closest('.prow'); if (r) r.classList.remove('nudge', 'bad'); });
+      inp.addEventListener('input', function () { d[k] = inp.value; var r = inp.closest('.prow'); if (r) r.classList.remove('nudge', 'bad'); tellPart(it, p, inp.value); });
       inp.addEventListener('focus', function () { showSymbols(ans, inp); });
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if (test) { saveTestAnswer(it, p); focusNext(inp); } else checkQuestion(); } });
       if (test) inp.addEventListener('change', function () { saveTestAnswer(it, p); });
@@ -3487,6 +3608,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         setMsg(r.k, r.r.status === 'nudge' ? 'nudge' : 'bad', r.r.msg);
         if (r.r.status === 'nudge') { var ps0 = Q.p[r.k] = Q.p[r.k] || { v: r.v, tries: 0 }; ps0.nudges = (ps0.nudges || 0) + 1; }
       });
+      soft.forEach(function (r) { tellPart(it, r.p, r.v, { st: 'nudge', tries: 0 }); });
       return;                                         // fix the form first; nothing is graded yet
     }
     var changed = false;
@@ -3499,6 +3621,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       changed = true;
     });
     if (!changed) return;
+    tellChecked(it, Q);
     finishIfResolved(it, Q);
     if (!Q.done) touchDay();
     leaveTimeInto(it, Q);
@@ -3518,6 +3641,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function selfMark(it, p, st, text) {
     var Q = P.A.q[it.id] = P.A.q[it.id] || { p: {} }; Q.p = Q.p || {};
     Q.p[pkey(p)] = { v: String(text || ''), st: st, tries: 1, at: nowISO() };
+    tellPart(it, p, String(text || ''), Q.p[pkey(p)]);
     finishIfResolved(it, Q); leaveTimeInto(it, Q);
     save([it.id]); paintKeep();
   }
@@ -3753,7 +3877,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   H.views.register('lesson', {
     render: function (r) { root = r; },
     show: openLesson,
-    hide: function () { if (P) { leaveQuestion(); flushTime(); captureDrafts(); } stopTicker(); H.wake.release(); P = null; hereWatch(); sayWhere(); },
+    hide: function () { if (P) { leaveQuestion(); flushTime(); captureDrafts(); } stopTicker(); H.wake.release(); P = null; hereWatch(); sayWhere(); typeWatch(); if (!adultView() && window.HubScratch && HubScratch.typed) HubScratch.typed(null); },
     refresh: function () {
       if (!P) {                     // the locked screen follows the queue: a new number 1, or the set he asked for opens
         if (!lockedArg || H.views.current !== 'lesson') return;
@@ -9987,7 +10111,39 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }, WHERE_PING);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') whereBye(); else { WH.changed = performance.now(); whereSend(0); } });
   window.addEventListener('pagehide', whereBye);
+  var TY = { topic: null, link: null, last: {}, timer: {}, tries: {} };
   window.HubScratch = {
+    /* His typing for the parent's and tutor's Answers box (16 Dec 2026). His lesson page calls typed({ lessonId, qid,
+       part, v, st, tries }) on each change to an answer and on each Check. At most one message per part every 150 ms
+       goes over the live link, always the newest value; a Check goes at once. Nothing is stored. Topic
+       pad:his:@type:<lessonId>, which his account may send on and the adults may hear (rules on realtime.messages). */
+    typed: function (v) {
+      if (!v) { if (TY.link) TY.link.close(); Object.keys(TY.timer).forEach(function (t) { clearTimeout(TY.timer[t]); }); TY = { topic: null, link: null, last: {}, timer: {}, tries: {} }; return; }
+      if (role() !== 'student' || !db() || !v.lessonId) return;
+      var topic = 'pad:his:@type:' + v.lessonId;
+      if (TY.topic !== topic) {
+        if (TY.link) TY.link.close();
+        Object.keys(TY.timer).forEach(function (t) { clearTimeout(TY.timer[t]); });
+        TY = { topic: topic, link: link(topic, null), last: {}, timer: {}, tries: {} };
+      }
+      if (!TY.link) return;
+      var key = v.qid + '|' + v.part, me = TY;
+      var txt = String(v.v == null ? '' : v.v);
+      me.last[key] = { qid: String(v.qid), part: String(v.part), v: txt.length > 400 ? '…' + txt.slice(-400) : txt, st: v.st || null, tries: +v.tries || 0, at: +v.at || Date.now(), age: +v.age || 0 };
+      me.tries[key] = 0;
+      function flush() {
+        me.timer[key] = null; var x = me.last[key]; if (!x || TY !== me) return;
+        if (me.link.up()) me.link.send(x);
+        else if (++me.tries[key] < 20) me.timer[key] = setTimeout(flush, 300);    // the link is still joining
+      }
+      if (v.st) { clearTimeout(me.timer[key]); flush(); }
+      else if (!me.timer[key]) me.timer[key] = setTimeout(flush, 150);
+    },
+    typing: function (lessonId, onMsg) {   // parent and tutor: onMsg({ qid, part, v, st, tries }) for each message
+      var r = role(); if ((r !== 'tutor' && r !== 'parent') || !db() || !lessonId) return null;
+      var l = link('pad:his:@type:' + lessonId, function (m) { if (m && m.qid && m.part != null) onMsg(m); });
+      return l ? function () { l.close(); } : null;
+    },
     layout: function (card, o) {
       Object.keys(cache).forEach(function (k) { if (k !== o.key) cache[k].close(true); });
       var r0 = role();
