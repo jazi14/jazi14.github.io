@@ -938,6 +938,22 @@ html.spad-dock[data-dock="hide"] .qside .spad.spad-view:not(.full) > :not(.spad-
 html.spad-dock .qside .spad.full .spad-dockbar{display:none}
 html.spad-dock .qside:has(.spad.full){z-index:60}
 html.spad-dock .qside .spad.full{border-radius:0}
+/* 17 Dec 2026: iPhone Safari can leave the frame for pinned items moved up by visualViewport.offsetTop after the
+   keyboard closes. While that offset is there (html.vv-shift, --vvo; set by the watcher at the end of the page), every
+   pinned item moves down by it. Items that hold another fixed item move by their own top and bottom, never by a
+   transform, so the item inside stays placed against the screen. */
+html.vv-shift body::before,html.vv-shift nav.tabs,html.vv-shift .chatp,html.vv-shift .toast,html.vv-shift .lt-badge,
+html.vv-shift .lt-panel,html.vv-shift .cw-look{translate:0 var(--vvo)}
+html.vv-shift .spad.full,html.vv-shift .reader,html.vv-shift .gate,html.vv-shift .lt-shade{top:var(--vvo);bottom:calc(0px - var(--vvo))}
+html.vv-shift.spad-dock .qside{bottom:calc(0px - var(--vvo))}
+html.vv-shift.spad-dock body > .spad.full{top:auto;bottom:calc(0px - var(--vvo))}
+html.vv-shift.spad-dock .qside .spad.full{top:var(--vvo);bottom:calc(0px - var(--vvo))}
+html.vv-shift .ptop{top:calc(env(safe-area-inset-top,0px) + var(--vvo))}
+html.vv-shift .bar{top:calc(env(safe-area-inset-top,0px) + var(--vvo))}
+html.vv-shift .cw-dock{bottom:calc(0px - var(--vvo))}
+@media (min-width:900px){ html.vv-shift nav.tabs{translate:none;top:calc(env(safe-area-inset-top,0px) + 10px + var(--vvo))} }
+.vv-probe{position:fixed;left:0;top:0;width:0;height:100vh;visibility:hidden;pointer-events:none}
+@supports (height:1dvh){ .vv-probe{height:100dvh} }
 /* his own long words (typed on his pad) wrap in the answer book instead of widening the page */
 .awork-text{overflow-wrap:anywhere}
 /* the answer book's "Write on his pad": the same dock (Half or Tall), and the book stays usable above it */
@@ -9281,11 +9297,16 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (vv) {
       var fit = function () {
         if (!panel || panel.hidden) return;
-        var gap = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-        panel.style.bottom = gap + 'px';
-        panel.style.maxHeight = mini ? '' : Math.max(220, Math.min(720, Math.round(vv.height * 0.66))) + 'px';
+        // only while a text box has the focus: iPhone Safari can keep the keyboard's height after it closes (17 Dec)
+        var typing = window.HubViewport ? HubViewport.typing() : true;
+        var gap = typing ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+        panel.style.bottom = gap ? Math.round(gap) + 'px' : '';
+        var room0 = typing ? vv.height : window.innerHeight;   // a stuck keyboard height does not shrink the sheet
+        panel.style.maxHeight = mini ? '' : Math.max(220, Math.min(720, Math.round(room0 * 0.66))) + 'px';
       };
       vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); panel._fit = fit;
+      document.addEventListener('focusout', function () { setTimeout(fit, 60); });
+      document.addEventListener('focusin', function () { setTimeout(fit, 60); });
     }
     return panel;
   }
@@ -9667,7 +9688,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return on;
   }
   // the top of the dock in Tall stays below the lesson's top bar
-  function dockTop() { var pt = [].filter.call(document.querySelectorAll('.ptop'), function (e) { return !!e.offsetParent; })[0], b = pt ? pt.getBoundingClientRect().bottom : 0; root.style.setProperty('--dock-top', Math.max(0, Math.round(b)) + 'px'); }
+  function dockTop() { var pt = [].filter.call(document.querySelectorAll('.ptop'), function (e) { return !!e.offsetParent; })[0], b = (pt ? pt.getBoundingClientRect().bottom : 0) - (window.HubViewport ? HubViewport.offset() : 0); root.style.setProperty('--dock-top', Math.max(0, Math.round(b)) + 'px'); }
   // the button she tapped last (Safari does not focus a tapped button), so her pad can keep that question in view
   var lastTap = null;
   document.addEventListener('click', function (e) { var b = e.target && e.target.closest ? e.target.closest('button') : null; if (b) lastTap = { el: b, at: Date.now() }; }, true);
@@ -10955,6 +10976,106 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   window.addEventListener('online', function () { flushAll(); sweep(); });
   window.addEventListener('pagehide', function () { flushAll(); byeAll(); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { flushAll(); byeAll(); } else helloAll(); });
+})();
+</script>
+<script>
+/* 17 Dec 2026: keep pinned items on the screen when iPhone Safari leaves visualViewport.offsetTop at the keyboard's
+   height after the keyboard closes (see the stylesheet's html.vv-shift rules). Also saves the screen numbers on a
+   parent's or tutor's device, so the cause can be confirmed from the database. */
+(function () {
+  var vv = window.visualViewport, root = document.documentElement, cur = 0, raf = 0, nudged = 0, poll = null;
+  function isText(a) {
+    return !!a && !!a.tagName && (a.isContentEditable || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' ||
+      (a.tagName === 'INPUT' && !/^(button|checkbox|radio|range|submit|reset|file|color|image|hidden)$/i.test(a.type || '')));
+  }
+  function typing() { return isText(document.activeElement); }
+  function adult() { var m = window.HUB_ME || {}; return m.role === 'parent' || m.role === 'tutor'; }
+  function phone() {                     // the dock's own test: a touch screen whose short side is 600 px or less
+    var sc = window.screen || {}, side = Math.min(sc.width || 9999, sc.height || 9999);
+    return side <= 600 && !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  }
+  function cfg() { try { return (window.Hub && Hub.store && Hub.store.col('config').get('hub')) || {}; } catch (e) { return {}; } }
+  function offset() {
+    // adults' touch screens only (review 29): his iPad keeps today's placement; config/hub.vvShift = false turns it off
+    if (!vv || !adult() || !phone() || cfg().vvShift === false) return 0;
+    if (typing() || Math.abs((vv.scale || 1) - 1) > 0.001) return 0;
+    var o = Math.round(vv.offsetTop || 0);
+    return o >= 8 ? o : 0;
+  }
+  function apply(why) {
+    raf = 0;
+    var o = offset();
+    if (o === cur) return;
+    var was = cur; cur = o;
+    if (o) root.style.setProperty('--vvo', o + 'px'); else root.style.removeProperty('--vvo');
+    root.classList.toggle('vv-shift', o > 0);
+    if (!was !== !o) {                   // the move turned on or off (not each small change while it is on)
+      note(o ? 'shift' : 'clear');
+      clearInterval(poll); poll = o ? setInterval(soon, 1000) : null;   // iOS reports offsetTop late: look again while moved
+    }
+  }
+  function soon() { if (!raf) raf = (window.requestAnimationFrame || setTimeout)(function () { apply(); }); }
+  // the keyboard closed: if the offset is still there, nudge the scroll by 1 px and back, then measure again
+  function closed() {
+    soon(); note('kbclose');
+    if (offset() && Date.now() - nudged > 2000) {
+      nudged = Date.now(); var x = window.scrollX, y = window.scrollY;
+      try { window.scrollTo(x, y > 0 ? y - 1 : y + 1); window.scrollTo(x, y); } catch (e) { /* ignore */ }   // up first: moves at the end of the page
+      setTimeout(soon, 200); setTimeout(function () { note('nudged'); }, 250);
+    }
+  }
+  // ---- screen numbers for the parent's and tutor's devices ----
+  var samples = [], probe = null, dev = '', visit = '', lastScrollNote = 0, scrollT = null, seen = false, writes = 0, scrollNotes = 0;
+  var DIAG_END = Date.parse('2027-02-01T05:00:00Z');
+  function who() { var m = window.HUB_ME || {}; return m.role === 'parent' || m.role === 'tutor' ? m.role : ''; }
+  function note(why) {
+    var r = who(), d0 = window.Hub && Hub.store && Hub.store._db;
+    if (!r || !vv || !d0 || !window.HUB_CFG || Date.now() > DIAG_END || cfg().vvDiag === false) return false;
+    try {
+      if (!probe) { probe = document.createElement('div'); probe.className = 'vv-probe'; probe.setAttribute('aria-hidden', 'true'); document.body.appendChild(probe); }
+      if (!dev) { try { dev = localStorage.getItem('hub.vvdev') || ''; if (!dev) { dev = Math.random().toString(36).slice(2, 6); localStorage.setItem('hub.vvdev', dev); } } catch (e) { dev = 'x'; } }
+      var ua = String(navigator.userAgent || ''), bits = ua.match(/iPhone OS [\d_]+|iPad|CPU OS [\d_]+|Android [\d.]+|Chrome\/\d+|CriOS\/\d+|Version\/[\d.]+|Mobile/g) || [];
+      samples.push({ at: new Date().toISOString(), why: why, ih: window.innerHeight, shh: root.scrollHeight, iw: window.innerWidth, vh: Math.round(vv.height), vt: Math.round(vv.offsetTop),
+        pt: Math.round(vv.pageTop || 0), sy: Math.round(window.scrollY), sc: Math.round((vv.scale || 1) * 1000) / 1000, ch: root.clientHeight,
+        dvh: probe.offsetHeight, sh: screen.height, app: !!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone),
+        typing: typing(), shift: cur, dock: root.classList.contains('spad-dock') ? (root.getAttribute('data-dock') || 'half') : '' });
+      if (samples.length > 12) samples.splice(1, samples.length - 12);   // the visit's first sample and the latest 11
+      var last = samples[samples.length - 1];
+      if (!last.typing && last.sc === 1 && (last.vt >= 8 || last.ih - last.vh >= 8)) seen = true;
+      if (!seen) return true;                // nothing has looked wrong this visit: keep the samples, write nothing
+      if (writes >= 12) return true;         // at most 12 writes a visit (review 30)
+      writes++;
+      var d = new Date(), two = function (n) { return ('0' + n).slice(-2); }, day = d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate());
+      if (!visit) visit = two(d.getHours()) + two(d.getMinutes()) + two(d.getSeconds()) + Math.random().toString(36).slice(2, 4);   // one row per visit
+      // straight to the database, not through Hub.store, so saving never repaints the page
+      Promise.resolve(d0.doc('diag/vv-' + r + '-' + day + '-' + dev + '-' + visit).set({ kind: 'viewport', role: r, dev: dev, ua: bits.join(' ').slice(0, 120), samples: samples.slice() }))
+        .catch(function () { /* screen numbers only: nothing to keep */ });
+      return true;
+    } catch (e) { return false; }
+  }
+  // the end of a scroll with the numbers looking wrong and nothing typed: save them (at most one every 5 s)
+  function scrolled() {
+    soon(); clearTimeout(scrollT);
+    scrollT = setTimeout(function () {
+      if (typing() || Date.now() - lastScrollNote < 5000 || scrollNotes >= 3 || Math.abs((vv.scale || 1) - 1) > 0.001) return;
+      if (Math.round(vv.offsetTop || 0) >= 8 || window.innerHeight - vv.height >= 8) { lastScrollNote = Date.now(); scrollNotes++; note('scroll'); }
+    }, 400);
+  }
+  if (vv) {
+    vv.addEventListener('resize', soon); vv.addEventListener('scroll', soon);
+    window.addEventListener('scroll', scrolled, { passive: true });
+    window.addEventListener('pageshow', soon);
+    document.addEventListener('visibilitychange', function () { soon(); setTimeout(soon, 500); });
+    document.addEventListener('focusin', function () { setTimeout(soon, 60); });
+    document.addEventListener('focusout', function (e) {     // a text box lost the focus: the keyboard is closing
+      if (!isText(e.target)) return;
+      setTimeout(function () { if (!typing()) closed(); else soon(); }, 450);
+    });
+    var hello = setInterval(function () { soon(); if (who() && note('load')) clearInterval(hello); }, 1500);   // also looks once signed in
+    setTimeout(function () { clearInterval(hello); }, 60000);
+    soon();
+  }
+  window.HubViewport = { typing: typing, offset: function () { return cur; }, refresh: soon };
 })();
 </script>
 </body>
