@@ -9868,6 +9868,38 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     // Finished strokes are drawn once into a second canvas; while he writes, only the stroke in progress is drawn on
     // top of it, once per screen frame, so a full pad stays quick.
     var base = document.createElement('canvas'), bctx = base.getContext('2d'), col = null, raf = 0;
+    /* 18 Dec 2026: while the pad only moves (a pan, the scroll bars, Go to his latest), each frame copies the visible
+       part of one picture of every finished stroke, drawn once at this size, instead of drawing every stroke again.
+       Anything else (a stroke, erasing, undo, a live update, zoom, colours) draws the old way, and the picture is made
+       again on the next move. Pictures over PAGE_PX pixels (zoomed far in) keep the old way. */
+    var page = document.createElement('canvas'), pctx = page.getContext('2d'), PAGE_PX = 6000000, PAGE_SIDE = 8192;
+    var pg = null, lastSig = null, lastPos = null, onPage = false, pgDrop = null;
+    function dropPage() {                    // 3 s after the last move: free the picture (pads stay alive for every question)
+      clearTimeout(pgDrop); pgDrop = null; pg = null; page.width = page.height = 0;
+      if (onPage) { onPage = false; redraw(); }
+    }
+    function sigNow() {
+      var dpr = window.devicePixelRatio || 1, ov = S.showOver ? S.over : null;
+      return { u: S.under, ul: S.under.length, s: S.strokes, sl: S.strokes.length, o: ov, ol: ov ? ov.length : -1,
+               k: S.scale, d: dpr, c: JSON.stringify(col || {}), t: tutorMode };
+    }
+    function sameSig(a, b) { return !!a && !!b && a.u === b.u && a.ul === b.ul && a.s === b.s && a.sl === b.sl && a.o === b.o && a.ol === b.ol && a.k === b.k && a.d === b.d && a.c === b.c && a.t === b.t; }
+    function buildPage(sig) {
+      var lists = [S.under, S.strokes, S.showOver ? S.over : []], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, wmax = 0;
+      lists.forEach(function (l) { l.forEach(function (st) { var p = st.p || []; if (p.length < 2) return; wmax = Math.max(wmax, st.w || 0);
+        for (var i = 0; i + 1 < p.length; i += 2) { if (p[i] < x0) x0 = p[i]; if (p[i] > x1) x1 = p[i]; if (p[i + 1] < y0) y0 = p[i + 1]; if (p[i + 1] > y1) y1 = p[i + 1]; } }); });
+      var dpr = sig.d, k = S.scale * dpr;
+      if (x1 < x0) { pg = { sig: sig, empty: true }; return true; }
+      var pad = wmax + 2, X0 = Math.floor((x0 - pad) * k), Y0 = Math.floor((y0 - pad) * k), W = Math.ceil((x1 + pad) * k) - X0, H = Math.ceil((y1 + pad) * k) - Y0;
+      if (W < 1 || H < 1 || W > PAGE_SIDE || H > PAGE_SIDE || W * H > PAGE_PX) { pg = null; return false; }
+      if (page.width !== W || page.height !== H) { page.width = W; page.height = H; }
+      pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.clearRect(0, 0, W, H); pctx.setTransform(dpr, 0, 0, dpr, -X0, -Y0);
+      S.under.forEach(function (st) { drawStroke(pctx, st, st.c === 'red' ? 'red' : 'ink'); });
+      S.strokes.forEach(function (st) { drawStroke(pctx, st, tutorMode ? 'tutor' : st.c === 'red' ? 'red' : 'ink'); });
+      if (S.showOver) S.over.forEach(function (st) { drawStroke(pctx, st, 'tutor'); });
+      pg = { sig: sig, X0: X0, Y0: Y0 };
+      return true;
+    }
 
     function drawStroke(c2, s, c) {
       if (!s.p || s.p.length < 2) return;
@@ -9877,14 +9909,25 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     function setT(c2) { var dpr = window.devicePixelRatio || 1; c2.setTransform(dpr, 0, 0, dpr, S.ox * dpr, S.oy * dpr); }
     function compose() {
       raf = 0; if (!cv.width) return;
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(base, 0, 0);
+      if (onPage && !(pg && sameSig(pg.sig, sigNow()))) { onPage = false; redraw(); return; }   // changed since: the old way
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+      if (onPage) { var dpr = window.devicePixelRatio || 1; if (!pg.empty) ctx.drawImage(page, Math.round(pg.X0 + S.ox * dpr), Math.round(pg.Y0 + S.oy * dpr)); }
+      else ctx.drawImage(base, 0, 0);
       if (S.cur) { setT(ctx); drawStroke(ctx, S.cur, tutorMode ? 'tutor' : null); }
     }
-    function redraw() {
+    function redraw(moved) {
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
       if (!cv.width) return;
-      if (base.width !== cv.width || base.height !== cv.height) { base.width = cv.width; base.height = cv.height; }
       col = colors(el);
+      var sig = sigNow();
+      if (moved === true) {                    // only the view moved: copy the picture (made on the second such frame)
+        var went = !!lastPos && (lastPos[0] !== S.sx || lastPos[1] !== S.sy);   // a real move, not a resize (review 28)
+        if ((pg && sameSig(pg.sig, sig)) || (went && sameSig(lastSig, sig) && buildPage(sig))) {
+          onPage = true; clearTimeout(pgDrop); pgDrop = setTimeout(dropPage, 3000); compose(); return;
+        }
+      } else pg = null;
+      lastSig = sig; lastPos = [S.sx, S.sy]; onPage = false;
+      if (base.width !== cv.width || base.height !== cv.height) { base.width = cv.width; base.height = cv.height; }
       bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.clearRect(0, 0, base.width, base.height); setT(bctx);
       S.under.forEach(function (s) { drawStroke(bctx, s, s.c === 'red' ? 'red' : 'ink'); });
       S.strokes.forEach(function (s) { drawStroke(bctx, s, tutorMode ? 'tutor' : s.c === 'red' ? 'red' : 'ink'); });
@@ -9932,7 +9975,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       } else { surf.style.backgroundPosition = (S.ox - 1) + 'px ' + (S.oy - 1) + 'px'; var g = (28 * S.z) + 'px'; surf.style.backgroundSize = g + ' ' + g; }
       var tx = 'translate(' + S.ox + 'px,' + S.oy + 'px) scale(' + S.z + ')';
       [tutorMode ? underEl : ta].forEach(function (n) { if (!n) return; n.style.width = (S.sw / S.z) + 'px'; n.style.height = (S.sh / S.z) + 'px'; n.style.transform = tx; });
-      bars(); jumpCheck(); if (!S.rf) S.rf = requestAnimationFrame(function () { S.rf = 0; redraw(); });
+      bars(); jumpCheck(); if (!S.rf) S.rf = requestAnimationFrame(function () { S.rf = 0; redraw(true); });
     }
     function bars() {
       var tv = vbar.clientHeight, th = hbar.clientWidth;
@@ -9996,7 +10039,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       e.stopPropagation(); var b = lastBox(); if (!b) return;
       scrollTo((b[0] + b[2]) / 2 * S.scale - S.vw / 2, (b[1] + b[3]) / 2 * S.scale - S.vh / 2);
     });
-    function release() { cv.width = cv.height = 0; base.width = base.height = 0; }
+    function release() { cv.width = cv.height = 0; base.width = base.height = 0; page.width = page.height = 0; pg = null; lastSig = null; lastPos = null; onPage = false; clearTimeout(pgDrop); pgDrop = null; }
     if (window.ResizeObserver) new ResizeObserver(fit).observe(surf); else window.addEventListener('resize', fit);
     // Under the question: make the writing area reach the bottom of the screen. When a tall question (one with a
     // picture) leaves less than that, the pad is as tall as the screen below the lesson's top bar, so one scroll
