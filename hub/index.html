@@ -913,6 +913,8 @@ html.spad-dock body > .spad.full{top:auto;height:var(--dock-hb);padding-top:0;pa
 html.spad-dock body > .spad.full .spad-question{display:none}
 html.spad-dock.spad-booking body{padding-bottom:calc(var(--dock-hb) + 16px)}
 
+#v-math .lrow.locked { opacity: .62; }
+#v-math .lrow.locked .t { font-weight: 600; }
 /* his working in the answer book */
 .awork{margin-top:12px;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;background:var(--card)}
 .awork-head{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
@@ -2225,7 +2227,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   function query(db, name) {
     var c = db.collection(name);
-    if (name === 'attempts') return c.orderBy('updatedAt', 'desc').limit(120);
+    if (name === 'attempts') return c.orderBy('updatedAt', 'desc').limit(1000);   // was 120; sets in order need every one (16 Dec 2026)
     if (name === 'days') return c.where('date', '>=', Hub.addDays(Hub.today(), -120));
     return c;
   }
@@ -2500,15 +2502,34 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   // ---------- data ----------
   function metas() {
     var out = []; H.store.col('lessons').forEach(function (m, id) { if (m && m.status !== 'archived') out.push(Object.assign({ id: id }, m)); });
-    out.sort(function (a, b) { return (a.order || 0) - (b.order || 0) || String(a.id).localeCompare(String(b.id)); });
+    out.sort(function (a, b) { return (a.order || 0) - (b.order || 0) || fx(b) - fx(a) || String(a.id).localeCompare(String(b.id)); });
     return out;
   }
+  function fx(m) { return /^FX-/.test(String(m.id)) ? 1 : 0; }
   function att(id) { return H.store.col('attempts').get(id) || null; }
   function queue() {
     var all = metas(), cur = null, waiting = [], done = [];
-    all.forEach(function (m) { var a = att(m.id); if (a && a.finishedAt) done.push(m); else if (!cur) cur = m; else waiting.push(m); });
+    all.forEach(function (m) { var a = att(m.id); if (a && a.finishedAt) done.push(m); else waiting.push(m); });
+    cur = waiting.filter(function (m) { var a = att(m.id); return m.kind === 'test' && a && a.test && a.test.startedAt; })[0] || waiting[0] || null;
+    waiting = waiting.filter(function (m) { return m !== cur; });
     done.sort(function (a, b) { return String(att(b.id).finishedAt).localeCompare(String(att(a.id).finishedAt)); });
     return { current: cur, waiting: waiting, done: done };
+  }
+  /* Sets in order (Taimoor, 16 Dec 2026: "only what he really needs to work on first will be unlocked, the rest stay
+     locked till he finishes it"). On his page only the set at the front of the queue opens; every other unfinished set
+     is locked and shows its place in line, wherever he tries to open it from. Finished sets stay open to look back at.
+     Parent and tutor pages are never locked. config/hub.lockOrder false turns it off; his account cannot write
+     config/hub. */
+  function lockOn() {
+    var r = window.HUB_CFG ? (window.HUB_ME || {}).role : (window.HUB_PREVIEW || {}).as;
+    return r !== 'parent' && r !== 'tutor' && (H.store.col('config').get('hub') || {}).lockOrder !== false;
+  }
+  var SKIP = {};                     // a front set that would not load, passed over on this page until it reloads
+  function front() { var q = queue(); return [q.current].concat(q.waiting).filter(function (m) { return m && !SKIP[m.id]; })[0] || null; }
+  function lockedFor(id) {
+    if (!lockOn() || SKIP[id]) return false;
+    var a = att(id); if (a && a.finishedAt) return false;
+    var f = front(); return !(f && f.id === id);
   }
   function content(id) {
     if (CONTENT[id]) return Promise.resolve(CONTENT[id]);
@@ -2703,12 +2724,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     status: function (task, date) {
       var today = H.today(), ds = dayStats(date), goal = (H.mathGoal ? H.mathGoal(date) : (H.plan().mathMinutes || 35)) * 60;
       if (date !== today) {
-        if (ds.finished.length || ds.sec >= goal) return { state: 'done', title: 'Math', line: hm(ds.sec) + ', ' + ds.answered + ' questions' };
+        if (ds.finished.filter(function (id) { return !/^FX-/.test(id); }).length || ds.sec >= goal) return { state: 'done', title: 'Math', line: hm(ds.sec) + ', ' + ds.answered + ' questions' };
         if (ds.sec > 60) return { state: 'doing', title: 'Math', line: hm(ds.sec) };
         return { state: 'todo', title: 'Math', line: '' };
       }
-      var q = queue(), cur = q.current;
-      var doneToday = ds.finished.length > 0 || ds.sec >= goal;
+      var q = queue(), cur = lockOn() ? front() || q.current : q.current;
+      var doneToday = ds.finished.filter(function (id) { return !/^FX-/.test(id); }).length > 0 || ds.sec >= goal;
       var todayLine = ds.sec > 30 || ds.answered ? ' Today: ' + ds.answered + ' questions, ' + hm(ds.sec) + '.' : '';
       if (!cur) {
         if (doneToday) return { state: 'done', title: 'Math', line: 'Finished for today.' + todayLine };
@@ -2737,8 +2758,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           el('span', { text: 'New lessons appear here when they are built. He works each one on paper and types his answers; the hub checks them and saves every question.' }))));
       listRoot.replaceChildren.apply(listRoot, kids); return;
     }
-    function row(m, kind) {
+    var lk = lockOn();
+    if (lk) { var fr = front(); if (fr && q.current && fr.id !== q.current.id) q = { current: fr, waiting: [q.current].concat(q.waiting).filter(function (m) { return m !== fr; }), done: q.done }; }
+    function row(m, kind, i) {
       var a = att(m.id), s = a && a.summary, right = el('div', { class: 'row' }), sub = '';
+      if (kind === 'wait' && lk && lockedFor(m.id)) {
+        right.append(el('span', { class: 'pill plain', text: 'Locked' }));
+        return el('div', { class: 'lrow locked', 'data-locked': m.id }, el('div', {}, el('div', { class: 't', text: '\ud83d\udd12 ' + (i + 2) + '. ' + label(m) + ': ' + m.title }),
+          el('div', { class: 's', text: i === 0 ? 'Opens when you finish number 1' : 'Opens after number ' + (i + 1) })), right);
+      }
       if (kind === 'done') {
         var tr = a.test && a.test.result;
         sub = 'Finished ' + H.fmt.date(H.iso(new Date(a.finishedAt))) + ' · first try ' + (s ? s.first : 0) + ' of ' + (s ? s.total : m.count) + ' · ' + hm(a.activeSec || (a.test && a.test.usedSec) || 0);
@@ -2752,14 +2780,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         right.append(el('button', { class: 'btn' + (kind === 'cur' ? '' : ' ghost'), type: 'button', text: started ? 'Continue' : (kind === 'cur' ? 'Start' : 'Open'), onclick: function () { H.go('lesson', { id: m.id, from: 'math' }); } }));
       }
       if (window.HUB_CFG && H.answers && H.answers.allowed()) right.append(el('button', { class: 'btn quiet', type: 'button', text: 'Answers', 'data-answers': m.id, onclick: function () { H.go('answers', { id: m.id, from: 'math' }); } }));
-      return el('div', { class: 'lrow' }, el('div', {}, el('div', { class: 't', text: label(m) + ': ' + m.title }), el('div', { class: 's', text: sub })), right);
+      var num = kind === 'cur' ? '1. ' : kind === 'wait' ? (i + 2) + '. ' : '';
+      return el('div', { class: 'lrow' }, el('div', {}, el('div', { class: 't', text: num + label(m) + ': ' + m.title }), el('div', { class: 's', text: sub })), right);
     }
-    if (q.current) kids.push(el('div', { class: 'card' }, el('h2', { text: 'Now' }), el('div', { class: 'llist' }, row(q.current, 'cur'))));
+    if (q.current) kids.push(el('div', { class: 'card', id: 'mathNow' }, el('h2', { text: lk ? 'Do this now' : 'Now' }),
+      lk && q.waiting.length ? el('p', { class: 'hint', text: 'This is the only one open. The rest open one at a time, in this order, as you finish.' }) : null,
+      el('div', { class: 'llist' }, row(q.current, 'cur'))));
     else kids.push(el('div', { class: 'card' }, el('h2', { text: 'Now' }), el('div', { class: 'empty' }, el('b', { text: 'No lesson waiting' }), el('span', { text: 'Every loaded lesson is finished. A new one arrives with the next build.' }))));
-    if (q.waiting.length) kids.push(el('div', { class: 'card' }, el('h2', { text: 'Waiting' }), el('div', { class: 'llist' }, q.waiting.map(function (m) { return row(m, 'wait'); }))));
+    if (q.waiting.length) kids.push(el('div', { class: 'card', id: 'mathWaiting' }, el('h2', { text: lk ? 'Locked until you finish number 1' : 'Waiting' }),
+      adultView() && (H.store.col('config').get('hub') || {}).lockOrder !== false ? el('p', { class: 'hint', text: 'He sees these locked, in this order. Each one opens for him when the one before it is finished.' }) : null,
+      el('div', { class: 'llist' }, q.waiting.map(function (m, i) { return row(m, 'wait', i); }))));
     if (q.done.length) kids.push(el('div', { class: 'card' }, el('h2', { text: 'Finished' }), el('div', { class: 'llist' }, q.done.map(function (m) { return row(m, 'done'); }))));
     var cu = catchupState();
-    if (cu.open.length || cu.cleared.length) kids.unshift(el('div', { class: 'card', id: 'cuCard' }, el('h2', { text: 'Catch-up list' }),
+    if (cu.open.length || cu.cleared.length) kids.splice(lk && q.current ? 1 : 0, 0, el('div', { class: 'card', id: 'cuCard' }, el('h2', { text: 'Catch-up list' }),
       el('p', { text: cu.open.length ? cu.open.length + (cu.open.length === 1 ? ' question is' : ' questions are') + ' still on your list. Each one comes back with new numbers until you get it right on the first try.' : 'Your list is empty. Every question you missed, you have now got right.' }),
       cu.cleared.length ? el('p', { class: 'hint', text: cu.cleared.length + (cu.cleared.length === 1 ? ' question has' : ' questions have') + ' come off the list so far.' }) : null));
     var map = (H.store.col('config').get('map') || {}).next || [], have = {};
@@ -2783,13 +2816,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function openLesson(arg) {
     stopTicker();
     var id = arg && arg.id, m = H.store.col('lessons').get(id);
-    P = null; hereWatch(); H.openSet = id;
+    if (lockedFor(id)) { P = null; H.openSet = null; hereWatch(); sayWhere(); showLocked(arg); return; }
+    lockedArg = null; P = null; hereWatch(); H.openSet = id;
     root.replaceChildren(el('div', { class: 'ptop' }, el('div', { class: 'line' }, el('button', { class: 'btn quiet', type: 'button', text: 'Back', onclick: function () { H.go((arg && arg.from) || 'today'); } }), el('span', { class: 'ttl', text: 'Opening' }))),
       el('div', { class: 'empty' }, el('span', { text: 'Loading the lesson.' })));
     if (!m) { fail('This lesson is not in the hub any more.', arg); return; }
     Promise.all([content(id), att(id) ? Promise.resolve(att(id)) : H.store.get('attempts/' + id)]).then(function (r) {
       var L = r[0], A = r[1];
-      if (!L) { fail('The questions for this lesson have not finished loading. Try again in a minute.', arg); return; }
+      if (!L) { fail('The questions for this lesson have not finished loading. Try again in a minute.', arg, true); return; }
+      delete SKIP[id];                       // it opens now: back in its place in line
       var local = H.ls.get('att.' + id), resync = false;
       if (local && local.lessonId === id && !adultView() && (!A || (local.rev || 0) > (A.rev || 0))) { A = local; resync = true; }
       var fresh = !A;
@@ -2805,7 +2840,27 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       startTicker(); paint();
     }).catch(function (e) { console.error(e); fail('The lesson could not be opened. Check the connection and try again.', arg); });
   }
-  function fail(msg, arg) {
+  var lockedArg = null, lockedFront = null;
+  function showLocked(arg) {
+    var cur = front(), a = cur && att(cur.id), s = a && a.summary, total = cur ? (cur.count || (s && s.total) || 0) : 0, left = Math.max(0, total - ((s && s.done) || 0));
+    lockedArg = arg; lockedFront = cur ? cur.id : null;
+    root.replaceChildren(el('div', { class: 'ptop' }, el('div', { class: 'line' }, el('button', { class: 'btn quiet', type: 'button', text: 'Back', onclick: function () { H.go((arg && arg.from) || 'math'); } }), el('span', { class: 'ttl', text: 'Locked' }))),
+      el('div', { class: 'card', id: 'lockedSet' }, el('h2', { text: '\ud83d\udd12 This one is locked' }),
+        cur ? el('p', {}, el('span', { text: 'Number 1 is ' }), el('b', { text: cur.title }), el('span', { text: '. Finish it first.' + (left ? ' It has ' + left + (left === 1 ? ' question' : ' questions') + ' left.' : '') }))
+          : el('p', { text: 'Nothing is open for you right now.' }),
+        el('p', { class: 'hint', text: 'Your sets open one at a time, in order.' }),
+        cur ? el('button', { class: 'btn', type: 'button', id: 'lockedGo', text: 'Go to number 1', onclick: function () { H.go('lesson', { id: cur.id, from: (arg && arg.from) || 'math' }); } }) : null));
+  }
+  function fail(msg, arg, missing) {
+    var f = missing && lockOn() && arg && arg.id ? front() : null, nx = null;
+    if (f && f.id === arg.id) { var q = queue(); nx = [q.current].concat(q.waiting).filter(function (m) { return m && m.id !== arg.id && !SKIP[m.id]; })[0] || null; }
+    if (nx) {          // number 1 would not open: never leave him with nothing to do (independent review 21)
+      root.replaceChildren(el('div', { class: 'ptop' }, el('div', { class: 'line' }, el('button', { class: 'btn quiet', type: 'button', text: 'Back', onclick: function () { H.go((arg && arg.from) || 'math'); } }), el('span', { class: 'ttl', text: 'Lesson' }))),
+        el('div', { class: 'banner', text: msg }),
+        el('div', { class: 'card', id: 'lockedSkip' }, el('p', { text: 'Tell your tutor or a parent that this set did not open. You can do the next one for now.' }),
+          el('button', { class: 'btn', type: 'button', id: 'lockedNext', text: 'Open the next one', onclick: function () { SKIP[arg.id] = true; H.go('lesson', { id: nx.id, from: (arg && arg.from) || 'math' }); } })));
+      return;
+    }
     root.replaceChildren(el('div', { class: 'ptop' }, el('div', { class: 'line' }, el('button', { class: 'btn quiet', type: 'button', text: 'Back', onclick: function () { H.go((arg && arg.from) || 'today'); } }), el('span', { class: 'ttl', text: 'Lesson' }))),
       el('div', { class: 'banner', text: msg }));
   }
@@ -3472,11 +3527,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var L = P.L, A = P.A, s = summarize(L, A), kids = [topBar(label(P.m))];
     var open = P.items.filter(function (x) { var Q = A.q[x.it.id]; return !(Q && Q.done); });
     if (P.test) return paintTestEnd();
+    if (lockOn()) P.askFinish = false;    // with sets in order he finishes every question; no skipping to the next set
     if (!A.finishedAt && open.length) {
       kids.push(el('div', { class: 'card' }, el('h2', { text: open.length + (open.length === 1 ? ' question is' : ' questions are') + ' still open' }),
         el('div', { class: 'row' }, open.map(function (x) { return el('button', { class: 'btn ghost', type: 'button', text: 'Question ' + x.n, onclick: function () { P.idx = x.n - 1; P.mode = 'q'; paint(); } }); })),
         P.askFinish ? el('div', { class: 'banner' }, el('span', { text: 'Open questions count as not answered. Finish anyway?' }), el('div', { class: 'actions', style: 'margin-top:8px' },
           el('button', { class: 'btn', type: 'button', text: 'Yes, finish the lesson', onclick: function () { P.askFinish = false; finishLesson(); } }), el('button', { class: 'btn quiet', type: 'button', text: 'Keep working', onclick: function () { P.askFinish = false; paint(); } })))
+          : lockOn() ? el('p', { class: 'hint', id: 'finishAll', text: 'Answer these to finish this set and open the next one.' })
           : el('div', {}, el('button', { class: 'linkbtn', type: 'button', text: 'Finish with open questions', onclick: function () { P.askFinish = true; paint(); } }))));
       root.replaceChildren.apply(root, kids); window.scrollTo(0, 0); return;
     }
@@ -3696,8 +3753,29 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   H.views.register('lesson', {
     render: function (r) { root = r; },
     show: openLesson,
-    hide: function () { if (P) { leaveQuestion(); flushTime(); captureDrafts(); } stopTicker(); H.wake.release(); P = null; hereWatch(); sayWhere(); }
+    hide: function () { if (P) { leaveQuestion(); flushTime(); captureDrafts(); } stopTicker(); H.wake.release(); P = null; hereWatch(); sayWhere(); },
+    refresh: function () {
+      if (!P) {                     // the locked screen follows the queue: a new number 1, or the set he asked for opens
+        if (!lockedArg || H.views.current !== 'lesson') return;
+        if (!lockedFor(lockedArg.id)) { openLesson(lockedArg); return; }
+        var f = front(); if ((f ? f.id : null) !== lockedFront) showLocked(lockedArg);
+        return;
+      }
+      // a set he has open is never closed while he works in it (independent review 21); only a set left open on a
+      // device he put down for 10 minutes or more, in the first minute after he picks it up again
+      if (!backAt || P.lastTouch > backMs || !lockedFor(P.id)) return;
+      var arg = { id: P.id, from: P.from };
+      backAt = 0; backMs = 0; leaveQuestion(); flushTime(); captureDrafts(); stopTicker(); H.wake.release();
+      openLesson(arg);
+    }
   });
+  var awayAt = 0, backAt = 0, backMs = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { awayAt = Date.now(); backAt = 0; }
+    else if (awayAt && Date.now() - awayAt >= 600000) { backAt = Date.now(); backMs = H.ms(); awayAt = 0; }
+    else awayAt = 0;
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { backAt = Date.now(); backMs = H.ms(); } });   // a page restored from the back-forward cache
 })();
 
 </script>
@@ -6917,7 +6995,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function save() { try { localStorage.setItem(KEY, JSON.stringify(open)); } catch (e) { /* private window: folds just reset */ } }
   // Per view: hero = the one next step; fold = cards shown as a title until tapped; more = folded cards moved under a label.
   var CFG = {
-    math: { hero: ['Now'], fold: ['Finished', 'Coming next'] },
+    math: { hero: ['Now', 'Do this now'], fold: ['Finished', 'Coming next'] },
     reading: { hero: ['Next up'], fold: ['Where he stands', 'What to work on', 'Timed read', 'Maze score', 'School scores', 'All sessions'], label: ['Where he stands', 'Scores and history'], group: 'Plan and coaching' },
     progress: { fold: ['Why he missed', 'Books and reading log'] },
     parent: { fold: ['Answer book', 'Practice list', 'Tell Claude', 'People', 'Check setup', 'Parent PIN'], more: 'More (tap to open)' },
