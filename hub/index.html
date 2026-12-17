@@ -902,7 +902,7 @@ html.spad-dock .spad-tutormode .spad-done .lbl{display:inline}
 @media (max-width:400px){ html.spad-dock .spad-tutormode .spad-tools .lbl{display:none} html.spad-dock .spad-tutormode .spad-tools button{padding:6px 12px} }
 html.spad-dock .spad-tutormode textarea.spad-tnote-in{min-height:0;height:46px;padding:10px 12px;font-size:1rem;flex:none}
 html.spad-dock .spad-tutormode .spad-foot{padding:3px 12px;font-size:.72rem;flex:none}
-html.spad-dock[data-dock="hide"] .qside .spad:not(.full) > :not(.spad-dockbar){display:none}
+html.spad-dock[data-dock="hide"] .qside .spad.spad-view:not(.full) > :not(.spad-dockbar){display:none}
 html.spad-dock .qside .spad.full .spad-dockbar{display:none}
 html.spad-dock .qside:has(.spad.full){z-index:60}
 html.spad-dock .qside .spad.full{border-radius:0}
@@ -913,6 +913,57 @@ html.spad-dock body > .spad.full{top:auto;height:var(--dock-hb);padding-top:0;pa
 html.spad-dock body > .spad.full .spad-question{display:none}
 html.spad-dock.spad-booking body{padding-bottom:calc(var(--dock-hb) + 16px)}
 
+/* compact layout on a phone for the parent and tutor (17 Dec 2026): the lesson header is one row with where he is
+   under the set's name, and the pad has one toolbar (tools, Note, Hide/Half/Tall) */
+.ptop .hst { display: none; }
+.spad-bar > .spad-dockseg, .spad-bar .spad-note { display: none; }
+html.spad-dock #v-lesson .ptop { gap: 4px; padding-block: 6px; }
+html.spad-dock #v-lesson .ptop .line { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 8px; row-gap: 0; align-items: center; }
+html.spad-dock #v-lesson .ptop .line > .btn.quiet { grid-row: 1 / span 2; grid-column: 1; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; font-size: 0; line-height: 0; display: inline-flex; align-items: center; justify-content: center; }
+html.spad-dock #v-lesson .ptop .line > .btn.quiet::before { content: "\2039"; font-size: 30px; line-height: 1; margin-top: -3px; }
+html.spad-dock #v-lesson .ptop .line > .ttl { grid-column: 2; grid-row: 1; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+html.spad-dock #v-lesson .ptop .line > .ttl:last-child, html.spad-dock #v-lesson .ptop .line > .ttl + .hst:last-child { grid-column: 2 / span 2; }
+html.spad-dock #v-lesson .ptop .line > :not(.btn):not(.ttl):not(.hst) { grid-column: 3; grid-row: 1 / span 2; }
+html.spad-dock #v-lesson .ptop .line > .hst { grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 13px; font-weight: 700; color: var(--ink-2); line-height: 1.3; }
+html.spad-dock #v-lesson .ptop .hst i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--warn); }
+html.spad-dock #v-lesson .ptop .hst.none i, html.spad-dock #v-lesson .ptop .hst.was i { background: var(--muted); }
+html.spad-dock #v-lesson .ptop .hst.away i { background: var(--action); }
+html.spad-dock #v-lesson .ptop .hst .hstx { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+html.spad-dock #v-lesson .ptop .hst .hstgo { flex: none; font: inherit; font-weight: 800; color: var(--action); background: none; border: 0; padding: 8px 6px; margin: -8px -6px; min-height: 0; text-decoration: underline; cursor: pointer; }
+html.spad-dock #v-lesson .ptop #hereBar { display: none; }
+html.spad-dock #v-lesson .ptop .strip button { height: 36px; min-height: 36px; min-width: 38px; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) > .spad-dockbar { display: none; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-bar { height: 52px; min-height: 52px; padding: 4px; gap: 4px; flex-wrap: nowrap; overflow: hidden; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-tools { flex: none; gap: 2px; padding: 2px; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-tools button { flex: none; width: 42px; min-width: 42px; height: 42px; padding: 0; justify-content: center; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-tools .lbl, html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-acts .lbl { display: none; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-acts { margin-left: 0; gap: 2px; flex: none; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-acts button { width: 40px; min-width: 40px; height: 42px; padding: 0; justify-content: center; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-acts .spad-note { display: inline-flex; width: 50px; min-width: 50px; font-size: 13px; font-weight: 800; position: relative; border: 1px solid var(--rule); }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-acts .spad-note.has::after { content: ""; position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--spad-tutor); }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-bar > .spad-dockseg { display: flex; margin-left: auto; padding: 2px; gap: 0; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-bar > .spad-dockseg button { width: 44px; min-width: 44px; height: 40px; min-height: 40px; font: 700 13px/1 system-ui, -apple-system, sans-serif; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-foot:not(.warn) { display: none; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-foot.warn > span:first-child { display: none; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-bar button.armed .lbl { display: none !important; }
+html.spad-dock[data-dock="hide"]:has(.view:not([hidden]) .qside .spad-tutormode:not(.spad-view):not(.full)) { --dock-h: calc(56px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 379px) {
+  html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-tools button { width: 38px; min-width: 38px; }
+  html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-acts button { width: 36px; min-width: 36px; }
+  html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-acts .spad-note { width: 46px; min-width: 46px; }
+  html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) .spad-bar > .spad-dockseg button { width: 42px; min-width: 42px; }
+}
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) { position: relative; }
+html.spad-dock .qside .spad-tutormode:not(.spad-view):not(.full) textarea.spad-tnote-in { display: none; }
+html.spad-dock .qside .spad-tutormode.noteopen:not(.spad-view):not(.full) textarea.spad-tnote-in { display: block; position: absolute; left: 6px; right: 6px; top: 58px; z-index: 5; width: auto; height: 72px; border-radius: 12px; border: 1px solid var(--spad-tutor); box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+html.spad-dock[data-dock="hide"] .qside .spad-tutormode:not(.spad-view):not(.full) > :not(.spad-bar) { display: none; }
+/* his pad on his iPad (under the question): the tools in one row; it wraps when the screen is narrower */
+html.spad-stack .qside .spad:not(.spad-tutormode):not(.full) .spad-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; }
+html.spad-stack .qside .spad:not(.spad-tutormode):not(.full) .spad-title { display: none; }
+html.spad-stack .qside .spad:not(.spad-tutormode):not(.full) .spad-tools { flex: 1 1 330px; width: auto; margin: 0; order: 1; }
+html.spad-stack .qside .spad:not(.spad-tutormode):not(.full) .spad-tools button { flex: 1 1 auto; width: auto; min-width: 0; padding: 0 8px; }
+html.spad-stack .qside .spad:not(.spad-tutormode):not(.full) .spad-acts { order: 2; margin-left: auto; flex-wrap: nowrap; }
+html.spad-stack .qside .spad:not(.spad-tutormode):not(.full) .spad-acts button { width: auto; min-width: 0; padding: 0 8px; }
 #v-math .lrow.locked { opacity: .62; }
 #v-math .lrow.locked .t { font-weight: 600; }
 /* his typing, live in the adults' Answers box (16 Dec 2026) */
@@ -3175,10 +3226,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     });
     var bar = el('div', { class: 'ptop' },
       el('div', { class: 'line' },
-        el('button', { class: 'btn quiet', type: 'button', text: 'Exit', onclick: exit }),
+        el('button', { class: 'btn quiet', type: 'button', text: 'Exit', 'aria-label': 'Exit', onclick: exit }),
         el('span', { class: 'ttl', text: title }), right || null),
       strip);
-    if (hereWatch()) { strip.classList.add('watching'); bar.append(el('div', { class: 'herebar fixed noprint', id: 'hereBar', role: 'status', 'aria-live': 'polite' })); hereShow(bar); }
+    if (hereWatch()) {
+      strip.classList.add('watching'); bar.append(el('div', { class: 'herebar fixed noprint', id: 'hereBar', role: 'status', 'aria-live': 'polite' }));
+      var ln = bar.firstChild; ln.insertBefore(el('span', { class: 'hst noprint', role: 'status', 'aria-live': 'polite' }), ln.children[2] || null);   // shown only on a phone (compact header)
+      hereShow(bar);
+    }
     return bar;
   }
   /* ----- Where he is, for the parent and tutor (4 Dec 2026) -----
@@ -3237,6 +3292,20 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       el('span', { class: 'lg', text: x ? 'Go to Question ' + x.n : 'Go' }), el('span', { class: 'sm', text: 'Go there' }));
     if (!away && (!x || same)) go.hidden = true;
     bar.append(go);
+    // the compact header on a phone (17 Dec 2026): the same news in a few words under the set's name, with Go there
+    var hs = H.$('.hst', scope);
+    if (hs) {
+      var nm = !x ? '' : same ? 'this question' : 'Q' + x.n, sh;
+      if (away) sh = 'In ' + (om ? H.math.setName(Object.assign({ id: ov.lessonId }, om)) : 'another set') + (ov.mode === 'q' && ov.n ? ', Q' + ov.n : '');
+      else if (inHere) sh = 'In this set, ' + (ov.mode === 'learn' ? 'idea card' : ov.mode === 'end' ? 'last page' : ov.mode === 'q' && ov.n ? 'Q' + ov.n : 'first page');
+      else sh = !v || (!show && !v.ready) ? 'Checking where he is' : !show ? 'Not in this set now'
+        : v.fresh ? (v.moved ? 'Just moved to ' : 'On ') + nm + (v.writing ? ', writing' : '')
+        : v.left ? 'Left ' + nm : (v.saved ? 'Last wrote on ' : 'Was on ') + nm + ', ' + v.agoText;
+      hs.className = 'hst noprint' + (away ? ' away' : inHere ? '' : !show ? ' none' : v.fresh ? '' : ' was');
+      var hk = [el('i', { 'aria-hidden': 'true' }), el('span', { class: 'hstx', text: sh })];
+      if (!go.hidden) hk.push(el('button', { class: 'hstgo', type: 'button', text: 'Go there', onclick: function () { go.click(); } }));
+      hs.replaceChildren.apply(hs, hk);
+    }
   }
   function exit() { leaveQuestion(); flushTime(); stopTicker(); var from = P ? P.from : 'today'; P = null; hereWatch(); sayWhere(); H.go(from); }
   function paint() {
@@ -3872,6 +3941,22 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     }).then(null, function () { H.toast('Could not read his work. Check the connection, then try again.', 'warn'); return false; });
   }
 
+  /* One tap to put the hub on a phone's home screen, for the parent and tutor (17 Dec 2026): Chrome on Android offers
+     it only when it can install the hub as an app, and only then does this card show on Today. Opened from that icon,
+     the hub runs full screen without the browser bars. */
+  var INST = { e: null };
+  window.addEventListener('beforeinstallprompt', function (e) { try { e.preventDefault(); } catch (x) { /* older browsers */ } INST.e = e; if (H.refresh) H.refresh(); });
+  window.addEventListener('appinstalled', function () { INST.e = null; if (H.refresh) H.refresh(); });
+  (H.todayCards = H.todayCards || []).push(function (kids) {
+    if (!INST.e || !adultView() || (H.ls.get('installLater') || 0) > Date.now()) return;
+    if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches)) return;   // a phone or tablet, not a computer (review 25)
+    var at = 0; while (at < kids.length && kids[at].classList && kids[at].classList.contains('banner')) at++;   // under any warning banners
+    kids.splice(at, 0, el('div', { class: 'card', id: 'installCard' }, el('h2', { text: 'Use the hub full screen' }),
+      el('p', { text: 'Put the hub on this phone\u2019s home screen. Opened from there, it runs without the browser bars, so the question and the pad get more room.' }),
+      el('div', { class: 'actions' },
+        el('button', { class: 'btn', type: 'button', id: 'installGo', text: 'Put it on my home screen', onclick: function () { var e = INST.e; INST.e = null; try { var pr = e && e.prompt ? e.prompt() : null; if (pr && pr.catch) pr.catch(function () { /* declined or not allowed */ }); } catch (x) { /* nothing to show */ } H.refresh(); } }),
+        el('button', { class: 'btn quiet', type: 'button', id: 'installLater', text: 'Not now', onclick: function () { H.ls.set('installLater', Date.now() + 7 * 864e5); H.refresh(); } }))));
+  });
   H.guides = { block: guideBlock };
   H.math = { queue: queue, metas: metas, attempt: att, content: content, flat: flat, summarize: summarize, review: review, dayStats: dayStats, label: label, setName: setName, hm: hm, partOk: partOk, pkey: pkey, WHY: WHY, DEC: DEC, recommend: recommend, catchupState: catchupState, learnBody: learnBody, figBlock: figBlock, qFirst: qFirst, qAllOk: qAllOk };
   H.views.register('lesson', {
@@ -9454,7 +9539,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         b.addEventListener('click', function () { setDock(x[0]); });
         seg.append(b);
       });
-      dockbar.append(dname, seg);
+      if (inline && !view) { dockbar.append(dname); bar.append(seg); } else dockbar.append(dname, seg);   // on a phone it sits in the one toolbar (17 Dec 2026)
     }
     var q = div('spad-question');
     var tnote = div('spad-tnote'); tnote.hidden = true;
@@ -9491,6 +9576,27 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     bJump.textContent = 'Go to his latest'; if (tutorMode) surf.append(bJump);
     if (view) el.append(bar, q, tnote, surf, foot); else if (tutorMode) el.append(bar, q, surf, tnoteIn, foot); else el.append(bar, q, tnote, surf, foot);
     if (dockbar) el.insertBefore(dockbar, el.firstChild);
+    // Note (17 Dec 2026): on a phone her typed note opens over the pad only when she asks for it; a dot shows one is there
+    var bNote = null;
+    function noteDot() { if (bNote) bNote.classList.toggle('has', !!(tnoteIn && String(tnoteIn.value || '').trim()) && !el.classList.contains('noteopen')); }
+    if (tutorMode && inline && !view && tnoteIn) {
+      bNote = document.createElement('button'); bNote.type = 'button'; bNote.className = 'spad-note'; bNote.textContent = 'Note';
+      bNote.title = 'Typed note for him'; bNote.setAttribute('aria-expanded', 'false');
+      bNote.addEventListener('click', function () {
+        var open = !el.classList.contains('noteopen');
+        if (open && root.getAttribute('data-dock') === 'hide') setDock('half');   // a note needs room (review 25)
+        el.classList.toggle('noteopen', open); bNote.textContent = open ? 'Done' : 'Note'; bNote.setAttribute('aria-expanded', String(open));
+        if (open) { try { tnoteIn.focus(); } catch (e) { /* the box is still open */ } } else { try { tnoteIn.blur(); } catch (e) { /* closed */ } }
+        noteDot();
+      });
+      acts.append(bNote);
+      tnoteIn.addEventListener('input', noteDot);
+      noteDot();
+      // her footer shows on a phone only when it has something to say: a save that failed, or Bring back (review 25)
+      var footSync = function () { var t = String(footR.textContent || '').trim(); foot.classList.toggle('warn', !bBack.hidden || (t !== '' && t !== 'Saving' && t !== 'Saved')); };
+      if (window.MutationObserver) new MutationObserver(footSync).observe(foot, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+      footSync();
+    }
     var ctx = cv.getContext('2d');
     // Finished strokes are drawn once into a second canvas; while he writes, only the stroke in progress is drawn on
     // top of it, once per screen frame, so a full pad stays quick.
@@ -9650,7 +9756,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (t === 'type') ta.focus(); else ta.blur();      // focus inside the tap, so the iPad opens its keyboard
     }
     function textNow() { return tutorMode ? tnoteIn.value : ta.value; }
-    function refreshButtons() { bUndo.disabled = !S.undo.length; bClear.disabled = !S.strokes.length && !textNow(); }
+    function refreshButtons() { noteDot(); bUndo.disabled = !S.undo.length; bClear.disabled = !S.strokes.length && !textNow(); }
     function body() {
       var now = Date.now();
       return { lessonId: o.lessonId, qid: o.qid, s: S.strokes, t: textNow(), w: U, at: new Date(now).toISOString(), atMs: now };
@@ -9823,6 +9929,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (!S.strokes.length && !textNow()) return;
       if (Date.now() - S.clearAt > 3000) {                                    // first tap: ask for a second one
         S.clearAt = Date.now(); bClear.classList.add('armed'); clearLbl.textContent = 'Tap again to clear';
+        if (!el.classList.contains('full') && el.closest('.qside') && ((tutorMode && inline && !view && root.classList.contains('spad-dock')) || (!tutorMode && stacked()))) {
+          clearLbl.textContent = clearTxt;   // one row of tools: Clear keeps its size and place; the prompt is a toast (review 25)
+          try { if (window.Hub && Hub.toast) Hub.toast('Tap Clear again to clear it all.'); } catch (e) { /* the red button still asks */ }
+        }
         clearTimeout(clearT); clearT = setTimeout(disarm, 3000); return;
       }
       disarm();
