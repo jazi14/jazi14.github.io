@@ -91,10 +91,27 @@
     release: function () { wantLock = false; try { if (lock) lock.release(); } catch (e) { /* ignore */ } lock = null; }
   };
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && wantLock) Hub.wake.hold(); });
+  // 17 Dec 2026: the device's first student account keeps the plain keys; any other student account gets keys of its
+  // own, so two children sharing one iPad never see each other's unsent work. Adults keep the plain keys.
+  function lsKey(k) {
+    try {
+      var me = window.HUB_ME, id = me && me.role === 'student' ? String(me.user_id || me.id || me.email || '') : '';
+      if (!id) return 'nlh.' + k;
+      var own = localStorage.getItem('nlh.owner'); if (!own) { localStorage.setItem('nlh.owner', id); own = id; }
+      if (own === id) return 'nlh.' + k;
+      for (var h = 5381, i = 0; i < id.length; i++) h = ((h * 33) ^ id.charCodeAt(i)) >>> 0;
+      return 'nlh.u' + h.toString(36) + '.' + k;
+    } catch (e) { return 'nlh.' + k; }
+  }
   Hub.ls = {
-    get: function (k) { try { var v = localStorage.getItem('nlh.' + k); return v == null ? null : JSON.parse(v); } catch (e) { return null; } },
-    set: function (k, v) { try { localStorage.setItem('nlh.' + k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
-    del: function (k) { try { localStorage.removeItem('nlh.' + k); } catch (e) { /* ignore */ } }
+    get: function (k) { try { var v = localStorage.getItem(lsKey(k)); return v == null ? null : JSON.parse(v); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(lsKey(k), JSON.stringify(v)); } catch (e) { /* ignore */ } },
+    del: function (k) { try { localStorage.removeItem(lsKey(k)); } catch (e) { /* ignore */ } },
+    keys: function (prefix) {              // the rest of every key that starts with this prefix, for this account
+      var out = [], base = lsKey(prefix);
+      try { for (var i = 0; i < localStorage.length; i++) { var n = localStorage.key(i); if (n && n.indexOf(base) === 0) out.push(n.slice(base.length)); } } catch (e) { /* ignore */ }
+      return out;
+    }
   };
 
   // ---------- store ----------
@@ -135,7 +152,7 @@
     var body = Hub.clone(data);
     return track(chain(path, function () {
       return withRetry(function () { return store._db.doc(path).update(body); }).catch(function (e) {
-        if (e && e.code === 'invalid_argument' && !(opt && opt.noCreate)) return store._db.doc(path).set(Hub.clone(store.col(p.col).get(p.id) || body));   // document did not exist yet
+        if (e && e.code === 'invalid_argument' && e.message === 'no such document' && !(opt && opt.noCreate)) return store._db.doc(path).set(Hub.clone(store.col(p.col).get(p.id) || body));   // document did not exist yet (17 Dec: only that; a passing error no longer writes the whole record)
         throw e;
       });
     }));
@@ -161,13 +178,14 @@
     var s = Hub.$('#hubSync'); if (!s) return;
     var cls = 'sync', txt = 'Connecting';
     if (store.mode === 'db') {
-      if (store.failed) { cls += ' err'; txt = 'Not saved'; }
+      if (store.failed || store.owed) { cls += ' err'; txt = 'Not saved'; }   // owed: an answer the database has not confirmed yet
       else if (store.pending) { cls += ' busy'; txt = 'Saving'; }
       else { cls += ' ok'; txt = 'Saved'; }
     } else if (store.mode === 'local') { cls += ' busy'; txt = 'Not connected'; }
     else if (store.mode === 'error') { cls += ' err'; txt = 'Connection lost'; }
     s.className = cls; s.textContent = txt;
   }
+  store.repaint = paintSync;
   function query(db, name) {
     var c = db.collection(name);
     if (name === 'attempts') return c.orderBy('updatedAt', 'desc').limit(1000);   // was 120; sets in order need every one (16 Dec 2026)

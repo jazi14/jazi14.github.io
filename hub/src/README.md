@@ -7,7 +7,8 @@ part it belongs to.
 - Each numbered file is one block, in page order: `01-styles.css`, `04-backend.js` (sign-in and the database),
   `05-checker.js` (answer checking), `06-core.js` (store, router, Today list), `08-math.js` (lessons, tests, saving
   his answers), `09-reading.js`, `10-readwrite.js`, `11-research.js`, `13-parent.js`, `14-answers.js` (answer book),
-  `21-highlights.js` (Tutor tab), `22-helper.js` (math helper), `23-pad.js` (scratch pad), `24-viewport.js`, and so on.
+  `21-highlights.js` (Tutor tab), `22-helper.js` (math helper), `23-pad.js` (scratch pad), `24-viewport.js`,
+  `25-fresh.js` (the build stamp and the move to a newer version), and so on.
   The first comment in each file says what it does.
 
 To change the page:

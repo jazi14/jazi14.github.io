@@ -2260,10 +2260,27 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     release: function () { wantLock = false; try { if (lock) lock.release(); } catch (e) { /* ignore */ } lock = null; }
   };
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && wantLock) Hub.wake.hold(); });
+  // 17 Dec 2026: the device's first student account keeps the plain keys; any other student account gets keys of its
+  // own, so two children sharing one iPad never see each other's unsent work. Adults keep the plain keys.
+  function lsKey(k) {
+    try {
+      var me = window.HUB_ME, id = me && me.role === 'student' ? String(me.user_id || me.id || me.email || '') : '';
+      if (!id) return 'nlh.' + k;
+      var own = localStorage.getItem('nlh.owner'); if (!own) { localStorage.setItem('nlh.owner', id); own = id; }
+      if (own === id) return 'nlh.' + k;
+      for (var h = 5381, i = 0; i < id.length; i++) h = ((h * 33) ^ id.charCodeAt(i)) >>> 0;
+      return 'nlh.u' + h.toString(36) + '.' + k;
+    } catch (e) { return 'nlh.' + k; }
+  }
   Hub.ls = {
-    get: function (k) { try { var v = localStorage.getItem('nlh.' + k); return v == null ? null : JSON.parse(v); } catch (e) { return null; } },
-    set: function (k, v) { try { localStorage.setItem('nlh.' + k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
-    del: function (k) { try { localStorage.removeItem('nlh.' + k); } catch (e) { /* ignore */ } }
+    get: function (k) { try { var v = localStorage.getItem(lsKey(k)); return v == null ? null : JSON.parse(v); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(lsKey(k), JSON.stringify(v)); } catch (e) { /* ignore */ } },
+    del: function (k) { try { localStorage.removeItem(lsKey(k)); } catch (e) { /* ignore */ } },
+    keys: function (prefix) {              // the rest of every key that starts with this prefix, for this account
+      var out = [], base = lsKey(prefix);
+      try { for (var i = 0; i < localStorage.length; i++) { var n = localStorage.key(i); if (n && n.indexOf(base) === 0) out.push(n.slice(base.length)); } } catch (e) { /* ignore */ }
+      return out;
+    }
   };
 
   // ---------- store ----------
@@ -2304,7 +2321,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var body = Hub.clone(data);
     return track(chain(path, function () {
       return withRetry(function () { return store._db.doc(path).update(body); }).catch(function (e) {
-        if (e && e.code === 'invalid_argument' && !(opt && opt.noCreate)) return store._db.doc(path).set(Hub.clone(store.col(p.col).get(p.id) || body));   // document did not exist yet
+        if (e && e.code === 'invalid_argument' && e.message === 'no such document' && !(opt && opt.noCreate)) return store._db.doc(path).set(Hub.clone(store.col(p.col).get(p.id) || body));   // document did not exist yet (17 Dec: only that; a passing error no longer writes the whole record)
         throw e;
       });
     }));
@@ -2330,13 +2347,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var s = Hub.$('#hubSync'); if (!s) return;
     var cls = 'sync', txt = 'Connecting';
     if (store.mode === 'db') {
-      if (store.failed) { cls += ' err'; txt = 'Not saved'; }
+      if (store.failed || store.owed) { cls += ' err'; txt = 'Not saved'; }   // owed: an answer the database has not confirmed yet
       else if (store.pending) { cls += ' busy'; txt = 'Saving'; }
       else { cls += ' ok'; txt = 'Saved'; }
     } else if (store.mode === 'local') { cls += ' busy'; txt = 'Not connected'; }
     else if (store.mode === 'error') { cls += ' err'; txt = 'Connection lost'; }
     s.className = cls; s.textContent = txt;
   }
+  store.repaint = paintSync;
   function query(db, name) {
     var c = db.collection(name);
     if (name === 'attempts') return c.orderBy('updatedAt', 'desc').limit(1000);   // was 120; sets in order need every one (16 Dec 2026)
@@ -2938,14 +2956,33 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (!L) { fail('The questions for this lesson have not finished loading. Try again in a minute.', arg, true); return; }
       delete SKIP[id];                       // it opens now: back in its place in line
       var local = H.ls.get('att.' + id), resync = false;
-      if (local && local.lessonId === id && !adultView() && (!A || (local.rev || 0) > (A.rev || 0))) { A = local; resync = true; }
+      if (!adultView()) {                  // what this device still owes the database for this set (17 Dec 2026)
+        var un0 = unsent(id), ok0 = H.ls.get('attok.' + id) || 0, srv = A, items0 = flat(L);
+        // While a whole record is owed, this page's own list can hold its unconfirmed copy (a save writes the list
+        // before the database answers): that copy is no proof the database ever had the set.
+        if (A && !un0['*'] && !((A.rev || 0) <= ok0)) H.ls.set('attok.' + id, A.rev || 0);
+        if (local && local.lessonId === id) {
+          if (!A) {
+            if (ok0 && !un0['*'] && H.store._db) { setAside(id); settled(); local = null; }   // it was in the database before and no whole record is owed: an adult removed it, so it starts again
+            else { A = local; resync = true; markUnsent(id, [], local.rev || 0, true); }   // it never arrived
+          } else if ((local.rev || 0) > (A.rev || 0)) {
+            A = H.clone(local); if (takeMarksInto(A, srv, items0)) A.summary = summarize(L, A);   // the device's copy is newer; an adult's marks made meanwhile stay, and his counts include them
+            resync = true; markUnsent(id, Object.keys(local.q || {}), local.rev || 0, false, true);
+          } else if (Object.keys(un0).length) {                         // a question's save never arrived: take those from this device
+            var same = (local.rev || 0) === (A.rev || 0); A = H.clone(A); A.q = A.q || {};
+            Object.keys(un0).forEach(function (q) { if (q !== '*' && q !== '+' && local.q && local.q[q] && (same || !A.q[q])) A.q[q] = H.clone(local.q[q]); });
+            if (takeMarksInto(A, srv, items0)) A.summary = summarize(L, A);
+            resync = true;
+          }
+        }
+      }
       var fresh = !A;
       A = A ? H.clone(A) : newAttempt(Object.assign({ id: id }, m), L);
       A.q = A.q || {}; A.days = A.days || {};
       P = { id: id, m: m, L: L, A: A, items: flat(L), idx: 0, from: (arg && arg.from) || 'today', draft: {}, saved: !fresh, lastMs: H.ms(), lastTouch: H.ms(), unsavedTime: 0, test: L.kind === 'test', teachOpen: false };
       if (adultView()) P.A0 = H.clone(A);   // his attempt as opened: her own taps on her page change P.A, never this
       typeWatch();
-      if (resync) H.store.put('attempts/' + id, A).catch(function () { /* stays in local copy */ });
+      if (resync) flushUnsent();           // the owed parts go now, and again until the database confirms them
       if (P.test) return startTestView();
       var firstOpen = P.items.findIndex(function (x) { var Q = A.q[x.it.id]; return !(Q && Q.done); });
       if (A.finishedAt) { P.idx = 0; P.mode = 'end'; }
@@ -3203,28 +3240,172 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var f = att(P.id); if (!f) return;
     P.A = H.clone(f); P.A.q = P.A.q || {}; P.A.days = P.A.days || {}; P.draft = {};
   }
+  // ---- answers the database has not confirmed yet (17 Dec 2026) ----
+  // attq.<set> on the device: { <question id>: save count, '*': the whole record is owed, '+': its top-level fields are }.
+  // attok.<set>: the highest save count the database confirmed (so a set an adult removed is not brought back).
+  var flushT = null, flushTry = 0, flushing = false;
+  function unsent(id) { var u = H.ls.get('attq.' + id); return u && typeof u === 'object' ? u : {}; }
+  function markUnsent(id, qids, rev, whole, top) {
+    var u = unsent(id); (qids || []).forEach(function (q) { u[q] = rev; });
+    if (whole) u['*'] = rev; if (top) u['+'] = rev;
+    if (Object.keys(u).length) H.ls.set('attq.' + id, u);
+  }
+  function confirmSent(id, rev) {
+    var u = unsent(id), left = {};
+    Object.keys(u).forEach(function (k) { if (u[k] > rev) left[k] = u[k]; });
+    if (Object.keys(left).length) H.ls.set('attq.' + id, left); else H.ls.del('attq.' + id);
+    if (!(H.ls.get('attok.' + id) >= rev)) H.ls.set('attok.' + id, rev);
+    settled();
+  }
+  function settled() { if (!H.ls.keys('attq.').length) { flushTry = 0; if (H.store.owed) { H.store.owed = false; H.store.repaint(); } } }
+  function owe() { if (!H.store.owed) { H.store.owed = true; H.store.repaint(); } retryUnsent(); }
+  function topOf(A, S) {                   // his own top-level fields; S: the database's copy as this page last saw it (may be null)
+    var t = H.clone(A); delete t.q; delete t.review;
+    if (!t.finishedAt) delete t.finishedAt;                      // never un-finish a set: he may have finished it on another device
+    if (t.test && typeof t.test === 'object') {
+      if (!t.test.finishedAt) delete t.test.finishedAt;
+      if (S && S.test && S.test.result != null) { delete t.test.right; delete t.test.result; }   // a result is saved already; an adult may have changed it since
+    }
+    if (t.finishedAt && !(S && S.review && S.review.status === 'done'))                          // the finishing save carries the review status; an adult's "done" is never undone
+      t.review = { status: t.summary && (t.summary.pending || t.summary.flags) ? 'pending' : 'none' };
+    return t;
+  }
+  function setAside(id) {                  // an adult removed this set: keep the device's copy out of the way, never delete it
+    var l = H.ls.get('att.' + id); if (l) H.ls.set('attgone.' + id, l);
+    H.ls.del('att.' + id); H.ls.del('attq.' + id); H.ls.del('attok.' + id);
+  }
+  function retryUnsent() {
+    if (flushT) return;
+    var waitMs = [8000, 20000, 60000][Math.min(flushTry, 2)]; flushTry++;
+    flushT = setTimeout(function () { flushT = null; flushUnsent(); }, waitMs);
+  }
+  function flushOne(id) {
+    var un = unsent(id);
+    if (!Object.keys(un).length) return Promise.resolve(true);
+    // A whole record is owed: look at the database first (review 34). A save can land while its reply is lost, and an
+    // adult may have marked the set since; then only a change is sent, never the whole old record over it.
+    var look = un['*'] ? H.store.get('attempts/' + id).then(function (S) { return { S: S, read: true }; }) : Promise.resolve({ S: att(id), read: false });
+    return look.then(function (r) { return sendOwed(id, r.S, r.read); }, function () { return false; });   // could not look: still owed
+  }
+  function sendOwed(id, S, read) {
+    var un = unsent(id), open = !!(P && P.id === id);
+    if (!Object.keys(un).length) return Promise.resolve(true);
+    if (open && takeMarks(S)) { P.A.summary = summarize(P.L, P.A); H.ls.set('att.' + id, P.A); }   // marks an adult put on it meanwhile, and his counts with them
+    var src = open ? P.A : H.ls.get('att.' + id);
+    if (!src || (src.lessonId && src.lessonId !== id)) { H.ls.del('attq.' + id); settled(); return Promise.resolve(true); }   // nothing on this device to send
+    var rev = src.rev || 0, job, marked = false;
+    // behind: his page saved the database's copy later than this copy (he went on with this set on another device).
+    // Save counts are per page, so the time of his last save decides; the count is used only for records without one.
+    var behind = !!S && (S.hisAt && src.hisAt ? S.hisAt > src.hisAt : !open && (S.rev || 0) > rev);
+    if (un['*'] && read && !S) job = H.store.put('attempts/' + id, src);       // the database has no record of this set: the whole record goes
+    else {
+      var delta = behind ? {} : topOf(src, S), qs = un['*'] ? Object.keys(src.q || {}) : Object.keys(un); delta.q = {};   // a retry always carries his top-level fields: the save that failed did
+      qs.forEach(function (q) {
+        if (q === '*' || q === '+' || !src.q || !src.q[q] || (behind && S && S.q && S.q[q])) return;
+        var out = H.clone(src.q[q]);
+        if (!open && S && S.q && marksOnto(out, S.q[q])) { delete out.first; if (S.q[q].shown !== undefined) out.shown = S.q[q].shown; }   // an adult marked it: the count stays as the adult's page left it
+        delta.q[q] = out;
+      });
+      if (!open && S && S.q && src.q) marked = Object.keys(S.q).some(function (q) { return !!src.q[q] && marksOnto(H.clone(src.q[q]), S.q[q]); });
+      if (marked) delete delta.summary;      // an adult marked something his copy has not got: only an open set can count again, so the adult's count stays
+      if (!Object.keys(delta.q).length && Object.keys(delta).length === 1) { H.ls.del('attq.' + id); settled(); return Promise.resolve(true); }   // nothing of it is still needed
+      job = H.store.patch('attempts/' + id, delta, { noCreate: true });
+    }
+    return job.then(function () {
+      confirmSent(id, rev);
+      if (src.finishedAt) { var l = H.ls.get('att.' + id); if (l && l.rev === rev) { H.ls.del('att.' + id); H.ls.del('attok.' + id); } }
+      return true;
+    }, function (e) {
+      if (e && e.code === 'invalid_argument' && e.message === 'no such document') {   // the record is not in the database
+        if (H.ls.get('attok.' + id) && !unsent(id)['*']) { setAside(id); settled(); return true; }   // it was there before and no whole record is owed: an adult removed it
+        markUnsent(id, [], rev, true); return false;                  // it never arrived: the whole record goes next
+      }
+      return false;                                                   // a refusal or a passing error: still owed, tried again later
+    });
+  }
+  function flushUnsent() {
+    if (flushing || adultView() || !H.store._db) return Promise.resolve();
+    var ids = H.ls.keys('attq.');
+    if (!ids.length) { flushTry = 0; if (H.store.owed) { H.store.owed = false; H.store.repaint(); } return Promise.resolve(); }
+    flushing = true;
+    return Promise.all(ids.map(function (id) { return flushOne(id).then(null, function () { return false; }); })).then(function (r) {
+      flushing = false;
+      if (r.indexOf(false) >= 0) owe();
+    });
+  }
+  H.flushUnsent = flushUnsent;
+  // Marks a parent or tutor put on the set since this copy was opened. The database keeps them whatever his page sends
+  // (keep_marks.sql); taking them here keeps his own counts right, which only the page can work out.
+  function sameV(a, b) { return a === b || JSON.stringify(a) === JSON.stringify(b); }
+  function marksOnto(Q, so) {              // an adult's marks on the database's copy of a question (so), put on his copy (Q); true when one was taken
+    var hit = false;
+    if (!so || !Q || typeof so !== 'object' || typeof Q !== 'object') return false;
+    Object.keys(so.p || {}).forEach(function (k) {
+      var sp = so.p[k], ps = Q.p && Q.p[k];
+      if (!sp || !ps || typeof sp !== 'object' || typeof ps !== 'object' || !sameV(sp.v, ps.v)) return;   // he has changed that answer
+      if (sp.rv !== undefined && ps.rv !== sp.rv) { ps.rv = sp.rv; hit = true; }
+      if (sp.ov === true && sp.st === 'ok' && sp.tries === 1 && (ps.ov !== true || ps.st !== 'ok' || ps.tries !== 1)) { ps.st = 'ok'; ps.tries = 1; ps.ov = true; hit = true; }
+    });
+    if (so.flagDone === true && Q.flagDone !== true && !!so.flag === !!Q.flag) { Q.flagDone = true; hit = true; }
+    return hit;
+  }
+  function takeMarksInto(A, S, items) {
+    var n = 0;
+    if (!S || !A || S === A || !S.q || !A.q) return 0;
+    items.forEach(function (x) {
+      var so = S.q[x.it.id], Q = A.q[x.it.id];
+      if (marksOnto(Q, so)) { if (so.shown !== undefined) Q.shown = so.shown; Q.first = qFirst(x.it, Q); n++; }
+    });
+    return n;
+  }
+  function takeMarks(S) { return P && P.A && !adultView() ? takeMarksInto(P.A, S, P.items) : 0; }
+  function reviewNow(A, S) {
+    var waits = !!(A.summary && (A.summary.pending || A.summary.flags));
+    if (!waits && S && S.review && S.review.status === 'done') return H.clone(S.review);   // an adult has been through it and nothing waits
+    return { status: waits ? 'pending' : 'none' };
+  }
+  function settleMarks(id) {               // he has finished: one fresh look for a mark this page had not seen yet
+    if (adultView() || !H.store._db) return;
+    H.store.get('attempts/' + id).then(function (S) {
+      if (!S || !P || P.id !== id || !takeMarks(S)) return;
+      save([], { review: reviewNow(P.A, S) });
+    }, function () { /* the database keeps the marks either way */ });
+  }
+  window.addEventListener('online', function () { flushUnsent(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') flushUnsent(); });
+  H.store.ready.then(function () { setTimeout(function () { if (!adultView() && H.ls.keys('attq.').length) { H.store.owed = true; H.store.repaint(); flushUnsent(); } }, 4000); });
+
   function save(qids, extra) {
     if (adultView()) {
       if (qids && qids.length) H.toast('Shown for you only. Answers typed on a parent or tutor account do not save to his record.');
       return Promise.resolve();
     }
     var A = P.A, d = H.today();
+    takeMarks(att(P.id));                            // marks an adult has put on this set since this copy was opened
     H.lastSave = { id: P.id, t: Date.now(), q: (qids || []).slice() };   // read by the progress module's winning moments
     A.rev = (A.rev || 0) + 1; A.updatedAt = nowISO(); A.hisAt = A.updatedAt; A.summary = summarize(P.L, A);   // hisAt: only his page writes it
+    if (extra && extra.review) extra.review = reviewNow(A, att(P.id));
+    if (extra) Object.keys(extra).forEach(function (k) { A[k] = H.clone(extra[k]); });   // on his copy too: a whole-record save must carry them
     H.ls.set('att.' + P.id, A);
-    var p;
-    if (!P.saved) { P.saved = true; p = H.store.put('attempts/' + P.id, A); }
+    var p, firstSave = !P.saved, un;
+    markUnsent(P.id, qids, A.rev, firstSave);        // owed until the database confirms this save
+    un = unsent(P.id);
+    if (firstSave || un['*']) { P.saved = true; p = H.store.put('attempts/' + P.id, A); }
     else {
       var delta = { rev: A.rev, updatedAt: A.updatedAt, hisAt: A.hisAt, activeSec: Math.round(A.activeSec), summary: A.summary, days: {}, q: {} };
+      if (un['+']) { delta = topOf(A, att(P.id)); delta.activeSec = Math.round(A.activeSec); delta.days = delta.days || {}; delta.q = {}; }   // an earlier save failed: every top-level field of his goes again
       delta.days[d] = H.clone(touchDay());
-      (qids || []).forEach(function (id) { if (A.q[id]) delta.q[id] = H.clone(A.q[id]); });
+      Object.keys(un).forEach(function (id) { if (id !== '*' && id !== '+' && A.q[id]) delta.q[id] = H.clone(A.q[id]); });   // this question, and any still owed
       if (A.learn) delta.learn = H.clone(A.learn);
       if (extra) Object.keys(extra).forEach(function (k) { delta[k] = H.clone(extra[k]); });
       p = H.store.patch('attempts/' + P.id, delta);
     }
     P.unsavedTime = 0;
     var sid = P.id, srev = P.A.rev, sfin = !!P.A.finishedAt;   // as of this save: it can finish after he left the lesson
-    return p.then(function () { var l = H.ls.get('att.' + sid); if (l && l.rev === srev && sfin) H.ls.del('att.' + sid); }, function () { /* toast already shown; local copy keeps the work */ });
+    return p.then(function () {
+      confirmSent(sid, srev);
+      var l = H.ls.get('att.' + sid); if (l && l.rev === srev && sfin) { H.ls.del('att.' + sid); H.ls.del('attok.' + sid); }
+    }, function () { markUnsent(sid, [], srev, false, true); owe(); /* toast already shown; the device's copy keeps the work and it is sent again */ });
   }
   function startTicker() {
     stopTicker(); P.lastMs = H.ms(); P.lastTouch = H.ms();
@@ -3800,6 +3981,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     leaveQuestion();
     P.A.finishedAt = nowISO();
     save(Object.keys(P.A.q), { finishedAt: P.A.finishedAt, review: { status: summarize(P.L, P.A).pending || summarize(P.L, P.A).flags ? 'pending' : 'none' } });
+    settleMarks(P.id);
     H.beep(); paint();
   }
 
@@ -3889,7 +4071,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     P.saved = true; A.rev = (A.rev || 0) + 1; A.updatedAt = nowISO(); A.hisAt = A.updatedAt; A.summary = summarize(P.L, A);
     H.ls.set('att.' + P.id, A);
     var fid = P.id, frev = A.rev;                     // as of this save: another lesson may be open when it finishes
-    H.store.put('attempts/' + fid, A).then(function () { var l = H.ls.get('att.' + fid); if (l && l.rev === frev) H.ls.del('att.' + fid); }, function () { /* local copy stays */ });
+    markUnsent(fid, Object.keys(A.q || {}), frev, true, true);    // owed until confirmed: the whole record, result included, is sent again if this fails
+    H.store.put('attempts/' + fid, A).then(function () { confirmSent(fid, frev); var l = H.ls.get('att.' + fid); if (l && l.rev === frev) { H.ls.del('att.' + fid); H.ls.del('attok.' + fid); } }, function () { owe(); /* the device's copy stays and is sent again */ });
     P.mode = 'end'; paint();
   }
   function paintTestEnd() {
@@ -10984,6 +11167,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
    parent's or tutor's device, so the cause can be confirmed from the database. */
 (function () {
   var vv = window.visualViewport, root = document.documentElement, cur = 0, raf = 0, nudged = 0, poll = null;
+  var TRIG = 60, REC = 24, held = 0, holdT = null;   // 17 Dec evening: the phones reported 10 to 21 px during ordinary scrolling; from REC the numbers are saved, from TRIG the bars are moved
   function isText(a) {
     return !!a && !!a.tagName && (a.isContentEditable || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' ||
       (a.tagName === 'INPUT' && !/^(button|checkbox|radio|range|submit|reset|file|color|image|hidden)$/i.test(a.type || '')));
@@ -11000,11 +11184,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (!vv || !adult() || !phone() || cfg().vvShift === false) return 0;
     if (typing() || Math.abs((vv.scale || 1) - 1) > 0.001) return 0;
     var o = Math.round(vv.offsetTop || 0);
-    return o >= 8 ? o : 0;
+    return o >= TRIG ? o : 0;
   }
   function apply(why) {
     raf = 0;
     var o = offset();
+    if (!o) held = 0;
+    else if (!cur) {                     // not moved yet: the offset must hold for half a second (a scroll bounce does not)
+      if (!held) held = Date.now();
+      var left = 500 - (Date.now() - held);
+      if (left > 0) { clearTimeout(holdT); holdT = setTimeout(soon, left + 10); return; }
+    }
     if (o === cur) return;
     var was = cur; cur = o;
     if (o) root.style.setProperty('--vvo', o + 'px'); else root.style.removeProperty('--vvo');
@@ -11041,7 +11231,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         typing: typing(), shift: cur, dock: root.classList.contains('spad-dock') ? (root.getAttribute('data-dock') || 'half') : '' });
       if (samples.length > 12) samples.splice(1, samples.length - 12);   // the visit's first sample and the latest 11
       var last = samples[samples.length - 1];
-      if (!last.typing && last.sc === 1 && (last.vt >= 8 || last.ih - last.vh >= 8)) seen = true;
+      if (!last.typing && last.sc === 1 && (last.vt >= REC || last.ih - last.vh >= REC)) seen = true;
       if (!seen) return true;                // nothing has looked wrong this visit: keep the samples, write nothing
       if (writes >= 12) return true;         // at most 12 writes a visit (review 30)
       writes++;
@@ -11058,7 +11248,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     soon(); clearTimeout(scrollT);
     scrollT = setTimeout(function () {
       if (typing() || Date.now() - lastScrollNote < 5000 || scrollNotes >= 3 || Math.abs((vv.scale || 1) - 1) > 0.001) return;
-      if (Math.round(vv.offsetTop || 0) >= 8 || window.innerHeight - vv.height >= 8) { lastScrollNote = Date.now(); scrollNotes++; note('scroll'); }
+      var off = function () { return Math.round(vv.offsetTop || 0) >= REC || window.innerHeight - vv.height >= REC; };
+      if (off()) setTimeout(function () { if (!typing() && off() && Date.now() - lastScrollNote >= 5000) { lastScrollNote = Date.now(); scrollNotes++; note('scroll'); } }, 500);   // still off half a second later
     }, 400);
   }
   if (vv) {
@@ -11076,6 +11267,50 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     soon();
   }
   window.HubViewport = { typing: typing, offset: function () { return cur; }, refresh: soon };
+})();
+</script>
+<script>
+/* 17 Dec 2026: an open page moves to the new version by itself. An old open page was the cause of the 4 Dec
+   overwrite, and nothing made one reload. The stamp below is this page's build; hub/version.json holds the newest. */
+(function () {
+  var BUILD = '20261217f', next = null, lastCheck = 0, lastTouch = Date.now(), timer = null;
+  window.HUB_BUILD = BUILD;
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { document.addEventListener(t, function () { lastTouch = Date.now(); }, { capture: true, passive: true }); });
+  var lastInput = 0;                       // when someone last typed in a box
+  document.addEventListener('input', function (e) { var t = e.target; if (t && /^(INPUT|TEXTAREA)$/.test(t.tagName || '')) lastInput = Date.now(); }, { capture: true, passive: true });
+  function typed() {                       // someone typed in the last 30 minutes and a text box still holds text (a note, a score not saved yet): never reload over it.
+    if (!lastInput || Date.now() - lastInput > 30 * 60000) return false;   // It goes by the text, not the box: a screen that is drawn again puts the text in a new box.
+    var b = document.querySelectorAll('textarea, input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=hidden]):not([type=range]):not([type=file]):not([type=color])');
+    for (var i = 0; i < b.length; i++) if (String(b[i].value || '') !== '') return true;
+    return false;
+  }
+  function busy() {
+    var H = window.Hub, a = document.activeElement, tabs = document.getElementById('hubTabs');
+    if (!H || !H.store || H.store.pending > 0 || H.store.failed > 0 || H.store.owed) return true;       // something is not saved yet
+    if (H.ls && H.ls.keys && H.ls.keys('attq.').length) return true;
+    if (!tabs || tabs.hidden) return true;                                                              // inside a lesson, test, reading activity or writing step
+    if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName || ''))) return true;   // a text box is in use
+    if (typed()) return true;                                                                           // typed text still on the page (review 32)
+    if (document.querySelector('.spad.full') || document.querySelector('.chatp:not([hidden])')) return true;   // the big pad or the helper is open
+    return Date.now() - lastTouch < 20000;                                                              // touched in the last 20 s
+  }
+  function tryReload() {
+    if (!next || busy()) return;
+    try { if (sessionStorage.getItem('hub.reloadFor') === next) { clearInterval(timer); timer = null; return; } sessionStorage.setItem('hub.reloadFor', next); } catch (e) { return; }   // once per new build; timer = null so a later build starts the watch again
+    location.replace(location.pathname + '?b=' + encodeURIComponent(next) + location.hash);
+  }
+  function check() {
+    lastCheck = Date.now();
+    if (!window.fetch || !window.HUB_CFG) return;
+    fetch('version.json?t=' + lastCheck, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var b = j && typeof j.build === 'string' ? j.build : '';
+      if (!/^[0-9a-z.]{6,24}$/.test(b) || b === BUILD) return;
+      next = b; if (!timer) timer = setInterval(tryReload, 5000); tryReload();
+    }).then(null, function () { /* offline or no file: stay on this version */ });
+  }
+  setTimeout(check, 60000); setInterval(check, 15 * 60000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && Date.now() - lastCheck > 5 * 60000) check(); });
+  window.HubFresh = { build: BUILD, check: check, next: function () { return next; } };
 })();
 </script>
 </body>

@@ -4,6 +4,7 @@
    parent's or tutor's device, so the cause can be confirmed from the database. */
 (function () {
   var vv = window.visualViewport, root = document.documentElement, cur = 0, raf = 0, nudged = 0, poll = null;
+  var TRIG = 60, REC = 24, held = 0, holdT = null;   // 17 Dec evening: the phones reported 10 to 21 px during ordinary scrolling; from REC the numbers are saved, from TRIG the bars are moved
   function isText(a) {
     return !!a && !!a.tagName && (a.isContentEditable || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' ||
       (a.tagName === 'INPUT' && !/^(button|checkbox|radio|range|submit|reset|file|color|image|hidden)$/i.test(a.type || '')));
@@ -20,11 +21,17 @@
     if (!vv || !adult() || !phone() || cfg().vvShift === false) return 0;
     if (typing() || Math.abs((vv.scale || 1) - 1) > 0.001) return 0;
     var o = Math.round(vv.offsetTop || 0);
-    return o >= 8 ? o : 0;
+    return o >= TRIG ? o : 0;
   }
   function apply(why) {
     raf = 0;
     var o = offset();
+    if (!o) held = 0;
+    else if (!cur) {                     // not moved yet: the offset must hold for half a second (a scroll bounce does not)
+      if (!held) held = Date.now();
+      var left = 500 - (Date.now() - held);
+      if (left > 0) { clearTimeout(holdT); holdT = setTimeout(soon, left + 10); return; }
+    }
     if (o === cur) return;
     var was = cur; cur = o;
     if (o) root.style.setProperty('--vvo', o + 'px'); else root.style.removeProperty('--vvo');
@@ -61,7 +68,7 @@
         typing: typing(), shift: cur, dock: root.classList.contains('spad-dock') ? (root.getAttribute('data-dock') || 'half') : '' });
       if (samples.length > 12) samples.splice(1, samples.length - 12);   // the visit's first sample and the latest 11
       var last = samples[samples.length - 1];
-      if (!last.typing && last.sc === 1 && (last.vt >= 8 || last.ih - last.vh >= 8)) seen = true;
+      if (!last.typing && last.sc === 1 && (last.vt >= REC || last.ih - last.vh >= REC)) seen = true;
       if (!seen) return true;                // nothing has looked wrong this visit: keep the samples, write nothing
       if (writes >= 12) return true;         // at most 12 writes a visit (review 30)
       writes++;
@@ -78,7 +85,8 @@
     soon(); clearTimeout(scrollT);
     scrollT = setTimeout(function () {
       if (typing() || Date.now() - lastScrollNote < 5000 || scrollNotes >= 3 || Math.abs((vv.scale || 1) - 1) > 0.001) return;
-      if (Math.round(vv.offsetTop || 0) >= 8 || window.innerHeight - vv.height >= 8) { lastScrollNote = Date.now(); scrollNotes++; note('scroll'); }
+      var off = function () { return Math.round(vv.offsetTop || 0) >= REC || window.innerHeight - vv.height >= REC; };
+      if (off()) setTimeout(function () { if (!typing() && off() && Date.now() - lastScrollNote >= 5000) { lastScrollNote = Date.now(); scrollNotes++; note('scroll'); } }, 500);   // still off half a second later
     }, 400);
   }
   if (vv) {
