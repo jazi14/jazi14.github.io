@@ -1,0 +1,301 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-17",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: multiplying mixed numbers",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. Type a mixed number like 2 1/2 and a fraction like 3/4.",
+ "skills": {
+  "frac-mult-mixed": "Multiply mixed numbers",
+  "frac-mult-compare": "Compare a product with its factors",
+  "frac-mult-apply": "Fraction multiplication in real problems"
+ },
+ "sections": [
+  {
+   "name": "Bigger or smaller?",
+   "desc": "Decide each one without multiplying. Say your reason to yourself before you tap.",
+   "items": [
+    {
+     "id": "c1",
+     "q": "Do not multiply. Decide how each product compares with its first number.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "less than 4 1/2",
+         "equal to 4 1/2",
+         "greater than 4 1/2"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "4 1/2 × 5/8 is"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "less than 5/9",
+         "equal to 5/9",
+         "greater than 5/9"
+        ],
+        "correct": 2
+       },
+       "label": "b",
+       "prompt": "5/9 × 1 1/8 is"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "less than 3 1/3",
+         "equal to 3 1/3",
+         "greater than 3 1/3"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "3 1/3 × 4/4 is"
+      }
+     ],
+     "a": [
+      "a) 5/8 is less than 1, so the product is less than 4 1/2.",
+      "b) 1 1/8 is more than 1, so the product is greater than 5/9.",
+      "c) 4/4 = 1, so the product is equal to 3 1/3.",
+      "Answers: a) less than 4 1/2, b) greater than 5/9, c) equal to 3 1/3"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Which of the two numbers in the product tells you whether the first number grows, shrinks or stays the same?",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "Multiply mixed numbers",
+   "desc": "Write every step on your pad. Read the last words of the question to see how the answer should look.",
+   "items": [
+    {
+     "id": "m1",
+     "q": "Work with the mixed number 1 5/7.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "12/7",
+        "form": "fraction",
+        "improper": true
+       },
+       "label": "a",
+       "prompt": "Write 1 5/7 as an improper fraction.",
+       "tests": {
+        "ok": [
+         "12/7"
+        ],
+        "no": [
+         "6/7",
+         "15/7",
+         "13/7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 3/7",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "Find 1 5/7 × 5/6. Write your answer as a mixed number in simplest form.",
+       "tests": {
+        "ok": [
+         "1 3/7"
+        ],
+        "no": [
+         "1 25/42",
+         "1 2/7",
+         "10/42"
+        ],
+        "nudge": [
+         "10/7"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 1 whole is 7/7, and 7/7 + 5/7 = 12/7",
+      "b) 12/7 × 5/6: 12 on top and 6 on the bottom share 6. They become 2 and 1.",
+      "2/7 × 5/1 = 10/7",
+      "10 ÷ 7 is 1 with 3 left over, so 10/7 = 1 3/7",
+      "Answers: a) 12/7, b) 1 3/7"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "How many sevenths are in 1 whole? In part b, look for a top number and a bottom number that share a factor.",
+     "min": 4
+    },
+    {
+     "id": "m2",
+     "q": "Sam multiplied 3 3/4 × 1 3/5. He wrote: 3 × 1 = 3, then 3/4 × 3/5 = 9/20, so the answer is 3 9/20.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "He multiplied 3/4 × 3/5 wrong.",
+         "He multiplied the whole numbers and the fractions apart, so some pieces are missing.",
+         "He should have added the two mixed numbers.",
+         "There is no mistake."
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "What is the mistake?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "Find 3 3/4 × 1 3/5 the right way. Write a whole number or a mixed number in simplest form.",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "3 9/20",
+         "5",
+         "6 1/20"
+        ],
+        "nudge": [
+         "30/5",
+         "120/20"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 3/4 × 3/5 = 9/20 is right, but Sam left out 3 × 3/5 and 3/4 × 1.",
+      "b) 3 3/4 = 15/4 and 1 3/5 = 8/5",
+      "15/4 × 8/5: 15 with 5 gives 3 and 1, and 8 with 4 gives 2 and 1.",
+      "3/1 × 2/1 = 6",
+      "Check with all the pieces: 3 + 9/5 + 3/4 + 9/20 = 6",
+      "Answers: a) he multiplied the whole numbers and the fractions apart, b) 6"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Part a: draw a rectangle 3 3/4 long and 1 3/5 wide, and split each side into its whole part and its fraction part. Which parts of the drawing do Sam's products fill? Part b: what do you do to a mixed number before you multiply?",
+     "min": 5
+    },
+    {
+     "id": "m3",
+     "q": "Find 1 5/9 × 3 3/8. Write your answer as a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5 1/4",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "5 1/4"
+        ],
+        "no": [
+         "3 15/72",
+         "3 5/24",
+         "5 1/2",
+         "4 1/4"
+        ],
+        "nudge": [
+         "21/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "1 5/9 = 14/9 and 3 3/8 = 27/8",
+      "14/9 × 27/8: 14 with 8 gives 7 and 4, and 27 with 9 gives 3 and 1.",
+      "7/1 × 3/4 = 21/4",
+      "21 ÷ 4 is 5 with 1 left over, so 21/4 = 5 1/4",
+      "Answer: 5 1/4"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "What do you do to each mixed number before you multiply? Then look for pairs that can cancel, so the numbers stay small.",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "What does the question ask?",
+   "desc": "Before you work each part, say in your own words what it wants you to find.",
+   "items": [
+    {
+     "id": "w1",
+     "q": "A candle was 7 3/4 inches tall. It burned down 5/8 inch every hour. It burned for 3 3/5 hours.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2 1/4",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "How many inches of the candle burned away? Write a mixed number in simplest form.",
+       "unit": "inches",
+       "tests": {
+        "ok": [
+         "2 1/4"
+        ],
+        "no": [
+         "1 7/8",
+         "3 3/8",
+         "5 1/2"
+        ],
+        "nudge": [
+         "9/4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5 1/2",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "How tall is the candle now? Write a mixed number in simplest form.",
+       "unit": "inches",
+       "tests": {
+        "ok": [
+         "5 1/2"
+        ],
+        "no": [
+         "2 1/4",
+         "10",
+         "5 1/4"
+        ],
+        "nudge": [
+         "11/2",
+         "5 2/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 5/8 inch every hour for 3 3/5 hours: 5/8 × 3 3/5",
+      "3 3/5 = 18/5, so 5/8 × 18/5. The 5s cancel, and 18 with 8 gives 9 and 4.",
+      "1/4 × 9/1 = 9/4 = 2 1/4",
+      "b) The candle started at 7 3/4 inches: 7 3/4 − 2 1/4 = 5 2/4 = 5 1/2",
+      "Check: 5 1/2 + 2 1/4 = 7 3/4",
+      "Answers: a) 2 1/4 inches, b) 5 1/2 inches"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Draw the candle at the start. Mark the part that burned away. Which part of your drawing does each question ask about?",
+     "min": 5
+    }
+   ]
+  }
+ ]
+}
