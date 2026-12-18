@@ -1,0 +1,160 @@
+{
+ "schema": 1,
+ "id": "TH-2026-12-18",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking: clues, grids and true or false labels",
+ "instructions": "Each puzzle has one answer. Think first, use your pad, then type the answer and press Check. The last one is a few sentences that an adult reads.",
+ "skills": {
+  "think-logic": "Thinking: logic (ordering clues, grids, truth-tellers and liars)"
+ },
+ "sections": [
+  {
+   "name": "Logic puzzles",
+   "desc": "Use every clue. Start with the clue that tells you something for sure, and write what you know on your pad.",
+   "items": [
+    {
+     "id": "t2",
+     "q": "Sam, Tara and Umar each have one pet. The pets are a cat, a dog and a fish, and no two children have the same kind of pet.\nClue 1: Sam's pet has no fur.\nClue 2: Tara does not have the dog.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Sam",
+         "Tara",
+         "Umar"
+        ],
+        "correct": 2
+       },
+       "prompt": "Who has the dog?"
+      }
+     ],
+     "a": [
+      "A cat and a dog have fur, and a fish does not. By Clue 1, Sam has the fish.",
+      "That leaves the cat and the dog for Tara and Umar.",
+      "By Clue 2, Tara does not have the dog, so Tara has the cat and Umar has the dog.",
+      "Answer: Umar"
+     ],
+     "skill": "think-logic",
+     "hint": "What do you notice about which pets have fur? Draw a grid with the children down the side and the pets across the top, and cross out every box a clue rules out.",
+     "min": 3
+    },
+    {
+     "id": "t3",
+     "q": "Five books stand in a row on a shelf: red, blue, green, yellow and white. Places are counted from the left.\nClue 1: The green book is at the far right.\nClue 2: The white book is right next to the green book.\nClue 3: The yellow book is right between the red book and the blue book, touching both.\nClue 4: The red book is somewhere to the left of the blue book.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "red",
+         "blue",
+         "green",
+         "yellow",
+         "white"
+        ],
+        "correct": 1
+       },
+       "prompt": "Which book is in the middle place (the 3rd from the left)?"
+      }
+     ],
+     "a": [
+      "Clue 1: green is in place 5. Clue 2: white touches green, so white is in place 4.",
+      "That leaves places 1, 2 and 3 for red, yellow and blue.",
+      "Clue 3: yellow sits between red and blue, so yellow is in place 2.",
+      "Clue 4: red is to the left of blue, so red is in place 1 and blue is in place 3.",
+      "Answer: blue"
+     ],
+     "skill": "think-logic",
+     "hint": "Which two clues tell you a place for sure? Draw five boxes on your pad and fill those first. Then look at the three empty boxes.",
+     "min": 4
+    },
+    {
+     "id": "t1",
+     "q": "Four children ran a race: Ali, Bea, Cal and Dina. There were no ties.\nClue 1: Cal finished last.\nClue 2: Bea finished right after Ali (in the very next place).\nClue 3: Dina did not finish first.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Ali",
+         "Bea",
+         "Cal",
+         "Dina"
+        ],
+        "correct": 3
+       },
+       "prompt": "Who finished third?"
+      }
+     ],
+     "a": [
+      "Clue 1 puts Cal in 4th place, so Ali, Bea and Dina take 1st, 2nd and 3rd.",
+      "Clue 2 says Ali and Bea are next to each other, Ali first. So they are 1st and 2nd, or 2nd and 3rd.",
+      "If Ali and Bea were 2nd and 3rd, Dina would be 1st. Clue 3 says she was not.",
+      "So Ali is 1st, Bea is 2nd, Dina is 3rd and Cal is 4th.",
+      "Answer: Dina"
+     ],
+     "skill": "think-logic",
+     "hint": "Which clue tells you a place for sure? Write 1st to 4th on your pad and fill that place. Then try a smaller case: three runners, Kai last and Lin right after Moe. Who is first?",
+     "min": 3
+    },
+    {
+     "id": "t4",
+     "q": "A prize is hidden in one of three boxes. Each box has a label.\nBox 1: \"The prize is in this box.\"\nBox 2: \"The prize is not in this box.\"\nBox 3: \"The prize is not in Box 1.\"\nExactly one of the three labels is true. The other two are false.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Box 1",
+         "Box 2",
+         "Box 3"
+        ],
+        "correct": 1
+       },
+       "prompt": "Which box has the prize?"
+      }
+     ],
+     "a": [
+      "Try each box and count the true labels.",
+      "Prize in Box 1: the Box 1 label is true and the Box 2 label is true. That is two true labels, so no.",
+      "Prize in Box 2: the Box 1 label is false, the Box 2 label is false, and the Box 3 label is true. Exactly one true label.",
+      "Prize in Box 3: the Box 2 label is true and the Box 3 label is true. That is two, so no.",
+      "Answer: Box 2"
+     ],
+     "skill": "think-logic",
+     "hint": "How many labels must be true? Pretend the prize is in Box 1 and count the true labels. Then try Box 2 and Box 3 the same way.",
+     "min": 5
+    }
+   ]
+  },
+  {
+   "name": "How I found it",
+   "desc": "Tell how you solved one puzzle, in your own words.",
+   "items": [
+    {
+     "id": "t5",
+     "q": "How I found it. Choose the hardest puzzle in this set that you got right, or the one you got furthest on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "Example for the boxes puzzle: I pretended the prize was in Box 1 and checked each label. Two labels came out true, so that was wrong. I did the same for Box 2 and Box 3. Only Box 2 gave exactly one true label, so that is where the prize is.",
+        "look": "Names the puzzle, says what was noticed or tried first, the steps in order, and how the answer was checked."
+       },
+       "prompt": "Write 2 or 3 sentences: which puzzle, what you noticed or tried first, and how you checked your answer."
+      }
+     ],
+     "a": [
+      "A full answer names the puzzle, the first thing tried, the steps in order and a check.",
+      "Answer: marked by a parent or your tutor"
+     ],
+     "skill": "think-logic",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}

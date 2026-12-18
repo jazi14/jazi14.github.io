@@ -1,0 +1,1361 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-18",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Revision, counting, checks, then practice from Lesson 38 and the check-up",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number. For an angle, type the number of degrees.",
+ "skills": {
+  "exp-10": "Powers of 10",
+  "ooo-exp": "Order of operations with exponents",
+  "int-sign": "Signs of integer answers",
+  "count-list": "Counting: organised lists",
+  "par-all": "Find every angle at parallel lines",
+  "frac-mult-simplify": "Simplify and cancel in fraction products",
+  "frac-mult-compare": "Compare a product with its factors",
+  "par-eq": "Angle equations at parallel lines",
+  "par-test": "Decide whether lines are parallel",
+  "remainders": "What a remainder means in a story",
+  "mult-compare": "Times as many: multiply or divide"
+ },
+ "sections": [
+  {
+   "name": "Revision",
+   "desc": "Skills you have already worked hard on. Keep them fresh.",
+   "items": [
+    {
+     "id": "v1",
+     "q": "Each number is written in expanded form with powers of 10. Find its value. Type each answer without commas.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "73005",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "7 × 10⁴ + 3 × 10³ + 5",
+       "tests": {
+        "ok": [
+         "73005",
+         "73,005"
+        ],
+        "no": [
+         "7305",
+         "730005",
+         "735"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2000400",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "2 × 10⁶ + 4 × 10²",
+       "tests": {
+        "ok": [
+         "2000400",
+         "2,000,400"
+        ],
+        "no": [
+         "200400",
+         "20000400",
+         "2400"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 7 × 10⁴ = 70,000 and 3 × 10³ = 3,000, so 70,000 + 3,000 + 5 = 73,005",
+      "b) 2 × 10⁶ = 2,000,000 and 4 × 10² = 400, so 2,000,000 + 400 = 2,000,400",
+      "Answers: 73005 and 2000400"
+     ],
+     "skill": "exp-10",
+     "hint": "How many zeros does each power of 10 have? Write each piece as a full number before you add.",
+     "min": 3
+    },
+    {
+     "id": "v2",
+     "q": "Find the value. Follow the order of operations. 6 × (3² − 5)² − 7",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "89",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "89"
+        ],
+        "no": [
+         "569",
+         "23",
+         "137",
+         "17"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Brackets first: 3² = 9, and 9 − 5 = 4",
+      "Then the power: 4² = 16",
+      "Then multiply: 6 × 16 = 96",
+      "Then subtract: 96 − 7 = 89",
+      "Answer: 89"
+     ],
+     "skill": "ooo-exp",
+     "hint": "Finish everything inside the brackets first, including the power. Then which comes next: the power outside, the times or the take-away?",
+     "min": 2
+    },
+    {
+     "id": "v3",
+     "q": "Find the value. −14 − 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "-23",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "-23",
+         "−23"
+        ],
+        "no": [
+         "-5",
+         "5",
+         "23"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Start at −14 and move 9 steps down the number line.",
+      "−14 − 9 = −23",
+      "Answer: −23"
+     ],
+     "skill": "int-sign",
+     "hint": "Before you work it out: will the answer be above 0 or below 0? Which way do you move?",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "name": "Counting",
+   "desc": "Make an organised list: fix the first choice, go through every second choice, then move on. Then count.",
+   "items": [
+    {
+     "id": "n1",
+     "q": "A sandwich shop has 2 kinds of bread (white and brown) and 5 fillings (cheese, egg, tuna, chicken and bean). Each sandwich has one bread and one filling. List every sandwich on your pad in an order, then count them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "10",
+        "form": "integer"
+       },
+       "prompt": "How many different sandwiches are there?",
+       "tests": {
+        "ok": [
+         "10"
+        ],
+        "no": [
+         "7",
+         "5",
+         "2",
+         "20"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Fix white bread: white with cheese, egg, tuna, chicken, bean. That is 5 sandwiches.",
+      "Fix brown bread: brown with the same 5 fillings. That is 5 more.",
+      "5 + 5 = 10",
+      "Answer: 10 sandwiches"
+     ],
+     "skill": "count-list",
+     "hint": "What did you write first? Keep the bread the same and go through every filling before you change the bread. Try it first with 2 breads and 2 fillings.",
+     "min": 3
+    },
+    {
+     "id": "n2",
+     "q": "Three friends, Ali, Bea and Cam, stand in a line for a photo. Ali, Bea, Cam is one order. Bea, Ali, Cam is a different order. List every different order on your pad, from left to right.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "integer"
+       },
+       "prompt": "How many different orders are there?",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "3",
+         "9",
+         "4",
+         "1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Fix Ali on the left: Ali, Bea, Cam and Ali, Cam, Bea. That is 2.",
+      "Fix Bea on the left: Bea, Ali, Cam and Bea, Cam, Ali. That is 2.",
+      "Fix Cam on the left: Cam, Ali, Bea and Cam, Bea, Ali. That is 2.",
+      "2 + 2 + 2 = 6",
+      "Answer: 6 orders"
+     ],
+     "skill": "count-list",
+     "hint": "Who can stand on the left? Once that person is fixed, how many ways can the other two stand? Try it first with only two friends.",
+     "min": 3
+    }
+   ],
+   "learn": {
+    "title": "Make a list so you miss none",
+    "where": [
+     "People count choices all the time. A cafe works out how many different meals it can offer, a team coach lists every way to pick a captain and a vice captain, and a game maker counts how many different characters players can build.",
+     "Counting is safe when the list follows an order. Then you can be sure nothing is missed and nothing is written twice."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 174\" width=\"360\" height=\"174\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"174\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"11.0\" y=\"14\" width=\"338.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"51.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\"></text><text x=\"134.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">scarf 1</text><text x=\"220.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">scarf 2</text><text x=\"306.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">scarf 3</text><rect x=\"11.0\" y=\"48.0\" width=\"338.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"25.1\" y=\"71.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">hat</text><text x=\"63.5\" y=\"71.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">R</text><text x=\"121.8\" y=\"71.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">R1</text><text x=\"207.8\" y=\"71.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">R2</text><text x=\"293.8\" y=\"71.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">R3</text><rect x=\"11.0\" y=\"84.0\" width=\"338.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"25.1\" y=\"107.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">hat</text><text x=\"63.5\" y=\"107.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">B</text><text x=\"121.8\" y=\"107.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">B1</text><text x=\"207.8\" y=\"107.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">B2</text><text x=\"293.8\" y=\"107.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">B3</text><rect x=\"11.0\" y=\"120.0\" width=\"338.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"25.1\" y=\"143.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">hat</text><text x=\"63.5\" y=\"143.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">G</text><text x=\"121.8\" y=\"143.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">G1</text><text x=\"207.8\" y=\"143.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">G2</text><text x=\"293.8\" y=\"143.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">G3</text></svg>",
+      "alt": "A grid with 3 hats down the side (R, B, G) and 3 scarves across the top (1, 2, 3). Each box is one outfit, such as R1 or G3.",
+      "text": "3 hats and 3 scarves. Each row keeps one hat and goes through every scarf. Every outfit has its own box, so 3 rows of 3 make 9 outfits."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 326\" width=\"360\" height=\"326\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"326\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"12\" width=\"320\" height=\"52\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"38.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"44.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"78.0\" y=\"44.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Keep the first choice fixed</text><path d=\"M180.0,68 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"86\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"119.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"125.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"78.0\" y=\"114.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Go through every second</text><text x=\"78.0\" y=\"136.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">choice</text><path d=\"M180.0,156 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"174\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"207.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"213.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"78.0\" y=\"202.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Move to the next first</text><text x=\"78.0\" y=\"224.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">choice</text><path d=\"M180.0,244 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"262\" width=\"320\" height=\"52\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"288.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"294.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">4</text><text x=\"78.0\" y=\"294.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Count the list</text></svg>",
+      "alt": "Four boxes joined by arrows: keep the first choice fixed, go through every second choice, move to the next first choice, count the list.",
+      "text": "The rule for any organised list: fix the first choice, go through every second choice, then move on. Never jump around."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 138\" width=\"360\" height=\"138\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"138\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"60.0\" y=\"14\" width=\"240.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"120.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">first</text><text x=\"240.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">second</text><rect x=\"60.0\" y=\"48.0\" width=\"240.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"102.5\" y=\"71.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">Kim</text><text x=\"222.5\" y=\"71.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">Lee</text><rect x=\"60.0\" y=\"84.0\" width=\"240.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"102.5\" y=\"107.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">Lee</text><text x=\"222.5\" y=\"107.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">Kim</text></svg>",
+      "alt": "A table of line-ups for two people: Kim then Lee, and Lee then Kim.",
+      "text": "Sometimes order matters. In a line-up, Kim then Lee is different from Lee then Kim. Two people make 2 line-ups."
+     }
+    ],
+    "example": {
+     "q": "A school lunch has 4 mains (pasta, rice, soup, wrap) and 2 fruits (apple, pear). A lunch is one main and one fruit. How many lunches are there?",
+     "steps": [
+      "Fix pasta: pasta and apple, pasta and pear.",
+      "Do the same for rice, then soup, then wrap.",
+      "Each main gives 2 lunches, and there are 4 mains: 4 rows of 2.",
+      "4 × 2 = 8"
+     ],
+     "answer": "8 different lunches"
+    }
+   }
+  },
+  {
+   "name": "Check",
+   "desc": "Questions you got right before, back with new numbers. Right again on the first try means you have it.",
+   "items": [
+    {
+     "id": "k1",
+     "q": "Lines m and n are parallel. Find the angles marked a and b. Then compare.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "123",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "a =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "123"
+        ],
+        "no": [
+         "57",
+         "33",
+         "113"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "123",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "b =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "123"
+        ],
+        "no": [
+         "57",
+         "33"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "66",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "How many degrees greater is a than the 57° angle?",
+       "tests": {
+        "ok": [
+         "66"
+        ],
+        "no": [
+         "180",
+         "57",
+         "123",
+         "76"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 57° angle is lower left at the top crossing.",
+      "a) a is upper left at the bottom crossing. It makes a straight line with the angle in the lower left corner at the bottom crossing, which matches the 57° angle (corresponding). So a = 180 − 57 = 123",
+      "b) b is lower right at the bottom crossing. b is vertical to a, so b = 123",
+      "c) 123 − 57 = 66",
+      "Answers: a = 123°, b = 123°, c) 66°"
+     ],
+     "skill": "par-all",
+     "hint": "At two parallel lines every angle is one of two sizes. Is a the same size as the given angle, or the other size?",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"309.2\" y1=\"28\" x2=\"150.8\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"323.2\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"220.0\" y=\"125.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">57°</text><text x=\"178.1\" y=\"181.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text><text x=\"210.5\" y=\"240.9\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">b</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: 57° at the upper crossing, lower left, a at the lower crossing, upper left, b at the lower crossing, lower right."
+      }
+     ],
+     "from": "L038/q10",
+     "round": 4,
+     "tag": "Back from Lesson 38"
+    },
+    {
+     "id": "k2",
+     "q": "Multiply. Write each answer in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8/15",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "8/11 × 11/13 × 13/15",
+       "tests": {
+        "ok": [
+         "8/15"
+        ],
+        "no": [
+         "15/8",
+         "8/13",
+         "1/15"
+        ],
+        "nudge": [
+         "1144/2145"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "10",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "11/12 × 8/11 × 15",
+       "tests": {
+        "ok": [
+         "10"
+        ],
+        "no": [
+         "1/10",
+         "5",
+         "15"
+        ],
+        "nudge": [
+         "120/12",
+         "1320/132",
+         "10/1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Cancel 11 with 11 and 13 with 13. What is left is 8/15, and 8 and 15 share no factor.",
+      "b) Write 15 as 15/1. Cancel 11 with 11. 8 and 12 share 4: 8 becomes 2 and 12 becomes 3. 3 and 15 share 3: 3 becomes 1 and 15 becomes 5.",
+      "Now 1/1 × 2/1 × 5/1 = 10",
+      "Answers: 8/15 and 10"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Write the whole number over 1. Which top number and which bottom number share a factor? Cancel before you multiply.",
+     "min": 5,
+     "from": "L037/q20",
+     "round": 4,
+     "tag": "Back from Lesson 37"
+    },
+    {
+     "id": "k3",
+     "q": "Tap every product that is less than 5/8. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "5/8 × 9/7",
+         "5/8 × 2/5",
+         "5/8 × 1 1/3",
+         "5/8 × 4/4",
+         "5/8 × 6/7"
+        ],
+        "correct": [
+         1,
+         4
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Look only at the number 5/8 is multiplied by.",
+      "2/5 and 6/7 are less than 1, so those products are less than 5/8.",
+      "9/7 and 1 1/3 are greater than 1, so those products are greater than 5/8.",
+      "4/4 = 1, so that product equals 5/8.",
+      "Answer: 5/8 × 2/5 and 5/8 × 6/7"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Do not work out any product. Is each second number more than 1, less than 1, or equal to 1?",
+     "min": 1,
+     "from": "L037/q27",
+     "round": 3,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  },
+  {
+   "name": "Skill check: angle equations at parallel lines",
+   "desc": "Five questions on your own. For each one, decide first: are the two angles equal, or do they add to 180°? Then write one equation, solve it, and put x back in.",
+   "items": [
+    {
+     "id": "p1",
+     "q": "Lines m and n are parallel. The two marked angles are (6x − 19)° and (4x + 13)°. Find x, then the measure of each marked angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "16",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "16"
+        ],
+        "no": [
+         "-3",
+         "18.6",
+         "1.6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "77",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Each marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "77"
+        ],
+        "no": [
+         "103",
+         "16",
+         "29"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The marked angles are upper right at the top crossing and lower left at the bottom crossing: alternate exterior angles, so they are equal.",
+      "6x − 19 = 4x + 13",
+      "Take 4x from both sides: 2x − 19 = 13",
+      "Add 19 to both sides: 2x = 32, so x = 16",
+      "6 × 16 − 19 = 77 and 4 × 16 + 13 = 77",
+      "Answers: x = 16, each angle is 77°"
+     ],
+     "skill": "par-eq",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"258.2\" y1=\"28\" x2=\"201.8\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"272.2\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"259.4\" y=\"79.8\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(6x − 19)°</text><text x=\"201.0\" y=\"232.2\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(4x + 13)°</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: (6x − 19)° at the upper crossing, upper right, (4x + 13)° at the lower crossing, lower left."
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "q": "Lines m and n are parallel. The two marked angles are (3x + 8)° and (2x + 12)°. Find x, then the larger marked angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "32",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "32"
+        ],
+        "no": [
+         "4",
+         "-4",
+         "34"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "104",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "The larger marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "104"
+        ],
+        "no": [
+         "76",
+         "32",
+         "20"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The marked angles are lower right at the top crossing and upper right at the bottom crossing: same-side interior angles, so they add to 180°.",
+      "(3x + 8) + (2x + 12) = 180, so 5x + 20 = 180",
+      "Take 20 from both sides: 5x = 160, so x = 32",
+      "3 × 32 + 8 = 104 and 2 × 32 + 12 = 76. Check: 104 + 76 = 180",
+      "Answers: x = 32, the larger angle is 104°"
+     ],
+     "skill": "par-eq",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"260.4\" y1=\"28\" x2=\"199.6\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"274.4\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"249.0\" y=\"127.8\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(3x + 8)°</text><text x=\"233.5\" y=\"190.1\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(2x + 12)°</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: (3x + 8)° at the upper crossing, lower right, (2x + 12)° at the lower crossing, upper right."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "q": "Two angles sit side by side on a straight line, so together they make the straight line. They measure (5x + 10)° and (3x + 2)°. A student wrote the equation 5x + 10 = 3x + 2. Find the mistake, then finish the problem the right way.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "The two angles should add to 180°, not be equal",
+         "The two angles should add to 90°, not be equal",
+         "The equation is the right kind, but a number is copied wrong",
+         "There is no mistake"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "What is the mistake?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "21",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "21"
+        ],
+        "no": [
+         "-4",
+         "4",
+         "22.5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "115",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "The larger angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "115"
+        ],
+        "no": [
+         "65",
+         "21",
+         "125"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Two angles that make a straight line add to 180°. They are equal only when both are 90°.",
+      "The right equation is (5x + 10) + (3x + 2) = 180, so 8x + 12 = 180.",
+      "Take 12 from both sides: 8x = 168, so x = 21.",
+      "The angles are 5 × 21 + 10 = 115 and 3 × 21 + 2 = 65. Check: 115 + 65 = 180.",
+      "Answer: the mistake is setting the angles equal; x = 21; the larger angle is 115°."
+     ],
+     "skill": "par-eq",
+     "min": 5
+    },
+    {
+     "id": "p4",
+     "q": "Lines m and n are parallel. The two marked angles are (7x − 30)° and (3x + 50)°. Find x, then the measure of each marked angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "20",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "20"
+        ],
+        "no": [
+         "16",
+         "2",
+         "8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "110",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Each marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "110"
+        ],
+        "no": [
+         "70",
+         "20"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The marked angles are both upper left, one at each crossing: corresponding angles, so they are equal.",
+      "7x − 30 = 3x + 50",
+      "Take 3x from both sides: 4x − 30 = 50",
+      "Add 30 to both sides: 4x = 80, so x = 20",
+      "7 × 20 − 30 = 110 and 3 × 20 + 50 = 110",
+      "Answers: x = 20, each angle is 110°"
+     ],
+     "skill": "par-eq",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"274.4\" y1=\"28\" x2=\"185.6\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"288.4\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"248.0\" y=\"73.1\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(7x − 30)°</text><text x=\"208.0\" y=\"183.1\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(3x + 50)°</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: (7x − 30)° at the upper crossing, upper left, (3x + 50)° at the lower crossing, upper left."
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "q": "At two parallel lines, two alternate interior angles measure (9x − 25)° and (5x + 15)°. There is no figure: draw one on your pad. Find x, then the measure of each angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "10",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "10"
+        ],
+        "no": [
+         "13.57",
+         "2.5",
+         "-10"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "65",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Each angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "65"
+        ],
+        "no": [
+         "115",
+         "10"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Alternate interior angles at parallel lines are equal.",
+      "9x − 25 = 5x + 15",
+      "Take 5x from both sides: 4x − 25 = 15",
+      "Add 25 to both sides: 4x = 40, so x = 10",
+      "9 × 10 − 25 = 65 and 5 × 10 + 15 = 65",
+      "Answers: x = 10, each angle is 65°"
+     ],
+     "skill": "par-eq",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "Are the lines parallel? Solve, then put x back in",
+   "desc": "Name the pair first. Equal pairs give an equation with = between the two angles. After you find x, put it back into BOTH angles and do the times step before the add or take-away.",
+   "items": [
+    {
+     "id": "b2",
+     "q": "Two corresponding angles measure (5x − 8)° and (3x + 18)°. Someone says x = 13.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "57",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "Put 13 into 5x − 8. The angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "57"
+        ],
+        "no": [
+         "65",
+         "73",
+         "47"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "57",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Put 13 into 3x + 18. The angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "57"
+        ],
+        "no": [
+         "39",
+         "47",
+         "67"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, the lines are parallel",
+         "No, the lines are not parallel"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Are the lines parallel?"
+      }
+     ],
+     "a": [
+      "a) 5 × 13 = 65, and 65 − 8 = 57",
+      "b) 3 × 13 = 39, and 39 + 18 = 57",
+      "c) The corresponding angles are equal, so the lines are parallel.",
+      "Answers: 57°, 57°, yes"
+     ],
+     "skill": "par-test",
+     "hint": "Do the times step first, then the add or take-away. Say each step out loud as you write it.",
+     "min": 2
+    },
+    {
+     "id": "b1",
+     "q": "Lines m and n are not marked parallel. Two alternate interior angles measure (3x + 5)° and (5x − 27)°. The lines are parallel when these angles are equal, so the equation is 3x + 5 = 5x − 27.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "16",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "16"
+        ],
+        "no": [
+         "-11",
+         "11",
+         "4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "53",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Put x back into both angles. Each angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "53"
+        ],
+        "no": [
+         "16",
+         "127",
+         "63"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "3x + 5 = 5x − 27",
+      "Take 3x from both sides: 5 = 2x − 27",
+      "Add 27 to both sides: 32 = 2x, so x = 16",
+      "3 × 16 + 5 = 53 and 5 × 16 − 27 = 53",
+      "Answers: x = 16, each angle is 53°"
+     ],
+     "skill": "par-test",
+     "hint": "Which side has fewer x's? Take that many x's from both sides first.",
+     "min": 3
+    },
+    {
+     "id": "b4",
+     "q": "Lines m and n are not marked parallel. For which value of x are they parallel?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "17",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "17"
+        ],
+        "no": [
+         "-14",
+         "14",
+         "3.4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "71",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Then each marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "71"
+        ],
+        "no": [
+         "17",
+         "109",
+         "81"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The two marked angles are lower left at the top crossing and upper right at the bottom crossing: alternate interior angles. The lines are parallel when they are equal.",
+      "4x + 3 = 6x − 31",
+      "Take 4x from both sides: 3 = 2x − 31",
+      "Add 31 to both sides: 34 = 2x, so x = 17",
+      "4 × 17 + 3 = 71 and 6 × 17 − 31 = 71",
+      "Answers: x = 17, each angle is 71°"
+     ],
+     "skill": "par-test",
+     "hint": "Which pair are the two marked angles, and what must be true of that pair for parallel lines?",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"272.0\" y1=\"28\" x2=\"188.0\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"286.0\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"230.1\" y=\"120.7\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(4x + 3)°</text><text x=\"230.6\" y=\"191.3\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(6x − 31)°</text></svg>",
+       "alt": "Two lines m and n, not marked parallel, cut by a line t. Marked: (4x + 3)° at the top crossing, lower left, and (6x − 31)° at the bottom crossing, upper right."
+      }
+     ]
+    },
+    {
+     "id": "b5",
+     "q": "Lines m and n are not marked parallel. For which value of x are they parallel?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "14",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "14"
+        ],
+        "no": [
+         "-6",
+         "6",
+         "12.67"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "95",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Then each marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "95"
+        ],
+        "no": [
+         "14",
+         "85",
+         "105"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The two marked angles are lower right at the top crossing and upper left at the bottom crossing: alternate interior angles. The lines are parallel when they are equal.",
+      "6x + 11 = 9x − 31",
+      "Take 6x from both sides: 11 = 3x − 31",
+      "Add 31 to both sides: 42 = 3x, so x = 14",
+      "6 × 14 + 11 = 95 and 9 × 14 − 31 = 95",
+      "Answers: x = 14, each angle is 95°"
+     ],
+     "skill": "par-test",
+     "hint": "Which pair are the two marked angles? After you find x, put it back into both angles.",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"240.7\" y1=\"28\" x2=\"219.3\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"254.7\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"243.3\" y=\"126.1\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(6x + 11)°</text><text x=\"216.9\" y=\"185.9\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(9x − 31)°</text></svg>",
+       "alt": "Two lines m and n, not marked parallel, cut by a line t. Marked: (6x + 11)° at the top crossing, lower right, and (9x − 31)° at the bottom crossing, upper left."
+      }
+     ],
+     "from": "L038/q14",
+     "round": 3,
+     "tag": "Back from Lesson 38"
+    }
+   ]
+  },
+  {
+   "name": "Order of operations: check the times step",
+   "desc": "Right order, then a careful times step. Check each multiplication by adding the same number again before you move on.",
+   "items": [
+    {
+     "id": "o1",
+     "q": "Find the value. Follow the order of operations. 3 + 7 × 2³",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "59",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "59"
+        ],
+        "no": [
+         "80",
+         "1000",
+         "45"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The power first: 2³ = 8",
+      "Then multiply: 7 × 8 = 56",
+      "Then add: 3 + 56 = 59",
+      "Answer: 59"
+     ],
+     "skill": "ooo-exp",
+     "hint": "Which step comes first here? When you reach the times step, check it by adding the number again and again.",
+     "min": 2
+    },
+    {
+     "id": "o2",
+     "q": "Find the value. Follow the order of operations. 4 × (12 − 3²)³ − 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "99",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "99"
+        ],
+        "no": [
+         "63",
+         "27",
+         "1719",
+         "18"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Brackets first: 3² = 9, and 12 − 9 = 3",
+      "Then the power: 3³ = 27",
+      "Then multiply: 4 × 27 = 108",
+      "Then subtract: 108 − 9 = 99",
+      "Answer: 99"
+     ],
+     "skill": "ooo-exp",
+     "hint": "Write one step per line. Before you take away, check your times step: 4 groups of the number.",
+     "min": 2
+    }
+   ]
+  },
+  {
+   "name": "Check-up: what does the leftover mean?",
+   "desc": "Divide, then read the question again: does it want the full groups, what is left over, or the groups needed to hold everything?",
+   "items": [
+    {
+     "id": "r1",
+     "q": "50 people ride to a game in cars that hold 4 people each. 50 ÷ 4 = 12 R 2.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "12",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many cars are full?",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "13",
+         "2",
+         "14"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "13",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many cars are needed so that everyone gets a seat?",
+       "tests": {
+        "ok": [
+         "13"
+        ],
+        "no": [
+         "12",
+         "2",
+         "14"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 12 R 2 means 12 full cars and 2 people left over.",
+      "b) The 2 people left over still need a car, so one more car: 12 + 1 = 13",
+      "Answers: 12 full cars, 13 cars needed"
+     ],
+     "skill": "remainders",
+     "hint": "What does the 2 in 12 R 2 stand for? Do those 2 people still need a seat?",
+     "min": 2
+    },
+    {
+     "id": "r2",
+     "q": "A rope 75 inches long is cut into pieces that are each 8 inches long.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "9",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many 8-inch pieces can be cut?",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "10",
+         "3",
+         "8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many inches of rope are left over?",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "9",
+         "5",
+         "72"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "75 ÷ 8 is 9 R 3, because 9 × 8 = 72 and 75 − 72 = 3",
+      "a) A piece must be a full 8 inches, so 9 pieces.",
+      "b) 3 inches are left over.",
+      "Answers: 9 pieces and 3 inches"
+     ],
+     "skill": "remainders",
+     "hint": "Which question is about full pieces and which is about what is left? Can a 3-inch bit be a piece?",
+     "min": 3
+    },
+    {
+     "id": "r3",
+     "q": "Eggs are packed in cartons that hold 6 eggs. A farm collects 143 eggs.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "23",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many cartons are filled?",
+       "tests": {
+        "ok": [
+         "23"
+        ],
+        "no": [
+         "24",
+         "5",
+         "22"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many eggs are not in a full carton?",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "23",
+         "138",
+         "1"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "24",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "How many cartons are needed to hold every egg?",
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "23",
+         "5",
+         "25"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "143 ÷ 6 is 23 R 5, because 23 × 6 = 138 and 143 − 138 = 5",
+      "a) 23 cartons are full.",
+      "b) 5 eggs are left over.",
+      "c) The 5 eggs need one more carton: 23 + 1 = 24",
+      "Answers: 23, 5 and 24"
+     ],
+     "skill": "remainders",
+     "hint": "Read each question again. Is it asking for the full cartons, the eggs left over, or every carton needed?",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "Check-up: times as many, which is bigger?",
+   "desc": "Before you work, say which thing is bigger. If the bigger one is given, divide to find the smaller one.",
+   "items": [
+    {
+     "id": "mc1",
+     "q": "A rope is 56 feet long. That is 8 times as long as a jump rope.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "7",
+        "form": "integer"
+       },
+       "prompt": "How long is the jump rope?",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "7"
+        ],
+        "no": [
+         "448",
+         "64",
+         "48"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The rope is the bigger one: it is 8 times the jump rope.",
+      "So the jump rope is 56 ÷ 8 = 7",
+      "Answer: 7 feet"
+     ],
+     "skill": "mult-compare",
+     "hint": "Which is longer, the rope or the jump rope? Is the answer bigger or smaller than 56?",
+     "min": 2
+    },
+    {
+     "id": "mc2",
+     "q": "A tree is 4 times as tall as a fence. The tree is 24 feet tall.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How tall is the fence?",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "96",
+         "20",
+         "28"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "18",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How much taller is the tree than the fence?",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "18"
+        ],
+        "no": [
+         "6",
+         "30",
+         "72"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The tree is the bigger one, so the fence is 24 ÷ 4 = 6",
+      "b) 24 − 6 = 18",
+      "Answers: 6 feet and 18 feet"
+     ],
+     "skill": "mult-compare",
+     "hint": "Which is taller? Say it in a sentence first: the tree is 4 times the fence.",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}
