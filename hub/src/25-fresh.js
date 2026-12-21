@@ -2,7 +2,7 @@
 /* 17 Dec 2026: an open page moves to the new version by itself. An old open page was the cause of the 4 Dec
    overwrite, and nothing made one reload. The stamp below is this page's build; hub/version.json holds the newest. */
 (function () {
-  var BUILD = '20261217f', next = null, lastCheck = 0, lastTouch = Date.now(), timer = null;
+  var BUILD = '20261221c', next = null, lastCheck = 0, lastTouch = Date.now(), timer = null;
   window.HUB_BUILD = BUILD;
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { document.addEventListener(t, function () { lastTouch = Date.now(); }, { capture: true, passive: true }); });
   var lastInput = 0;                       // when someone last typed in a box

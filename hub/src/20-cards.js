@@ -8,7 +8,8 @@
 (function () {
   'use strict';
   var H = window.Hub, el = H.el, NS = 'http://www.w3.org/2000/svg';
-  var RATE = 2.4, LESSON_Q = 24;                // pace for June 2029: 2.4 lessons of 24 questions a week
+  var RATE = 2.4, LESSON_Q = 16.5;              // pace for June 2029 when the weekly numbers are missing: 2.4 core lessons of about 16.5 questions
+  var STREAK_MIN = 45;                          // a day counts for the streak when he finishes a set or works this many minutes in his sets (21 Dec 2026)
   var PTS = { first: 10, fixed: 3, fact: 2, perfectFacts: 20, minSec: 5 };
   var GOAL_POINTS = 500, PLAN_CHANGE = '2026-11-30', GOAL_FROM_PLAN_CHANGE = 60;   // daily math minutes set on 30 Nov 2026
   var FACTS_FROM = '2026-11-30';                // warm-up sets built from this day may hold a facts section
@@ -31,6 +32,10 @@
     return f && f.forWeek === thisMonday(today) ? f : null;
   }
   function pointsGoal(today) { var f = focusRow(today), g = f && f.kid && Number(f.kid.pointsGoal); return g > 0 ? g : GOAL_POINTS; }
+  function lessonSize() {                       // today's core lesson size from the weekly numbers (16.5 on 21 Dec 2026)
+    var p = H.store.col('state').get('progress'), n = p && p.pace && Number(p.pace.coreLessonSize);
+    return n >= 8 && n <= 40 ? n : LESSON_Q;
+  }
   function paceRate() {                         // lessons a week June 2029 needs now, from the weekly numbers
     var p = H.store.col('state').get('progress'), r = p && p.pace && Number(p.pace.requiredRate);
     if (!(r > 0)) r = p && p.ghost && Number(p.ghost.rate);
@@ -57,7 +62,7 @@
 
   // ---------- the numbers ----------
   function planInfo(today) {
-    var plan = H.plan(), doc = H.store.col('config').get('plan') || {}, from = doc.mathMinutesFrom || {}, mathDow = {};
+    var plan = H.plan(), known = !!H.store.col('config').get('plan'), doc = H.store.col('config').get('plan') || {}, from = doc.mathMinutesFrom || {}, mathDow = {};
     var keys = Object.keys(from).filter(function (k) { return k >= PLAN_CHANGE && Number(from[k]) > 0; }).sort();
     Object.keys(plan.days || {}).forEach(function (k) { mathDow[k] = (plan.days[k] || []).some(function (id) { return plan.tasks[id] && plan.tasks[id].kind === 'math'; }); });
     return {
@@ -66,10 +71,15 @@
         if (d >= PLAN_CHANGE) { g = GOAL_FROM_PLAN_CHANGE; keys.forEach(function (k) { if (d >= k) g = Number(from[k]); }); }
         return d === today ? Math.max(g, plan.mathMinutes || 35) : g;
       },
-      math: function (d) { var k = H.dowKey(d); return !(d < PLAN_CHANGE && k === 'sat') && !!mathDow[k]; }
+      math: function (d) { var k = H.dowKey(d); return !(d < PLAN_CHANGE && k === 'sat') && (known ? !!mathDow[k] : k !== 'sun'); },   // before the plan row arrives: Monday to Saturday
+      known: known
     };
   }
   H.mathGoal = function (d) { return planInfo(H.today()).goal(d); };   // the Today list's math row uses the same daily goal
+  function lastDay(A) {                          // the day of his last answer in a set
+    var m = ''; Object.keys(A.q || {}).forEach(function (k) { var Q = A.q[k]; if (Q && Q.at && String(Q.at) > m) m = String(Q.at); });
+    return dayOf(m || A.updatedAt);
+  }
   function fixedOnRetry(Q) { return Object.keys(Q.p || {}).some(function (k) { var p = Q.p[k]; return p && p.st === 'ok' && (p.tries || 0) >= 2; }); }
 
   function compute(today) {
@@ -80,7 +90,7 @@
     function goalOf(d) { return d in goalMemo ? goalMemo[d] : (goalMemo[d] = P.goal(d)); }
     H.store.col('lessons').forEach(function (m, id) { metas[id] = m || {}; });
     H.store.col('attempts').forEach(function (A, id) { if (A && A.q) atts.push({ id: id, A: A, kind: kindOf(id, A, metas[id]) }); });
-    var weekStart = wkOf(today), minByDay = {}, byWeek = {}, todayPts = 0, weekPts = 0, youWeek = 0, youToday = 0, recent = [], pending = false;
+    var weekStart = wkOf(today), minByDay = {}, finDay = {}, byWeek = {}, todayPts = 0, weekPts = 0, youWeek = 0, youToday = 0, recent = [], pending = false;
     var tro = { run5: [], lessons: [], warmups: [], perfectFacts: [] }, todayWin = { first: 0, run: 0, sets: [] };   // ids of what was earned
     function addPts(day, n) {
       if (!day || !n) return;
@@ -91,6 +101,9 @@
     atts.forEach(function (x) {
       var A = x.A, s = A.summary || {};
       Object.keys(A.days || {}).forEach(function (d) { minByDay[d] = (minByDay[d] || 0) + ((A.days[d] && A.days[d].sec) || 0) / 60; });
+      if (x.kind !== 'facts' && (A.finishedAt || (s.total > 0 && s.done === s.total))) {   // a finished set or test day counts for the streak on the day he finished it; a facts round alone does not
+        var fd = dayOf(A.finishedAt) || lastDay(A); if (fd) finDay[fd] = true;
+      }
       if (x.kind === 'test') return;                         // tests give no feedback, so they give no points either
       if (x.kind === 'catchup' && setDay(x.id, A) >= FACTS_FROM && !factQ[x.id]) { recent.push(x.id); pending = true; return; }   // facts list not known yet
       var fq = x.kind === 'facts' ? null : factQ[x.id];
@@ -120,28 +133,40 @@
       if (x.kind === 'lesson' && (A.finishedAt || all)) { tro.lessons.push(x.id); if ((dayOf(A.finishedAt) || last) === today) todayWin.sets.push(A.n ? 'Lesson ' + A.n : (A.title || 'a lesson')); }
     });
     loadFacts(recent);
-    // streak: days with the full math time; a day without math on the plan is skipped; today counts once it is met
-    var first = H.startDate(), d, n = 0, best = 0, runS = 0;
+    // streak (21 Dec 2026): a day counts when he finishes a set or a test day (a facts round alone does not) or works
+    // STREAK_MIN minutes in his sets. A day without math on the plan (Sunday) never breaks it, and counts when he did one
+    // of those. One saver a week (Monday to Sunday) covers one missed math day. Today counts once it is met.
+    function met(x) { return !!finDay[x] || (minByDay[x] || 0) >= STREAK_MIN; }
+    var first = H.startDate(), d, wk, n = 0, best = 0, runS = 0, saved = {}, savedAt = {}, runAt = {};
     Object.keys(minByDay).forEach(function (k) { if (k < first) first = k; });
+    // now: back from today. In each week the latest missed math day takes the saver and an earlier one ends the streak.
     for (d = today; d >= first; d = H.addDays(d, -1)) {
-      if (!isMath(d)) continue;
-      var met = (minByDay[d] || 0) >= goalOf(d);
-      if (d === today && !met) continue;
-      if (met) n++; else break;
+      if (met(d)) { n++; continue; }
+      if (d === today || !isMath(d)) continue;
+      wk = wkOf(d);
+      if (!saved[wk]) { saved[wk] = d; savedAt[wk] = n; continue; }
+      break;
     }
+    Object.keys(saved).forEach(function (w) { if (savedAt[w] === n) delete saved[w]; });   // a saver on a miss before the streak's first day protected nothing
+    // best: the same rule run forward. A second miss in a week restarts the run just after that week's earlier miss,
+    // which is where the streak counted back from that day starts, so on any day the run equals the streak "now" would show.
     for (d = first; d <= today; d = H.addDays(d, 1)) {
-      if (!isMath(d)) continue;
-      if ((minByDay[d] || 0) >= goalOf(d)) { runS++; if (runS > best) best = runS; } else if (d !== today) runS = 0;
+      if (met(d)) { runS++; if (runS > best) best = runS; continue; }
+      if (d === today || !isMath(d)) continue;
+      wk = wkOf(d);
+      if (runAt[wk] == null) { runAt[wk] = runS; continue; }
+      runS -= runAt[wk]; runAt[wk] = runS;
     }
     // this week's race: lesson questions done against the pace runner, who covers the week's share by the end of each math day
     var week = H.weekOf(today), mathDays = week.filter(isMath), nMath = mathDays.length || 6;
-    var target = Math.round(paceRate() * LESSON_Q), daysIn = mathDays.filter(function (x) { return x <= today; }).length;
+    var target = Math.round(paceRate() * lessonSize()), daysIn = mathDays.filter(function (x) { return x <= today; }).length;
     var bestWeek = 0; Object.keys(byWeek).forEach(function (w) { if (byWeek[w] > bestWeek) bestWeek = byWeek[w]; });
     var goalPts = pointsGoal(today);
     return {
       today: today, weekStart: weekStart,
       points: { week: weekPts, today: todayPts, goal: goalPts, best: bestWeek, goalWeekIds: Object.keys(byWeek).filter(function (w) { return byWeek[w] >= (w === weekStart ? goalPts : GOAL_POINTS); }) },
-      streak: { now: n, best: Math.max(best, n), todayMin: minByDay[today] || 0, goalMin: goalOf(today), mathToday: isMath(today) },
+      streak: { ready: P.known, now: n, best: Math.max(best, n), todayMin: minByDay[today] || 0, goalMin: goalOf(today), mathToday: isMath(today), metToday: met(today), needMin: STREAK_MIN, saver: n > 0 ? (saved[weekStart] ? 'used' : 'ready') : null },
+      unlock: unlockInfo(),
       race: { you: youWeek, youToday: youToday, runner: Math.round(target * daysIn / nMath), target: target, perDay: Math.round(target / nMath), mathToday: isMath(today), lastMathDay: mathDays[mathDays.length - 1] || null, anyMath: mathDays.length > 0 },
       earned: tro, todayWin: todayWin, pending: pending
     };
@@ -163,7 +188,8 @@
     c.race.you = up('race:' + c.weekStart, c.race.you);
     if (c.points.week >= c.points.goal && c.points.goalWeekIds.indexOf(c.weekStart) < 0) c.points.goalWeekIds.push(c.weekStart);
     c.points.best = up('bestWeek', Math.max(c.points.best, c.points.week));
-    c.streak.best = up('bestStreak', c.streak.best);
+    if (c.streak.ready) c.streak.best = up('bestStreak', c.streak.best);   // saved only once the plan row is known, so a half-loaded page cannot save a wrong best
+    else c.streak.best = Math.max(Number(hw.bestStreak) || 0, c.streak.best);   // until then shown, never lower than before
     c.earned.goalWeeks = c.points.goalWeekIds;
     Object.keys(c.earned).forEach(function (k) {
       var list = got[k] || [];
@@ -180,7 +206,48 @@
     if (more) H.ls.set('pg.earned', got);
     return c;
   }
-  function forKid(today) { var c = compute(today); return counted(isKid() ? hold(c) : c); }
+  // While the mastery gate is closed (rule 26), his card shows what stands between him and the next lesson in place of the
+  // race, from the builder's morning numbers (state/builder.mastery): questions to master (core misses still open, and
+  // those waiting for their check) and the skill checks left. Stretch misses never hold the gate and are not counted.
+  function unlockInfo() {
+    var b = H.store.col('state').get('builder') || {}, M = b.mastery || {};
+    if (M.gate !== 'closed') return null;
+    var C = M.counts || {}, mis = M.misses || {}, sk = M.skills || {};
+    var list = Array.isArray(M.checkList) ? M.checkList.filter(function (k) { return (typeof k === 'string' && k !== '') || (typeof k === 'number' && isFinite(k)); })
+      .map(String).filter(function (k, i, a) { return a.indexOf(k) === i; }) : null;
+    var id = M.heldLesson ? String(M.heldLesson) : null, meta = id ? H.store.col('lessons').get(id) : null, mm = id ? /(\d+)$/.exec(id) : null;
+    var u = { since: String(M.since || ''), lessonN: (meta && meta.n) || (mm ? String(Number(mm[1])) : null), lessonTitle: (meta && meta.title) || null, lights: false, fresh: 0 };
+    var open = C.openCore, wait = C.waitingCheck == null ? 0 : C.waitingCheck;
+    if (!list || !Number.isInteger(open) || !Number.isInteger(wait) || open < 0 || wait < 0) return u;
+    u.qIds = Object.keys(mis).filter(function (k) { var v = mis[k]; return v && v.mastered === true && !v.stretch; });
+    u.qDone = u.qIds.length; u.qLeft = open + wait;
+    u.passed = Object.keys(sk).filter(function (k) { return sk[k] && sk[k].passed === true && list.indexOf(k) < 0; });
+    u.left = list; u.again = []; u.valid = true;
+    u.lights = u.qDone + u.qLeft + u.passed.length + u.left.length > 0;
+    return u;
+  }
+  // The lights change once a morning, when the builder checks his work. On his device a light he has earned stays lit for
+  // as long as the gate stays closed (the card never shows him less than before): a question or skill that slips comes
+  // back as one more to light, and the count still to go stays true. The first look on a new day is compared with the
+  // number lit on the day before, so he sees what lit up overnight.
+  function newLights(c) {
+    var u = c.unlock; if (!u || !u.valid || !u.since) return;   // 2: no gate date, nothing held (a new period could not be told apart)
+    var s = H.ls.get('pg.unlock') || {}, was = JSON.stringify(s);
+    if (!s || typeof s !== 'object' || s.since !== u.since) s = { since: u.since };
+    var q = Array.isArray(s.q) ? s.q.filter(function (x) { return typeof x === 'string'; }) : [], k = Array.isArray(s.s) ? s.s.filter(function (x) { return typeof x === 'string'; }) : [];
+    u.qIds.forEach(function (id) { if (q.indexOf(id) < 0) q.push(id); });
+    u.passed.forEach(function (id) { if (k.indexOf(id) < 0) k.push(id); });
+    s.q = q.slice(-300); s.s = k.slice(-300);
+    u.qDone = s.q.length; u.passed = s.s.slice();
+    u.again = u.left.filter(function (id) { return s.s.indexOf(id) >= 0; });
+    var tot = u.qDone + u.passed.length;
+    u.lights = tot + u.qLeft + u.left.length > 0;
+    if (s.day !== c.today) { s.base = typeof s.last === 'number' ? s.last : null; s.day = c.today; }
+    s.last = tot;
+    if (JSON.stringify(s) !== was) H.ls.set('pg.unlock', s);
+    u.fresh = typeof s.base === 'number' ? Math.max(0, tot - s.base) : 0;
+  }
+  function forKid(today) { var c = compute(today); if (isKid()) { hold(c); newLights(c); } return counted(c); }
 
   // ---------- small drawing helpers ----------
   function S(tag, attrs, text) {
@@ -240,9 +307,29 @@
     { k: 'warmups', icon: 'check', label: 'Warm-ups done', how: 'Finish a warm-up' },
     { k: 'perfectFacts', icon: 'star', label: 'Perfect facts rounds', how: 'Get every fact right in a facts round' },
     { k: 'goalWeeks', icon: 'star', label: 'Goal weeks', how: 'Reach the weekly points goal' },
-    { k: 'bestStreak', icon: 'flame', label: 'Best streak', how: 'Do your full math time two math days in a row', min: 2 }
+    { k: 'bestStreak', icon: 'flame', label: 'Best streak', how: 'Keep your streak going two days in a row', min: 2 }
   ];
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function unlockBlock(u) {
+    var name = u.lessonN ? 'Lesson ' + u.lessonN : 'the next lesson', Name = u.lessonN ? 'Lesson ' + u.lessonN : 'The next lesson';
+    var head = el('div', { class: 'pg-racehead' }, el('b', { text: 'Unlock ' + name }), u.lessonTitle ? el('span', { class: 'small muted', text: u.lessonTitle }) : null);
+    if (!u.lights) return el('div', { class: 'pg-race pg-unlock' }, head, el('p', { text: Name + ' opens when you have mastered your practice questions and passed your skill checks.' }));
+    var sDone = u.passed.length, qAll = u.qDone + u.qLeft, done = u.qDone + sDone, all = qAll + sDone + u.left.length, i;
+    var dots = qAll <= 40 ? el('div', { class: 'pg-lights', role: 'img', 'aria-label': u.qDone + ' of ' + qAll + ' questions mastered' }) : null;   // more than 40: the count alone
+    for (i = 0; dots && i < qAll; i++) dots.append(el('span', { class: 'pg-light' + (i < u.qDone ? ' on' : '') }, i < u.qDone ? icon('check') : null));
+    var chips = el('div', { class: 'pg-skills' });
+    var again = u.again || [];
+    u.passed.forEach(function (k) { if (again.indexOf(k) < 0) chips.append(el('span', { class: 'pg-skill on' }, icon('check'), el('span', { text: skillName(k) }))); });
+    u.left.forEach(function (k) { chips.append(again.indexOf(k) >= 0 ? el('span', { class: 'pg-skill on again' }, icon('check'), el('span', { text: skillName(k) + ': one more check' })) : el('span', { class: 'pg-skill' }, el('span', { text: skillName(k) }))); });
+    var line = done >= all ? 'Everything is lit! ' + Name + ' opens after the next morning check.' : (all - done) + ' to go. Light them all up and ' + name + ' opens.';
+    return el('div', { class: 'pg-race pg-unlock' }, head,
+      el('div', { class: 'pg-ubig' }, el('span', { class: 'bignum', text: String(done) }), el('span', { class: 'pg-unit', text: 'of ' + all + ' done' }), u.fresh ? el('span', { class: 'chip pg-new', text: '+' + u.fresh + ' new this morning' }) : null),
+      meter(all ? done / all : 0, 'pg-umeter'),
+      el('p', { text: line }),
+      el('div', { class: 'pg-ugroup' }, el('div', { class: 'pg-ulab' }, el('b', { text: 'Questions to master' }), el('span', { class: 'small muted', text: u.qDone + ' of ' + qAll })), dots),
+      el('div', { class: 'pg-ugroup' }, el('div', { class: 'pg-ulab' }, el('b', { text: 'Skill checks' }), el('span', { class: 'small muted', text: sDone + ' passed, ' + u.left.length + ' to go' })), chips),
+      el('p', { class: 'small muted', text: 'Each morning the hub checks your work and lights up what you have mastered.' }));
+  }
   function raceBlock(rc, today) {
     if (!rc.anyMath) return null;
     var top = Math.max(rc.target, rc.you, 1), at = function (v) { return (Math.max(0, Math.min(v, top)) / top * 100).toFixed(1) + '%'; };
@@ -269,16 +356,18 @@
   function missionCard(c, preview) {
     var st = c.streak, pt = c.points, kids = [];
     kids.push(el('div', { class: 'pg-head' }, el('h2', { text: 'Mission: Algebra 1' }), el('span', { class: 'small muted', text: 'Week of ' + H.fmt.date(c.weekStart) })));
-    var leftMin = Math.max(0, Math.ceil(st.goalMin - st.todayMin));
-    var streakSub = st.now ? (st.mathToday && leftMin > 0 ? plural(leftMin, 'more minute', 'more minutes') + ' today makes it ' + (st.now + 1) + '.' : 'Keep it going.') : (st.mathToday ? 'Do your full ' + st.goalMin + ' minutes today to start one.' : 'Back to it on the next math day.');
+    var leftMin = Math.max(0, Math.ceil(st.goalMin - st.todayMin)), need = Math.max(0, Math.ceil(st.needMin - st.todayMin));
+    var doIt = 'Finish a set or do ' + (st.todayMin >= 1 && need > 0 ? plural(need, 'more minute', 'more minutes') : st.needMin + ' minutes of math');
+    var streakSub = st.metToday ? (st.now > 1 ? 'Today counts! Keep it going on your next math day.' : 'Today counts! Your streak has started.')
+      : (!st.mathToday ? 'Rest day. Math today still counts.' : doIt + ' today to ' + (st.now ? 'make it ' + (st.now + 1) : 'start one') + '.');
     kids.push(el('div', { class: 'pg-tiles' },
-      el('div', { class: 'pg-tile' }, el('div', { class: 'pg-tnum' }, icon('flame', 'big'), el('span', { class: 'bignum', text: String(st.now) }), el('span', { class: 'pg-unit', text: 'day streak' })), el('p', { class: 'small', text: streakSub }), st.best > st.now ? el('p', { class: 'small muted', text: 'Best: ' + st.best + ' days' }) : null),
+      el('div', { class: 'pg-tile' }, el('div', { class: 'pg-tnum' }, icon('flame', 'big'), el('span', { class: 'bignum', text: String(st.now) }), el('span', { class: 'pg-unit', text: 'day streak' })), el('p', { class: 'small', text: streakSub }), st.saver ? el('p', { class: 'small muted', text: st.saver === 'ready' ? 'Streak saver ready this week.' : 'Streak saver used this week.' }) : null, st.best > st.now ? el('p', { class: 'small muted', text: 'Best: ' + st.best + ' days' }) : null),
       el('div', { class: 'pg-tile' }, el('div', { class: 'pg-tnum' }, icon('star', 'big'), el('span', { class: 'bignum', text: String(pt.week) }), el('span', { class: 'pg-unit', text: 'points this week' })), meter(pt.week / pt.goal),
         el('p', { class: 'small', text: pt.week >= pt.goal ? 'Weekly goal reached! Every point now is extra.' : (pt.goal - pt.week) + ' to your goal of ' + pt.goal + '.' }),
         pt.today ? el('p', { class: 'small muted', text: '+' + pt.today + ' today' }) : null),
       st.mathToday ? el('div', { class: 'pg-tile' }, el('div', { class: 'pg-tnum' }, icon('bolt', 'big'), el('span', { class: 'bignum', text: String(Math.min(Math.floor(st.todayMin), 999)) }), el('span', { class: 'pg-unit', text: 'of ' + st.goalMin + ' math minutes today' })), meter(st.todayMin / st.goalMin),
         el('p', { class: 'small', text: leftMin > 0 ? plural(leftMin, 'minute', 'minutes') + ' to go.' : 'Full math time done today!' })) : null));
-    kids.push(raceBlock(c.race, c.today));
+    kids.push(c.unlock ? unlockBlock(c.unlock) : raceBlock(c.race, c.today));
     var tro = Object.assign({}, c.trophies, { goalWeeks: pt.goalWeeks, bestStreak: st.best });
     var shelf = el('div', { class: 'pg-shelf' }), next = null;
     TROPHIES.forEach(function (t) {
@@ -289,7 +378,8 @@
     if (!shelf.childNodes.length) shelf.append(el('p', { class: 'small muted', text: 'Your trophies will show up here.' }));
     kids.push(el('div', { class: 'pg-shelfwrap' }, el('b', { text: 'Trophy shelf' }), shelf, next ? el('p', { class: 'small muted', text: 'Next trophy: ' + next.how + '.' }) : null));
     if (pt.best > pt.week) kids.push(el('p', { class: 'small muted', text: 'Your best week so far: ' + pt.best + ' points.' }));
-    kids.push(el('details', { class: 'pg-how' }, el('summary', { text: 'How points work' }),
+    kids.push(el('details', { class: 'pg-how' }, el('summary', { text: 'How points and streaks work' }),
+      el('p', { class: 'small', text: 'Streak: a day counts when you finish a set or a test, or do ' + STREAK_MIN + ' minutes of math. The facts round alone does not count. Sunday is a rest day, so it never breaks your streak, and math on Sunday still counts. Every week you get one streak saver: it covers one missed math day.' }),
       el('p', { class: 'small', text: PTS.first + ' points for a question right on the first try, when you take at least ' + PTS.minSec + ' seconds on it. ' + PTS.fixed + ' points for fixing it on your second try. Facts round: ' + PTS.fact + ' points a fact and ' + PTS.perfectFacts + ' extra when you get every fact right. Points you earn stay yours. The weekly count starts fresh every Monday.' })));
     return el('div', { class: 'card pg-mission' + (preview ? ' preview' : ''), id: preview ? 'pgMissionPreview' : 'pgMission' }, kids);
   }
@@ -510,6 +600,7 @@
     });
     var c = forKid();
     if (c.points.week >= c.points.goal && once('goal:' + c.weekStart)) msgs.push([3, 'You reached ' + c.points.goal + ' points this week!']);
+    if (c.streak.metToday && once('streak:' + c.today)) msgs.push([2, c.streak.now > 1 ? 'Today counts! Your streak is ' + c.streak.now + ' days.' : 'Today counts for your streak!']);
     if (!msgs.length) return;
     msgs.sort(function (a, b) { return b[0] - a[0]; });
     cheer(msgs.map(function (m) { return { text: m[1], set: ls.id }; }));
@@ -534,6 +625,16 @@
     '.pg-dot::after{content:"";width:14px;height:14px;border-radius:50%}',
     '.pg-dot.you b{background:var(--c-today);color:#fff}.pg-dot.you::after{background:var(--c-today)}.pg-dot.you{z-index:2}',
     '.pg-dot.ghost{bottom:30px}.pg-dot.ghost b{background:var(--card);color:var(--ink-2);border:1.5px dashed var(--muted)}.pg-dot.ghost::after{background:transparent;border:2px dashed var(--muted);width:10px;height:10px}',
+    '.pg-ubig{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}.pg-ubig .bignum{line-height:1}',
+    '.pg-ugroup{display:flex;flex-direction:column;gap:6px;margin-top:4px}.pg-ulab{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}',
+    '.pg-lights{display:flex;flex-wrap:wrap;gap:8px}',
+    '.pg-light{width:26px;height:26px;border-radius:50%;border:2px dashed var(--muted);display:flex;align-items:center;justify-content:center;box-sizing:border-box}',
+    '.pg-light.on{border:0;background:var(--c-today);color:#fff}.pg-light .pg-ic{width:16px;height:16px}',
+    '.pg-skills{display:flex;flex-wrap:wrap;gap:8px}',
+    '.pg-skill{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1.5px dashed var(--muted);color:var(--ink-2);font-size:.88rem}',
+    '.pg-skill.on{border:1.5px solid transparent;background:var(--c-today-soft);color:var(--ink);padding-left:8px}.pg-skill.on .pg-ic{color:var(--c-today);width:16px;height:16px}',
+    '.pg-skill.on.again{border:1.5px dashed var(--c-today)}',
+    '.chip.pg-new{background:var(--c-today);color:#fff}',
     '.pg-shelfwrap{display:flex;flex-direction:column;gap:8px}.pg-shelf{display:flex;flex-wrap:wrap;gap:8px}',
     '.pg-trophy{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--c-today-soft);color:var(--ink);font-size:.9rem}',
     '.pg-trophy .pg-ic{color:var(--c-today)}.pg-trophy b{font-variant-numeric:tabular-nums}',
