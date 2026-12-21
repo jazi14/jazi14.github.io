@@ -1,0 +1,855 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-21",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Revision, counting, checks, then practice from Lesson 38",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number. For an angle, type the number of degrees.",
+ "skills": {
+  "par-names": "Name angle pairs at parallel lines",
+  "frac-mult-whole": "Multiply a fraction and a whole number",
+  "count-list": "Counting: organised lists",
+  "par-test": "Decide whether lines are parallel",
+  "frac-mult-compare": "Compare a product with its factors",
+  "par-all": "Find every angle at parallel lines",
+  "par-eq": "Angle equations at parallel lines"
+ },
+ "sections": [
+  {
+   "name": "Revision",
+   "desc": "Skills you have already worked hard on. Keep them fresh.",
+   "items": [
+    {
+     "id": "v1",
+     "q": "Lines m and n are parallel, and line t crosses them. Use the figure. Type the number of the angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "Which angle is the same-side interior partner of angle 3?",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "6",
+         "7",
+         "2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "8",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Which angle is the alternate exterior partner of angle 1?",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "5",
+         "4",
+         "7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "Which angle corresponds to angle 6?",
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "3",
+         "7",
+         "5"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Angle 3 is lower left at the top crossing, between the lines on the left of t.",
+      "a) Same-side interior: also between the lines and on the left of t, at the other crossing: angle 5 (upper left at the bottom crossing).",
+      "b) Angle 1 is upper left at the top crossing, outside the lines. Alternate exterior: outside the lines, on the other side of t, at the other crossing: angle 8 (lower right at the bottom crossing).",
+      "c) Angle 6 is upper right at the bottom crossing. The same corner at the top crossing is angle 2.",
+      "Answers: a) 5, b) 8, c) 2"
+     ],
+     "skill": "par-names",
+     "hint": "For each pair, ask two things: between the lines or outside them? Same side of t or opposite sides?",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30.0\" y1=\"95.0\" x2=\"430.0\" y2=\"95.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"30.0\" y1=\"205.0\" x2=\"430.0\" y2=\"205.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polyline points=\"56.0,101.0 64.0,95.0 56.0,89.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><polyline points=\"56.0,211.0 64.0,205.0 56.0,199.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"162.3\" y1=\"277.4\" x2=\"297.7\" y2=\"22.6\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"311.7\" y=\"28.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"238.6\" y=\"66.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">1</text><text x=\"293.5\" y=\"80.4\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">2</text><text x=\"225.0\" y=\"121.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">3</text><text x=\"279.8\" y=\"135.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">4</text><text x=\"180.2\" y=\"176.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">5</text><text x=\"235.0\" y=\"190.4\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">6</text><text x=\"166.5\" y=\"231.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">7</text><text x=\"221.4\" y=\"245.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">8</text></svg>",
+       "alt": "Parallel lines m and n cut by a line t. The angles are numbered 1 to 8: at the top crossing 1 upper left, 2 upper right, 3 lower left, 4 lower right; at the bottom crossing 5 upper left, 6 upper right, 7 lower left, 8 lower right."
+      }
+     ]
+    },
+    {
+     "id": "v2",
+     "q": "Find 5/12 of 20. Write your answer as a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8 1/3",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "8 1/3"
+        ],
+        "no": [
+         "1/12",
+         "9 1/3",
+         "8",
+         "100"
+        ],
+        "nudge": [
+         "25/3",
+         "100/12",
+         "8 4/12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Of means times: 5/12 × 20 = 5/12 × 20/1.",
+      "Cancel 4 from 12 and 20: 5/3 × 5/1 = 25/3.",
+      "25 ÷ 3 is 8 with 1 left over, so 25/3 is 8 1/3.",
+      "Answer: 8 1/3"
+     ],
+     "skill": "frac-mult-whole",
+     "hint": "Write 20 as a fraction over 1. Is there a number that goes into both 12 and 20 before you multiply?",
+     "min": 4
+    },
+    {
+     "id": "v3",
+     "q": "Lines m and n are parallel, and line t crosses them. Use the figure. What kind of pair are angles 2 and 7?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Corresponding angles",
+         "Alternate interior angles",
+         "Alternate exterior angles",
+         "Same-side interior angles",
+         "Vertical angles"
+        ],
+        "correct": 2
+       }
+      }
+     ],
+     "a": [
+      "Angle 2 is upper right at the top crossing, outside the lines. Angle 7 is lower left at the bottom crossing, outside the lines.",
+      "Both are outside the lines and on opposite sides of t.",
+      "Answer: alternate exterior angles"
+     ],
+     "skill": "par-names",
+     "hint": "Is each angle between the lines or outside them? Are they on the same side of t?",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"30.0\" y1=\"95.0\" x2=\"430.0\" y2=\"95.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"30.0\" y1=\"205.0\" x2=\"430.0\" y2=\"205.0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"444.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polyline points=\"56.0,101.0 64.0,95.0 56.0,89.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><polyline points=\"56.0,211.0 64.0,205.0 56.0,199.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"162.3\" y1=\"277.4\" x2=\"297.7\" y2=\"22.6\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"311.7\" y=\"28.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"238.6\" y=\"66.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">1</text><text x=\"293.5\" y=\"80.4\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">2</text><text x=\"225.0\" y=\"121.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">3</text><text x=\"279.8\" y=\"135.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">4</text><text x=\"180.2\" y=\"176.7\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">5</text><text x=\"235.0\" y=\"190.4\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">6</text><text x=\"166.5\" y=\"231.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">7</text><text x=\"221.4\" y=\"245.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">8</text></svg>",
+       "alt": "Parallel lines m and n cut by a line t. The angles are numbered 1 to 8: at the top crossing 1 upper left, 2 upper right, 3 lower left, 4 lower right; at the bottom crossing 5 upper left, 6 upper right, 7 lower left, 8 lower right."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Counting",
+   "desc": "Make an organised list: fix the first choice, go through every second choice, then move on. Then count.",
+   "items": [
+    {
+     "id": "n1",
+     "q": "A juice stand sells 2 cup sizes (small and large) and 4 juices (apple, orange, grape and mango). Each drink is one cup size filled with one juice. List every drink on your pad in an order, then count them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8",
+        "form": "integer"
+       },
+       "prompt": "How many different drinks are there?",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "6",
+         "4",
+         "2",
+         "16"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Fix small: small apple, small orange, small grape, small mango. That is 4 drinks.",
+      "Fix large: large with the same 4 juices. That is 4 more.",
+      "4 + 4 = 8",
+      "Answer: 8 drinks"
+     ],
+     "skill": "count-list",
+     "hint": "What did you write first? Keep the cup size the same and go through every juice before you change the size. Try it first with 2 sizes and 2 juices.",
+     "min": 3
+    },
+    {
+     "id": "n2",
+     "q": "Sara packs 3 tops (red, blue and green), 3 pairs of shorts (black, white and grey) and 2 dresses (yellow and pink). An outfit is either one top with one pair of shorts, or one dress on its own. List every outfit on your pad in an order, then count them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "11",
+        "form": "integer"
+       },
+       "prompt": "How many different outfits are there?",
+       "tests": {
+        "ok": [
+         "11"
+        ],
+        "no": [
+         "9",
+         "8",
+         "18",
+         "6",
+         "2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Tops with shorts. Fix red: red with black, white, grey. That is 3. Blue: 3 more. Green: 3 more.",
+      "3 + 3 + 3 = 9 outfits with a top and shorts.",
+      "Dresses on their own: yellow, pink. That is 2 more.",
+      "9 + 2 = 11",
+      "Answer: 11 outfits"
+     ],
+     "skill": "count-list",
+     "hint": "Which kinds of outfit are there? List all of one kind in an order first, then list the other kind. Try it first with 1 top, 2 pairs of shorts and 1 dress.",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "Check",
+   "desc": "A question you got right before, back with new numbers. Right again on the first try means you have it.",
+   "items": [
+    {
+     "id": "k1",
+     "q": "Lines m and n are not marked parallel. For which value of x are they parallel?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "16",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "16"
+        ],
+        "no": [
+         "−16",
+         "-16",
+         "64",
+         "1",
+         "4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "135",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Then each marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "135",
+         "135°"
+        ],
+        "no": [
+         "16",
+         "45",
+         "64"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The two marked angles are lower left at the top crossing and upper right at the bottom crossing: alternate interior angles. The lines are parallel when they are equal.",
+      "7x + 23 = 11x − 41",
+      "Take 7x from both sides: 23 = 4x − 41",
+      "Add 41 to both sides: 64 = 4x, so x = 16",
+      "7 × 16 + 23 = 135 and 11 × 16 − 41 = 135",
+      "Answers: x = 16, each angle is 135°"
+     ],
+     "skill": "par-test",
+     "hint": "Which pair are the two marked angles? After you find x, put it back into both angles.",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"108.0\" y1=\"28\" x2=\"352.0\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"122.0\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"184.0\" y=\"121.0\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(7x + 23)°</text><text x=\"278.0\" y=\"191.0\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(11x − 41)°</text></svg>",
+       "alt": "Two lines m and n, not marked parallel, cut by a line t. Marked: (7x + 23)° at the top crossing, lower left, and (11x − 41)° at the bottom crossing, upper right."
+      }
+     ],
+     "from": "L038/q14",
+     "round": 4,
+     "tag": "Back from Lesson 38"
+    }
+   ]
+  },
+  {
+   "name": "Skill check: bigger or smaller",
+   "desc": "Five questions on your own. Look at what the number is multiplied by: more than 1, less than 1, or exactly 1?",
+   "items": [
+    {
+     "id": "s1",
+     "q": "Tap every product that is greater than 2/7. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "2/7 × 5/4",
+         "2/7 × 3/8",
+         "2/7 × 6/6",
+         "2/7 × 1 1/5",
+         "2/7 × 9/10"
+        ],
+        "correct": [
+         0,
+         3
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Look only at the number 2/7 is multiplied by.",
+      "5/4 and 1 1/5 are greater than 1, so those products are greater than 2/7.",
+      "3/8 and 9/10 are less than 1, so those products are less than 2/7. 6/6 = 1, so that product equals 2/7.",
+      "Answer: 2/7 × 5/4 and 2/7 × 1 1/5"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Do not work out any product. Is each second number more than 1, less than 1, or equal to 1?",
+     "min": 1
+    },
+    {
+     "id": "s2",
+     "q": "Choose the sign that makes the statement true. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 1
+       },
+       "prompt": "5/9 × 1 2/7 ___ 5/9"
+      }
+     ],
+     "a": [
+      "5/9 is multiplied by 1 2/7, which is greater than 1.",
+      "So the product is greater than 5/9.",
+      "Answer: >"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Which number is being multiplied, and is the other number more than 1, less than 1, or equal to 1?",
+     "min": 1
+    },
+    {
+     "id": "s3",
+     "q": "Choose the sign that makes the statement true. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 0
+       },
+       "prompt": "3/5 × 4/7 ___ 4/7"
+      }
+     ],
+     "a": [
+      "Think of it as 4/7 multiplied by 3/5.",
+      "3/5 is less than 1, so the product is less than 4/7.",
+      "Answer: <"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Which number is being multiplied, and is the other number more than 1, less than 1, or equal to 1?",
+     "min": 1
+    },
+    {
+     "id": "s4",
+     "q": "Choose the sign that makes the statement true. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 2
+       },
+       "prompt": "4/9 × 7/6 ___ 7/6 × 4/9"
+      }
+     ],
+     "a": [
+      "Both sides multiply the same two numbers, only in the other order.",
+      "Changing the order does not change a product, so the two sides are equal.",
+      "Answer: ="
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Which number is being multiplied, and is the other number more than 1, less than 1, or equal to 1?",
+     "min": 1
+    },
+    {
+     "id": "s5",
+     "q": "Tap every product that is less than 15. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "15 × 8/9",
+         "15 × 10/10",
+         "15 × 1 1/6",
+         "15 × 2/11",
+         "15 × 7/4"
+        ],
+        "correct": [
+         0,
+         3
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Look only at the number 15 is multiplied by.",
+      "8/9 and 2/11 are less than 1, so those products are less than 15.",
+      "10/10 = 1 gives exactly 15. 1 1/6 and 7/4 are greater than 1, so those products are greater than 15.",
+      "Answer: 15 × 8/9 and 15 × 2/11"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Do not work out any product. Is each second number more than 1, less than 1, or equal to 1?",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "name": "Skill check: find every angle",
+   "desc": "Five questions on your own. Every angle at two parallel lines is one of two sizes. Link a to the given angle one step at a time.",
+   "items": [
+    {
+     "id": "a1",
+     "q": "Lines m and n are parallel. Find the angle marked a.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "116",
+        "form": "integer"
+       },
+       "prompt": "a =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "116",
+         "116°"
+        ],
+        "no": [
+         "64",
+         "64",
+         "26"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 64° angle is upper right at the bottom crossing. Its corresponding angle, upper right at the top crossing, is also 64°.",
+      "a is upper left at the top crossing. It makes a straight line with that 64° angle: 180 − 64 = 116",
+      "Answer: a = 116°"
+     ],
+     "skill": "par-all",
+     "hint": "Every angle here is one of two sizes. Find a corner that links a to the given angle, one step at a time.",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"289.5\" y1=\"28\" x2=\"170.5\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"303.5\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"232.0\" y=\"193.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">64°</text><text x=\"238.8\" y=\"72.2\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. 64° at the bottom crossing, upper right; a at the top crossing, upper left."
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "q": "Lines m and n are parallel. Find the angle marked a.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "137",
+        "form": "integer"
+       },
+       "prompt": "a =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "137",
+         "137°"
+        ],
+        "no": [
+         "43",
+         "43",
+         "47"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 43° angle is lower right at the top crossing. Its corresponding angle, lower right at the bottom crossing, is also 43°.",
+      "a is lower left at the bottom crossing. It makes a straight line with that 43° angle: 180 − 43 = 137",
+      "Answer: a = 137°"
+     ],
+     "skill": "par-all",
+     "hint": "Every angle here is one of two sizes. Find a corner that links a to the given angle, one step at a time.",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"99.2\" y1=\"28\" x2=\"360.8\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"113.2\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"219.4\" y=\"120.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">43°</text><text x=\"276.5\" y=\"242.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. 43° at the top crossing, lower right; a at the bottom crossing, lower left."
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "q": "Lines m and n are parallel. Find the angle marked a.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "108",
+        "form": "integer"
+       },
+       "prompt": "a =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "108",
+         "108°"
+        ],
+        "no": [
+         "72",
+         "18"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 108° angle is upper left at the top crossing, outside the lines.",
+      "a is lower right at the bottom crossing, outside the lines and on the other side of t: they are alternate exterior angles, so they are equal. a = 108",
+      "Answer: a = 108°"
+     ],
+     "skill": "par-all",
+     "hint": "Every angle here is one of two sizes. Find a corner that links a to the given angle, one step at a time.",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"269.6\" y1=\"28\" x2=\"190.4\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"283.6\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"227.9\" y=\"73.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">108°</text><text x=\"232.1\" y=\"238.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. 108° at the top crossing, upper left; a at the bottom crossing, lower right."
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "q": "Lines m and n are parallel. Find the angle marked a.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "62",
+        "form": "integer"
+       },
+       "prompt": "a =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "62",
+         "62°"
+        ],
+        "no": [
+         "118",
+         "28"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 62° angle is upper left at the bottom crossing, between the lines and on the left of t.",
+      "a is lower right at the top crossing, between the lines and on the right of t: they are alternate interior angles, so they are equal. a = 62",
+      "Answer: a = 62°"
+     ],
+     "skill": "par-all",
+     "hint": "Every angle here is one of two sizes. Find a corner that links a to the given angle, one step at a time.",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"165.1\" y1=\"28\" x2=\"294.9\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"179.1\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"230.1\" y=\"193.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">62°</text><text x=\"229.9\" y=\"118.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. 62° at the bottom crossing, upper left; a at the top crossing, lower right."
+      }
+     ]
+    },
+    {
+     "id": "a5",
+     "q": "Lines m and n are parallel. Find the angle marked a.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "99",
+        "form": "integer"
+       },
+       "prompt": "a =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "99",
+         "99°"
+        ],
+        "no": [
+         "81",
+         "81",
+         "9"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 81° angle is lower left at the top crossing. Its corresponding angle, lower left at the bottom crossing, is also 81°.",
+      "a is lower right at the bottom crossing. It makes a straight line with that 81° angle: 180 − 81 = 99",
+      "Answer: a = 99°"
+     ],
+     "skill": "par-all",
+     "hint": "Every angle here is one of two sizes. Find a corner that links a to the given angle, one step at a time.",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"249.3\" y1=\"28\" x2=\"210.7\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"263.3\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"212.9\" y=\"123.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">81°</text><text x=\"243.4\" y=\"236.9\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. 81° at the top crossing, lower left; a at the bottom crossing, lower right."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Angle equations: take the smaller x away, then finish the angle",
+   "desc": "Name the pair first: equal, or add to 180°? When x is on both sides, take the smaller x term away from both sides, so 9x − 4x = 5x. Add the plain numbers in a column. If the question asks for an angle, put x back in.",
+   "items": [
+    {
+     "id": "e1",
+     "q": "Lines m and n are parallel. The two marked angles are alternate interior angles, so they are equal: 9x − 34 = 4x + 21. Take 4x away from both sides first. Then find x.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "11",
+        "form": "integer"
+       },
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "11"
+        ],
+        "no": [
+         "−1",
+         "-1",
+         "4.23",
+         "55",
+         "65"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9x − 34 = 4x + 21",
+      "Take 4x from both sides: 9x − 4x = 5x, so 5x − 34 = 21",
+      "Add 34 to both sides: 5x = 55",
+      "x = 55 ÷ 5 = 11",
+      "Answer: x = 11"
+     ],
+     "skill": "par-eq",
+     "hint": "When you take 4x from both sides, how many x's are left on the left side: more than 9, or fewer?",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"286.9\" y1=\"28\" x2=\"173.1\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"300.9\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"233.9\" y=\"121.0\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(9x − 34)°</text><text x=\"225.2\" y=\"191.0\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(4x + 21)°</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. (9x − 34)° at the top crossing, lower left; (4x + 21)° at the bottom crossing, upper right."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "q": "Lines m and n are parallel. The marked angles are (8x − 33)° and (3x + 52)°. Find x, then the measure of each marked angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "17",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "17"
+        ],
+        "no": [
+         "1.73",
+         "85",
+         "5",
+         "103"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "103",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Each marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "103",
+         "103°"
+        ],
+        "no": [
+         "77",
+         "17",
+         "85",
+         "136"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Both marked angles are lower right, one at each crossing: corresponding angles, so they are equal.",
+      "8x − 33 = 3x + 52",
+      "Take 3x from both sides: 5x − 33 = 52",
+      "Add 33 to both sides: 5x = 85, so x = 17",
+      "8 × 17 − 33 = 103 and 3 × 17 + 52 = 103",
+      "Answers: x = 17, each angle is 103°"
+     ],
+     "skill": "par-eq",
+     "hint": "Is each angle between the lines or outside them? Same side of t or opposite sides? After you find x, the question asks for the angle: put x back into both angles.",
+     "min": 6,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"258.2\" y1=\"28\" x2=\"201.8\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"272.2\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"249.8\" y=\"121.0\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(8x − 33)°</text><text x=\"224.5\" y=\"231.0\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(3x + 52)°</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. (8x − 33)° at the top crossing, lower right; (3x + 52)° at the bottom crossing, lower right."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "q": "Lines m and n are parallel. The marked angles are (7x + 18)° and (2x + 27)°. Decide whether they are equal or add to 180°, then find x and the larger angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "15",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "15"
+        ],
+        "no": [
+         "1.8",
+         "−1.8",
+         "-1.8",
+         "135",
+         "16.11"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "123",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "The larger angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "123",
+         "123°"
+        ],
+        "no": [
+         "57",
+         "15",
+         "105",
+         "180"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The marked angles are lower right at the top crossing and upper right at the bottom crossing: same-side interior angles, so they add to 180°.",
+      "7x + 18 + 2x + 27 = 180",
+      "x terms: 7x + 2x = 9x. Plain numbers: 18 + 27 = 45. So 9x + 45 = 180",
+      "Take 45 from both sides: 9x = 135, so x = 135 ÷ 9 = 15",
+      "7 × 15 + 18 = 123 and 2 × 15 + 27 = 57, and 123 + 57 = 180",
+      "Answers: x = 15, the larger angle is 123°"
+     ],
+     "skill": "par-eq",
+     "hint": "Is each angle between the lines or outside them? Same side of t or opposite sides? Add the plain numbers in a column and check by adding them in the other order.",
+     "min": 6,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"150.8\" y1=\"28\" x2=\"309.2\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"164.8\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"219.9\" y=\"121.0\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(2x + 27)°</text><text x=\"265.4\" y=\"191.0\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(7x + 18)°</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. (2x + 27)° at the top crossing, lower right; (7x + 18)° at the bottom crossing, upper right."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

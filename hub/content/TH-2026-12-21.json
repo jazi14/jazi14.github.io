@@ -1,0 +1,200 @@
+{
+ "schema": 1,
+ "id": "TH-2026-12-21",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking: hidden digits, boxes and number chains",
+ "instructions": "Each puzzle has one answer. Think first, use your pad, then type the answer and press Check.",
+ "skills": {
+  "think-number": "Thinking: number puzzles (targets, magic squares, missing digits)"
+ },
+ "sections": [
+  {
+   "name": "Number puzzles",
+   "desc": "Look for the place that has only one possible answer and start there. Check your answer in the whole puzzle.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "The box hides one digit from 0 to 9. The sum is correct.\n4□ + 27 = 73\nWhat digit is in the box?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "4",
+         "5",
+         "7",
+         "3"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Ones column: the hidden digit + 7 must end in 3. Only 6 works, because 6 + 7 = 13. Write 3 and carry 1.",
+      "Tens column: 4 + 2 + 1 = 7, which matches.",
+      "Check: 46 + 27 = 73",
+      "Answer: 6"
+     ],
+     "skill": "think-number",
+     "hint": "What do you notice about the ones column: what must it end in? Try a smaller case first: 3□ + 15 = 52.",
+     "min": 2
+    },
+    {
+     "id": "t2",
+     "q": "Put the numbers 3, 4 and 6 in the boxes, each number once, so the number sentence is true. Do the × before the −.\n□ × □ − □ = 14\nWhich number goes in the last box?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "3",
+         "6",
+         "14"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The last box is taken away, so the product of the first two boxes must be 14 + the last box.",
+      "Last box 3: the product of 4 and 6 is 24, and 24 − 3 = 21. No.",
+      "Last box 6: the product of 3 and 4 is 12, and 12 − 6 = 6. No.",
+      "Last box 4: the product of 3 and 6 is 18, and 18 − 4 = 14. Yes.",
+      "Answer: 4"
+     ],
+     "skill": "think-number",
+     "hint": "What do you notice about which box is taken away? Try a smaller case first: put 1, 2 and 3 in □ × □ − □ = 5.",
+     "min": 3
+    },
+    {
+     "id": "t3",
+     "q": "In this number chain, every number after the first two is the sum of the two numbers just before it.\n□, □, 11, 18, 29\nWhat is the first number?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "7",
+         "11",
+         "3",
+         "18"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "11 + 18 = 29, so the rule fits the end of the chain.",
+      "18 is the second box + 11, so the second box is 18 − 11 = 7.",
+      "11 is the first box + 7, so the first box is 11 − 7 = 4.",
+      "Check: 4 + 7 = 11 and 7 + 11 = 18",
+      "Answer: 4"
+     ],
+     "skill": "think-number",
+     "hint": "Which number in the chain is made from 11 and the box just before it? Try a smaller case first: □, □, 5, 8.",
+     "min": 3
+    },
+    {
+     "id": "t4",
+     "q": "Each box hides one digit from 0 to 9. The two boxes may hide different digits. The sum is correct.\n3□7 + □58 = 815",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "The hidden digit in the first number is",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "4",
+         "6",
+         "1"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "The hidden digit in the second number is",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "5",
+         "3",
+         "8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Ones column: 7 + 8 = 15. Write 5 and carry 1.",
+      "Tens column: the hidden digit + 5 + 1 must end in 1. Only 5 works: 5 + 5 + 1 = 11. Write 1 and carry 1.",
+      "Hundreds column: 3 + the hidden digit + 1 = 8, so the hidden digit is 4.",
+      "Check: 357 + 458 = 815",
+      "Answer: a) 5, b) 4"
+     ],
+     "skill": "think-number",
+     "hint": "Which column has no box in it? Start there, and keep track of what you carry. Try a smaller case first: □3 + 2□ = 91.",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "How I found it",
+   "desc": "Tell how you solved one puzzle, in your own words.",
+   "items": [
+    {
+     "id": "t5",
+     "q": "How I found it. Choose the hardest puzzle in this set that you got right, or the one you got furthest on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "Example for the last puzzle: I started with the ones column because it had no box. 7 and 8 make 15, so I wrote 5 and carried 1. In the tens, the box plus 5 plus 1 had to end in 1, so the box was 5. Then 3 plus the box plus 1 had to be 8, so that box was 4. I checked 357 + 458 = 815.",
+        "look": "Names the puzzle, says what was noticed or tried first, the steps in order, and how the answer was checked."
+       },
+       "prompt": "Write 2 or 3 sentences: which puzzle, what you noticed or tried first, and how you checked your answer."
+      }
+     ],
+     "a": [
+      "A full answer names the puzzle, the first thing tried, the steps in order and a check.",
+      "Answer: marked by a parent or your tutor"
+     ],
+     "skill": "think-number",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}
