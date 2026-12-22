@@ -1,0 +1,566 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-22",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Counting, a skill check, then practice from Lesson 38",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number. For an angle, type the number of degrees.",
+ "skills": {
+  "count-list": "Counting: organised lists",
+  "par-eq": "Angle equations at parallel lines",
+  "par-apply": "Parallel lines in real jobs"
+ },
+ "sections": [
+  {
+   "name": "Counting",
+   "desc": "Make an organised list: fix the first choice, go through every other choice, then move on. Then count.",
+   "items": [
+    {
+     "id": "n1",
+     "q": "A bakery makes muffins in 2 sizes (mini and big) and 5 flavors (banana, blueberry, lemon, carrot and chocolate). Each muffin is one size with one flavor. List every muffin on your pad in an order, then count them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "10",
+        "form": "integer"
+       },
+       "prompt": "How many different muffins are there?",
+       "tests": {
+        "ok": [
+         "10"
+        ],
+        "no": [
+         "7",
+         "5",
+         "2",
+         "20"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Fix mini: mini banana, mini blueberry, mini lemon, mini carrot, mini chocolate. That is 5 muffins.",
+      "Fix big: big with the same 5 flavors. That is 5 more.",
+      "5 + 5 = 10",
+      "Answer: 10 muffins"
+     ],
+     "skill": "count-list",
+     "hint": "What did you write first? Keep the size the same and go through every flavor before you change the size. Try it first with 2 sizes and 2 flavors.",
+     "min": 3
+    },
+    {
+     "id": "n2",
+     "q": "A toy shop builds scooters. A scooter is red or blue. It has 2 wheels or 3 wheels. It has a bell or no bell. Each scooter makes one choice of each kind. List every scooter on your pad in an order, then count them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8",
+        "form": "integer"
+       },
+       "prompt": "How many different scooters are there?",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "6",
+         "4",
+         "7",
+         "12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Fix red with 2 wheels: with a bell, no bell. That is 2.",
+      "Red with 3 wheels: with a bell, no bell. That is 2 more, so 4 red scooters.",
+      "Blue: the same 4 again.",
+      "4 + 4 = 8",
+      "Answer: 8 scooters"
+     ],
+     "skill": "count-list",
+     "hint": "How many choices are there for the color alone? Fix one color and one number of wheels, and list the bell choices. Try it first with only color and bell.",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "Skill check: angle equations",
+   "desc": "Five questions on your own. Name the pair first: equal, or add to 180°? When x is on both sides, take the smaller x term away. Then put x back in to find the angle.",
+   "items": [
+    {
+     "id": "p1",
+     "q": "Lines m and n are parallel. The two marked angles are (6x − 17)° and (2x + 47)°. Find x, then the measure of each marked angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "16",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "16"
+        ],
+        "no": [
+         "15",
+         "17",
+         "32"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "79",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Each marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "79"
+        ],
+        "no": [
+         "96",
+         "101"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The marked angles are lower right at the top crossing and upper left at the bottom crossing: alternate interior angles, so they are equal.",
+      "6x − 17 = 2x + 47",
+      "Take 2x from both sides: 4x − 17 = 47",
+      "Add 17 to both sides: 4x = 64, so x = 16",
+      "6 × 16 − 17 = 79 and 2 × 16 + 47 = 79",
+      "Answers: x = 16, each angle is 79°"
+     ],
+     "skill": "par-eq",
+     "min": 6,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"206.3\" y1=\"28\" x2=\"253.7\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"220.3\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"248.6\" y=\"125.2\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(6x − 17)°</text><text x=\"211.4\" y=\"186.8\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(2x + 47)°</text></svg>",
+       "alt": "Two lines m and n, marked parallel, cut by a line t. (6x − 17)° at the top crossing, lower right; (2x + 47)° at the bottom crossing, upper left."
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "q": "Lines m and n are parallel. The two marked angles are (5x + 6)° and (3x + 14)°. Find x, then the larger marked angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "20",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "20"
+        ],
+        "no": [
+         "19",
+         "21",
+         "40"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "106",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "The larger marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "106"
+        ],
+        "no": [
+         "74",
+         "100"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The marked angles are lower left at the top crossing and upper left at the bottom crossing: same-side interior angles, so they add to 180°.",
+      "(5x + 6) + (3x + 14) = 180, so 8x + 20 = 180",
+      "Take 20 from both sides: 8x = 160, so x = 20",
+      "5 × 20 + 6 = 106 and 3 × 20 + 14 = 74. Check: 106 + 74 = 180",
+      "Answers: x = 20, the larger angle is 106°"
+     ],
+     "skill": "par-eq",
+     "min": 6,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"195.0\" y1=\"28\" x2=\"265.0\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"209.0\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"191.4\" y=\"131.3\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(5x + 6)°</text><text x=\"215.4\" y=\"188.1\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(3x + 14)°</text></svg>",
+       "alt": "Two lines m and n, marked parallel, cut by a line t. (5x + 6)° at the top crossing, lower left; (3x + 14)° at the bottom crossing, upper left."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "q": "Lines m and n are parallel. The two marked angles are (10x − 48)° and (6x + 4)°. Find x, then the measure of each marked angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "13",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "13"
+        ],
+        "no": [
+         "12",
+         "14",
+         "26"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "82",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Each marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "82"
+        ],
+        "no": [
+         "130",
+         "98"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The marked angles are upper right at the top crossing and upper right at the bottom crossing: corresponding angles, so they are equal.",
+      "10x − 48 = 6x + 4",
+      "Take 6x from both sides: 4x − 48 = 4",
+      "Add 48 to both sides: 4x = 52, so x = 13",
+      "10 × 13 − 48 = 82 and 6 × 13 + 4 = 82",
+      "Answers: x = 13, each angle is 82°"
+     ],
+     "skill": "par-eq",
+     "min": 6,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"247.1\" y1=\"28\" x2=\"212.9\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"261.1\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"266.4\" y=\"76.1\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(10x − 48)°</text><text x=\"250.9\" y=\"186.1\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(6x + 4)°</text></svg>",
+       "alt": "Two lines m and n, marked parallel, cut by a line t. (10x − 48)° at the top crossing, upper right; (6x + 4)° at the bottom crossing, upper right."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "q": "Lines m and n are parallel. The two marked angles are (8x − 29)° and (5x + 28)°. Find x, then the measure of each marked angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "19",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "19"
+        ],
+        "no": [
+         "18",
+         "20",
+         "38"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "123",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Each marked angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "123"
+        ],
+        "no": [
+         "152",
+         "57"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The marked angles are upper left at the top crossing and lower right at the bottom crossing: alternate exterior angles, so they are equal.",
+      "8x − 29 = 5x + 28",
+      "Take 5x from both sides: 3x − 29 = 28",
+      "Add 29 to both sides: 3x = 57, so x = 19",
+      "8 × 19 − 29 = 123 and 5 × 19 + 28 = 123",
+      "Answers: x = 19, each angle is 123°"
+     ],
+     "skill": "par-eq",
+     "min": 6,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"309.2\" y1=\"28\" x2=\"150.8\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"323.2\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"247.6\" y=\"67.6\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">(8x − 29)°</text><text x=\"212.4\" y=\"244.4\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">(5x + 28)°</text></svg>",
+       "alt": "Two lines m and n, marked parallel, cut by a line t. (8x − 29)° at the top crossing, upper left; (5x + 28)° at the bottom crossing, lower right."
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "q": "At two parallel lines, two same-side interior angles measure (7x − 5)° and (4x + 9)°. There is no figure: draw one on your pad. Find x, then the larger angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "16",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "16"
+        ],
+        "no": [
+         "17",
+         "15",
+         "32"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "107",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "The larger angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "107"
+        ],
+        "no": [
+         "73",
+         "112"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Same-side interior angles at parallel lines add to 180°.",
+      "(7x − 5) + (4x + 9) = 180. x terms: 7x + 4x = 11x. Plain numbers: −5 + 9 = 4. So 11x + 4 = 180",
+      "Take 4 from both sides: 11x = 176, so x = 176 ÷ 11 = 16",
+      "7 × 16 − 5 = 107 and 4 × 16 + 9 = 73. Check: 107 + 73 = 180",
+      "Answers: x = 16, the larger angle is 107°"
+     ],
+     "skill": "par-eq",
+     "min": 6
+    }
+   ]
+  },
+  {
+   "name": "Real jobs: say what each corner needs",
+   "desc": "If n is parallel to m, each corner at n matches the corner in the same place at m. In your reason, name the angle each corner needs and the angle each plan gives.",
+   "items": [
+    {
+     "id": "r1",
+     "q": "Two fence rails, m and n, must be parallel. A slanted post t crosses both. At rail m the lower right corner measures 63°, as shown. If n is parallel to m, every corner at n measures the same as the corner in the same place at m. The lower left corner makes a straight line with the lower right corner, so the two add to 180°. The upper left corner is across from the lower right corner, so those two are equal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "117",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "If n is parallel to m, what should the lower left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "117"
+        ],
+        "no": [
+         "63",
+         "27",
+         "127"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "63",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "If n is parallel to m, what should the upper left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "63"
+        ],
+        "no": [
+         "117",
+         "27"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) At m, the lower left corner makes a straight line with the 63° corner: 180 − 63 = 117. The lower left corner at n matches it: 117°",
+      "b) At m, the upper left corner is across from the 63° corner, so it is 63°. The upper left corner at n matches it: 63°",
+      "Answers: a) 117°, b) 63°"
+     ],
+     "skill": "par-apply",
+     "hint": "Which corner at m is in the same place as the corner you are asked about? Find that one at m first.",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"167.8\" y1=\"28\" x2=\"292.2\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"181.8\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"234.4\" y=\"120.9\" font-size=\"16\" text-anchor=\"start\" fill=\"#13212B\">63°</text></svg>",
+       "alt": "Two lines m and n, not marked parallel, cut by a line t. 63° at the top crossing, lower right."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "q": "Sana checks Plan A for a new road that must be parallel to Oak Road. A train track crosses both roads. For the new road to be parallel, the track must meet it at 125° in the lower left corner. Plan A gives 55° in the lower left corner. Sana must write a reason that a city checker can test.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A is wrong because 55° looks too small.",
+         "Plan A is not parallel: the lower left corner needs 125°, and Plan A gives 55°, so they do not match.",
+         "Plan A is not parallel because 55 + 125 = 180.",
+         "Plan A is parallel because 55° and 125° add to 180°."
+        ],
+        "correct": 1
+       },
+       "prompt": "Which reason names the angle the corner needs and the angle the plan gives, and compares them?"
+      }
+     ],
+     "a": [
+      "A checker needs both numbers: the angle the corner must have (125°) and the angle the plan gives (55°).",
+      "125 and 55 are different, so the plan does not match.",
+      "Answer: Plan A is not parallel: the lower left corner needs 125°, and Plan A gives 55°, so they do not match."
+     ],
+     "skill": "par-apply",
+     "hint": "Look for the reason that uses two numbers: what the corner needs and what the plan gives.",
+     "min": 2
+    },
+    {
+     "id": "r3",
+     "q": "Pine Lane is line m. A walking path, line t, crosses it with a 47° angle in the upper left corner, as shown. The town wants a new lane, line n, parallel to Pine Lane. Two plans are drawn.\nPlan A: the path meets the new lane at 133° in the lower left corner.\nPlan B: the path meets the new lane at 47° in the upper right corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "133",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "If n is parallel to m, what should the upper right corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "133"
+        ],
+        "no": [
+         "47",
+         "43"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "133",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "If n is parallel to m, what should the lower left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "133"
+        ],
+        "no": [
+         "47",
+         "43"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Which plan makes the new lane parallel to Pine Lane?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "If n is parallel to m, the upper right corner at n is 180 − 47 = 133° and the lower left corner at n is also 133°. Plan A has 133° in the lower left corner, so it is parallel. Plan B has 47° in the upper right corner, not 133°, so it is not parallel.",
+        "look": "Names 133° for both corners and checks each plan against it."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) At m, the upper right corner makes a straight line with the 47° upper left corner: 180 − 47 = 133. The upper right corner at n matches it: 133°",
+      "b) At m, the lower left corner is across from the upper right corner, so it is 133°. The lower left corner at n matches it: 133°",
+      "c) Plan A gives 133° in the lower left corner: a match. Plan B gives 47° in the upper right corner where 133° is needed: no match.",
+      "Decision: Plan A, because only its angle matches the 133° a parallel lane needs."
+     ],
+     "skill": "par-apply",
+     "hint": "Work out what each corner at n must measure for parallel lines, then check each plan.",
+     "min": 8,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"116.2\" y1=\"28\" x2=\"343.8\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"130.2\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"143.9\" y=\"85.8\" font-size=\"16\" text-anchor=\"end\" fill=\"#13212B\">47°</text></svg>",
+       "alt": "Pine Lane m and a planned lane n, not marked parallel, cut by a walking path t. 47° at the top crossing, upper left."
+      }
+     ],
+     "from": "L038/q16",
+     "round": 3,
+     "tag": "Back from Lesson 38"
+    }
+   ]
+  }
+ ]
+}
