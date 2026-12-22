@@ -1,0 +1,1298 @@
+{
+ "schema": 1,
+ "id": "L042",
+ "kind": "lesson",
+ "subject": "math",
+ "strand": "Geometry",
+ "title": "Polygon Angle Sums",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "frac-div": "Divide fractions",
+  "par-eq": "Angle equations at parallel lines",
+  "ooo-exp": "Order of operations with exponents",
+  "poly-sum": "Angle sum of a polygon",
+  "poly-missing": "Find a missing angle in a polygon",
+  "poly-regular": "Angles of regular polygons",
+  "poly-apply": "Polygon angles in real problems",
+  "count-arrange": "Count orders in a line"
+ },
+ "sections": [
+  {
+   "name": "Part A: Review",
+   "desc": "Three problems from older lessons. Write your working, and read each question once more before you type.",
+   "items": [
+    {
+     "id": "q1",
+     "q": "Divide. Write each answer as a whole number or a fraction in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "2 1/4 ÷ 3/8",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "27/32",
+         "1/6",
+         "5 1/3"
+        ],
+        "nudge": [
+         "72/12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/6",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "5/9 ÷ 10/3",
+       "tests": {
+        "ok": [
+         "1/6"
+        ],
+        "no": [
+         "6",
+         "1 23/27",
+         "50/27"
+        ],
+        "nudge": [
+         "15/90",
+         "3/18"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2 1/4 = 9/4",
+      "9/4 × 8/3 = 72/12 = 6",
+      "b) 5/9 × 3/10 = 15/90 = 1/6",
+      "Answer: a) 6, b) 1/6"
+     ],
+     "skill": "frac-div",
+     "hint": "Change the mixed number first. Then which number gets turned over?",
+     "tag": "Review of Lesson 41",
+     "min": 4
+    },
+    {
+     "id": "q2",
+     "q": "Lines m and n are parallel. Angle a measures (4x + 10)° and angle b measures (2x + 20)°.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "25"
+       },
+       "label": "a",
+       "prompt": "Find x.",
+       "tests": {
+        "ok": [
+         "25",
+         "x = 25",
+         "x=25"
+        ],
+        "no": [
+         "5",
+         "70",
+         "55",
+         "15"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "110"
+       },
+       "label": "b",
+       "prompt": "How many degrees is the larger of the two angles?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "110",
+         "110°"
+        ],
+        "no": [
+         "25",
+         "70",
+         "100",
+         "30"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Angles a and b are between the parallel lines on the same side of t, so they add to 180°.",
+      "4x + 10 + 2x + 20 = 180",
+      "6x + 30 = 180",
+      "6x = 150, so x = 25",
+      "b) Angle a: 4 × 25 + 10 = 110. Angle b: 2 × 25 + 20 = 70. Check: 110 + 70 = 180",
+      "Answer: a) x = 25, b) 110°"
+     ],
+     "skill": "par-eq",
+     "hint": "Trace both angles in the figure. Are they on the same side of t or on opposite sides?",
+     "tag": "Review of Lesson 38",
+     "min": 5,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"274.4\" y1=\"28\" x2=\"185.6\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"288.4\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"269.5\" y=\"128.9\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text><text x=\"237.8\" y=\"191.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">b</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. Angle a is below line m on the right side of t. Angle b is above line n on the right side of t."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "q": "Work out each value.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "100"
+       },
+       "label": "a",
+       "prompt": "5² × 2³ − 10²",
+       "tests": {
+        "ok": [
+         "100"
+        ],
+        "no": [
+         "0",
+         "60",
+         "180",
+         "900"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "b",
+       "prompt": "(3³ − 3) ÷ 2²",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "1.5",
+         "12",
+         "3",
+         "24"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 25 × 8 − 100 = 200 − 100 = 100",
+      "b) (27 − 3) ÷ 4 = 24 ÷ 4 = 6",
+      "Answer: a) 100, b) 6"
+     ],
+     "skill": "ooo-exp",
+     "hint": "Which comes first here: the powers, the parentheses or the subtraction?",
+     "tag": "Review of Lesson 36",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "Part B: Cut it into triangles",
+   "desc": "A polygon is a closed shape with straight sides. From one corner, a polygon with n sides and no dents can be cut into n − 2 triangles. Each triangle has 180°, so the angles add to (n − 2) × 180°.",
+   "items": [
+    {
+     "id": "q4",
+     "q": "Think about the sum of the inside angles.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1800"
+       },
+       "label": "a",
+       "prompt": "What do the angles of a polygon with 12 sides add to?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "1800",
+         "1800°",
+         "1,800"
+        ],
+        "no": [
+         "2160",
+         "1980",
+         "1620",
+         "360"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "540"
+       },
+       "label": "b",
+       "prompt": "One polygon has 3 more sides than another. How much greater is its angle sum?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "540",
+         "540°"
+        ],
+        "no": [
+         "180",
+         "360",
+         "3",
+         "900"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 12 − 2 = 10 triangles",
+      "10 × 180 = 1800",
+      "b) Every extra side adds one more triangle, so 3 extra sides add 3 triangles: 3 × 180 = 540",
+      "Answer: a) 1,800°, b) 540°"
+     ],
+     "skill": "poly-sum",
+     "hint": "Sketch a shape with 5 sides, then one with 6. What did the extra side add?",
+     "min": 4
+    },
+    {
+     "id": "q5",
+     "q": "This time you know the angles and look for the number of sides.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "13"
+       },
+       "label": "a",
+       "prompt": "The inside angles of a polygon add to 1,980°. How many sides does it have?",
+       "unit": "sides",
+       "tests": {
+        "ok": [
+         "13"
+        ],
+        "no": [
+         "11",
+         "9",
+         "12",
+         "15"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "9"
+       },
+       "label": "b",
+       "prompt": "The inside angles of another polygon add to 1,080° more than the angles of a triangle. How many sides does it have?",
+       "unit": "sides",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "8",
+         "6",
+         "7",
+         "11"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 1980 ÷ 180 = 11 triangles",
+      "The number of sides is 2 more than the number of triangles: 11 + 2 = 13",
+      "b) A triangle has 180°, so the sum is 180 + 1080 = 1260",
+      "1260 ÷ 180 = 7 triangles",
+      "7 + 2 = 9 sides",
+      "Answer: a) 13 sides, b) 9 sides"
+     ],
+     "skill": "poly-sum",
+     "hint": "Each triangle adds 180°. How many triangles make that total?",
+     "min": 5
+    },
+    {
+     "id": "q6",
+     "q": "Leo wants the angle sum of a polygon with 8 sides. He marks a point in the middle and draws a line from it to every corner. He writes: \"I made 8 triangles, and 8 × 180 = 1,440, so the angles add to 1,440°.\"",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "He multiplied 8 by 180 wrongly",
+         "His triangles also have angles around the middle point, and those are not angles of the polygon",
+         "He should have made 7 triangles from the middle point",
+         "The angles of a triangle do not add to 180°"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "Leo's answer is wrong. What is his mistake?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "360"
+       },
+       "label": "b",
+       "prompt": "How many degrees must he take away from his total?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "360",
+         "360°"
+        ],
+        "no": [
+         "180",
+         "720",
+         "1080",
+         "540"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1080"
+       },
+       "label": "c",
+       "prompt": "What is the correct angle sum?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "1080",
+         "1080°",
+         "1,080"
+        ],
+        "no": [
+         "1440",
+         "1260",
+         "900",
+         "1800"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The angles that meet at the middle point go all the way around it. They belong to the triangles but not to the polygon.",
+      "b) Angles around a point add to 360°.",
+      "c) 1440 − 360 = 1080. The rule agrees: 6 × 180 = 1080",
+      "Answer: a) he counted the angles at the middle point, b) 360°, c) 1,080°"
+     ],
+     "skill": "poly-sum",
+     "hint": "Draw it and mark the angles that belong to the polygon. Is anything left over?",
+     "min": 5
+    }
+   ],
+   "learn": {
+    "title": "Every polygon is made of triangles",
+    "where": [
+     "A triangle holds its shape and a square made of sticks can fold flat, so builders cut big shapes into triangles to make them strong. Look at a bridge, a crane or a roof frame.",
+     "Triangles make angles easy too. You already know that the three angles of a triangle add to 180°. A polygon is any closed shape with straight sides. The ones in this lesson have no dents: every corner points outward."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 182\" width=\"360\" height=\"182\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"182\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"34,70 92,26 150,70 130,140 54,140\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polygon points=\"210,30 268,74 326,30 314,140 222,140\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"268\" cy=\"74\" r=\"6\" fill=\"#B9470B\"/><text x=\"92.0\" y=\"166.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">no dents</text><text x=\"268.0\" y=\"166.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">one dent</text></svg>",
+      "alt": "Two shapes with five straight sides. In the left one every corner points outward. In the right one a corner at the top points inward, which makes a dent.",
+      "text": "Both shapes are polygons. The left one has no dents. The right one has a dent, a corner that points inward. This lesson uses shapes like the left one."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 284\" width=\"360\" height=\"284\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"284\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"180.0,24.0 62.0,124.0 180.0,224.0 298.0,124.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"180.0\" y1=\"24.0\" x2=\"180.0\" y2=\"224.0\" stroke=\"#B9470B\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><circle cx=\"180.0\" cy=\"24.0\" r=\"5\" fill=\"#B9470B\"/><text x=\"133.8\" y=\"147.5\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">1</text><text x=\"226.2\" y=\"147.5\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">2</text><text x=\"111.1\" y=\"262.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"130.0\" y=\"262.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"149.4\" y=\"262.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">180</text><text x=\"192.7\" y=\"262.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"212.2\" y=\"262.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">360</text></svg>",
+      "alt": "A shape with four sides cut from one corner into 2 triangles.",
+      "text": "Four sides. One cut from one corner makes 2 triangles, so the angles add to 360°."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 284\" width=\"360\" height=\"284\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"284\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"180.0,24.0 77.8,74.0 77.8,174.0 180.0,224.0 282.2,174.0 282.2,74.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"180.0\" y1=\"24.0\" x2=\"77.8\" y2=\"174.0\" stroke=\"#B9470B\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><line x1=\"180.0\" y1=\"24.0\" x2=\"180.0\" y2=\"224.0\" stroke=\"#B9470B\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><line x1=\"180.0\" y1=\"24.0\" x2=\"282.2\" y2=\"174.0\" stroke=\"#B9470B\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><circle cx=\"180.0\" cy=\"24.0\" r=\"5\" fill=\"#B9470B\"/><text x=\"100.0\" y=\"108.3\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">1</text><text x=\"140.0\" y=\"167.1\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">2</text><text x=\"220.0\" y=\"167.1\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">3</text><text x=\"260.0\" y=\"108.3\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">4</text><text x=\"111.1\" y=\"262.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"130.0\" y=\"262.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"149.4\" y=\"262.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">180</text><text x=\"192.7\" y=\"262.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"212.2\" y=\"262.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">720</text></svg>",
+      "alt": "A shape with six sides cut from one corner into 4 triangles.",
+      "text": "Six sides. The cuts from one corner make 4 triangles. Every angle of the shape is made from angles of these triangles, and nothing is counted twice."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" width=\"360\" height=\"210\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"210\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"30.0\" y=\"14\" width=\"300.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"75.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Sides</text><text x=\"170.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Triangles</text><text x=\"275.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Angle sum</text><rect x=\"30.0\" y=\"48.0\" width=\"300.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"70.0\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"165.0\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"260.0\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">180</text><rect x=\"30.0\" y=\"84.0\" width=\"300.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"70.0\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"165.0\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"260.0\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">360</text><rect x=\"30.0\" y=\"120.0\" width=\"300.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"70.0\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"165.0\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"260.0\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">720</text><rect x=\"30.0\" y=\"156.0\" width=\"300.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"65.0\" y=\"179.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">11</text><text x=\"165.0\" y=\"179.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">9</text><text x=\"255.0\" y=\"179.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">1620</text></svg>",
+      "alt": "A table. 3 sides 1 triangle 180. 4 sides 2 triangles 360. 6 sides 4 triangles 720. 11 sides 9 triangles 1620.",
+      "text": "The number of triangles is 2 less than the number of sides. Every side makes one triangle with your corner, except the two sides that touch it."
+     }
+    ],
+    "example": {
+     "q": "What do the angles of a polygon with 22 sides add to?",
+     "steps": [
+      "22 − 2 = 20 triangles",
+      "20 × 180 = 3600"
+     ],
+     "answer": "3,600°"
+    }
+   }
+  },
+  {
+   "name": "Part C: Find the missing angle",
+   "desc": "Find the total first. Then take away the angles you know, or write an equation when an angle has an x in it.",
+   "items": [
+    {
+     "id": "q7",
+     "q": "Use the figure.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "540"
+       },
+       "label": "a",
+       "prompt": "What do all five angles add to?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "540",
+         "540°"
+        ],
+        "no": [
+         "360",
+         "720",
+         "900",
+         "438"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "102"
+       },
+       "label": "b",
+       "prompt": "Find x.",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "102",
+         "102°",
+         "x = 102"
+        ],
+        "no": [
+         "438",
+         "78",
+         "282",
+         "112"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 5 sides give 3 triangles: 3 × 180 = 540",
+      "b) 118 + 94 + 125 + 101 = 438",
+      "540 − 438 = 102",
+      "Answer: a) 540°, b) x = 102°"
+     ],
+     "skill": "poly-missing",
+     "hint": "Count the sides first. How many triangles does this shape hold?",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 280\" width=\"440\" height=\"280\" font-family=\"Arial, Helvetica, sans-serif\"><polygon points=\"190.6,225.0 295.1,225.0 302.4,120.8 221.2,55.0 137.6,125.2\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M181.3,207.3 A20,20 0 0 1 210.6,225.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><text x=\"212.3\" y=\"195.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">118°</text><path d=\"M275.1,225.0 A20,20 0 0 1 296.5,205.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><text x=\"266.5\" y=\"200.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">94°</text><path d=\"M301.0,140.7 A20,20 0 0 1 286.9,108.2\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><text x=\"254.9\" y=\"143.5\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">125°</text><path d=\"M236.8,67.6 A20,20 0 0 1 205.9,67.9\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><text x=\"221.6\" y=\"103.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">101°</text><path d=\"M152.9,112.3 A20,20 0 0 1 147.0,142.8\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><text x=\"178.8\" y=\"139.2\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">x</text></svg>",
+       "alt": "A polygon with 5 sides. Four of its angles are marked 118°, 94°, 125° and 101°. The fifth angle is marked x."
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "q": "A polygon has 6 sides. Four of its angles are 125°, 132°, 118° and 109°. The other two angles are x° and (x + 20)°.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "108"
+       },
+       "label": "a",
+       "prompt": "Find x.",
+       "tests": {
+        "ok": [
+         "108",
+         "x = 108"
+        ],
+        "no": [
+         "118",
+         "236",
+         "128",
+         "98"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "128"
+       },
+       "label": "b",
+       "prompt": "How many degrees is the larger of the two unknown angles?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "128",
+         "128°"
+        ],
+        "no": [
+         "108",
+         "236",
+         "148",
+         "118"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 sides give 4 triangles: 4 × 180 = 720",
+      "125 + 132 + 118 + 109 = 484",
+      "The two unknown angles add to 720 − 484 = 236",
+      "x + x + 20 = 236",
+      "2x = 216, so x = 108",
+      "b) 108 + 20 = 128",
+      "Answer: a) x = 108, b) 128°"
+     ],
+     "skill": "poly-missing",
+     "hint": "What must the two unknown angles add to? Write that as an equation with x.",
+     "min": 6
+    }
+   ],
+   "learn": {
+    "title": "Total first, then the missing piece",
+    "where": [
+     "Carpenters and tailors cut shapes with several corners. When all corners but one are cut, the last one is already decided, because the total cannot change."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 280\" width=\"440\" height=\"280\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"440\" height=\"280\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"140.1,225.0 286.0,225.0 299.9,146.0 170.0,55.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M143.5,205.3 A20,20 0 0 1 160.1,225.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><text x=\"172.2\" y=\"204.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">80°</text><path d=\"M266.0,225.0 A20,20 0 0 1 289.5,205.3\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><text x=\"259.0\" y=\"198.8\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">100°</text><path d=\"M296.5,165.7 A20,20 0 0 1 283.6,134.5\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><text x=\"261.1\" y=\"168.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">115°</text><path d=\"M186.4,66.5 A20,20 0 0 1 166.6,74.7\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><text x=\"196.1\" y=\"123.8\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">?</text></svg>",
+      "alt": "A shape with four sides. Three angles are marked 80°, 100° and 115°. The fourth has a question mark.",
+      "text": "Four sides, so the total is 360°. The three marked angles use up 80 + 100 + 115 = 295 degrees."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 150\" width=\"360\" height=\"150\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"150\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"61.4\" y=\"40.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">known</text><rect x=\"118\" y=\"23.0\" width=\"140.9\" height=\"26\" rx=\"5\" fill=\"#D3E8F0\"/><text x=\"250.9\" y=\"42.0\" font-size=\"17.0\" text-anchor=\"end\" fill=\"#13212B\" font-weight=\"700\">295</text><text x=\"61.4\" y=\"86.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">total</text><rect x=\"118\" y=\"69.0\" width=\"172.0\" height=\"26\" rx=\"5\" fill=\"#1B6884\"/><text x=\"282.0\" y=\"88.0\" font-size=\"17.0\" text-anchor=\"end\" fill=\"#FFFFFF\" font-weight=\"700\">360</text><text x=\"105.0\" y=\"128.7\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">360</text><text x=\"148.3\" y=\"128.7\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">−</text><text x=\"167.8\" y=\"128.7\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">295</text><text x=\"211.1\" y=\"128.7\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"230.5\" y=\"128.7\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">65</text></svg>",
+      "alt": "Two bars. The known angles make 295 and the total is 360.",
+      "text": "What is missing must fill the bar up to the total: 65°."
+     }
+    ],
+    "example": {
+     "q": "A shape with 11 sides has nine angles of 150° each and two angles of y° each. Find y.",
+     "steps": [
+      "11 sides: 9 × 180 = 1620",
+      "9 × 150 = 1350",
+      "The two equal angles share 1620 − 1350 = 270",
+      "270 ÷ 2 = 135"
+     ],
+     "answer": "y = 135"
+    }
+   }
+  },
+  {
+   "name": "Part D: Regular polygons",
+   "desc": "In a regular polygon all sides are equal and all angles are equal, so one angle is the sum divided by the number of angles. If you walk around any polygon that has no dents, your turns at the corners add to 360°.",
+   "items": [
+    {
+     "id": "q9",
+     "q": "Every polygon here is regular.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "140"
+       },
+       "label": "a",
+       "prompt": "How many degrees is each angle of a regular polygon with 9 sides?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "140",
+         "140°"
+        ],
+        "no": [
+         "1260",
+         "180",
+         "40",
+         "160"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "12"
+       },
+       "label": "b",
+       "prompt": "Each angle of a regular polygon is 150°. How many sides does it have?",
+       "unit": "sides",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "30",
+         "10",
+         "14",
+         "11"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 7 × 180 = 1260",
+      "1260 ÷ 9 = 140",
+      "b) At each corner a walker turns 180 − 150 = 30 degrees.",
+      "All the turns add to 360: 360 ÷ 30 = 12 corners, so 12 sides.",
+      "Check: 10 × 180 = 1800 and 1800 ÷ 12 = 150",
+      "Answer: a) 140°, b) 12 sides"
+     ],
+     "skill": "poly-regular",
+     "hint": "For the second one, picture walking along the sides. How far do you turn at each corner?",
+     "min": 6
+    },
+    {
+     "id": "q10",
+     "q": "A robot drives around a regular polygon with 15 sides. At each corner it stops, turns, and drives along the next side.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "24"
+       },
+       "label": "a",
+       "prompt": "How many degrees does it turn at each corner?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "24",
+         "24°"
+        ],
+        "no": [
+         "156",
+         "12",
+         "15",
+         "25"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "156"
+       },
+       "label": "b",
+       "prompt": "How many degrees is each inside angle of the polygon?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "156",
+         "156°"
+        ],
+        "no": [
+         "24",
+         "180",
+         "168",
+         "2340"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, one with 7 sides",
+         "Yes, one with 8 sides",
+         "No regular polygon has that angle"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "Could the robot drive around a regular polygon whose inside angles are all 130°?"
+      }
+     ],
+     "a": [
+      "a) One full trip turns the robot 360°, in 15 equal turns: 360 ÷ 15 = 24",
+      "b) The turn and the inside angle make a straight line: 180 − 24 = 156. Check: 13 × 180 = 2340 and 2340 ÷ 15 = 156",
+      "c) It would turn 180 − 130 = 50 degrees at each corner. Seven turns make 350° and eight make 400°, so the turns never add to exactly 360°.",
+      "Answer: a) 24°, b) 156°, c) no"
+     ],
+     "skill": "poly-regular",
+     "hint": "When the robot is back where it started and faces the same way, how far has it turned in all?",
+     "min": 4
+    }
+   ],
+   "learn": {
+    "title": "One fair share, or one turn",
+    "where": [
+     "Nuts and bolts often have six equal sides so that a wrench can grip them from many directions. Coins, clocks and road signs use regular shapes as well.",
+     "Robots and drawing programs make a regular shape by repeating two steps: go straight, then turn. The turn is always the same."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 142\" width=\"360\" height=\"142\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"142\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"105.0\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">8</text><text x=\"123.9\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"143.3\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">180</text><text x=\"186.6\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"206.0\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">1440</text><text x=\"180.0\" y=\"58.3\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">10 sides make 8 triangles</text><text x=\"98.9\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">1440</text><text x=\"154.4\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"173.9\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">10</text><text x=\"204.9\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"224.4\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">144</text><text x=\"180.0\" y=\"114.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">10 equal angles share the total</text></svg>",
+      "alt": "8 times 180 is 1440. 1440 divided by 10 is 144.",
+      "text": "A regular shape with 10 sides: find the total, then share it equally among the 10 angles. Each angle is 144°."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" width=\"360\" height=\"230\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"230\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"70\" y1=\"150\" x2=\"200\" y2=\"150\" stroke=\"#13212B\" stroke-width=\"3\"/><line x1=\"200\" y1=\"150\" x2=\"336\" y2=\"150\" stroke=\"#9DB2BE\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><line x1=\"200\" y1=\"150\" x2=\"297.1\" y2=\"79.5\" stroke=\"#13212B\" stroke-width=\"3\"/><path d=\"M252,150 A52,52 0 0 0 242.1,119.4\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.5\"/><path d=\"M166,150 A34,34 0 0 1 227.5,130.0\" fill=\"none\" stroke=\"#1B6884\" stroke-width=\"2.5\"/><text x=\"292.0\" y=\"134.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">turn 36°</text><text x=\"154.0\" y=\"106.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">inside 144°</text><text x=\"110.0\" y=\"174.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\">walk this way</text><text x=\"286.0\" y=\"174.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\">straight on</text><text x=\"105.0\" y=\"212.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">144</text><text x=\"148.3\" y=\"212.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"167.8\" y=\"212.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">36</text><text x=\"198.8\" y=\"212.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"218.3\" y=\"212.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">180</text></svg>",
+      "alt": "A walker comes along a side to a corner. Straight on is a dashed line. The next side turns away from it by 36 degrees. The inside angle beside the turn is 144 degrees.",
+      "text": "Now walk along the side of that shape. At the corner you turn away from the straight line by 36°. The turn and the inside angle fill a straight line: 180°."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 142\" width=\"360\" height=\"142\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"142\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"111.1\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">10</text><text x=\"142.2\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"161.7\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">36</text><text x=\"192.7\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"212.2\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">360</text><text x=\"180.0\" y=\"58.3\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">10 equal turns, one full trip</text><text x=\"111.1\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">360</text><text x=\"154.4\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"173.9\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">10</text><text x=\"204.9\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"224.4\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">36</text><text x=\"180.0\" y=\"114.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">so one turn is a tenth of 360</text></svg>",
+      "alt": "10 times 36 is 360. 360 divided by 10 is 36.",
+      "text": "When you are back at the start and face the same way, you have turned once all the way around: 360°. That works for every number of sides."
+     }
+    ],
+    "example": {
+     "q": "Each angle of a regular polygon is 171°. How many sides does it have?",
+     "steps": [
+      "The turn at each corner: 180 − 171 = 9 degrees",
+      "The turns add to 360: 360 ÷ 9 = 40"
+     ],
+     "answer": "40 sides"
+    }
+   }
+  },
+  {
+   "name": "Counting",
+   "desc": "Fill one place at a time. After each place is filled, there is one choice fewer for the next place. Multiply the choices.",
+   "items": [
+    {
+     "id": "q11",
+     "q": "Four runners, Ana, Ben, Cal and Dee, finish a race one after another with no ties. First place to fourth place is one finishing order.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "24"
+       },
+       "prompt": "How many different finishing orders are possible?",
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "4",
+         "10",
+         "16",
+         "12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "First place has 4 choices, then 3, then 2, then 1.",
+      "4 × 3 × 2 × 1 = 24",
+      "Answer: 24 orders"
+     ],
+     "skill": "count-arrange",
+     "hint": "Suppose Ana wins. In how many orders can the other three finish? List them.",
+     "min": 3
+    },
+    {
+     "id": "q12",
+     "q": "Five different posters are hung in a row on a wall. The order from left to right matters.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "120"
+       },
+       "label": "a",
+       "prompt": "In how many different orders can they hang?",
+       "tests": {
+        "ok": [
+         "120"
+        ],
+        "no": [
+         "25",
+         "15",
+         "24",
+         "60"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "24"
+       },
+       "label": "b",
+       "prompt": "The map poster must hang first on the left. How many orders are left?",
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "120",
+         "12",
+         "5",
+         "96"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 5 × 4 × 3 × 2 × 1 = 120",
+      "b) The first place is taken, and the other 4 posters fill 4 places: 4 × 3 × 2 × 1 = 24",
+      "Answer: a) 120 orders, b) 24 orders"
+     ],
+     "skill": "count-arrange",
+     "hint": "Draw five empty places. How many posters could go in the first one, and then how many in the next?",
+     "min": 4
+    }
+   ],
+   "learn": {
+    "title": "Fill the places one by one",
+    "where": [
+     "Schedules, line-ups and playlists are all orders. A music app that shuffles even a short list has a surprising number of orders to pick from."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 150\" width=\"360\" height=\"150\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"150\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"61.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"96.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">3</text><text x=\"96.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">first</text><rect x=\"145.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"180.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">2</text><text x=\"180.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">second</text><rect x=\"229.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"264.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">1</text><text x=\"264.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">third</text><text x=\"119.4\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"137.3\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"155.9\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"173.9\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"192.4\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"210.4\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"229.0\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">6</text></svg>",
+      "alt": "Three boxes in a row with 3, 2 and 1 choices.",
+      "text": "Three songs in a row. Any of the 3 can be first. Then 2 are left for second place, and only 1 song is left for third place."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 214\" width=\"360\" height=\"214\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"214\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"28\" y1=\"107.0\" x2=\"92\" y2=\"45.0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"98.0\" y=\"51.0\" font-size=\"16.0\" text-anchor=\"start\" fill=\"#1B6884\" font-weight=\"700\">A</text><line x1=\"115.3\" y1=\"45.0\" x2=\"226\" y2=\"32.0\" stroke=\"#B9470B\" stroke-width=\"1.8\"/><text x=\"232.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">B, then C</text><line x1=\"115.3\" y1=\"45.0\" x2=\"226\" y2=\"56.0\" stroke=\"#B9470B\" stroke-width=\"1.8\"/><text x=\"232.0\" y=\"61.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">C, then B</text><line x1=\"28\" y1=\"107.0\" x2=\"92\" y2=\"107.0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"98.0\" y=\"113.0\" font-size=\"16.0\" text-anchor=\"start\" fill=\"#1B6884\" font-weight=\"700\">B</text><line x1=\"115.3\" y1=\"107.0\" x2=\"226\" y2=\"94.0\" stroke=\"#B9470B\" stroke-width=\"1.8\"/><text x=\"232.0\" y=\"99.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">A, then C</text><line x1=\"115.3\" y1=\"107.0\" x2=\"226\" y2=\"118.0\" stroke=\"#B9470B\" stroke-width=\"1.8\"/><text x=\"232.0\" y=\"123.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">C, then A</text><line x1=\"28\" y1=\"107.0\" x2=\"92\" y2=\"169.0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"98.0\" y=\"175.0\" font-size=\"16.0\" text-anchor=\"start\" fill=\"#1B6884\" font-weight=\"700\">C</text><line x1=\"115.3\" y1=\"169.0\" x2=\"226\" y2=\"156.0\" stroke=\"#B9470B\" stroke-width=\"1.8\"/><text x=\"232.0\" y=\"161.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">A, then B</text><line x1=\"115.3\" y1=\"169.0\" x2=\"226\" y2=\"180.0\" stroke=\"#B9470B\" stroke-width=\"1.8\"/><text x=\"232.0\" y=\"185.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">B, then A</text></svg>",
+      "alt": "A tree. A first leads to B then C, or C then B. B first leads to A then C, or C then A. C first leads to A then B, or B then A.",
+      "text": "Call the songs A, B and C. Whichever song is first, there are 2 ways to finish. That makes 3 groups of 2, so you multiply."
+     }
+    ],
+    "example": {
+     "q": "Three children stand in a line for a slide, and Mia must be last. How many orders are there?",
+     "steps": [
+      "Mia fills the last place: 1 way.",
+      "The other two fill two places: 2 × 1 = 2"
+     ],
+     "answer": "2 orders"
+    }
+   }
+  },
+  {
+   "name": "Part E: Real jobs",
+   "desc": "Real decisions. Find each number, compare, then decide and give your reason with the numbers.",
+   "items": [
+    {
+     "id": "q13",
+     "q": "A designer covers a floor with tiles that are all the same regular polygon. The corners of the tiles meet at a point, side against side, with no gaps and no overlaps. She can order regular tiles with 5 sides or regular tiles with 6 sides.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "108"
+       },
+       "label": "a",
+       "prompt": "How many degrees is each angle of the tile with 5 sides?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "108",
+         "108°"
+        ],
+        "no": [
+         "540",
+         "72",
+         "100",
+         "90"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "120"
+       },
+       "label": "b",
+       "prompt": "How many degrees is each angle of the tile with 6 sides?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "120",
+         "120°"
+        ],
+        "no": [
+         "720",
+         "60",
+         "110",
+         "108"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Only the tile with 5 sides",
+         "Only the tile with 6 sides",
+         "Both tiles",
+         "Neither tile"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Which tile fits around a point with no gap?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The angles around a point add to 360°. 360 ÷ 120 = 3, so exactly three tiles with 6 sides fit. 360 ÷ 108 is not a whole number: three tiles with 5 sides make 324°, which leaves a gap, and four make 432°, which is too much.",
+        "look": "Uses 360° around a point and both angles (108° and 120°), and says which one goes into 360 a whole number of times."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use the numbers you found."
+      }
+     ],
+     "a": [
+      "a) 3 × 180 = 540",
+      "540 ÷ 5 = 108",
+      "b) 4 × 180 = 720",
+      "720 ÷ 6 = 120",
+      "c) Around a point there are 360°. 360 ÷ 120 = 3, a whole number. 3 × 108 = 324 leaves a gap and 4 × 108 = 432 is too much.",
+      "Answer: only the tile with 6 sides, because three angles of 120° make exactly 360°."
+     ],
+     "skill": "poly-apply",
+     "hint": "Picture several tiles sharing one corner. What must their angles add to?",
+     "real": true,
+     "min": 7
+    },
+    {
+     "id": "q14",
+     "q": "A surveyor measures the five corners of a field with 5 straight sides. She writes down 104°, 121°, 98°, 87° and 125°.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "540"
+       },
+       "label": "a",
+       "prompt": "What should the five angles add to?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "540",
+         "540°"
+        ],
+        "no": [
+         "360",
+         "720",
+         "900",
+         "535"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "535"
+       },
+       "label": "b",
+       "prompt": "What do her five numbers add to?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "535",
+         "535°"
+        ],
+        "no": [
+         "540",
+         "525",
+         "545",
+         "435"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "All five numbers can be right",
+         "The smallest number must be the wrong one",
+         "At least one number is wrong, but the total does not show which",
+         "All five numbers must be wrong"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "What can she decide from the two totals?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "103"
+       },
+       "label": "d",
+       "prompt": "She measures again and finds that only the 98° was wrong. What should that angle be?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "103",
+         "103°"
+        ],
+        "no": [
+         "93",
+         "98",
+         "108",
+         "5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The angles of any field with 5 straight sides add to 540°. Her numbers add to 535°, which is 5° short, so at least one of them is wrong.",
+        "look": "Names both totals (540° and 535°) and says they should be equal."
+       },
+       "label": "e",
+       "prompt": "Give the reason for your decision in part c. Use both totals."
+      }
+     ],
+     "a": [
+      "a) 5 sides give 3 triangles: 3 × 180 = 540",
+      "b) 104 + 121 + 98 + 87 + 125 = 535",
+      "c) 535 is not 540, so at least one number is wrong.",
+      "d) The total is 540 − 535 = 5 degrees short: 98 + 5 = 103",
+      "Answer: at least one number is wrong, because the total is 535° and it should be 540°. The total alone does not show which. The angle should be 103°."
+     ],
+     "skill": "poly-apply",
+     "hint": "What do you already know about the corners before anyone measures them?",
+     "real": true,
+     "min": 7
+    }
+   ],
+   "learn": {
+    "title": "Let the total check the work",
+    "where": [
+     "Surveyors, tile makers and carpenters use angle totals as a free test. If the total is wrong, something was measured or cut wrong, even when every single number looks fine."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"252\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"12\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"45.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"51.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"78.0\" y=\"40.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Find each number the</text><text x=\"78.0\" y=\"62.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">decision needs</text><path d=\"M180.0,82 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"100\" width=\"320\" height=\"52\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"126.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"132.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"78.0\" y=\"132.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Compare the numbers</text><path d=\"M180.0,156 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"174\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"207.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"213.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"78.0\" y=\"202.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Decide, and give the reason</text><text x=\"78.0\" y=\"224.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">with the numbers</text></svg>",
+      "alt": "Three boxes joined by arrows: 1 find each number the decision needs, 2 compare the numbers, 3 decide and give the reason with the numbers.",
+      "text": "Often the first number to find is the total the angles should have. Compare it with what was measured or cut."
+     }
+    ],
+    "example": {
+     "q": "A garden bed has 4 sides. Three of its corners are 88°, 97° and 71°. A corner bigger than 100° needs a special bracket. Does the fourth corner need one?",
+     "steps": [
+      "4 sides: 2 × 180 = 360",
+      "88 + 97 + 71 = 256",
+      "360 − 256 = 104, and 104 is more than 100"
+     ],
+     "answer": "Yes, because the fourth corner is 104°."
+    },
+    "apply": true
+   }
+  },
+  {
+   "name": "Part F: Stretch",
+   "desc": "Competition-style problems. Mark every angle you find on a sketch, and use one result to find the next.",
+   "items": [
+    {
+     "id": "q15",
+     "q": "ABCDE is a regular polygon with 5 sides, as shown. In triangle ABC, sides AB and BC are equal, so the two angles across from them, at C and at A, are equal too.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "36"
+       },
+       "label": "a",
+       "prompt": "In triangle ABC, how many degrees is the angle at A, between AB and AC?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "36",
+         "36°"
+        ],
+        "no": [
+         "72",
+         "54",
+         "108",
+         "60"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "36"
+       },
+       "label": "b",
+       "prompt": "How many degrees is the angle at A between AC and AD?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "36",
+         "36°"
+        ],
+        "no": [
+         "72",
+         "108",
+         "54",
+         "45"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "72"
+       },
+       "label": "c",
+       "prompt": "In triangle ACD, how many degrees is the angle at C?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "72",
+         "72°"
+        ],
+        "no": [
+         "36",
+         "108",
+         "144",
+         "54"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Each angle of the polygon: 540 ÷ 5 = 108",
+      "a) Triangle ABC has 108° at B, and its other two angles are equal: (180 − 108) ÷ 2 = 36",
+      "b) The angle at A is 108° in all. Triangle ABC takes 36° and, in the same way, triangle ADE takes 36°: 108 − 36 − 36 = 36",
+      "c) The angle at C is 108°, and triangle ABC takes 36° of it: 108 − 36 = 72. Check in triangle ACD: 36 + 72 + 72 = 180",
+      "Answer: a) 36°, b) 36°, c) 72°"
+     ],
+     "skill": "poly-regular",
+     "hint": "Start with the whole angle at B. Then look at the triangle that holds it.",
+     "stretch": true,
+     "min": 7,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 280\" width=\"400\" height=\"280\" font-family=\"Arial, Helvetica, sans-serif\"><polygon points=\"200.0,38.0 306.5,115.4 265.8,240.6 134.2,240.6 93.5,115.4\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"200.0\" y1=\"38.0\" x2=\"265.8\" y2=\"240.6\" stroke=\"#1B6884\" stroke-width=\"2.2\"/><line x1=\"200.0\" y1=\"38.0\" x2=\"134.2\" y2=\"240.6\" stroke=\"#1B6884\" stroke-width=\"2.2\"/><text x=\"200.0\" y=\"24.0\" font-size=\"18\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">A</text><text x=\"325.5\" y=\"115.2\" font-size=\"18\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">B</text><text x=\"277.6\" y=\"262.8\" font-size=\"18\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">C</text><text x=\"122.4\" y=\"262.8\" font-size=\"18\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">D</text><text x=\"74.5\" y=\"115.2\" font-size=\"18\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">E</text></svg>",
+       "alt": "A regular polygon with five corners A, B, C, D and E in order. Lines are drawn from A to C and from A to D."
+      }
+     ]
+    },
+    {
+     "id": "q16",
+     "q": "In a regular polygon, each inside angle is 8 times as big as the turn at each corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "20"
+       },
+       "label": "a",
+       "prompt": "How many degrees is the turn at each corner?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "20",
+         "20°"
+        ],
+        "no": [
+         "160",
+         "22.5",
+         "45",
+         "18"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "18"
+       },
+       "label": "b",
+       "prompt": "How many sides does the polygon have?",
+       "unit": "sides",
+       "tests": {
+        "ok": [
+         "18"
+        ],
+        "no": [
+         "20",
+         "8",
+         "16",
+         "9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2880"
+       },
+       "label": "c",
+       "prompt": "What do all its inside angles add to?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "2880",
+         "2880°",
+         "2,880"
+        ],
+        "no": [
+         "3240",
+         "360",
+         "160",
+         "3060"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The turn and the inside angle add to 180°. Call the turn t: t + 8t = 180",
+      "9t = 180, so t = 20",
+      "b) 360 ÷ 20 = 18",
+      "c) 16 × 180 = 2880. Check: 18 × 160 = 2880",
+      "Answer: a) 20°, b) 18 sides, c) 2,880°"
+     ],
+     "skill": "poly-regular",
+     "hint": "The inside angle and the turn sit side by side on a straight line. What do they add to?",
+     "stretch": true,
+     "min": 5
+    }
+   ],
+   "learn": {
+    "title": "One angle leads to the next",
+    "where": [
+     "Hard angle puzzles are chains of easy steps. Write each angle on the sketch as soon as you know it, then look for the next triangle or straight line that uses it."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 280\" width=\"440\" height=\"280\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"440\" height=\"280\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"75.0,220.5 365.0,220.5 220.0,59.5\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M88.4,205.7 A20,20 0 0 1 95.0,220.5\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><text x=\"137.1\" y=\"198.9\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">?</text><path d=\"M345.0,220.5 A20,20 0 0 1 351.6,205.7\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><text x=\"302.9\" y=\"198.9\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">?</text><path d=\"M233.4,74.3 A20,20 0 0 1 206.6,74.3\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><text x=\"220.0\" y=\"107.5\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\">84°</text></svg>",
+      "alt": "A triangle with two equal sides that meet at the top. The angle between them is marked 84 degrees. The two angles at the bottom have question marks.",
+      "text": "The two sides that meet at the top are equal, and the angle between them is 84°. The other two angles are equal and share what is left: 180 − 84 = 96 degrees, so each one is 48°."
+     }
+    ],
+    "example": {
+     "q": "In a triangle the second angle is 3 times the first, and the third is 15° more than the first. How big is the first angle?",
+     "steps": [
+      "Call it a: a + 3a + a + 15 = 180",
+      "5a + 15 = 180, so 5a = 165",
+      "a = 33"
+     ],
+     "answer": "33°"
+    },
+    "apply": true
+   }
+  }
+ ],
+ "n": 42,
+ "note": "A polygon with n sides and no dents can be cut from one corner into n − 2 triangles, so its inside angles add to (n − 2) × 180°. In a regular polygon every angle is an equal share of that sum. Walking once around a polygon with no dents turns you 360° in all.",
+ "scene": {
+  "title": "Where you will see this",
+  "text": [
+   "Look at a stop sign, a bolt or a nut. Each one has several equal sides and equal angles. Whoever cuts it must know how big every angle is. If each corner is off by even a little, the last side does not meet the first one.",
+   "Surveyors, who measure land, use angle sums to check their work. They know what the corners of a field must add to before they measure anything. If their total is too far off, they measure again."
+  ],
+  "ask": "Before you start: look for shapes with more than four sides at home or outside, such as a stop sign, a bolt or a soccer ball. Count the sides of each one and guess how big its angles are compared with the corner of a sheet of paper."
+ },
+ "scene_key": "Not graded. A stop sign has 8 sides, a bolt head often has 6, and a classic soccer ball has patches with 5 and 6 sides. The corner of a sheet of paper is 90°, and all of these angles are bigger than that.",
+ "min_questions": 12
+}

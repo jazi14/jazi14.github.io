@@ -1,0 +1,1343 @@
+{
+ "schema": 1,
+ "id": "L044",
+ "kind": "lesson",
+ "subject": "math",
+ "strand": "Core",
+ "title": "Percent Problems",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "tab-rule": "Rules and tables",
+  "dec-mult-apply": "Decimal multiplication in real problems",
+  "frac-div": "Divide fractions",
+  "pct-of": "Percent of a number",
+  "pct-what": "What percent is it?",
+  "pct-whole": "Find the whole from a percent",
+  "pct-apply": "Percents in real problems",
+  "count-arrange-some": "Count orders when only some are used"
+ },
+ "sections": [
+  {
+   "name": "Part A: Review",
+   "desc": "Three problems from older lessons. Write your working, and read each question once more before you type.",
+   "items": [
+    {
+     "id": "q1",
+     "q": "The table follows one straight-line rule.",
+     "parts": [
+      {
+       "ans": {
+        "type": "expr",
+        "value": "4x+3"
+       },
+       "label": "a",
+       "prompt": "Write the rule. Type the part after the equals sign.",
+       "pre": "y =",
+       "tests": {
+        "ok": [
+         "4x+3",
+         "4x + 3"
+        ],
+        "no": [
+         "8x+3",
+         "4x",
+         "3x+4",
+         "2x+7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "39"
+       },
+       "label": "b",
+       "prompt": "What is y when x is 9?",
+       "tests": {
+        "ok": [
+         "39"
+        ],
+        "no": [
+         "36",
+         "75",
+         "35",
+         "43"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "14"
+       },
+       "label": "c",
+       "prompt": "What is x when y is 59?",
+       "tests": {
+        "ok": [
+         "14"
+        ],
+        "no": [
+         "56",
+         "239",
+         "15",
+         "62"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) x goes up by 2 each time and y goes up by 8, so for a step of 1 y goes up by 8 ÷ 2 = 4. For x = 2, 4 × 2 = 8, and y is 11, so add 3: y = 4x + 3",
+      "b) 4 × 9 + 3 = 39",
+      "c) 4x + 3 = 59, so 4x = 56 and x = 14",
+      "Answer: a) y = 4x + 3, b) 39, c) 14"
+     ],
+     "skill": "tab-rule",
+     "hint": "How big is one step in the top row? The rule needs the change for a step of 1.",
+     "tag": "Review of Lesson 43",
+     "min": 5,
+     "table": {
+      "head": [
+       "x",
+       "2",
+       "4",
+       "6"
+      ],
+      "rows": [
+       [
+        "y",
+        "11",
+        "19",
+        "27"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "q2",
+     "q": "Carpet costs $12.50 for each square meter. A room is 3.2 meters long and 2.5 meters wide.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8"
+       },
+       "label": "a",
+       "prompt": "What is the area of the room?",
+       "unit": "square meters",
+       "tests": {
+        "ok": [
+         "8",
+         "8.00",
+         "8.0"
+        ],
+        "no": [
+         "80",
+         "0.8",
+         "5.7",
+         "11.4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "100"
+       },
+       "label": "b",
+       "prompt": "What does the carpet for the whole room cost, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "100",
+         "$100",
+         "100.00"
+        ],
+        "no": [
+         "1000",
+         "10",
+         "20.5",
+         "71.25"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 32 × 25 = 800. There are two decimal places in all: 3.2 × 2.5 = 8.00 = 8",
+      "b) 8 × 12.50 = 100",
+      "Answer: a) 8 square meters, b) $100"
+     ],
+     "skill": "dec-mult-apply",
+     "hint": "Estimate the area first with whole numbers. Is your answer the right size?",
+     "tag": "Review of Lesson 40",
+     "min": 4
+    },
+    {
+     "id": "q3",
+     "q": "Work out each division. Write a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 1/2",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "2/3 ÷ 4/9",
+       "tests": {
+        "ok": [
+         "1 1/2"
+        ],
+        "no": [
+         "8/27",
+         "2/3",
+         "1 1/3"
+        ],
+        "nudge": [
+         "3/2",
+         "18/12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "5 1/4 ÷ 7/8",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "4 19/32",
+         "1/6",
+         "5 2/7"
+        ],
+        "nudge": [
+         "168/28"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2/3 × 9/4 = 18/12 = 3/2 = 1 1/2",
+      "b) 5 1/4 = 21/4",
+      "21/4 × 8/7 = 168/28 = 6",
+      "Answer: a) 1 1/2, b) 6"
+     ],
+     "skill": "frac-div",
+     "hint": "How many pieces of the second size fit into the first number? Decide whether to expect more or less than 1.",
+     "tag": "Review of Lesson 41",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "Part B: Percent of a number",
+   "desc": "Percent means out of 100. To find a percent of a number, write the percent as a decimal or a fraction and multiply. A percent greater than 100% gives more than the whole.",
+   "items": [
+    {
+     "id": "q4",
+     "q": "Find each amount.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "63"
+       },
+       "label": "a",
+       "prompt": "35% of 180",
+       "tests": {
+        "ok": [
+         "63"
+        ],
+        "no": [
+         "630",
+         "6.3",
+         "145",
+         "215"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2.6"
+       },
+       "label": "b",
+       "prompt": "6.5% of 40",
+       "tests": {
+        "ok": [
+         "2.6"
+        ],
+        "no": [
+         "26",
+         "0.26",
+         "260",
+         "33.5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "80"
+       },
+       "label": "c",
+       "prompt": "125% of 64",
+       "tests": {
+        "ok": [
+         "80"
+        ],
+        "no": [
+         "8",
+         "16",
+         "189",
+         "51.2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 0.35 × 180 = 63",
+      "b) 6.5% is 6.5 hundredths, which is 0.065: 0.065 × 40 = 2.600 = 2.6",
+      "c) 125% is 1.25: 1.25 × 64 = 80. It is more than 64 because 125% is more than the whole.",
+      "Answer: a) 63, b) 2.6, c) 80"
+     ],
+     "skill": "pct-of",
+     "hint": "Find 10% or 1% in your head first. That tells you about how big each answer should be.",
+     "min": 5
+    },
+    {
+     "id": "q5",
+     "q": "Find both amounts, then compare them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "27"
+       },
+       "label": "a",
+       "prompt": "60% of 45",
+       "tests": {
+        "ok": [
+         "27"
+        ],
+        "no": [
+         "2.7",
+         "270",
+         "18",
+         "15"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "27"
+       },
+       "label": "b",
+       "prompt": "45% of 60",
+       "tests": {
+        "ok": [
+         "27"
+        ],
+        "no": [
+         "2.7",
+         "270",
+         "33",
+         "15"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "They are equal only when both numbers are less than 100",
+         "They are equal, because a × b and b × a are the same product",
+         "They are equal only when a and b are close to each other"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Take any two positive numbers and call them a and b. How do a% of b and b% of a compare?"
+      }
+     ],
+     "a": [
+      "a) 0.60 × 45 = 27",
+      "b) 0.45 × 60 = 27",
+      "c) Both are a × b divided by 100, and the order of the factors does not change a product.",
+      "Answer: a) 27, b) 27, c) always equal"
+     ],
+     "skill": "pct-of",
+     "hint": "Write each percent as a number over 100 and look at what gets multiplied.",
+     "min": 4
+    }
+   ],
+   "learn": {
+    "title": "Percent means out of 100",
+    "where": [
+     "Phone batteries, sales, taxes and test scores all use percents, because out of 100 is easy to compare. 3 out of 20 and 7 out of 50 are hard to compare. 15% and 14% are not."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 288\" width=\"360\" height=\"288\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"288\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"80.0\" y=\"16.0\" width=\"200\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"80.0\" y=\"16.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"80.0\" y=\"36.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"80.0\" y=\"56.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"80.0\" y=\"76.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"80.0\" y=\"96.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"80.0\" y=\"116.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"80.0\" y=\"136.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"80.0\" y=\"156.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"80.0\" y=\"176.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"80.0\" y=\"196.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"100.0\" y=\"16.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"100.0\" y=\"36.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"100.0\" y=\"56.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"100.0\" y=\"76.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"100.0\" y=\"96.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"100.0\" y=\"116.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"100.0\" y=\"136.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"100.0\" y=\"156.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"100.0\" y=\"176.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"100.0\" y=\"196.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><line x1=\"100.0\" y1=\"16\" x2=\"100.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"120.0\" y1=\"16\" x2=\"120.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"140.0\" y1=\"16\" x2=\"140.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"160.0\" y1=\"16\" x2=\"160.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"180.0\" y1=\"16\" x2=\"180.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"200.0\" y1=\"16\" x2=\"200.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"220.0\" y1=\"16\" x2=\"220.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"240.0\" y1=\"16\" x2=\"240.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"260.0\" y1=\"16\" x2=\"260.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"36.0\" x2=\"280.0\" y2=\"36.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"56.0\" x2=\"280.0\" y2=\"56.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"76.0\" x2=\"280.0\" y2=\"76.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"96.0\" x2=\"280.0\" y2=\"96.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"116.0\" x2=\"280.0\" y2=\"116.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"136.0\" x2=\"280.0\" y2=\"136.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"156.0\" x2=\"280.0\" y2=\"156.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"176.0\" x2=\"280.0\" y2=\"176.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"196.0\" x2=\"280.0\" y2=\"196.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"80.0\" y=\"16.0\" width=\"200\" height=\"200\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"142.4\" y=\"250.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">20</text><text x=\"142.4\" y=\"271.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">100</text><line x1=\"125.1\" y1=\"253.9\" x2=\"159.7\" y2=\"253.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"167.9\" y=\"261.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"189.1\" y=\"261.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">0.20</text></svg>",
+      "alt": "A square of 100 small squares. 2 full columns of 10 are dark, so 20 small squares are dark.",
+      "text": "The square has 100 small squares. The dark part is 20 of them: 20 out of 100, 20%, 0.20 or 1/5. All of these are the same amount."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 166\" width=\"360\" height=\"166\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"166\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"26.0\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"56.8\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"87.6\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"118.4\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"149.2\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"180.0\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"210.8\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"241.6\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"272.4\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"303.2\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"26\" y=\"46\" width=\"308\" height=\"40\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.2\"/><text x=\"26.0\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">0%</text><text x=\"63.8\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">10%</text><text x=\"149.2\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">40%</text><text x=\"334.0\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">100%</text><text x=\"26.0\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">0</text><text x=\"63.8\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">15</text><text x=\"149.2\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">60</text><text x=\"334.0\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">150</text><text x=\"105.5\" y=\"144.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">0.40</text><text x=\"152.7\" y=\"144.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"171.2\" y=\"144.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">150</text><text x=\"212.6\" y=\"144.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"231.1\" y=\"144.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">60</text></svg>",
+      "alt": "A bar cut into 10 equal parts with 4 shaded. Above it: 0%, 10%, 40% and 100%. Below it: 0, 15, 60 and 150.",
+      "text": "40% of 150. The whole bar is 150. One tenth is 15, so four tenths are 60. Multiplying by 0.40 does it in one step."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 198\" width=\"360\" height=\"198\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"198\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"102.0\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">0.09</text><text x=\"151.4\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"170.8\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">200</text><text x=\"214.1\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"233.6\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">18</text><text x=\"180.0\" y=\"58.3\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">9% is 9 hundredths, not 9 tenths</text><text x=\"95.9\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">0.095</text><text x=\"157.5\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"176.9\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">200</text><text x=\"220.2\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"239.7\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">19</text><text x=\"180.0\" y=\"114.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">9.5% is a little more than 9%</text><text x=\"95.8\" y=\"150.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">1.10</text><text x=\"145.3\" y=\"150.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"164.7\" y=\"150.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">200</text><text x=\"208.0\" y=\"150.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"227.5\" y=\"150.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">220</text><text x=\"180.0\" y=\"170.5\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">110% is more than the whole</text></svg>",
+      "alt": "0.09 times 200 is 18. 0.095 times 200 is 19. 1.10 times 200 is 220.",
+      "text": "Watch the small and the big ones. 9% is 0.09, and 9.5% is 0.095. A percent above 100 gives more than you started with."
+     }
+    ],
+    "example": {
+     "q": "A farm has 320 hens. 15% of them are brown. How many brown hens are there?",
+     "steps": [
+      "10% of 320 is 32",
+      "5% is half of that: 16",
+      "32 + 16 = 48. Check: 0.15 × 320 = 48"
+     ],
+     "answer": "48 brown hens"
+    }
+   }
+  },
+  {
+   "name": "Part C: What percent is it?",
+   "desc": "Write part over whole as a fraction, then make the bottom number 100 or divide. The whole is often the number that comes after the word \"of\".",
+   "items": [
+    {
+     "id": "q6",
+     "q": "Write each answer as a percent.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "75",
+        "form": "percent"
+       },
+       "label": "a",
+       "prompt": "18 out of 24 is what percent?",
+       "unit": "%",
+       "tests": {
+        "ok": [
+         "75",
+         "75%"
+        ],
+        "no": [
+         "18",
+         "133",
+         "6",
+         "25"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "37.5",
+        "form": "percent"
+       },
+       "label": "b",
+       "prompt": "27 is what percent of 72?",
+       "unit": "%",
+       "tests": {
+        "ok": [
+         "37.5",
+         "37.5%"
+        ],
+        "no": [
+         "27",
+         "45",
+         "72",
+         "266"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "175",
+        "form": "percent"
+       },
+       "label": "c",
+       "prompt": "14 is what percent of 8?",
+       "unit": "%",
+       "tests": {
+        "ok": [
+         "175",
+         "175%"
+        ],
+        "no": [
+         "57",
+         "75",
+         "14",
+         "112"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 18/24 = 3/4 = 75/100, which is 75%",
+      "b) 27/72 = 3/8, and 3 ÷ 8 = 0.375. That is 37.5 hundredths, so 37.5%",
+      "c) 14/8 = 7/4 = 175/100, which is 175%. The part is bigger than the whole, so the percent is more than 100.",
+      "Answer: a) 75%, b) 37.5%, c) 175%"
+     ],
+     "skill": "pct-what",
+     "hint": "Which number is the whole? Put it on the bottom and simplify before you look for 100.",
+     "min": 5
+    },
+    {
+     "id": "q7",
+     "q": "On a quiz with 25 questions, Nora gets 9 wrong. She says: \"I got 9 wrong, so 9% of my answers were wrong and 91% were right.\"",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "100 − 9 is not 91",
+         "She should have divided 25 by 9",
+         "She used the count as if it were a percent",
+         "There is no mistake"
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "Is there a mistake? If so, what is it?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "36",
+        "form": "percent"
+       },
+       "label": "b",
+       "prompt": "What percent of her answers were wrong?",
+       "unit": "%",
+       "tests": {
+        "ok": [
+         "36",
+         "36%"
+        ],
+        "no": [
+         "9",
+         "16",
+         "64",
+         "91"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "64",
+        "form": "percent"
+       },
+       "label": "c",
+       "prompt": "What percent of her answers were right?",
+       "unit": "%",
+       "tests": {
+        "ok": [
+         "64",
+         "64%"
+        ],
+        "no": [
+         "91",
+         "16",
+         "36",
+         "84"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Percent means out of 100, but this quiz has 25 questions. 9 out of 25 is not 9 out of 100.",
+      "b) 9/25 = 36/100, which is 36%",
+      "c) 100 − 36 = 64, which is 64%. Check: 16/25 = 64/100",
+      "Answer: a) she used the count as the percent, b) 36%, c) 64%"
+     ],
+     "skill": "pct-what",
+     "hint": "Would 9 wrong on a quiz with 10 questions also be 9%?",
+     "min": 4
+    }
+   ],
+   "learn": {
+    "title": "Part over whole",
+    "where": [
+     "Coaches turn shots made into a percent so that players with different numbers of shots can be compared. Scientists do the same with seeds that sprout."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 123\" width=\"360\" height=\"123\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"123\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"98.0\" y=\"44.7\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#4E5F69\" font-weight=\"700\">part/whole</text><text x=\"124.0\" y=\"34.6\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">13</text><text x=\"124.0\" y=\"53.9\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">20</text><line x1=\"112.9\" y1=\"38.1\" x2=\"135.0\" y2=\"38.1\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"98.0\" y=\"94.2\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#4E5F69\" font-weight=\"700\">out of 100</text><text x=\"112.0\" y=\"94.2\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"148.2\" y=\"84.1\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">65</text><text x=\"148.2\" y=\"103.4\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">100</text><line x1=\"132.3\" y1=\"87.6\" x2=\"164.0\" y2=\"87.6\" stroke=\"#13212B\" stroke-width=\"1.6\"/></svg>",
+      "alt": "13 over 20 equals 65 over 100.",
+      "text": "13 of 20 seeds sprouted. Put the part on top and the whole on the bottom. 20 goes into 100 five times, so multiply both by 5: 65 out of 100 is 65%."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 168\" width=\"360\" height=\"168\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"168\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"36.0\" y=\"40.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">whole</text><text x=\"90.0\" y=\"40.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">20</text><rect x=\"118\" y=\"23.0\" width=\"137.6\" height=\"26\" rx=\"5\" fill=\"#D3E8F0\"/><text x=\"247.6\" y=\"42.0\" font-size=\"17.0\" text-anchor=\"end\" fill=\"#13212B\" font-weight=\"700\">20</text><text x=\"45.7\" y=\"86.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">part</text><text x=\"90.0\" y=\"86.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">25</text><rect x=\"118\" y=\"69.0\" width=\"172.0\" height=\"26\" rx=\"5\" fill=\"#1B6884\"/><text x=\"282.0\" y=\"88.0\" font-size=\"17.0\" text-anchor=\"end\" fill=\"#FFFFFF\" font-weight=\"700\">25</text><text x=\"150.2\" y=\"130.1\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">25</text><text x=\"150.2\" y=\"149.4\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">20</text><line x1=\"139.2\" y1=\"133.6\" x2=\"161.3\" y2=\"133.6\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"168.8\" y=\"140.2\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"205.0\" y=\"130.1\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">125</text><text x=\"205.0\" y=\"149.4\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">100</text><line x1=\"189.1\" y1=\"133.6\" x2=\"220.8\" y2=\"133.6\" stroke=\"#13212B\" stroke-width=\"1.6\"/></svg>",
+      "alt": "Two bars. The whole is 20 and the part is 25, which is longer.",
+      "text": "A part can be bigger than the whole you compare it with. A team wanted 20 points and scored 25. That is 125% of the goal."
+     }
+    ],
+    "example": {
+     "q": "A basketball player makes 21 of 35 shots. What percent is that?",
+     "steps": [
+      "21/35 = 3/5",
+      "3/5 = 60/100"
+     ],
+     "answer": "60%"
+    }
+   }
+  },
+  {
+   "name": "Part D: Find the whole",
+   "desc": "When you know a part and its percent, find 1%, 5% or 10% first and build up to 100%. You can also divide the part by the percent written as a fraction.",
+   "items": [
+    {
+     "id": "q8",
+     "q": "Find the whole each time.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "120"
+       },
+       "label": "a",
+       "prompt": "After 35% off, a tent costs $78. What was the price before, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "120",
+         "$120"
+        ],
+        "no": [
+         "105.3",
+         "113",
+         "50.7",
+         "27.3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "75"
+       },
+       "label": "b",
+       "prompt": "8% of a number is 6. What is the number?",
+       "tests": {
+        "ok": [
+         "75"
+        ],
+        "no": [
+         "0.48",
+         "48",
+         "14",
+         "750"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "36"
+       },
+       "label": "c",
+       "prompt": "125% of a number is 45. What is the number?",
+       "tests": {
+        "ok": [
+         "36"
+        ],
+        "no": [
+         "56.25",
+         "80",
+         "9",
+         "11.25"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 100 − 35 = 65, so $78 is 65% of the price before. 5% is 78 ÷ 13 = 6, and 100% is 20 × 6 = 120. Check: 0.65 × 120 = 78",
+      "b) 2% is 6 ÷ 4 = 1.5, so 100% is 1.5 × 50 = 75. Check: 0.08 × 75 = 6",
+      "c) 125% is 5 parts of 25% each: 45 ÷ 5 = 9, and 100% is 4 parts: 4 × 9 = 36. Check: 1.25 × 36 = 45",
+      "Answer: a) $120, b) 75, c) 36"
+     ],
+     "skill": "pct-whole",
+     "hint": "Should the whole be bigger or smaller than the part you are given? Look at the percent to decide.",
+     "min": 6
+    },
+    {
+     "id": "q9",
+     "q": "Lena has read 84 pages of a book. That is 35% of the book.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "240"
+       },
+       "label": "a",
+       "prompt": "How many pages does the book have?",
+       "unit": "pages",
+       "tests": {
+        "ok": [
+         "240"
+        ],
+        "no": [
+         "29.4",
+         "119",
+         "2940",
+         "220"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "156"
+       },
+       "label": "b",
+       "prompt": "How many pages does she still have to read?",
+       "unit": "pages",
+       "tests": {
+        "ok": [
+         "156"
+        ],
+        "no": [
+         "240",
+         "84",
+         "65",
+         "54.6"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 5% is 84 ÷ 7 = 12 pages, so 100% is 20 × 12 = 240 pages",
+      "b) 240 − 84 = 156. Check: 65% is left, and 0.65 × 240 = 156",
+      "Answer: a) 240 pages, b) 156 pages"
+     ],
+     "skill": "pct-whole",
+     "hint": "Is 84 the part or the whole? Draw a bar for the book and mark it.",
+     "min": 5
+    }
+   ],
+   "learn": {
+    "title": "Build back up to 100%",
+    "where": [
+     "A phone shows how much storage is used and what percent that is. A news story may say that 1,200 people are 30% of a town. In both cases you know a part and want the whole."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 130\" width=\"360\" height=\"130\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"130\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"26.0\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"56.8\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"87.6\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"118.4\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"149.2\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"180.0\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"210.8\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"241.6\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"272.4\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"303.2\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"26\" y=\"46\" width=\"308\" height=\"40\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.2\"/><text x=\"26.0\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">0%</text><text x=\"149.2\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">40%</text><text x=\"334.0\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">100%</text><text x=\"26.0\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">0</text><text x=\"149.2\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">26</text><text x=\"334.0\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">?</text></svg>",
+      "alt": "A bar cut into 10 equal parts with 4 shaded. Above it: 0%, 40% and 100%. Below it: 0, 26 and a question mark.",
+      "text": "40% of a number is 26. The 26 is only the shaded part. The question is how long the whole bar is."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 142\" width=\"360\" height=\"142\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"142\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"120.3\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">26</text><text x=\"151.4\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"170.8\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"189.7\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"209.1\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">6.5</text><text x=\"180.0\" y=\"58.3\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">one part, 10%</text><text x=\"114.2\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">6.5</text><text x=\"151.4\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"170.8\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">10</text><text x=\"201.9\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"221.3\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">65</text><text x=\"180.0\" y=\"114.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">ten parts, 100%</text></svg>",
+      "alt": "26 divided by 4 is 6.5. 6.5 times 10 is 65.",
+      "text": "Go down to 10%, then up to 100%. The whole is 65. Check it: 0.40 × 65 = 26."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 130\" width=\"360\" height=\"130\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"130\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"26.0\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"56.8\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"87.6\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"118.4\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"149.2\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"180.0\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"210.8\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"241.6\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"272.4\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"303.2\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"26\" y=\"46\" width=\"308\" height=\"40\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.2\"/><text x=\"26.0\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">0%</text><text x=\"272.4\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">80%</text><text x=\"334.0\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">100%</text><text x=\"26.0\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">0</text><text x=\"272.4\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">24</text><text x=\"334.0\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">?</text></svg>",
+      "alt": "A bar cut into 10 equal parts with 8 shaded. Above it: 0%, 80% and 100%. Below it: 0, 24 and a question mark.",
+      "text": "After 20% off, a ball costs $24. The $24 is what is left: 80% of the price before, not 20% of it. One tenth is 3, so the price before was $30."
+     }
+    ],
+    "example": {
+     "q": "150% of a number is 24. What is the number?",
+     "steps": [
+      "150% is 3 parts of 50% each: 24 ÷ 3 = 8",
+      "100% is 2 parts: 2 × 8 = 16",
+      "Check: 1.50 × 16 = 24"
+     ],
+     "answer": "16"
+    }
+   }
+  },
+  {
+   "name": "Part E: Percent off, percent on",
+   "desc": "A discount takes a percent of the price away. A tax adds a percent on. Each percent is taken of the price at that moment, so do the steps in order.",
+   "items": [
+    {
+     "id": "q10",
+     "q": "A skateboard has a price of $80. The store takes 25% off. Then a sales tax of 6% is added to the sale price.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "60"
+       },
+       "label": "a",
+       "prompt": "What is the sale price, in dollars, before tax?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "60",
+         "$60",
+         "60.00"
+        ],
+        "no": [
+         "20",
+         "55",
+         "100",
+         "78"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3.6"
+       },
+       "label": "b",
+       "prompt": "How much is the tax, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "3.6",
+         "$3.60",
+         "3.60"
+        ],
+        "no": [
+         "4.8",
+         "36",
+         "6",
+         "0.36"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "63.6"
+       },
+       "label": "c",
+       "prompt": "What does the customer pay in all, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "63.6",
+         "$63.60",
+         "63.60"
+        ],
+        "no": [
+         "64.8",
+         "56.4",
+         "66",
+         "61"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 0.25 × 80 = 20 off, and 80 − 20 = 60",
+      "b) The tax is 6% of the sale price: 0.06 × 60 = 3.60",
+      "c) 60 + 3.60 = 63.60",
+      "Answer: a) $60, b) $3.60, c) $63.60"
+     ],
+     "skill": "pct-apply",
+     "hint": "Six percent of which price? Read the last sentence of the story again.",
+     "min": 5
+    }
+   ],
+   "learn": {
+    "title": "One step at a time, each on the new price",
+    "where": [
+     "Stores take the discount first and add the sales tax at the register. In many places in the United States the tax is not on the price tag, so the total at the register is a little higher than the sign says."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 243\" width=\"360\" height=\"243\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"243\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"120.2\" y=\"36.0\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">0.10</text><text x=\"165.1\" y=\"36.0\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"182.8\" y=\"36.0\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">40</text><text x=\"211.0\" y=\"36.0\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"228.7\" y=\"36.0\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"180.0\" y=\"55.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">10% off a $40 game</text><text x=\"128.5\" y=\"89.2\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">40</text><text x=\"156.8\" y=\"89.2\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">−</text><text x=\"174.4\" y=\"89.2\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"191.6\" y=\"89.2\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"209.2\" y=\"89.2\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">36</text><text x=\"180.0\" y=\"108.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">sale price</text><text x=\"106.3\" y=\"142.4\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">0.05</text><text x=\"151.2\" y=\"142.4\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"168.9\" y=\"142.4\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">36</text><text x=\"197.1\" y=\"142.4\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"214.8\" y=\"142.4\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">1.80</text><text x=\"180.0\" y=\"161.8\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">5% tax on the sale price</text><text x=\"100.7\" y=\"195.6\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">36</text><text x=\"129.0\" y=\"195.6\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"146.6\" y=\"195.6\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">1.80</text><text x=\"191.6\" y=\"195.6\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"209.2\" y=\"195.6\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">37.80</text><text x=\"180.0\" y=\"215.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">what you pay</text></svg>",
+      "alt": "10% of 40 is 4. 40 minus 4 is 36. 5% of 36 is 1.80. 36 plus 1.80 is 37.80.",
+      "text": "Four small steps. The tax is a percent of 36, the price at that moment, and not of 40."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 166\" width=\"360\" height=\"166\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"166\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"26.0\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"56.8\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"87.6\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"118.4\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"149.2\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"180.0\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"210.8\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"241.6\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"272.4\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"303.2\" y=\"46\" width=\"30.8\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"1.6\"/><rect x=\"26\" y=\"46\" width=\"308\" height=\"40\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.2\"/><text x=\"26.0\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">0%</text><text x=\"291.2\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">90%</text><text x=\"334.0\" y=\"34.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">100%</text><text x=\"26.0\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">0</text><text x=\"291.2\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">36</text><text x=\"334.0\" y=\"108.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">40</text><text x=\"111.4\" y=\"144.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">0.90</text><text x=\"158.5\" y=\"144.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"177.1\" y=\"144.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">40</text><text x=\"206.7\" y=\"144.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"225.3\" y=\"144.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">36</text></svg>",
+      "alt": "A bar cut into 10 equal parts with 9 shaded. Above it: 0%, 90% and 100%. Below it: 0, 36 and 40.",
+      "text": "A shortcut: 10% off leaves 90%. Multiply by 0.90 and you have the sale price in one step."
+     }
+    ],
+    "example": {
+     "q": "A $30 book is 40% off. Tax is 5% of the sale price. What is the total?",
+     "steps": [
+      "40% off leaves 60%: 0.60 × 30 = 18",
+      "Tax: 0.05 × 18 = 0.90",
+      "18 + 0.90 = 18.90"
+     ],
+     "answer": "$18.90"
+    }
+   }
+  },
+  {
+   "name": "Counting",
+   "desc": "When there are fewer places than people or things, multiply once for each place, then stop.",
+   "items": [
+    {
+     "id": "q11",
+     "q": "A club has 6 members. It picks one president and then a different member as vice president.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "30"
+       },
+       "prompt": "In how many different ways can the club fill the two jobs?",
+       "tests": {
+        "ok": [
+         "30"
+        ],
+        "no": [
+         "36",
+         "11",
+         "12",
+         "15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "President: 6 choices. Vice president: 5 members are left.",
+      "6 × 5 = 30",
+      "Answer: 30 ways"
+     ],
+     "skill": "count-arrange-some",
+     "hint": "Suppose Ann is president. How many members could be vice president?",
+     "min": 2
+    },
+    {
+     "id": "q12",
+     "q": "Seven swimmers race. There are no ties. First place wins gold, second wins silver and third wins bronze.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "210"
+       },
+       "prompt": "In how many different ways can the three medals be won?",
+       "tests": {
+        "ok": [
+         "210"
+        ],
+        "no": [
+         "343",
+         "21",
+         "18",
+         "35"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Gold: 7 choices. Silver: 6 are left. Bronze: 5 are left.",
+      "7 × 6 × 5 = 210",
+      "Answer: 210 ways"
+     ],
+     "skill": "count-arrange-some",
+     "hint": "How many places have to be filled? Draw that many boxes and fill them one at a time.",
+     "min": 3
+    }
+   ],
+   "learn": {
+    "title": "Stop when the places run out",
+    "where": [
+     "Medals, class jobs and the first songs of a playlist use only some of the people or things. You still fill one place at a time, but you stop sooner."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 150\" width=\"360\" height=\"150\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"150\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"103.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"138.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">5</text><text x=\"138.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">first song</text><rect x=\"187.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"222.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">4</text><text x=\"222.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">second song</text><text x=\"131.8\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">5</text><text x=\"149.8\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"168.3\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"186.3\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"204.9\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">20</text></svg>",
+      "alt": "Two boxes with 5 and 4 choices.",
+      "text": "Pick 2 of 5 songs and play them in order. The first place has 5 choices and the second has 4. There is no third place, so stop."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 142\" width=\"360\" height=\"142\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"142\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"135.0\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">A</text><text x=\"156.2\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">then</text><text x=\"210.4\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">B</text><text x=\"180.0\" y=\"58.3\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">one playlist</text><text x=\"135.0\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">B</text><text x=\"156.2\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">then</text><text x=\"210.4\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">A</text><text x=\"180.0\" y=\"114.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">a different playlist</text></svg>",
+      "alt": "A then B is one playlist. B then A is a different playlist.",
+      "text": "The order matters here: the same two songs the other way around count as another playlist."
+     }
+    ],
+    "example": {
+     "q": "A class of 10 children picks one line leader and a different door holder. How many ways are there?",
+     "steps": [
+      "Line leader: 10 choices. Door holder: 9 are left.",
+      "10 × 9 = 90"
+     ],
+     "answer": "90 ways"
+    }
+   }
+  },
+  {
+   "name": "Part F: Real jobs",
+   "desc": "Real decisions. Find each number, compare, then decide and give your reason with the numbers.",
+   "items": [
+    {
+     "id": "q13",
+     "q": "The same headphones are sold in two stores. Store A has a price of $120 and takes 30% off. Store B has a price of $110, takes 20% off, and then takes another $5 off the sale price with a coupon.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "84"
+       },
+       "label": "a",
+       "prompt": "What do the headphones cost in Store A, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "84",
+         "$84"
+        ],
+        "no": [
+         "36",
+         "90",
+         "117",
+         "156"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "83"
+       },
+       "label": "b",
+       "prompt": "What do the headphones cost in Store B, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "83",
+         "$83"
+        ],
+        "no": [
+         "88",
+         "85",
+         "84",
+         "22"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Store A",
+         "Store B",
+         "Either one, because the cost is the same"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Where are the headphones cheaper?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "In Store A they cost 120 − 36 = $84. In Store B they cost 110 − 22 = $88, and the coupon makes that $83. $83 is less than $84, so Store B is cheaper by $1, even though its percent off is smaller.",
+        "look": "Names both final costs ($84 and $83) and says which is less."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use both final costs."
+      }
+     ],
+     "a": [
+      "a) 0.30 × 120 = 36, and 120 − 36 = 84",
+      "b) 0.20 × 110 = 22, and 110 − 22 = 88",
+      "88 − 5 = 83",
+      "c) 83 is less than 84.",
+      "Answer: Store B, because $83 is $1 less than $84."
+     ],
+     "skill": "pct-apply",
+     "hint": "What does each customer pay at the end?",
+     "real": true,
+     "min": 8
+    },
+    {
+     "id": "q14",
+     "q": "A family has $55 for dinner. The food costs $46, tax included. They want to leave a tip of 18% of that amount.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8.28"
+       },
+       "label": "a",
+       "prompt": "How much is the tip, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "8.28",
+         "$8.28"
+        ],
+        "no": [
+         "82.8",
+         "18",
+         "0.828",
+         "9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "54.28"
+       },
+       "label": "b",
+       "prompt": "What do the food and the tip cost together, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "54.28",
+         "$54.28"
+        ],
+        "no": [
+         "64",
+         "37.72",
+         "128.8",
+         "55"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, $55 is enough",
+         "No, $55 is not enough"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Can they pay for the food and the tip?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The tip is 0.18 × 46 = $8.28, so the total is 46 + 8.28 = $54.28. $54.28 is less than $55, so they have enough, with $0.72 left.",
+        "look": "Names the total ($54.28) and compares it with $55."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use the total and the money they have."
+      }
+     ],
+     "a": [
+      "a) 0.18 × 46 = 8.28",
+      "b) 46 + 8.28 = 54.28",
+      "c) 54.28 is less than 55, and 55 − 54.28 = 0.72",
+      "Answer: yes, because the total is $54.28 and they have $55."
+     ],
+     "skill": "pct-apply",
+     "hint": "Find 10% first. Is 18% a little more or a little less than twice that?",
+     "real": true,
+     "min": 6
+    }
+   ],
+   "learn": {
+    "title": "Percent of what, and what is left to pay?",
+    "where": [
+     "Stores know that a big percent catches the eye. Careful shoppers work out the final price, because that is what leaves the wallet."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"252\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"12\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"45.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"51.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"78.0\" y=\"40.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Find each number the</text><text x=\"78.0\" y=\"62.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">decision needs</text><path d=\"M180.0,82 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"100\" width=\"320\" height=\"52\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"126.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"132.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"78.0\" y=\"132.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Compare the numbers</text><path d=\"M180.0,156 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"174\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"207.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"213.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"78.0\" y=\"202.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Decide, and give the reason</text><text x=\"78.0\" y=\"224.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">with the numbers</text></svg>",
+      "alt": "Three boxes joined by arrows: 1 find each number the decision needs, 2 compare the numbers, 3 decide and give the reason with the numbers.",
+      "text": "Find the final cost of each choice. Then compare costs, not percents."
+     }
+    ],
+    "example": {
+     "q": "A gym costs $50 a month with 10% off, or $48 a month with no discount. Which is cheaper?",
+     "steps": [
+      "10% of 50 is 5, so the first costs 50 − 5 = 45",
+      "45 is less than 48"
+     ],
+     "answer": "The first one, because $45 is less than $48."
+    },
+    "apply": true
+   }
+  },
+  {
+   "name": "Part G: Stretch",
+   "desc": "Competition-style problems. Ask every time: a percent of what?",
+   "items": [
+    {
+     "id": "q15",
+     "q": "A bike costs $150. In spring the price goes up by 20%. In fall the new price goes down by 20%.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "180"
+       },
+       "label": "a",
+       "prompt": "What is the price after spring, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "180",
+         "$180"
+        ],
+        "no": [
+         "170",
+         "30",
+         "120",
+         "153"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "144"
+       },
+       "label": "b",
+       "prompt": "What is the price after fall, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "144",
+         "$144"
+        ],
+        "no": [
+         "150",
+         "160",
+         "36",
+         "120"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "96",
+        "form": "percent"
+       },
+       "label": "c",
+       "prompt": "The price after fall is what percent of the first price, $150?",
+       "unit": "%",
+       "tests": {
+        "ok": [
+         "96",
+         "96%"
+        ],
+        "no": [
+         "100",
+         "80",
+         "4",
+         "94"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 0.20 × 150 = 30, and 150 + 30 = 180",
+      "b) 0.20 × 180 = 36, and 180 − 36 = 144",
+      "c) 144/150 = 96/100, which is 96%",
+      "The second 20% is taken of a bigger number, so it takes away more than the first 20% added.",
+      "Answer: a) $180, b) $144, c) 96%"
+     ],
+     "skill": "pct-apply",
+     "hint": "Twenty percent of which price, each time?",
+     "stretch": true,
+     "min": 6
+    },
+    {
+     "id": "q16",
+     "q": "In a chess club, 60% of the members are girls and the others are boys. There are 14 more girls than boys.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "70"
+       },
+       "label": "a",
+       "prompt": "How many members does the club have?",
+       "unit": "members",
+       "tests": {
+        "ok": [
+         "70"
+        ],
+        "no": [
+         "23",
+         "35",
+         "84",
+         "140"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "42"
+       },
+       "label": "b",
+       "prompt": "How many of them are girls?",
+       "unit": "girls",
+       "tests": {
+        "ok": [
+         "42"
+        ],
+        "no": [
+         "28",
+         "14",
+         "56",
+         "60"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "40% are boys, because 100 − 60 = 40.",
+      "The girls are 60 − 40 = 20 percent of the club more than the boys, and that is 14 members.",
+      "a) 20% is one fifth, so the club has 5 × 14 = 70 members",
+      "b) 0.60 × 70 = 42. Check: 70 − 42 = 28 boys, and 42 − 28 = 14",
+      "Answer: a) 70 members, b) 42 girls"
+     ],
+     "skill": "pct-whole",
+     "hint": "What percent of the club are boys? What percent of the club do the 14 extra girls make up?",
+     "stretch": true,
+     "min": 6
+    }
+   ],
+   "learn": {
+    "title": "Watch the whole change",
+    "where": [
+     "Contest writers love this trap: the same percent of two different wholes is two different amounts."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 142\" width=\"360\" height=\"142\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"142\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"102.0\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">0.10</text><text x=\"151.4\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"170.8\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">200</text><text x=\"214.1\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"233.6\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">20</text><text x=\"180.0\" y=\"58.3\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">10% off a $200 coat</text><text x=\"114.2\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">0.10</text><text x=\"163.6\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"183.1\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">30</text><text x=\"214.1\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"233.6\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"180.0\" y=\"114.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">10% off a $30 hat</text></svg>",
+      "alt": "10% of 200 is 20. 10% of 30 is 3.",
+      "text": "The same 10% saves $20 on the coat and $3 on the hat. A percent has no size until you know its whole. If the whole changes in a story, start again with the new whole."
+     }
+    ],
+    "example": {
+     "q": "A bag has 40 marbles, and 25% of them are red. Then 10 more red marbles go in. What percent of the marbles are red now?",
+     "steps": [
+      "Red at first: 0.25 × 40 = 10",
+      "Now there are 10 + 10 = 20 red marbles, and 40 + 10 = 50 marbles in all",
+      "20/50 = 40/100"
+     ],
+     "answer": "40%"
+    },
+    "apply": true
+   }
+  }
+ ],
+ "n": 44,
+ "note": "Percent means out of 100. Every percent problem has a part, a percent and a whole. Percent of a number: multiply the whole by the percent as a decimal. What percent: part over whole, then out of 100. Find the whole: go down to 1% or 10%, then up to 100%.",
+ "scene": {
+  "title": "Where you will see this",
+  "text": [
+   "A phone shows 40% battery. A store sign says 25% off. A weather app says there is a 70% chance of rain. Percents are everywhere because they turn any amount into a number out of 100, and that makes different things easy to compare.",
+   "Stores and restaurants depend on people using percents. A sale takes a percent off the price, a sales tax adds a percent on, and a tip is a percent of the bill. If you can find the final amount yourself, you know whether a deal is really a good one."
+  ],
+  "ask": "Before you start: find a percent at home, on a food label, a phone or an ad. Say what the whole is. Then say about how much that percent of the whole would be."
+ },
+ "scene_key": "Not graded. A food label shows percents of a daily amount, a phone shows percent of a full battery, and an ad shows percent off a price. Look for the whole being named.",
+ "min_questions": 12
+}

@@ -1,0 +1,1310 @@
+{
+ "schema": 1,
+ "id": "L041",
+ "kind": "lesson",
+ "subject": "math",
+ "strand": "Core",
+ "title": "Dividing Fractions",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "dec-mult": "Multiply decimals",
+  "frac-mult-apply": "Fraction multiplication in real problems",
+  "coord-dist": "Distance along a grid line",
+  "frac-div-fit": "Division as how many fit",
+  "frac-div": "Divide fractions",
+  "frac-div-mixed": "Divide mixed numbers",
+  "frac-div-apply": "Fraction division in real problems",
+  "count-multiply": "Count with the multiplication rule"
+ },
+ "sections": [
+  {
+   "name": "Part A: Review",
+   "desc": "Three problems from older lessons. Write your working, and read each question once more before you type.",
+   "items": [
+    {
+     "id": "q1",
+     "q": "Find each product. Write it as a decimal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.09"
+       },
+       "label": "a",
+       "prompt": "0.06 × 1.5",
+       "tests": {
+        "ok": [
+         "0.09",
+         "0.090",
+         ".09"
+        ],
+        "no": [
+         "0.9",
+         "0.009",
+         "9",
+         "1.56"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2.73"
+       },
+       "label": "b",
+       "prompt": "2.6 × 1.05",
+       "tests": {
+        "ok": [
+         "2.73",
+         "2.730"
+        ],
+        "no": [
+         "27.3",
+         "0.273",
+         "3.65",
+         "2.3"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 6 × 15 = 90. There are three decimal places in all: 0.06 × 1.5 = 0.090 = 0.09",
+      "b) 26 × 105 = 2730. There are three decimal places in all: 2.6 × 1.05 = 2.730 = 2.73",
+      "Answer: a) 0.09, b) 2.73"
+     ],
+     "skill": "dec-mult",
+     "hint": "Leave out the points first. How many decimal places do the two factors have together?",
+     "tag": "Review of Lesson 40",
+     "min": 4
+    },
+    {
+     "id": "q2",
+     "q": "A pool is 5/6 full. Then 3/10 of the water in it is let out.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/4",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "What fraction of a full pool is let out? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "1/4"
+        ],
+        "no": [
+         "3/10",
+         "8/16",
+         "8/15",
+         "7/12"
+        ],
+        "nudge": [
+         "15/60"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "7/12",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "What fraction of the pool is full now? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "7/12"
+        ],
+        "no": [
+         "7/10",
+         "1/4",
+         "4/2",
+         "1/6"
+        ],
+        "nudge": [
+         "35/60",
+         "14/24"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 3/10 of 5/6: 3/10 × 5/6 = 15/60 = 1/4",
+      "b) 5/6 − 1/4 = 10/12 − 3/12 = 7/12",
+      "Answer: a) 1/4, b) 7/12"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "The 3/10 is a part of the water, not a part of the whole pool. Draw the pool before you start.",
+     "tag": "Review of Lesson 37",
+     "min": 5
+    },
+    {
+     "id": "q3",
+     "q": "Find each distance. There is no figure, so make a quick sketch.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "12"
+       },
+       "label": "a",
+       "prompt": "How far apart are the points (−7, 4) and (5, 4)?",
+       "unit": "units",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "2",
+         "-12",
+         "-2",
+         "8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "7"
+       },
+       "label": "b",
+       "prompt": "How far apart are the points (−3, −9) and (−3, −2)?",
+       "unit": "units",
+       "tests": {
+        "ok": [
+         "7"
+        ],
+        "no": [
+         "11",
+         "-7",
+         "-11",
+         "6"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The points are on a horizontal line, 7 units left and 5 units right of the y-axis: 7 + 5 = 12",
+      "b) The points are on a vertical line, 9 units and 2 units below the x-axis: 9 − 2 = 7",
+      "Answer: a) 12 units, b) 7 units"
+     ],
+     "skill": "coord-dist",
+     "hint": "Which coordinate changes? Are the two points on the same side of the axis?",
+     "tag": "Review of Lesson 39",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "Part B: How many fit?",
+   "desc": "Dividing by a fraction asks how many pieces of that size fit. Dividing by a whole number shares an amount into equal parts.",
+   "items": [
+    {
+     "id": "q4",
+     "q": "Work out each answer. A drawing on your pad can help.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8"
+       },
+       "label": "a",
+       "prompt": "How many 3/4-meter pieces can be cut from 6 meters of rope?",
+       "unit": "pieces",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "24",
+         "2",
+         "4 1/2",
+         "18"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "7 1/2",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "5 ÷ 2/3. Write a whole number or a mixed number in simplest form.",
+       "tests": {
+        "ok": [
+         "7 1/2"
+        ],
+        "no": [
+         "3 1/3",
+         "10/3",
+         "2/15",
+         "7",
+         "7 1/3"
+        ],
+        "nudge": [
+         "15/2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 6 meters is 24 fourths, and each piece uses 3 fourths: 24 ÷ 3 = 8",
+      "b) 5 is 15 thirds, and each group uses 2 thirds: 15 ÷ 2 = 7 1/2",
+      "Answer: a) 8 pieces, b) 7 1/2"
+     ],
+     "skill": "frac-div-fit",
+     "hint": "What small piece would make both amounts easy to count?",
+     "min": 5
+    },
+    {
+     "id": "q5",
+     "q": "Three fourths of a cake is left. Six friends share it equally.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/8",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "What fraction of the whole cake does each friend get? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "1/8"
+        ],
+        "no": [
+         "1/6",
+         "4 1/2",
+         "1/2",
+         "8"
+        ],
+        "nudge": [
+         "3/24"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/4",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "Dana was not one of the six. Two of the friends give her their pieces. What fraction of the whole cake does Dana get? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "1/4"
+        ],
+        "no": [
+         "1/16",
+         "1/3",
+         "2/3",
+         "1/8"
+        ],
+        "nudge": [
+         "2/8",
+         "6/24"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Share 3/4 into 6 equal parts: 3/4 × 1/6 = 3/24 = 1/8",
+      "b) Two pieces: 2 × 1/8 = 2/8 = 1/4",
+      "Answer: a) 1/8 of the cake, b) 1/4 of the cake"
+     ],
+     "skill": "frac-div-fit",
+     "hint": "Will one friend's share be bigger or smaller than 3/4? Draw the cake that is left and cut it.",
+     "min": 4
+    }
+   ],
+   "learn": {
+    "title": "How many pieces fit?",
+    "where": [
+     "A cook asks how many 1/3-cup scoops are in 2 cups. A seamstress asks how many ribbons of 2/5 meter she can cut from 2 meters. Both are dividing by a fraction, and the answer counts pieces.",
+     "Sharing is the other kind. When 1/2 of a pizza is shared by 3 people, each share is smaller than the half you started with."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 178\" width=\"360\" height=\"178\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"178\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"74.9\" y=\"42.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><rect x=\"96.0\" y=\"22.0\" width=\"73.3\" height=\"30\" fill=\"#1B6884\"/><rect x=\"169.3\" y=\"22.0\" width=\"73.3\" height=\"30\" fill=\"#D3E8F0\"/><rect x=\"242.7\" y=\"22.0\" width=\"73.3\" height=\"30\" fill=\"#1B6884\"/><line x1=\"169.3\" y1=\"22.0\" x2=\"169.3\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"242.7\" y1=\"22.0\" x2=\"242.7\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"22.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"74.9\" y=\"92.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><rect x=\"96.0\" y=\"72.0\" width=\"73.3\" height=\"30\" fill=\"#D3E8F0\"/><rect x=\"169.3\" y=\"72.0\" width=\"73.3\" height=\"30\" fill=\"#1B6884\"/><rect x=\"242.7\" y=\"72.0\" width=\"73.3\" height=\"30\" fill=\"#D3E8F0\"/><line x1=\"169.3\" y1=\"72.0\" x2=\"169.3\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"242.7\" y1=\"72.0\" x2=\"242.7\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"72.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"130.4\" y=\"149.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"150.9\" y=\"149.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"180.0\" y=\"138.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"180.0\" y=\"159.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"173.1\" y1=\"141.9\" x2=\"186.9\" y2=\"141.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"195.0\" y=\"149.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"216.3\" y=\"149.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">6</text></svg>",
+      "alt": "Two bars, each one whole, cut into thirds. There are six thirds in all.",
+      "text": "Each bar is 1 cup, cut into thirds. Each cup holds 3 scoops of 1/3 cup, so 2 cups hold 6 scoops. Small pieces, so the answer is bigger than 2."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 178\" width=\"360\" height=\"178\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"178\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"74.9\" y=\"42.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><rect x=\"96.0\" y=\"22.0\" width=\"44.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"140.0\" y=\"22.0\" width=\"44.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"184.0\" y=\"22.0\" width=\"44.0\" height=\"30\" fill=\"#D3E8F0\"/><rect x=\"228.0\" y=\"22.0\" width=\"44.0\" height=\"30\" fill=\"#D3E8F0\"/><rect x=\"272.0\" y=\"22.0\" width=\"44.0\" height=\"30\" fill=\"#1B6884\"/><line x1=\"140.0\" y1=\"22.0\" x2=\"140.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"184.0\" y1=\"22.0\" x2=\"184.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"228.0\" y1=\"22.0\" x2=\"228.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"272.0\" y1=\"22.0\" x2=\"272.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"22.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"74.9\" y=\"92.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><rect x=\"96.0\" y=\"72.0\" width=\"44.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"140.0\" y=\"72.0\" width=\"44.0\" height=\"30\" fill=\"#D3E8F0\"/><rect x=\"184.0\" y=\"72.0\" width=\"44.0\" height=\"30\" fill=\"#D3E8F0\"/><rect x=\"228.0\" y=\"72.0\" width=\"44.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"272.0\" y=\"72.0\" width=\"44.0\" height=\"30\" fill=\"#1B6884\"/><line x1=\"140.0\" y1=\"72.0\" x2=\"140.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"184.0\" y1=\"72.0\" x2=\"184.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"228.0\" y1=\"72.0\" x2=\"228.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"272.0\" y1=\"72.0\" x2=\"272.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"72.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"130.4\" y=\"149.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"150.9\" y=\"149.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"180.0\" y=\"138.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"180.0\" y=\"159.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"173.1\" y1=\"141.9\" x2=\"186.9\" y2=\"141.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"195.0\" y=\"149.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"216.3\" y=\"149.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">5</text></svg>",
+      "alt": "Two bars cut into fifths, with pieces of two fifths colored in turn. Five pieces fit in the two bars.",
+      "text": "2 meters is 10 fifths. Each ribbon takes 2 fifths, and one ribbon crosses from the first bar to the second. 10 ÷ 2 = 5 ribbons."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 178\" width=\"360\" height=\"178\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"178\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"79.5\" y=\"33.3\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"79.5\" y=\"50.9\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"73.7\" y1=\"36.5\" x2=\"85.2\" y2=\"36.5\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"96.0\" y=\"22.0\" width=\"110.0\" height=\"30\" fill=\"#D3E8F0\"/><line x1=\"206.0\" y1=\"22.0\" x2=\"206.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"22.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"79.5\" y=\"83.3\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"79.5\" y=\"100.9\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"73.7\" y1=\"86.5\" x2=\"85.2\" y2=\"86.5\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"96.0\" y=\"72.0\" width=\"36.7\" height=\"30\" fill=\"#1B6884\"/><rect x=\"132.7\" y=\"72.0\" width=\"36.7\" height=\"30\" fill=\"#D3E8F0\"/><rect x=\"169.3\" y=\"72.0\" width=\"36.7\" height=\"30\" fill=\"#D3E8F0\"/><line x1=\"132.7\" y1=\"72.0\" x2=\"132.7\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"169.3\" y1=\"72.0\" x2=\"169.3\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"206.0\" y1=\"72.0\" x2=\"206.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"242.7\" y1=\"72.0\" x2=\"242.7\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"279.3\" y1=\"72.0\" x2=\"279.3\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"72.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"137.1\" y=\"138.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"137.1\" y=\"159.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"130.2\" y1=\"141.9\" x2=\"144.0\" y2=\"141.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"152.1\" y=\"149.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"173.3\" y=\"149.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"193.9\" y=\"149.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"222.9\" y=\"138.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"222.9\" y=\"159.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"216.0\" y1=\"141.9\" x2=\"229.8\" y2=\"141.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/></svg>",
+      "alt": "Half of a bar is shaded. Below it the same half is cut into 3 equal parts, and one of them, a sixth of the bar, is dark.",
+      "text": "Sharing 1/2 among 3 people cuts the half into 3 equal parts. Each part is 1/6 of the whole pizza."
+     }
+    ],
+    "example": {
+     "q": "A jug holds 2 liters. A glass holds 3/5 liter. How many glasses does the jug fill?",
+     "steps": [
+      "2 liters is 10 fifths.",
+      "Each glass takes 3 fifths: 10 ÷ 3 = 3 1/3",
+      "That is 3 full glasses. One fifth of a liter is left, and it fills 1/3 of a glass."
+     ],
+     "answer": "3 1/3 glasses"
+    }
+   }
+  },
+  {
+   "name": "Part C: Multiply by the reciprocal",
+   "desc": "The reciprocal of a fraction is the fraction turned over. A number times its reciprocal is 1. To divide, keep the first number, change ÷ to ×, and turn over the second number only.",
+   "items": [
+    {
+     "id": "q6",
+     "q": "Write each answer in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/8",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "What is the reciprocal of 8?",
+       "tests": {
+        "ok": [
+         "1/8"
+        ],
+        "no": [
+         "8",
+         "8/8",
+         "-8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/7",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "What is the reciprocal of 2 1/3?",
+       "tests": {
+        "ok": [
+         "3/7"
+        ],
+        "no": [
+         "7/3",
+         "3/2",
+         "1/2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "12/5",
+        "simplest": true
+       },
+       "label": "c",
+       "prompt": "Which number times 5/12 equals 1?",
+       "tests": {
+        "ok": [
+         "12/5",
+         "2 2/5"
+        ],
+        "no": [
+         "5/12",
+         "7/12",
+         "1/12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 8 is 8/1, so its reciprocal is 1/8. Check: 8 × 1/8 = 1",
+      "b) 2 1/3 = 7/3, so its reciprocal is 3/7. Check: 7/3 × 3/7 = 1",
+      "c) The reciprocal of 5/12 is 12/5. Check: 12/5 × 5/12 = 1",
+      "Answer: a) 1/8, b) 3/7, c) 12/5"
+     ],
+     "skill": "frac-div",
+     "hint": "Write each number as one fraction first. What must it be multiplied by to give 1?",
+     "min": 3
+    },
+    {
+     "id": "q7",
+     "q": "Divide. Write each answer in simplest form. If it is more than 1, write a mixed number.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/4",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "5/6 ÷ 10/9",
+       "tests": {
+        "ok": [
+         "3/4"
+        ],
+        "no": [
+         "25/27",
+         "4/3",
+         "1 1/3"
+        ],
+        "nudge": [
+         "45/60"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 1/6",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "7/8 ÷ 3/4",
+       "tests": {
+        "ok": [
+         "1 1/6"
+        ],
+        "no": [
+         "21/32",
+         "6/7",
+         "1 1/8"
+        ],
+        "nudge": [
+         "7/6",
+         "28/24"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/10",
+        "simplest": true
+       },
+       "label": "c",
+       "prompt": "4/15 ÷ 8/9",
+       "tests": {
+        "ok": [
+         "3/10"
+        ],
+        "no": [
+         "32/135",
+         "3 1/3",
+         "10/3"
+        ],
+        "nudge": [
+         "36/120"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 5/6 × 9/10 = 45/60 = 3/4",
+      "b) 7/8 × 4/3 = 28/24 = 7/6 = 1 1/6",
+      "c) 4/15 × 9/8 = 36/120 = 3/10",
+      "Answer: a) 3/4, b) 1 1/6, c) 3/10"
+     ],
+     "skill": "frac-div",
+     "hint": "Before you work each one out, decide whether the answer is more than 1 or less than 1.",
+     "min": 6
+    },
+    {
+     "id": "q8",
+     "q": "Zoe works out 4/9 ÷ 2/3. She writes: \"9/4 × 2/3 = 18/12 = 1 1/2, so the answer is 1 1/2.\"",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "9/4 × 2/3 is not 18/12",
+         "She should have added the fractions",
+         "She turned over the wrong fraction",
+         "There is no mistake"
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "Is there a mistake? If so, what is it?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/3",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "What is 4/9 ÷ 2/3? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "2/3"
+        ],
+        "no": [
+         "1 1/2",
+         "8/27",
+         "3/2"
+        ],
+        "nudge": [
+         "12/18"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Less than 1, because 4/9 is less than 2/3",
+         "More than 1, because 4/9 is less than 2/3",
+         "Exactly 1"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Without working it out, how big must 4/9 ÷ 2/3 be?"
+      }
+     ],
+     "a": [
+      "a) Only the second number, the one you divide by, is turned over.",
+      "b) 4/9 × 3/2 = 12/18 = 2/3",
+      "c) 2/3 is 6/9, and 4/9 is less than 6/9. A whole piece of size 2/3 does not fit into 4/9, so the answer is less than 1.",
+      "Answer: a) she turned over the first fraction, b) 2/3, c) less than 1"
+     ],
+     "skill": "frac-div",
+     "hint": "Say the problem as a question: how many pieces of size 2/3 fit into 4/9?",
+     "min": 5
+    }
+   ],
+   "learn": {
+    "title": "Turn over the second number",
+    "where": [
+     "Counting pieces works, but it gets slow for something like 5/7 ÷ 2/9. The reciprocal is the shortcut that cooks, builders and scientists use when they rescale an amount."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 177\" width=\"360\" height=\"177\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"177\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"135.9\" y=\"38.6\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"135.9\" y=\"57.9\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">11</text><line x1=\"124.8\" y1=\"42.1\" x2=\"147.0\" y2=\"42.1\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"154.4\" y=\"48.7\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"185.8\" y=\"38.6\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">11</text><text x=\"185.8\" y=\"57.9\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"174.8\" y1=\"42.1\" x2=\"196.9\" y2=\"42.1\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"204.4\" y=\"48.7\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"223.9\" y=\"48.7\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"180.0\" y=\"75.9\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">3/11 and 11/3 are reciprocals</text><text x=\"134.5\" y=\"122.4\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"153.4\" y=\"122.4\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"180.0\" y=\"112.3\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"180.0\" y=\"131.6\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"173.7\" y1=\"115.8\" x2=\"186.3\" y2=\"115.8\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"193.8\" y=\"122.4\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"213.2\" y=\"122.4\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"180.0\" y=\"149.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">a whole number is itself over 1</text></svg>",
+      "alt": "3/11 times 11/3 is 1. 6 times 1/6 is 1.",
+      "text": "Turn a fraction over and you have its reciprocal. The two always multiply to 1."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 291\" width=\"360\" height=\"291\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"291\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"138.7\" y=\"45.9\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"155.8\" y=\"45.9\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"180.0\" y=\"36.7\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"180.0\" y=\"54.2\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"174.3\" y1=\"39.9\" x2=\"185.7\" y2=\"39.9\" stroke=\"#13212B\" stroke-width=\"1.5\"/><text x=\"192.5\" y=\"45.9\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"210.2\" y=\"45.9\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"180.0\" y=\"71.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">3 pieces in each whole, so</text><text x=\"139.6\" y=\"105.2\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"156.8\" y=\"105.2\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"174.4\" y=\"105.2\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"191.6\" y=\"105.2\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"209.2\" y=\"105.2\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"180.0\" y=\"124.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">dividing by 1/3 is multiplying by 3</text><text x=\"138.7\" y=\"168.3\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"155.8\" y=\"168.3\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"180.0\" y=\"159.1\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"180.0\" y=\"176.6\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"174.3\" y1=\"162.3\" x2=\"185.7\" y2=\"162.3\" stroke=\"#13212B\" stroke-width=\"1.5\"/><text x=\"192.5\" y=\"168.3\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"210.2\" y=\"168.3\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"180.0\" y=\"193.8\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">pieces twice as big, half as many</text><text x=\"138.7\" y=\"237.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"155.8\" y=\"237.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"180.0\" y=\"228.3\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"180.0\" y=\"245.8\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"174.3\" y1=\"231.5\" x2=\"185.7\" y2=\"231.5\" stroke=\"#13212B\" stroke-width=\"1.5\"/><text x=\"192.5\" y=\"237.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"210.2\" y=\"237.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"180.0\" y=\"263.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">dividing by 2/3 is multiplying by 3/2</text></svg>",
+      "alt": "2 divided by 1/3 equals 2 times 3. 2 divided by 2/3 equals 2 times 3/2.",
+      "text": "Why it works: the bottom number tells how many pieces are in one whole, so you multiply by it. The top number makes each piece bigger, so you divide by it."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 222\" width=\"360\" height=\"222\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"222\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"119.2\" y=\"34.6\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"119.2\" y=\"53.9\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">7</text><line x1=\"112.9\" y1=\"38.1\" x2=\"125.5\" y2=\"38.1\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"133.0\" y=\"44.7\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"159.6\" y=\"34.6\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"159.6\" y=\"53.9\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"153.3\" y1=\"38.1\" x2=\"165.9\" y2=\"38.1\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"98.0\" y=\"94.2\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#4E5F69\" font-weight=\"700\">turn over</text><text x=\"112.0\" y=\"94.2\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"138.6\" y=\"84.1\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"138.6\" y=\"103.4\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">7</text><line x1=\"132.3\" y1=\"87.6\" x2=\"144.9\" y2=\"87.6\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"152.4\" y=\"94.2\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"179.1\" y=\"84.1\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">5</text><text x=\"179.1\" y=\"103.4\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"172.8\" y1=\"87.6\" x2=\"185.4\" y2=\"87.6\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"98.0\" y=\"143.7\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#4E5F69\" font-weight=\"700\">multiply</text><text x=\"112.0\" y=\"143.7\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"143.4\" y=\"133.6\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">10</text><text x=\"143.4\" y=\"152.9\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">28</text><line x1=\"132.3\" y1=\"137.1\" x2=\"154.5\" y2=\"137.1\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"98.0\" y=\"193.2\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#4E5F69\" font-weight=\"700\">simplify</text><text x=\"112.0\" y=\"193.2\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"143.4\" y=\"183.1\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">5</text><text x=\"143.4\" y=\"202.4\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">14</text><line x1=\"132.3\" y1=\"186.6\" x2=\"154.5\" y2=\"186.6\" stroke=\"#13212B\" stroke-width=\"1.6\"/></svg>",
+      "alt": "2/7 divided by 4/5 becomes 2/7 times 5/4, which is 10/28, or 5/14.",
+      "text": "Keep the first fraction exactly as it is. Change ÷ to ×. Turn over the second fraction only."
+     }
+    ],
+    "example": {
+     "q": "A strip of paper is 5/8 meter long. Bookmarks are 1/6 meter long each. How many bookmarks long is the strip?",
+     "steps": [
+      "5/8 ÷ 1/6 becomes 5/8 × 6/1",
+      "5/8 × 6/1 = 30/8 = 3 3/4"
+     ],
+     "answer": "3 3/4 bookmarks"
+    }
+   }
+  },
+  {
+   "name": "Part D: Mixed numbers and what is left",
+   "desc": "Change every mixed number to one fraction before you turn anything over. When a division counts pieces, the fraction in the answer is a part of one piece, not a length.",
+   "items": [
+    {
+     "id": "q9",
+     "q": "Divide. Write a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "4 4/5 ÷ 1 3/5",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "1/3",
+         "4",
+         "7 17/25"
+        ],
+        "nudge": [
+         "24/8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2 1/2",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "4 1/2 ÷ 1 4/5",
+       "tests": {
+        "ok": [
+         "2 1/2"
+        ],
+        "no": [
+         "8 1/10",
+         "4 5/8",
+         "2/5",
+         "3"
+        ],
+        "nudge": [
+         "5/2",
+         "45/18"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 4 4/5 = 24/5 and 1 3/5 = 8/5",
+      "24/5 × 5/8 = 120/40 = 3",
+      "b) 4 1/2 = 9/2 and 1 4/5 = 9/5",
+      "9/2 × 5/9 = 45/18 = 5/2 = 2 1/2",
+      "Answer: a) 3, b) 2 1/2"
+     ],
+     "skill": "frac-div-mixed",
+     "hint": "A mixed number is one number. What do you do to it before you can turn anything over?",
+     "min": 5
+    },
+    {
+     "id": "q10",
+     "q": "A board is 7 1/2 feet long. A worker cuts shelves that are each 1 3/4 feet long.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4 2/7",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "What is 7 1/2 ÷ 1 3/4? Write a mixed number in simplest form.",
+       "tests": {
+        "ok": [
+         "4 2/7"
+        ],
+        "no": [
+         "13 1/8",
+         "7 2/3",
+         "7/30",
+         "4 1/2"
+        ],
+        "nudge": [
+         "30/7",
+         "60/14"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "b",
+       "prompt": "How many whole shelves can the worker cut?",
+       "unit": "shelves",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "5",
+         "7",
+         "3",
+         "4 2/7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/2",
+        "simplest": true
+       },
+       "label": "c",
+       "prompt": "How many feet of board are left over? Write it in simplest form.",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "1/2"
+        ],
+        "no": [
+         "2/7",
+         "1 1/4",
+         "5 3/4",
+         "4 2/7"
+        ],
+        "nudge": [
+         "2/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 7 1/2 = 15/2 and 1 3/4 = 7/4",
+      "15/2 × 4/7 = 60/14 = 30/7 = 4 2/7",
+      "b) Only whole shelves count, so 4 shelves.",
+      "c) 4 shelves use 4 × 1 3/4 = 7 feet",
+      "7 1/2 − 7 = 1/2",
+      "The 2/7 in part a means 2/7 of a shelf: 2/7 × 7/4 = 14/28 = 1/2 foot. Both ways agree.",
+      "Answer: a) 4 2/7, b) 4 shelves, c) 1/2 foot"
+     ],
+     "skill": "frac-div-mixed",
+     "hint": "After the whole shelves are cut, how many feet have been used?",
+     "min": 6
+    }
+   ],
+   "learn": {
+    "title": "One number first, then divide",
+    "where": [
+     "Workers who cut wood, pipe or cloth meet this every day: a long piece, a shorter piece that repeats, and a bit left over. They need to know how many whole pieces they get and how much goes to waste."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 251\" width=\"360\" height=\"251\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"251\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"140.2\" y=\"48.7\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"162.7\" y=\"38.6\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"162.7\" y=\"57.9\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"156.4\" y1=\"42.1\" x2=\"169.0\" y2=\"42.1\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"176.5\" y=\"48.7\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"207.9\" y=\"38.6\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">10</text><text x=\"207.9\" y=\"57.9\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"196.8\" y1=\"42.1\" x2=\"219.0\" y2=\"42.1\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"75.9\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">10 thirds</text><text x=\"144.9\" y=\"122.4\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"167.4\" y=\"112.3\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"167.4\" y=\"131.6\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"161.1\" y1=\"115.8\" x2=\"173.8\" y2=\"115.8\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"181.2\" y=\"122.4\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"207.9\" y=\"112.3\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">5</text><text x=\"207.9\" y=\"131.6\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"201.6\" y1=\"115.8\" x2=\"214.2\" y2=\"115.8\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"149.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">5 thirds</text><text x=\"140.6\" y=\"186.0\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">10</text><text x=\"140.6\" y=\"205.3\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"129.6\" y1=\"189.5\" x2=\"151.7\" y2=\"189.5\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"159.2\" y=\"196.1\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"185.8\" y=\"186.0\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"185.8\" y=\"205.3\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"179.5\" y1=\"189.5\" x2=\"192.2\" y2=\"189.5\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"199.6\" y=\"196.1\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"219.1\" y=\"196.1\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"180.0\" y=\"223.3\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">turn over only after both are fractions</text></svg>",
+      "alt": "3 1/3 is 10/3 and 1 2/3 is 5/3. 10/3 times 3/5 is 2.",
+      "text": "3 1/3 ÷ 1 2/3. Write both as fractions first. Turning over the 2/3 alone would leave the 1 behind."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 128\" width=\"360\" height=\"128\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"128\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"74.9\" y=\"42.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><rect x=\"96.0\" y=\"22.0\" width=\"27.5\" height=\"30\" fill=\"#1B6884\"/><rect x=\"123.5\" y=\"22.0\" width=\"27.5\" height=\"30\" fill=\"#1B6884\"/><rect x=\"151.0\" y=\"22.0\" width=\"27.5\" height=\"30\" fill=\"#1B6884\"/><rect x=\"178.5\" y=\"22.0\" width=\"27.5\" height=\"30\" fill=\"#D3E8F0\"/><rect x=\"206.0\" y=\"22.0\" width=\"27.5\" height=\"30\" fill=\"#D3E8F0\"/><rect x=\"233.5\" y=\"22.0\" width=\"27.5\" height=\"30\" fill=\"#D3E8F0\"/><rect x=\"261.0\" y=\"22.0\" width=\"27.5\" height=\"30\" fill=\"#B9470B\"/><rect x=\"288.5\" y=\"22.0\" width=\"27.5\" height=\"30\" fill=\"#B9470B\"/><line x1=\"123.5\" y1=\"22.0\" x2=\"123.5\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"151.0\" y1=\"22.0\" x2=\"151.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"178.5\" y1=\"22.0\" x2=\"178.5\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"206.0\" y1=\"22.0\" x2=\"206.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"233.5\" y1=\"22.0\" x2=\"233.5\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"261.0\" y1=\"22.0\" x2=\"261.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"288.5\" y1=\"22.0\" x2=\"288.5\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"22.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"120.9\" y=\"99.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"141.4\" y=\"99.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"170.5\" y=\"88.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"170.5\" y=\"109.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">8</text><line x1=\"163.6\" y1=\"91.9\" x2=\"177.4\" y2=\"91.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"185.5\" y=\"99.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"206.7\" y=\"99.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"231.3\" y=\"88.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"231.3\" y=\"109.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"224.4\" y1=\"91.9\" x2=\"238.2\" y2=\"91.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/></svg>",
+      "alt": "One bar of eight eighths. Two pieces of three eighths are colored, and two eighths are left over in orange.",
+      "text": "Cut pieces of 3/8 meter from 1 meter. Two whole pieces fit. The orange part left is 2/8 meter. It is also 2/3 of a piece. Same scrap, two ways to say it."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 191\" width=\"360\" height=\"191\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"191\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"45.0\" y=\"14\" width=\"270.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"135.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Question</text><text x=\"270.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Answer</text><rect x=\"45.0\" y=\"48.0\" width=\"270.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"105.8\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">pieces</text><text x=\"265.0\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><rect x=\"45.0\" y=\"84.0\" width=\"270.0\" height=\"44.5\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"66.4\" y=\"113.4\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">scrap</text><text x=\"120.4\" y=\"113.4\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">in</text><text x=\"145.3\" y=\"113.4\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">meters</text><text x=\"270.0\" y=\"105.1\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"270.0\" y=\"120.9\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"264.8\" y1=\"108.0\" x2=\"275.2\" y2=\"108.0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"45.0\" y=\"128.5\" width=\"270.0\" height=\"44.5\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"66.4\" y=\"157.9\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">scrap</text><text x=\"120.4\" y=\"157.9\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">in</text><text x=\"145.3\" y=\"157.9\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">pieces</text><text x=\"270.0\" y=\"149.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"270.0\" y=\"165.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"264.8\" y1=\"152.5\" x2=\"275.2\" y2=\"152.5\" stroke=\"#13212B\" stroke-width=\"1.5\"/></svg>",
+      "alt": "A table: pieces 2, scrap in meters 1/4, scrap in pieces 2/3.",
+      "text": "Read the unit in the question. Meters and pieces give different numbers for the same scrap."
+     }
+    ],
+    "example": {
+     "q": "A rope is 5 1/2 meters long. Jump ropes are 2 1/4 meters each. How many jump ropes can be cut, and how many meters are left?",
+     "steps": [
+      "5 1/2 ÷ 2 1/4 becomes 11/2 × 4/9",
+      "11/2 × 4/9 = 44/18 = 2 4/9, so 2 whole jump ropes",
+      "2 × 2 1/4 = 4 1/2 meters are used",
+      "5 1/2 − 4 1/2 = 1"
+     ],
+     "answer": "2 jump ropes, with 1 meter left"
+    }
+   }
+  },
+  {
+   "name": "Counting",
+   "desc": "For choices made one after another, multiply the number of choices at each step.",
+   "items": [
+    {
+     "id": "q11",
+     "q": "Leo has 5 shirts, all different, and 3 pairs of pants, all different. An outfit is one shirt with one pair of pants. His striped shirt goes only with his black pants. Each of the 4 shirts that are not striped goes with any of the pants.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "13"
+       },
+       "prompt": "How many different outfits can Leo make?",
+       "tests": {
+        "ok": [
+         "13"
+        ],
+        "no": [
+         "15",
+         "8",
+         "12",
+         "16"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 4 other shirts each go with 3 pairs of pants: 4 × 3 = 12",
+      "The striped shirt makes 1 outfit: 12 + 1 = 13",
+      "Answer: 13 outfits"
+     ],
+     "skill": "count-multiply",
+     "hint": "How many outfits use the striped shirt?",
+     "min": 3
+    },
+    {
+     "id": "q12",
+     "q": "A picnic box has one sandwich from 4 kinds, one fruit from 3 kinds and one of 2 drinks, milk or water. One of the 4 kinds of sandwich is egg.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "24"
+       },
+       "label": "a",
+       "prompt": "How many different boxes are possible on a normal day?",
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "9",
+         "12",
+         "14",
+         "18"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "21"
+       },
+       "label": "b",
+       "prompt": "On Friday every box with an egg sandwich gets water. How many different boxes are possible on Friday?",
+       "tests": {
+        "ok": [
+         "21"
+        ],
+        "no": [
+         "24",
+         "18",
+         "23",
+         "12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 4 × 3 × 2 = 24",
+      "b) Boxes with the other 3 sandwiches: 3 × 3 × 2 = 18",
+      "Boxes with egg have only one drink: 1 × 3 × 1 = 3",
+      "18 + 3 = 21",
+      "Answer: a) 24 boxes, b) 21 boxes"
+     ],
+     "skill": "count-multiply",
+     "hint": "Which boxes change on Friday, and which stay the same?",
+     "min": 4
+    }
+   ],
+   "learn": {
+    "title": "One more choice, one more multiplication",
+    "where": [
+     "Restaurants that let you build your own bowl use this to say how many different bowls they sell. Taking one item off the menu removes every bowl that used it."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 150\" width=\"360\" height=\"150\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"150\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"61.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"96.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">3</text><text x=\"96.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">rice</text><rect x=\"145.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"180.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">2</text><text x=\"180.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">beans</text><rect x=\"229.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"264.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">2</text><text x=\"264.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">sauces</text><text x=\"113.5\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"131.5\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"150.1\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"168.0\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"186.6\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"204.6\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"223.1\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">12</text></svg>",
+      "alt": "Three boxes in a row with 3, 2 and 2 choices.",
+      "text": "Each box is one choice. Multiply across to count every bowl. If one rice runs out, the first box drops to 2 and the total drops to 2 × 2 × 2 = 8."
+     }
+    ],
+    "example": {
+     "q": "A robot kit has 3 heads, 3 bodies and 3 colors. How many different robots can be built?",
+     "steps": [
+      "Heads and bodies: 3 × 3 = 9",
+      "With 3 colors: 9 × 3 = 27"
+     ],
+     "answer": "27 different robots"
+    },
+    "apply": true
+   }
+  },
+  {
+   "name": "Part E: Real jobs",
+   "desc": "Real decisions. Find each number, compare, then decide and give your reason with the numbers.",
+   "items": [
+    {
+     "id": "q13",
+     "q": "A baker has 8 3/4 kilograms of flour. Each loaf of bread needs 5/8 kilogram. The baker must fill an order of 12 loaves and also make a tray of rolls that needs 1 1/2 kilograms.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "14",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "If the baker made only bread, how many loaves could the flour make?",
+       "unit": "loaves",
+       "tests": {
+        "ok": [
+         "14"
+        ],
+        "no": [
+         "5 15/32",
+         "13",
+         "8 1/8",
+         "1/14"
+        ],
+        "nudge": [
+         "280/20"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 1/4",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "How many kilograms of flour are left after the 12 loaves? Write a mixed number in simplest form.",
+       "unit": "kilograms",
+       "tests": {
+        "ok": [
+         "1 1/4"
+        ],
+        "no": [
+         "7 1/2",
+         "2",
+         "8 1/8",
+         "3/4"
+        ],
+        "nudge": [
+         "5/4",
+         "1 2/8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, there is enough flour for the loaves and the rolls",
+         "No, there is not enough flour for both"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Can the baker make the 12 loaves and the rolls?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The 12 loaves use 12 × 5/8 = 7 1/2 kilograms, so 1 1/4 kilograms are left. The rolls need 1 1/2 kilograms. 1 1/4 is less than 1 1/2, so the baker is 1/4 kilogram short.",
+        "look": "Names the flour left (1 1/4 kilograms) and the flour the rolls need (1 1/2 kilograms) and compares them."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use the flour that is left and the flour the rolls need."
+      }
+     ],
+     "a": [
+      "a) 8 3/4 = 35/4",
+      "35/4 × 8/5 = 280/20 = 14",
+      "b) 12 × 5/8 = 60/8 = 7 1/2",
+      "8 3/4 − 7 1/2 = 1 1/4",
+      "c) 1 1/4 is less than 1 1/2, so there is not enough.",
+      "Answer: no, because 1 1/4 kilograms are left and the rolls need 1 1/2."
+     ],
+     "skill": "frac-div-apply",
+     "hint": "Which question asks for loaves, and which asks for kilograms?",
+     "real": true,
+     "min": 8
+    },
+    {
+     "id": "q14",
+     "q": "Ana rides her bike 2 1/4 miles in 3/10 of an hour. Ben rides 3 1/2 miles in 1/2 of an hour. Each rides at a steady speed.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "7 1/2",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "How many miles would Ana ride in 1 hour at her speed? Write a mixed number in simplest form.",
+       "unit": "miles",
+       "tests": {
+        "ok": [
+         "7 1/2"
+        ],
+        "no": [
+         "27/40",
+         "2/15",
+         "6 3/4",
+         "2 11/20"
+        ],
+        "nudge": [
+         "15/2",
+         "90/12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "7",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "How many miles would Ben ride in 1 hour at his speed?",
+       "unit": "miles",
+       "tests": {
+        "ok": [
+         "7"
+        ],
+        "no": [
+         "1 3/4",
+         "1/7",
+         "4",
+         "3 1/2"
+        ],
+        "nudge": [
+         "14/2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Ana",
+         "Ben",
+         "They ride at the same speed"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Who rides faster?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "Ana rides 7 1/2 miles in an hour and Ben rides 7 miles in an hour. 7 1/2 is more than 7, so Ana is faster by 1/2 mile each hour, even though Ben rode farther.",
+        "look": "Names both speeds (7 1/2 and 7 miles in an hour) and says which is greater."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use both speeds."
+      }
+     ],
+     "a": [
+      "a) Miles for one hour: 2 1/4 ÷ 3/10",
+      "9/4 × 10/3 = 90/12 = 15/2 = 7 1/2",
+      "b) 3 1/2 ÷ 1/2 becomes 7/2 × 2/1 = 14/2 = 7",
+      "c) 7 1/2 is more than 7.",
+      "Answer: Ana, because she rides 7 1/2 miles in an hour and Ben rides 7."
+     ],
+     "skill": "frac-div-apply",
+     "hint": "They rode for different times, so the distances alone cannot decide it. What would make the comparison fair?",
+     "real": true,
+     "min": 7
+    }
+   ],
+   "learn": {
+    "title": "Is it pieces, or how much for one?",
+    "where": [
+     "Bakers divide to see how many batches they can make. Riders and drivers divide a distance by a time to get a speed for one hour, so two trips can be compared fairly."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 128\" width=\"360\" height=\"128\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"128\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"74.9\" y=\"42.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><rect x=\"96.0\" y=\"22.0\" width=\"55.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"151.0\" y=\"22.0\" width=\"55.0\" height=\"30\" fill=\"#D3E8F0\"/><rect x=\"206.0\" y=\"22.0\" width=\"55.0\" height=\"30\" fill=\"#D3E8F0\"/><rect x=\"261.0\" y=\"22.0\" width=\"55.0\" height=\"30\" fill=\"#D3E8F0\"/><line x1=\"151.0\" y1=\"22.0\" x2=\"151.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"206.0\" y1=\"22.0\" x2=\"206.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"261.0\" y1=\"22.0\" x2=\"261.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"22.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"120.9\" y=\"99.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"145.4\" y=\"88.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"145.4\" y=\"109.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"138.5\" y1=\"91.9\" x2=\"152.3\" y2=\"91.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"160.5\" y=\"99.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"189.5\" y=\"88.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"189.5\" y=\"109.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"182.6\" y1=\"91.9\" x2=\"196.4\" y2=\"91.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"204.6\" y=\"99.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"225.8\" y=\"99.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">6</text></svg>",
+      "alt": "One bar stands for 1 minute. It is cut into four quarters, and one quarter is dark.",
+      "text": "The bar is 1 minute, cut into quarters. A pump moves 1 1/2 gallons in one quarter. A whole minute has 4 quarters: 4 × 1 1/2 = 6 gallons. Dividing by the part of a minute gives the same: how much for one whole minute."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"252\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"12\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"45.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"51.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"78.0\" y=\"40.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Find each number the</text><text x=\"78.0\" y=\"62.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">decision needs</text><path d=\"M180.0,82 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"100\" width=\"320\" height=\"52\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"126.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"132.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"78.0\" y=\"132.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Compare the numbers</text><path d=\"M180.0,156 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"174\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"207.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"213.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"78.0\" y=\"202.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Decide, and give the reason</text><text x=\"78.0\" y=\"224.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">with the numbers</text></svg>",
+      "alt": "Three boxes joined by arrows: 1 find each number the decision needs, 2 compare the numbers, 3 decide and give the reason with the numbers.",
+      "text": "Compare only numbers with the same unit, such as miles in one hour with miles in one hour."
+     }
+    ],
+    "example": {
+     "q": "A pump moves 2 1/2 gallons in 2/5 of a minute. Another moves 6 gallons in 1 minute. Which pump is faster?",
+     "steps": [
+      "Two fifths of a minute move 2 1/2 gallons, so one fifth moves 1 1/4 gallons.",
+      "Five fifths make a whole minute: 5 × 1 1/4 = 6 1/4",
+      "Dividing says the same: 2 1/2 ÷ 2/5 becomes 5/2 × 5/2 = 25/4 = 6 1/4",
+      "6 1/4 is more than 6"
+     ],
+     "answer": "The first pump, because it moves 6 1/4 gallons in a minute and the second moves 6."
+    },
+    "apply": true
+   }
+  },
+  {
+   "name": "Part F: Stretch",
+   "desc": "Competition-style problems. Work inside parentheses first, and find what happens in one hour.",
+   "items": [
+    {
+     "id": "q15",
+     "q": "Moving the parentheses changes a division.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5 1/3",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "(2/3 ÷ 1/4) ÷ 1/2. Write a mixed number in simplest form.",
+       "tests": {
+        "ok": [
+         "5 1/3"
+        ],
+        "no": [
+         "1 1/3",
+         "2 2/3",
+         "1/12"
+        ],
+        "nudge": [
+         "16/3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 1/3",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "2/3 ÷ (1/4 ÷ 1/2). Write a mixed number in simplest form.",
+       "tests": {
+        "ok": [
+         "1 1/3"
+        ],
+        "no": [
+         "5 1/3",
+         "1/3",
+         "3/4"
+        ],
+        "nudge": [
+         "4/3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "c",
+       "prompt": "The answer to a) is how many times the answer to b)?",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "2",
+         "1/4",
+         "3",
+         "6 2/3"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2/3 × 4/1 = 8/3",
+      "8/3 × 2/1 = 16/3 = 5 1/3",
+      "b) Inside first: 1/4 × 2/1 = 2/4 = 1/2",
+      "2/3 × 2/1 = 4/3 = 1 1/3",
+      "c) 16/3 ÷ 4/3 becomes 16/3 × 3/4 = 48/12 = 4",
+      "Answer: a) 5 1/3, b) 1 1/3, c) 4 times"
+     ],
+     "skill": "frac-div",
+     "hint": "Finish the parentheses completely before you touch the other division.",
+     "stretch": true,
+     "min": 6
+    },
+    {
+     "id": "q16",
+     "q": "Tap A fills 1/3 of a tank in 1/2 of an hour. Tap B fills 1/4 of the same tank in 1/2 of an hour. The tank starts empty, and both taps are turned on together.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/3",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "What fraction of the tank does tap A alone fill in 1 hour?",
+       "tests": {
+        "ok": [
+         "2/3"
+        ],
+        "no": [
+         "1/6",
+         "1/3",
+         "1 1/2"
+        ],
+        "nudge": [
+         "4/6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6/7",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "What fraction of an hour do both taps together need to fill the tank? Write it in simplest form.",
+       "unit": "hour",
+       "tests": {
+        "ok": [
+         "6/7"
+        ],
+        "no": [
+         "1 1/6",
+         "7/12",
+         "12/7",
+         "7/6"
+        ],
+        "nudge": [
+         "12/14"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 1/3 ÷ 1/2 becomes 1/3 × 2/1 = 2/3",
+      "b) For tap B, 1/4 ÷ 1/2 becomes 1/4 × 2/1 = 2/4 = 1/2 of the tank in 1 hour.",
+      "Together in 1 hour: 2/3 + 1/2 = 4/6 + 3/6 = 7/6 of the tank",
+      "Time for 1 tank: 1 ÷ 7/6 becomes 1 × 6/7 = 6/7",
+      "Answer: a) 2/3 of the tank, b) 6/7 of an hour"
+     ],
+     "skill": "frac-div-apply",
+     "hint": "How much of the tank do both taps fill in one hour? Is that more or less than one tank?",
+     "stretch": true,
+     "min": 7
+    }
+   ],
+   "learn": {
+    "title": "Find what happens in one hour",
+    "where": [
+     "When two people or two machines work together, their times cannot simply be added. What can be added is how much of the job each one does in one hour."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 228\" width=\"360\" height=\"228\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"228\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"51.1\" y=\"42.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">Kim</text><rect x=\"96.0\" y=\"22.0\" width=\"36.7\" height=\"30\" fill=\"#1B6884\"/><rect x=\"132.7\" y=\"22.0\" width=\"36.7\" height=\"30\" fill=\"#1B6884\"/><rect x=\"169.3\" y=\"22.0\" width=\"36.7\" height=\"30\" fill=\"#1B6884\"/><line x1=\"132.7\" y1=\"22.0\" x2=\"132.7\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"169.3\" y1=\"22.0\" x2=\"169.3\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"206.0\" y1=\"22.0\" x2=\"206.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"242.7\" y1=\"22.0\" x2=\"242.7\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"279.3\" y1=\"22.0\" x2=\"279.3\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"22.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"51.1\" y=\"92.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">Sam</text><rect x=\"96.0\" y=\"72.0\" width=\"36.7\" height=\"30\" fill=\"#B9470B\"/><rect x=\"132.7\" y=\"72.0\" width=\"36.7\" height=\"30\" fill=\"#B9470B\"/><line x1=\"132.7\" y1=\"72.0\" x2=\"132.7\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"169.3\" y1=\"72.0\" x2=\"169.3\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"206.0\" y1=\"72.0\" x2=\"206.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"242.7\" y1=\"72.0\" x2=\"242.7\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"279.3\" y1=\"72.0\" x2=\"279.3\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"72.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"42.8\" y=\"142.5\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">both</text><rect x=\"96.0\" y=\"122.0\" width=\"36.7\" height=\"30\" fill=\"#1B6884\"/><rect x=\"132.7\" y=\"122.0\" width=\"36.7\" height=\"30\" fill=\"#1B6884\"/><rect x=\"169.3\" y=\"122.0\" width=\"36.7\" height=\"30\" fill=\"#1B6884\"/><rect x=\"206.0\" y=\"122.0\" width=\"36.7\" height=\"30\" fill=\"#B9470B\"/><rect x=\"242.7\" y=\"122.0\" width=\"36.7\" height=\"30\" fill=\"#B9470B\"/><line x1=\"132.7\" y1=\"122.0\" x2=\"132.7\" y2=\"152.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"169.3\" y1=\"122.0\" x2=\"169.3\" y2=\"152.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"206.0\" y1=\"122.0\" x2=\"206.0\" y2=\"152.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"242.7\" y1=\"122.0\" x2=\"242.7\" y2=\"152.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"279.3\" y1=\"122.0\" x2=\"279.3\" y2=\"152.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"122.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"135.9\" y=\"188.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"135.9\" y=\"209.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"129.0\" y1=\"191.9\" x2=\"142.8\" y2=\"191.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"150.9\" y=\"199.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"180.0\" y=\"188.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"180.0\" y=\"209.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"173.1\" y1=\"191.9\" x2=\"186.9\" y2=\"191.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"195.0\" y=\"199.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"224.1\" y=\"188.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">5</text><text x=\"224.1\" y=\"209.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"217.2\" y1=\"191.9\" x2=\"231.0\" y2=\"191.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/></svg>",
+      "alt": "Kim does three sixths of a job in an hour, Sam does two sixths, and together they do five sixths.",
+      "text": "Kim paints 1/2 of a fence in an hour and Sam paints 1/3. Together they paint 5/6 in an hour, so the whole fence takes them a little more than one hour."
+     }
+    ],
+    "example": {
+     "q": "Kim and Sam paint 5/6 of the fence in 1 hour. How long does the whole fence take?",
+     "steps": [
+      "1 ÷ 5/6 becomes 1 × 6/5",
+      "1 × 6/5 = 1 1/5"
+     ],
+     "answer": "1 1/5 hours"
+    },
+    "apply": true
+   }
+  }
+ ],
+ "n": 41,
+ "note": "To divide by a fraction, keep the first number, change ÷ to ×, and turn over the second number. Change mixed numbers to fractions first. The answer counts how many pieces fit, so dividing by a number less than 1 gives an answer bigger than the number you started with.",
+ "scene": {
+  "title": "Where you will see this",
+  "text": [
+   "A recipe needs 3 cups of flour, but the only clean scoop holds 1/2 cup. How many scoops? A carpenter has a long board and needs short pieces that are all the same length. How many pieces, and how much is wasted? Both are dividing by a fraction.",
+   "Speeds work the same way. A runner who covers a distance in part of an hour can find how far she would go in a whole hour by dividing the distance by that part. That is how two runs of different lengths can be compared fairly."
+  ],
+  "ask": "Before you start: find a 1/4, 1/3 or 1/2 measuring cup at home. Guess how many of them fill a bigger cup or a bowl. Then fill it with water or rice and count."
+ },
+ "scene_key": "Not graded. Four 1/4 cups, three 1/3 cups or two 1/2 cups fill one cup. Look for a guess made before the counting, and ask whether a smaller scoop needs more scoops or fewer.",
+ "min_questions": 12
+}

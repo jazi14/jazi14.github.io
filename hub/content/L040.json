@@ -1,0 +1,1256 @@
+{
+ "schema": 1,
+ "id": "L040",
+ "kind": "lesson",
+ "subject": "math",
+ "strand": "Core",
+ "title": "Decimal × Decimal",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "par-eq": "Angle equations at parallel lines",
+  "frac-mult-apply": "Fraction multiplication in real problems",
+  "exp-eval": "Evaluate powers",
+  "dec-size": "Judge the size of a decimal product",
+  "dec-mult": "Multiply decimals",
+  "dec-mult-apply": "Decimal multiplication in real problems",
+  "count-multiply": "Count with the multiplication rule"
+ },
+ "sections": [
+  {
+   "name": "Part A: Review",
+   "desc": "Three problems from older lessons. Write your working, and read each question once more before you type.",
+   "items": [
+    {
+     "id": "q1",
+     "q": "Lines m and n are parallel. Angle a measures (5x + 3)° and angle b measures (3x + 27)°.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "12"
+       },
+       "label": "a",
+       "prompt": "Find x.",
+       "tests": {
+        "ok": [
+         "12",
+         "x = 12",
+         "x=12"
+        ],
+        "no": [
+         "15",
+         "18.75",
+         "3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "63"
+       },
+       "label": "b",
+       "prompt": "How many degrees is angle b?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "63",
+         "63°"
+        ],
+        "no": [
+         "12",
+         "117",
+         "36",
+         "60"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Angles a and b are between the parallel lines on opposite sides of t, so they are alternate interior angles. They are equal.",
+      "5x + 3 = 3x + 27",
+      "Take 3x from both sides: 2x + 3 = 27",
+      "2x = 24, so x = 12",
+      "b) 3 × 12 + 27 = 63. Check with angle a: 5 × 12 + 3 = 63",
+      "Answer: a) x = 12, b) 63°"
+     ],
+     "skill": "par-eq",
+     "hint": "Find a and b in the figure. Are they on the same side of t or on opposite sides?",
+     "tag": "Review of Lesson 38",
+     "min": 5,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"292.2\" y1=\"28\" x2=\"167.8\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"306.2\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"229.0\" y=\"118.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text><text x=\"231.0\" y=\"193.2\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">b</text></svg>",
+       "alt": "Two parallel lines m and n cut by a line t. Angle a is below line m on the left side of t. Angle b is above line n on the right side of t."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "q": "In a school garden, 4/5 of the beds are planted. Tomatoes grow in 3/8 of the planted beds.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/10",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "What fraction of all the beds hold tomatoes? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "3/10"
+        ],
+        "no": [
+         "3/8",
+         "1 7/40",
+         "1/2",
+         "17/40"
+        ],
+        "nudge": [
+         "12/40"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/2",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "What fraction of all the beds are planted with something else? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "1/2"
+        ],
+        "no": [
+         "5/8",
+         "3/10",
+         "1/5",
+         "7/10"
+        ],
+        "nudge": [
+         "20/40"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Tomatoes are 3/8 of 4/5 of the beds: 3/8 × 4/5 = 12/40 = 3/10",
+      "b) Planted with something else is the planted part without the tomatoes: 4/5 − 3/10 = 8/10 − 3/10 = 5/10 = 1/2",
+      "Answer: a) 3/10, b) 1/2"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Draw one bar for all the beds. Which part of the bar does each question ask about?",
+     "tag": "Review of Lesson 37",
+     "min": 5
+    },
+    {
+     "id": "q3",
+     "q": "Work with powers.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "400"
+       },
+       "label": "a",
+       "prompt": "2⁴ × 5²",
+       "tests": {
+        "ok": [
+         "400"
+        ],
+        "no": [
+         "80",
+         "200",
+         "1000000",
+         "100"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3"
+       },
+       "label": "b",
+       "prompt": "2⁷ is a little more than 5³. How much more?",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "-1",
+         "1",
+         "13",
+         "7"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2⁴ = 16 and 5² = 25",
+      "16 × 25 = 400",
+      "b) 2⁷ = 128 and 5³ = 125",
+      "128 − 125 = 3",
+      "Answer: a) 400, b) 3"
+     ],
+     "skill": "exp-eval",
+     "hint": "Write each power as repeated multiplication before you do anything else.",
+     "tag": "Review of Lesson 36",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "Part B: How big is the answer?",
+   "desc": "Round first and know the size of the answer before you multiply. Multiplying by a number less than 1 makes a positive number smaller. Multiplying by a number greater than 1 makes it bigger.",
+   "items": [
+    {
+     "id": "q4",
+     "q": "Do not work out the exact products in this question. Use size.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "7.4 × 0.96",
+         "7.4 × 1.02",
+         "0.5 × 7.4",
+         "7.4 × 1.1"
+        ],
+        "correct": [
+         0,
+         2
+        ]
+       },
+       "label": "a",
+       "prompt": "Which products are less than 7.4? Pick every one that fits."
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "3",
+         "1.1",
+         "0.3",
+         "0.03"
+        ],
+        "correct": 2
+       },
+       "label": "b",
+       "prompt": "Which number is closest to 0.62 × 0.48?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2.496"
+       },
+       "label": "c",
+       "prompt": "The digits of 4.8 × 0.52 are 2, 4, 9 and 6, in that order. Write the product with the decimal point in the right place.",
+       "tests": {
+        "ok": [
+         "2.496"
+        ],
+        "no": [
+         "24.96",
+         "0.2496",
+         "249.6",
+         "2496"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 0.96 and 0.5 are less than 1, so those products are less than 7.4. 1.02 and 1.1 are greater than 1, so those products are more than 7.4.",
+      "b) 0.48 is close to a half, and half of 0.62 is 0.31, so the product is close to 0.3.",
+      "c) 4.8 is close to 5 and 0.52 is close to a half. Half of 5 is 2.5, so the product must be close to 2.5: it is 2.496.",
+      "Answer: a) 7.4 × 0.96 and 0.5 × 7.4, b) 0.3, c) 2.496"
+     ],
+     "skill": "dec-size",
+     "hint": "Compare the other factor with 1. Is it below 1 or above 1?",
+     "min": 4
+    },
+    {
+     "id": "q5",
+     "q": "You are told that 36 × 27 = 972. Use it to answer without multiplying again.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.972"
+       },
+       "label": "a",
+       "prompt": "0.36 × 2.7",
+       "tests": {
+        "ok": [
+         "0.972"
+        ],
+        "no": [
+         "9.72",
+         "0.0972",
+         "97.2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.00972"
+       },
+       "label": "b",
+       "prompt": "0.036 × 0.27",
+       "tests": {
+        "ok": [
+         "0.00972"
+        ],
+        "no": [
+         "0.0972",
+         "0.972",
+         "0.000972"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.027"
+       },
+       "label": "c",
+       "prompt": "3.6 × ? = 0.0972. What number replaces the question mark?",
+       "tests": {
+        "ok": [
+         "0.027"
+        ],
+        "no": [
+         "0.27",
+         "2.7",
+         "0.0027",
+         "27"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 0.36 is 100 times smaller than 36, and 2.7 is 10 times smaller than 27. The product is 100 × 10 = 1000 times smaller than 972: 0.972",
+      "b) 0.036 is 1,000 times smaller than 36, and 0.27 is 100 times smaller than 27. The product is 100,000 times smaller than 972: 0.00972",
+      "c) 3.6 is 10 times smaller than 36, and 0.0972 is 10,000 times smaller than 972. So the other factor must be 1,000 times smaller than 27: 0.027. Check: 3.6 × 0.027 = 0.0972",
+      "Answer: a) 0.972, b) 0.00972, c) 0.027"
+     ],
+     "skill": "dec-size",
+     "hint": "How many times smaller did each factor get? What does that do to the product?",
+     "min": 5
+    }
+   ],
+   "learn": {
+    "title": "Know the size before you multiply",
+    "where": [
+     "People who work with numbers all day check the size first. A cashier, a cook or an engineer who sees 52 where about 5 was expected stops at once. A decimal point in the wrong place makes an answer 10 or 100 times too big or too small.",
+     "One question does most of the work: is the other factor less than 1 or greater than 1?"
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 164\" width=\"360\" height=\"164\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"164\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"100.0\" y=\"40.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">8</text><rect x=\"118\" y=\"23.0\" width=\"114.7\" height=\"26\" rx=\"5\" fill=\"#D3E8F0\"/><text x=\"224.7\" y=\"42.0\" font-size=\"17.0\" text-anchor=\"end\" fill=\"#13212B\" font-weight=\"700\">8</text><text x=\"53.7\" y=\"86.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">8</text><text x=\"69.1\" y=\"86.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"85.0\" y=\"86.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">1.5</text><rect x=\"118\" y=\"69.0\" width=\"172.0\" height=\"26\" rx=\"5\" fill=\"#1B6884\"/><text x=\"282.0\" y=\"88.0\" font-size=\"17.0\" text-anchor=\"end\" fill=\"#FFFFFF\" font-weight=\"700\">12</text><text x=\"53.7\" y=\"132.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">8</text><text x=\"69.1\" y=\"132.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"85.0\" y=\"132.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">0.5</text><rect x=\"118\" y=\"115.0\" width=\"57.3\" height=\"26\" rx=\"5\" fill=\"#B9470B\"/><text x=\"167.3\" y=\"134.0\" font-size=\"17.0\" text-anchor=\"end\" fill=\"#FFFFFF\" font-weight=\"700\">4</text></svg>",
+      "alt": "Three bars. 8 is the middle length. 8 times 1.5 is 12, longer. 8 times 0.5 is 4, shorter.",
+      "text": "Start with 8. Multiply by 1.5, a number greater than 1, and it grows to 12. Multiply by 0.5, a number less than 1, and it shrinks to 4."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 160\" width=\"360\" height=\"160\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"160\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"130.3\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">9.2</text><text x=\"167.5\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"186.9\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">0.98</text><text x=\"180.0\" y=\"58.3\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">9.2 is about 9, and 0.98 is about 1</text><text x=\"135.6\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">9</text><text x=\"154.4\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"173.9\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"192.7\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"212.2\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">9</text><text x=\"180.0\" y=\"114.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">so the product is about 9, and a little less</text><text x=\"180.0\" y=\"132.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">than 9.2</text></svg>",
+      "alt": "9.2 times 0.98 is about 9 times 1, which is 9.",
+      "text": "Round each factor to an easy number and multiply those. The exact answer must be close by."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" width=\"360\" height=\"210\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"210\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"50.0\" y=\"14\" width=\"260.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"125.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Factors</text><text x=\"255.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Product</text><rect x=\"50.0\" y=\"48.0\" width=\"260.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"94.3\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">14</text><text x=\"119.7\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"135.7\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">12</text><text x=\"240.0\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">168</text><rect x=\"50.0\" y=\"84.0\" width=\"260.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"91.8\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">1.4</text><text x=\"122.2\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"138.2\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">12</text><text x=\"237.5\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">16.8</text><rect x=\"50.0\" y=\"120.0\" width=\"260.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"89.3\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">1.4</text><text x=\"119.7\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"135.7\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">1.2</text><text x=\"237.5\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">1.68</text><rect x=\"50.0\" y=\"156.0\" width=\"260.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"84.3\" y=\"179.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">0.14</text><text x=\"124.7\" y=\"179.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"140.7\" y=\"179.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">1.2</text><text x=\"232.5\" y=\"179.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">0.168</text></svg>",
+      "alt": "A table: 14 times 12 is 168, 1.4 times 12 is 16.8, 1.4 times 1.2 is 1.68, 0.14 times 1.2 is 0.168.",
+      "text": "The digits 1, 6, 8 never change. Each time one factor gets 10 times smaller, the product gets 10 times smaller too, so the point moves one place."
+     }
+    ],
+    "example": {
+     "q": "One liter of cooking oil weighs about 0.9 kilogram. A worker writes that 18.5 liters of oil weigh 166.5 kilograms. Is that the right size?",
+     "steps": [
+      "0.9 is less than 1, so the oil must weigh less than 18.5 kilograms.",
+      "Estimate: 0.9 × 20 = 18",
+      "166.5 is about ten times too big, so the point is in the wrong place."
+     ],
+     "answer": "No. The weight must be close to 18. The exact product is 0.9 × 18.5 = 16.65 kilograms."
+    }
+   }
+  },
+  {
+   "name": "Part C: Multiply, then place the point",
+   "desc": "Multiply as if there were no decimal points. Then count the decimal places in both factors together. The product has that many decimal places. Write zeros in front when you run out of digits. Drop zeros at the end only after you have counted the places.",
+   "items": [
+    {
+     "id": "q6",
+     "q": "Multiply. Write each answer as a decimal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.056"
+       },
+       "label": "a",
+       "prompt": "0.7 × 0.08",
+       "tests": {
+        "ok": [
+         "0.056"
+        ],
+        "no": [
+         "0.56",
+         "0.0056",
+         "5.6",
+         "0.78"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "13.77"
+       },
+       "label": "b",
+       "prompt": "3.06 × 4.5",
+       "tests": {
+        "ok": [
+         "13.77",
+         "13.770"
+        ],
+        "no": [
+         "137.7",
+         "1.377",
+         "16.2",
+         "12.3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.04"
+       },
+       "label": "c",
+       "prompt": "0.16 × 0.25",
+       "tests": {
+        "ok": [
+         "0.04",
+         "0.0400",
+         ".04"
+        ],
+        "no": [
+         "0.4",
+         "0.004",
+         "0.41"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 7 × 8 = 56. There are one and two decimal places, three in all: 0.7 × 0.08 = 0.056",
+      "b) 306 × 45 = 13770. There are three decimal places in all: 3.06 × 4.5 = 13.770 = 13.77",
+      "c) 16 × 25 = 400. There are four decimal places in all: 0.16 × 0.25 = 0.0400 = 0.04",
+      "Answer: a) 0.056, b) 13.77, c) 0.04"
+     ],
+     "skill": "dec-mult",
+     "hint": "Leave the points out first. Count the places only at the end, and keep every zero until you have counted.",
+     "min": 5
+    },
+    {
+     "id": "q7",
+     "q": "Omar works out 2.4 × 0.3. He writes: \"24 × 3 = 72, so 2.4 × 0.3 = 7.2.\"",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "He used one decimal place, but the two factors have two in all",
+         "24 × 3 is not 72",
+         "He should have added 2.4 and 0.3",
+         "There is no mistake"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Is there a mistake? If so, what is it?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.72"
+       },
+       "label": "b",
+       "prompt": "What is 2.4 × 0.3?",
+       "tests": {
+        "ok": [
+         "0.72"
+        ],
+        "no": [
+         "7.2",
+         "0.072",
+         "2.7",
+         "72"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "100"
+       },
+       "label": "c",
+       "prompt": "Check with fractions: 24/10 × 3/10 = 72/?. What number replaces the question mark?",
+       "tests": {
+        "ok": [
+         "100"
+        ],
+        "no": [
+         "10",
+         "20",
+         "1000"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) There is one decimal place in 2.4 and one in 0.3, two in all. Omar gave his answer only one.",
+      "b) 2.4 × 0.3 = 0.72. This makes sense because 0.3 is less than 1, so the product must be less than 2.4.",
+      "c) 24/10 × 3/10 = 72/100, and 72 hundredths is 0.72",
+      "Answer: a) he used one place in place of two, b) 0.72, c) 100"
+     ],
+     "skill": "dec-mult",
+     "hint": "Compare his answer with 2.4. Should multiplying by 0.3 give more than 2.4 or less?",
+     "min": 4
+    },
+    {
+     "id": "q8",
+     "q": "Find each value. Write each answer as a whole number or a decimal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.008"
+       },
+       "label": "a",
+       "prompt": "0.2³",
+       "tests": {
+        "ok": [
+         "0.008"
+        ],
+        "no": [
+         "0.8",
+         "0.6",
+         "0.08",
+         "0.006"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2"
+       },
+       "label": "b",
+       "prompt": "1.5² − 0.5²",
+       "tests": {
+        "ok": [
+         "2",
+         "2.00"
+        ],
+        "no": [
+         "1",
+         "20",
+         "22",
+         "2.2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.006"
+       },
+       "label": "c",
+       "prompt": "0.04 × 0.15",
+       "tests": {
+        "ok": [
+         "0.006",
+         "0.0060"
+        ],
+        "no": [
+         "0.6",
+         "0.06",
+         "0.0006",
+         "0.19"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 0.2 × 0.2 = 0.04 and 0.04 × 0.2 = 0.008",
+      "b) 1.5 × 1.5 = 2.25 and 0.5 × 0.5 = 0.25",
+      "2.25 − 0.25 = 2",
+      "c) 4 × 15 = 60. There are four decimal places in all: 0.04 × 0.15 = 0.0060 = 0.006",
+      "Answer: a) 0.008, b) 2, c) 0.006"
+     ],
+     "skill": "dec-mult",
+     "hint": "Write each power as a multiplication first. Which of the factors are less than 1?",
+     "min": 5
+    }
+   ],
+   "learn": {
+    "title": "Count the places in both factors",
+    "where": [
+     "Shoppers, scientists and builders multiply decimals whenever an amount is not whole: 2.3 pounds at $1.40 a pound, or a floor 3.5 meters by 4.2 meters. The digits come from whole-number multiplying, which you already know. Only the point is new."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 264\" width=\"360\" height=\"264\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"264\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"98.0\" y=\"46.0\" width=\"200\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"98.0\" y=\"46.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"98.0\" y=\"66.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"98.0\" y=\"86.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"98.0\" y=\"106.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"98.0\" y=\"126.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"98.0\" y=\"146.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"98.0\" y=\"166.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"98.0\" y=\"186.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"98.0\" y=\"206.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"98.0\" y=\"226.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"118.0\" y=\"46.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"118.0\" y=\"66.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"118.0\" y=\"86.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"118.0\" y=\"106.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"118.0\" y=\"126.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"118.0\" y=\"146.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"118.0\" y=\"166.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"118.0\" y=\"186.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"118.0\" y=\"206.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"118.0\" y=\"226.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"138.0\" y=\"46.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"138.0\" y=\"66.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"138.0\" y=\"86.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"138.0\" y=\"106.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"138.0\" y=\"126.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"138.0\" y=\"146.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"138.0\" y=\"166.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"138.0\" y=\"186.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"138.0\" y=\"206.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"138.0\" y=\"226.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><line x1=\"118.0\" y1=\"46\" x2=\"118.0\" y2=\"246\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"138.0\" y1=\"46\" x2=\"138.0\" y2=\"246\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"158.0\" y1=\"46\" x2=\"158.0\" y2=\"246\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"178.0\" y1=\"46\" x2=\"178.0\" y2=\"246\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"198.0\" y1=\"46\" x2=\"198.0\" y2=\"246\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"218.0\" y1=\"46\" x2=\"218.0\" y2=\"246\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"238.0\" y1=\"46\" x2=\"238.0\" y2=\"246\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"258.0\" y1=\"46\" x2=\"258.0\" y2=\"246\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"278.0\" y1=\"46\" x2=\"278.0\" y2=\"246\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"98.0\" y1=\"66.0\" x2=\"298.0\" y2=\"66.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"98.0\" y1=\"86.0\" x2=\"298.0\" y2=\"86.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"98.0\" y1=\"106.0\" x2=\"298.0\" y2=\"106.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"98.0\" y1=\"126.0\" x2=\"298.0\" y2=\"126.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"98.0\" y1=\"146.0\" x2=\"298.0\" y2=\"146.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"98.0\" y1=\"166.0\" x2=\"298.0\" y2=\"166.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"98.0\" y1=\"186.0\" x2=\"298.0\" y2=\"186.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"98.0\" y1=\"206.0\" x2=\"298.0\" y2=\"206.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"98.0\" y1=\"226.0\" x2=\"298.0\" y2=\"226.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"98.0\" y=\"46.0\" width=\"200\" height=\"200\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"185.5\" y=\"34.0\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#4E5F69\">0.3</text><text x=\"63.0\" y=\"152.0\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#4E5F69\">0.6</text></svg>",
+      "alt": "A square cut into 100 small squares. 3 of 10 columns are shaded, and 6 of 10 rows of those columns are darker, so 18 small squares are dark.",
+      "text": "The whole square is 1, cut into 100 small squares. Take 0.3 of the way across and 0.6 of the way down. The dark part is 3 × 6 = 18 small squares out of 100, so 0.3 × 0.6 is 18 hundredths: 0.18."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 288\" width=\"360\" height=\"288\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"288\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"12\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"45.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"51.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"78.0\" y=\"40.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Multiply with no decimal</text><text x=\"78.0\" y=\"62.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">points: 52 × 14 = 728</text><path d=\"M180.0,82 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"100\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"133.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"139.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"78.0\" y=\"128.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Count the places: 5.2 has</text><text x=\"78.0\" y=\"150.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">one, 0.14 has two</text><path d=\"M180.0,170 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"188\" width=\"320\" height=\"88\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"232.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"238.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"78.0\" y=\"216.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">One and two make three, so</text><text x=\"78.0\" y=\"238.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">the answer has three places:</text><text x=\"78.0\" y=\"260.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">0.728</text></svg>",
+      "alt": "Three steps for 5.2 times 0.14: multiply 52 by 14 to get 728, count one and two decimal places, place the point to get 0.728.",
+      "text": "Tenths times hundredths gives thousandths. That is why the places add up."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 160\" width=\"360\" height=\"160\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"160\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"129.5\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"148.3\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"167.8\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">9</text><text x=\"186.6\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"206.0\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">54</text><text x=\"180.0\" y=\"58.3\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">for 0.06 × 0.9, count two places and one place</text><text x=\"152.5\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">0.054</text><text x=\"180.0\" y=\"114.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">three places are needed, so write a zero in</text><text x=\"180.0\" y=\"132.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">front of 54</text></svg>",
+      "alt": "For 0.06 times 0.9: 6 times 9 is 54, and three decimal places are needed, so the answer is 0.054.",
+      "text": "When the product has too few digits, put zeros in front until there are enough places: 0.06 × 0.9 = 0.054."
+     }
+    ],
+    "example": {
+     "q": "A ribbon costs $0.85 for each meter. How much do 2.4 meters cost?",
+     "steps": [
+      "Leave out the points: 85 × 24 = 2040",
+      "Count the places: 0.85 has two and 2.4 has one, three in all.",
+      "0.85 × 2.4 = 2.040",
+      "Size check: 2.4 meters at a little under $1 each is a little under $2.40."
+     ],
+     "answer": "$2.04"
+    }
+   }
+  },
+  {
+   "name": "Part D: Money and measuring",
+   "desc": "Money is written to two decimal places. The area of a rectangle is length times width, and the unit is square units.",
+   "items": [
+    {
+     "id": "q9",
+     "q": "Cheese costs $7.45 for each pound. Mr. Lee buys 1.6 pounds and pays with a $20 bill.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "11.92"
+       },
+       "label": "a",
+       "prompt": "How much does the cheese cost, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "11.92",
+         "$11.92",
+         "11.920"
+        ],
+        "no": [
+         "119.2",
+         "9.05",
+         "1.192",
+         "11.9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "8.08"
+       },
+       "label": "b",
+       "prompt": "How much change does he get, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "8.08",
+         "$8.08"
+        ],
+        "no": [
+         "11.92",
+         "8.8",
+         "9.08",
+         "12.55"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 745 × 16 = 11920. There are three decimal places in all: 7.45 × 1.6 = 11.920, which is $11.92",
+      "b) 20 − 11.92 = 8.08",
+      "Answer: a) $11.92, b) $8.08"
+     ],
+     "skill": "dec-mult-apply",
+     "hint": "Is 1.6 pounds more or less than one pound? Use that to judge your answer.",
+     "min": 4
+    },
+    {
+     "id": "q10",
+     "q": "A wall is 4.5 meters long and 2.6 meters high. It has one window, 1.2 meters wide and 0.9 meters high.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "11.7"
+       },
+       "label": "a",
+       "prompt": "What is the area of the whole wall, window included?",
+       "unit": "square meters",
+       "tests": {
+        "ok": [
+         "11.7",
+         "11.70"
+        ],
+        "no": [
+         "117",
+         "1.17",
+         "14.2",
+         "7.1"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1.08"
+       },
+       "label": "b",
+       "prompt": "What is the area of the window?",
+       "unit": "square meters",
+       "tests": {
+        "ok": [
+         "1.08"
+        ],
+        "no": [
+         "10.8",
+         "0.108",
+         "4.2",
+         "2.1"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "10.62"
+       },
+       "label": "c",
+       "prompt": "The window is not painted. How many square meters of wall are painted?",
+       "unit": "square meters",
+       "tests": {
+        "ok": [
+         "10.62"
+        ],
+        "no": [
+         "12.78",
+         "11.7",
+         "0.9",
+         "10.72"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 45 × 26 = 1170. There are two decimal places in all: 4.5 × 2.6 = 11.70 = 11.7",
+      "b) 12 × 9 = 108. There are two decimal places in all: 1.2 × 0.9 = 1.08",
+      "c) 11.70 − 1.08 = 10.62",
+      "Answer: a) 11.7, b) 1.08, c) 10.62 square meters"
+     ],
+     "skill": "dec-mult-apply",
+     "hint": "Sketch the wall and the window. Which area do you need to take away?",
+     "min": 6
+    }
+   ],
+   "learn": {
+    "title": "Decimals at the store and on the floor plan",
+    "where": [
+     "Food sold by weight is priced for one pound or one kilogram, so the scale at the store multiplies two decimals to get the price. Carpet and tiles are sold by the square meter, so workers multiply a length by a width."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 190\" width=\"360\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"190\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"72.8\" y=\"40.0\" width=\"176.0\" height=\"88.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"155.8\" y=\"92.0\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><rect x=\"248.8\" y=\"40.0\" width=\"70.4\" height=\"88.0\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"271.5\" y=\"92.0\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">0.8</text><rect x=\"72.8\" y=\"128.0\" width=\"176.0\" height=\"44.0\" fill=\"#FBE0CF\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"156.6\" y=\"158.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><rect x=\"248.8\" y=\"128.0\" width=\"70.4\" height=\"44.0\" fill=\"#F3C4A6\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"273.6\" y=\"158.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">0.4</text><text x=\"183.5\" y=\"30.0\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#4E5F69\">2.8</text><text x=\"37.8\" y=\"112.0\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#4E5F69\">1.5</text></svg>",
+      "alt": "A rectangle 2.8 long and 1.5 wide cut into four pieces with areas 2, 0.8, 1 and 0.4.",
+      "text": "A rug is 2.8 meters by 1.5 meters. Cut the length into 2 and 0.8, and the width into 1 and 0.5. The four pieces make 2 + 0.8 + 1 + 0.4 = 4.2 square meters. Multiplying gives the same: 28 × 15 = 420, two places, 4.20."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 142\" width=\"360\" height=\"142\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"142\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"83.6\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">3.2</text><text x=\"120.8\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"140.2\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">4.35</text><text x=\"189.7\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"209.1\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">13.920</text><text x=\"180.0\" y=\"58.3\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">three decimal places</text><text x=\"146.4\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">$13.92</text><text x=\"180.0\" y=\"114.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">money keeps two</text></svg>",
+      "alt": "3.2 times 4.35 is 13.920, written as 13 dollars and 92 cents.",
+      "text": "Money stops at cents. A zero at the end of a decimal changes nothing, so 13.920 dollars is $13.92."
+     }
+    ],
+    "example": {
+     "q": "Tiles cost $8.50 for each square meter. A bathroom floor is 2.2 meters by 1.5 meters. How much do the tiles cost?",
+     "steps": [
+      "Area: 2.2 × 1.5 = 3.30 square meters",
+      "Cost: 3.3 × 8.50 = 28.050"
+     ],
+     "answer": "$28.05"
+    }
+   }
+  },
+  {
+   "name": "Counting",
+   "desc": "For choices made one after another, multiply the number of choices at each step.",
+   "items": [
+    {
+     "id": "q11",
+     "q": "A shop makes phone cases in 4 colors: red, blue, green and black. A red, blue or green case has one of 3 patterns: dots, stripes or plain. Black cases come only in plain.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "10"
+       },
+       "prompt": "How many different cases can the shop make?",
+       "tests": {
+        "ok": [
+         "10"
+        ],
+        "no": [
+         "12",
+         "7",
+         "9",
+         "13"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Red, blue and green: 3 × 3 = 9",
+      "Black has only 1 kind, so 9 + 1 = 10",
+      "Answer: 10 cases"
+     ],
+     "skill": "count-multiply",
+     "hint": "Count the red cases first. Is it the same number for every color?",
+     "min": 3
+    },
+    {
+     "id": "q12",
+     "q": "A code for a school locker has three parts: first one letter (A, B, C or D), then one digit (1, 2 or 3), then one shape (circle or square). For example, B 3 circle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "24"
+       },
+       "prompt": "How many different codes can be made?",
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "9",
+         "12",
+         "14",
+         "10"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Letter and digit: 4 × 3 = 12",
+      "Each of those can end with 2 shapes: 12 × 2 = 24",
+      "Answer: 24 codes"
+     ],
+     "skill": "count-multiply",
+     "hint": "Try a smaller case. If the only letter were A, how many codes would there be?",
+     "min": 3
+    }
+   ],
+   "learn": {
+    "title": "From a tree to a multiplication",
+    "where": [
+     "Shops use this to know how many different products they must stock. A shirt sold in 5 colors and 4 sizes is already 20 different shirts."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 236\" width=\"360\" height=\"236\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"236\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"28\" y1=\"100.0\" x2=\"92\" y2=\"57.0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"98.0\" y=\"63.0\" font-size=\"16.0\" text-anchor=\"start\" fill=\"#1B6884\" font-weight=\"700\">tea</text><line x1=\"131.5\" y1=\"57.0\" x2=\"226\" y2=\"32.0\" stroke=\"#B9470B\" stroke-width=\"1.8\"/><text x=\"232.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">small</text><line x1=\"131.5\" y1=\"57.0\" x2=\"226\" y2=\"56.0\" stroke=\"#B9470B\" stroke-width=\"1.8\"/><text x=\"232.0\" y=\"61.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">medium</text><line x1=\"131.5\" y1=\"57.0\" x2=\"226\" y2=\"80.0\" stroke=\"#B9470B\" stroke-width=\"1.8\"/><text x=\"232.0\" y=\"85.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">large</text><line x1=\"28\" y1=\"100.0\" x2=\"92\" y2=\"143.0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"98.0\" y=\"149.0\" font-size=\"16.0\" text-anchor=\"start\" fill=\"#1B6884\" font-weight=\"700\">milk</text><line x1=\"140.6\" y1=\"143.0\" x2=\"226\" y2=\"118.0\" stroke=\"#B9470B\" stroke-width=\"1.8\"/><text x=\"232.0\" y=\"123.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">small</text><line x1=\"140.6\" y1=\"143.0\" x2=\"226\" y2=\"142.0\" stroke=\"#B9470B\" stroke-width=\"1.8\"/><text x=\"232.0\" y=\"147.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">medium</text><line x1=\"140.6\" y1=\"143.0\" x2=\"226\" y2=\"166.0\" stroke=\"#B9470B\" stroke-width=\"1.8\"/><text x=\"232.0\" y=\"171.0\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">large</text><text x=\"137.6\" y=\"214.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"155.6\" y=\"214.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"174.2\" y=\"214.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"192.1\" y=\"214.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"210.7\" y=\"214.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">6</text></svg>",
+      "alt": "A tree diagram. Tea branches to small, medium and large. Milk branches to small, medium and large.",
+      "text": "First choose the drink: 2 ways. From each drink, 3 branches go to the sizes. Count the tips of the branches: 2 groups of 3."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 150\" width=\"360\" height=\"150\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"150\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"61.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"96.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">2</text><text x=\"96.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">drinks</text><rect x=\"145.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"180.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">3</text><text x=\"180.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">sizes</text><rect x=\"229.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"264.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">3</text><text x=\"264.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">straws</text><text x=\"113.5\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"131.5\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"150.1\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"168.0\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"186.6\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"204.6\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"223.1\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">18</text></svg>",
+      "alt": "Three boxes in a row with 2, 3 and 3 choices.",
+      "text": "One more thing to choose means every tip splits again. With 3 kinds of straw, each of the 6 tips splits in 3."
+     }
+    ],
+    "example": {
+     "q": "A pizza has one of 2 crusts, one of 4 sauces and one of 2 cheeses. How many different pizzas are there?",
+     "steps": [
+      "Crust and sauce: 2 × 4 = 8",
+      "Each of those with 2 cheeses: 8 × 2 = 16"
+     ],
+     "answer": "16 different pizzas"
+    }
+   }
+  },
+  {
+   "name": "Part E: Real jobs",
+   "desc": "Real decisions. Find each number, compare, then decide and give your reason with the numbers.",
+   "items": [
+    {
+     "id": "q13",
+     "q": "A painter must cover a wall that is 6.4 meters long and 2.5 meters high with one coat of paint. One liter of paint covers 8.5 square meters. The painter has 1.8 liters left in the can.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "16"
+       },
+       "label": "a",
+       "prompt": "How many square meters is the wall?",
+       "unit": "square meters",
+       "tests": {
+        "ok": [
+         "16",
+         "16.00",
+         "16.0"
+        ],
+        "no": [
+         "160",
+         "1.6",
+         "8.9",
+         "17.8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "15.3"
+       },
+       "label": "b",
+       "prompt": "How many square meters can 1.8 liters cover?",
+       "unit": "square meters",
+       "tests": {
+        "ok": [
+         "15.3",
+         "15.30"
+        ],
+        "no": [
+         "153",
+         "1.53",
+         "10.3",
+         "6.7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, there is enough paint",
+         "No, the painter needs more paint"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Is there enough paint for one coat?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The wall is 16 square meters and the paint covers only 15.3 square meters. 15.3 is less than 16, so the painter is 0.7 square meters short and needs more paint.",
+        "look": "Names both areas (16 and 15.3 square meters) and says which is smaller."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use both areas."
+      }
+     ],
+     "a": [
+      "a) 6.4 × 2.5 = 16.00 = 16",
+      "b) 1.8 × 8.5 = 15.30 = 15.3",
+      "c) 15.3 is less than 16, and 16 − 15.3 = 0.7, so the paint is 0.7 square meters short.",
+      "Answer: no, because the wall is 16 square meters and the paint covers only 15.3."
+     ],
+     "skill": "dec-mult-apply",
+     "hint": "Two areas matter here: the one to be painted and the one the can covers.",
+     "real": true,
+     "min": 7
+    },
+    {
+     "id": "q14",
+     "q": "A family needs a taxi for a ride of 7.2 kilometers. Star Taxi charges $2.50 to start and $1.80 for each kilometer. City Taxi charges $4.10 to start and $1.55 for each kilometer.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "15.46"
+       },
+       "label": "a",
+       "prompt": "What does the ride cost with Star Taxi, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "15.46",
+         "$15.46"
+        ],
+        "no": [
+         "12.96",
+         "30.96",
+         "132.1",
+         "11.5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "15.26"
+       },
+       "label": "b",
+       "prompt": "What does the ride cost with City Taxi, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "15.26",
+         "$15.26"
+        ],
+        "no": [
+         "11.16",
+         "40.68",
+         "12.85",
+         "115.7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "City Taxi",
+         "Star Taxi",
+         "Either one, because the cost is the same"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Which taxi costs less for this ride?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "Star Taxi costs 2.50 + 12.96 = $15.46. City Taxi costs 4.10 + 11.16 = $15.26. $15.26 is less, so City Taxi saves $0.20.",
+        "look": "Names both total costs ($15.46 and $15.26), the difference ($0.20), and says which is less."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use both costs and the difference."
+      }
+     ],
+     "a": [
+      "a) 7.2 × 1.80 = 12.96",
+      "2.50 + 12.96 = 15.46",
+      "b) 7.2 × 1.55 = 11.16",
+      "4.10 + 11.16 = 15.26",
+      "c) 15.46 − 15.26 = 0.20",
+      "Answer: City Taxi, because $15.26 is $0.20 less than $15.46."
+     ],
+     "skill": "dec-mult-apply",
+     "hint": "The price to start is paid once. Which price is paid again for every kilometer?",
+     "real": true,
+     "min": 8
+    }
+   ],
+   "learn": {
+    "title": "Find the numbers, then decide",
+    "where": [
+     "Painters, drivers and shoppers all do this: work out the number for each choice, put the numbers side by side, and only then decide."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"252\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"12\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"45.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"51.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"78.0\" y=\"40.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Find each number the</text><text x=\"78.0\" y=\"62.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">decision needs</text><path d=\"M180.0,82 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"100\" width=\"320\" height=\"52\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"126.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"132.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"78.0\" y=\"132.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Compare the numbers</text><path d=\"M180.0,156 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"174\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"207.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"213.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"78.0\" y=\"202.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Decide, and give the reason</text><text x=\"78.0\" y=\"224.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">with the numbers</text></svg>",
+      "alt": "Three boxes joined by arrows: 1 find each number the decision needs, 2 compare the numbers, 3 decide and give the reason with the numbers.",
+      "text": "Every real job has three moves. A good reason names the numbers you compared."
+     }
+    ],
+    "example": {
+     "q": "Shop A sells rice at $2.35 for each kilogram. Shop B sells it at $2.20 for each kilogram, and the bus to Shop B costs $1.50. Which is cheaper for 4.5 kilograms?",
+     "steps": [
+      "Shop A: 4.5 × 2.35 = 10.575, about $10.58",
+      "Shop B: 4.5 × 2.20 = 9.90, and 9.90 + 1.50 = 11.40 with the bus",
+      "10.58 is less than 11.40"
+     ],
+     "answer": "Shop A, because $10.58 is less than $11.40."
+    },
+    "apply": true
+   }
+  },
+  {
+   "name": "Part F: Stretch",
+   "desc": "Competition-style problems. Try a few cases, keep a list, and look for what makes the answer bigger or smaller.",
+   "items": [
+    {
+     "id": "q15",
+     "q": "Use each of the digits 2, 3, 4 and 5 exactly once to fill the boxes: ▢.▢ × ▢.▢",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "22.36"
+       },
+       "label": "a",
+       "prompt": "What is the greatest product you can make?",
+       "tests": {
+        "ok": [
+         "22.36"
+        ],
+        "no": [
+         "22.26",
+         "21.84",
+         "20.8",
+         "23.4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "8.4"
+       },
+       "label": "b",
+       "prompt": "What is the smallest product you can make?",
+       "tests": {
+        "ok": [
+         "8.4",
+         "8.40"
+        ],
+        "no": [
+         "8.5",
+         "10.35",
+         "8.05",
+         "7.82"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "A digit in the ones place is worth ten times as much as the same digit in the tenths place, so the ones places matter most.",
+      "a) For the greatest product, put 5 and 4 in the ones places. Then try the two ways to place 3 and 2: 5.2 × 4.3 = 22.36 and 5.3 × 4.2 = 22.26. The first is greater.",
+      "b) For the smallest product, put 2 and 3 in the ones places. Then try the two ways to place 4 and 5: 2.4 × 3.5 = 8.40 and 2.5 × 3.4 = 8.50. The first is smaller.",
+      "Answer: a) 22.36, b) 8.4"
+     ],
+     "skill": "dec-mult",
+     "hint": "Which places matter most, the ones or the tenths? Fill those first, then compare the cases that are left.",
+     "stretch": true,
+     "min": 6
+    },
+    {
+     "id": "q16",
+     "q": "Start with 1 and keep multiplying by 0.5. The first product is 0.5, the second is 0.25, and so on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.0625"
+       },
+       "label": "a",
+       "prompt": "What is the fourth product?",
+       "tests": {
+        "ok": [
+         "0.0625"
+        ],
+        "no": [
+         "2",
+         "0.625",
+         "0.125",
+         "0.03125"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "7"
+       },
+       "label": "b",
+       "prompt": "Which product is the first one that is less than 0.01? Write its number in the list: 1 for the first, 2 for the second, and so on.",
+       "tests": {
+        "ok": [
+         "7"
+        ],
+        "no": [
+         "6",
+         "8",
+         "5",
+         "50"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.09"
+       },
+       "label": "c",
+       "prompt": "This one is a new problem. A positive number multiplied by itself gives 0.0081. What is the number?",
+       "tests": {
+        "ok": [
+         "0.09"
+        ],
+        "no": [
+         "0.9",
+         "0.009",
+         "0.00405",
+         "0.081"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 0.5, 0.25, 0.125, 0.0625. The fourth product is 0.0625.",
+      "b) Keep halving: 0.03125 is the fifth, 0.015625 is the sixth, and 0.0078125 is the seventh. The seventh is the first one below 0.01.",
+      "c) 9 × 9 = 81. The product has four decimal places, so each factor has two: 0.09 × 0.09 = 0.0081",
+      "Answer: a) 0.0625, b) 7, c) 0.09"
+     ],
+     "skill": "dec-mult",
+     "hint": "Write the list on your pad, one product under another. How does each number compare with the one before it?",
+     "stretch": true,
+     "min": 6
+    }
+   ],
+   "learn": {
+    "title": "Try cases and compare",
+    "where": [
+     "Contest problems often ask for the greatest, the smallest or the first. Trying every case takes too long, so decide which cases could win and compare only those."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 174\" width=\"360\" height=\"174\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"174\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"55.0\" y=\"14\" width=\"250.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"125.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Case</text><text x=\"250.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Product</text><rect x=\"55.0\" y=\"48.0\" width=\"250.0\" height=\"36.0\" fill=\"#FBE0CF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"96.8\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">6.1</text><text x=\"127.2\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"143.2\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">7</text><text x=\"232.5\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">42.7</text><rect x=\"55.0\" y=\"84.0\" width=\"250.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"96.8\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">7.1</text><text x=\"127.2\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"143.2\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"232.5\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">42.6</text><rect x=\"55.0\" y=\"120.0\" width=\"250.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"96.8\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">1.6</text><text x=\"127.2\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"143.2\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">7</text><text x=\"232.5\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">11.2</text></svg>",
+      "alt": "Three cases with the digits 1, 6 and 7: 6.1 times 7 is 42.7, 7.1 times 6 is 42.6, 1.6 times 7 is 11.2.",
+      "text": "Make the greatest product with the digits 1, 6 and 7 in ▢.▢ × ▢. The big digits belong in the ones places. That leaves only two cases worth checking, and they are close."
+     }
+    ],
+    "example": {
+     "q": "A number is multiplied by itself and the answer is 1.44. The number is positive. What is it?",
+     "steps": [
+      "Forget the point: 12 × 12 = 144",
+      "1.44 has two decimal places, so each factor has one.",
+      "1.2 × 1.2 = 1.44"
+     ],
+     "answer": "1.2"
+    },
+    "apply": true
+   }
+  }
+ ],
+ "n": 40,
+ "note": "To multiply decimals, multiply as if there were no decimal points, then give the product as many decimal places as the two factors have together. Check the size: multiplying by a number less than 1 makes a positive number smaller.",
+ "scene": {
+  "title": "Where you will see this",
+  "text": [
+   "Look at a price label on meat, cheese or fruit that was weighed at the store. The scale multiplied two decimals: the weight and the price for one pound. The same thing happens at a gas pump, where the number of gallons times the price of one gallon gives the total.",
+   "Builders and designers do it too. A floor is almost never a whole number of meters or feet each way, so the area comes from multiplying two decimals. A decimal point in the wrong place would make them buy ten times too much, or far too little."
+  ],
+  "ask": "Before you start: find a label or a receipt at home that shows a weight and a price for one pound or one kilogram. Estimate the total price first. Then check it with the printed total."
+ },
+ "scene_key": "Not graded. A meat, cheese or produce label shows the weight, the price for one pound and the total. A gas receipt works too. Look for an estimate made before the total is read.",
+ "min_questions": 12
+}

@@ -1,0 +1,1414 @@
+{
+ "schema": 1,
+ "id": "L043",
+ "kind": "lesson",
+ "subject": "math",
+ "strand": "Algebra",
+ "title": "Tables to Graphs",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4. Type an ordered pair with parentheses and a comma, like (2, 5). Type a rule like 5x + 2.",
+ "skills": {
+  "poly-missing": "Find a missing angle in a polygon",
+  "coord-read": "Read and locate points in all four quadrants",
+  "remainders": "What a remainder means",
+  "tab-rule": "Rules and tables",
+  "tab-graph": "Plot and read a table on a graph",
+  "graph-read": "What a graph tells you",
+  "graph-apply": "Tables and graphs in real problems",
+  "count-arrange": "Count orders in a line"
+ },
+ "sections": [
+  {
+   "name": "Part A: Review",
+   "desc": "Three problems from older lessons. Write your working, and read each question once more before you type.",
+   "items": [
+    {
+     "id": "q1",
+     "q": "Five angles of a polygon with 6 sides are 135°, 118°, 104°, 127° and 122°.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "114"
+       },
+       "prompt": "How many degrees is the sixth angle?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "114",
+         "114°"
+        ],
+        "no": [
+         "606",
+         "294",
+         "118",
+         "180"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 sides give 4 triangles: 4 × 180 = 720",
+      "135 + 118 + 104 + 127 + 122 = 606",
+      "720 − 606 = 114",
+      "Answer: 114°"
+     ],
+     "skill": "poly-missing",
+     "hint": "What do all the angles of this polygon add to?",
+     "tag": "Review of Lesson 42",
+     "min": 4
+    },
+    {
+     "id": "q2",
+     "q": "Point A is at (−4, 5). Move 7 units right and 8 units down to reach point B.",
+     "parts": [
+      {
+       "ans": {
+        "type": "pair",
+        "x": "3",
+        "y": "-3"
+       },
+       "label": "a",
+       "prompt": "Write the ordered pair for B.",
+       "tests": {
+        "ok": [
+         "(3, -3)",
+         "3,-3",
+         "(3, −3)"
+        ],
+        "no": [
+         "(-11, 13)",
+         "(4, -2)",
+         "(-3, 3)",
+         "(3, 13)",
+         "(-12, 12)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "pair",
+        "x": "3",
+        "y": "5"
+       },
+       "label": "b",
+       "prompt": "Point C has the same x-coordinate as B and the same y-coordinate as A. Write the ordered pair for C.",
+       "tests": {
+        "ok": [
+         "(3, 5)",
+         "3,5",
+         "(3, 5)"
+        ],
+        "no": [
+         "(-4, -3)",
+         "(5, 3)",
+         "(-4, 5)",
+         "(3, -3)"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Right changes x: −4 + 7 = 3",
+      "Down changes y: 5 − 8 = −3, so B is (3, −3)",
+      "b) The x-coordinate of B is 3 and the y-coordinate of A is 5, so C is (3, 5).",
+      "Answer: a) (3, −3), b) (3, 5)"
+     ],
+     "skill": "coord-read",
+     "hint": "Which coordinate does a move to the right change? Take the two moves one at a time.",
+     "tag": "Review of Lesson 39",
+     "min": 3
+    },
+    {
+     "id": "q3",
+     "q": "A school takes 173 students on a trip in vans. Each van holds 14 students. Every van is filled before the next one is used.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "13"
+       },
+       "label": "a",
+       "prompt": "How many vans are needed so that every student has a seat?",
+       "unit": "vans",
+       "tests": {
+        "ok": [
+         "13"
+        ],
+        "no": [
+         "12",
+         "14",
+         "5",
+         "12 5/14"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5"
+       },
+       "label": "b",
+       "prompt": "How many students ride in the last van?",
+       "unit": "students",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "14",
+         "9",
+         "12",
+         "4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "9"
+       },
+       "label": "c",
+       "prompt": "How many seats in the last van are empty?",
+       "unit": "seats",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "5",
+         "14",
+         "1",
+         "0"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "14 × 12 = 168, and 173 − 168 = 5, so 12 vans are full and 5 students are left.",
+      "a) The 5 students need a van too: 12 + 1 = 13",
+      "b) 5 students",
+      "c) 14 − 5 = 9",
+      "Answer: a) 13 vans, b) 5 students, c) 9 seats"
+     ],
+     "skill": "remainders",
+     "hint": "Divide first. Then ask what happens to the students who are left over.",
+     "tag": "Review of division",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "Part B: Rules and tables",
+   "desc": "A rule such as y = 2x + 5 tells how to get y from x. To find the rule from a table where x goes up by 1, see how much y goes up each time. That number multiplies x. Then find what must be added or taken away.",
+   "items": [
+    {
+     "id": "q4",
+     "q": "Use the rule y = 3x + 4.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "40"
+       },
+       "label": "a",
+       "prompt": "What is y when x is 12?",
+       "tests": {
+        "ok": [
+         "40"
+        ],
+        "no": [
+         "36",
+         "48",
+         "19",
+         "316"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "9"
+       },
+       "label": "b",
+       "prompt": "What is x when y is 31?",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "97",
+         "27",
+         "11",
+         "35"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 3 × 12 + 4 = 40",
+      "b) 3x + 4 = 31, so 3x = 27 and x = 9",
+      "Answer: a) 40, b) 9"
+     ],
+     "skill": "tab-rule",
+     "hint": "Read what the rule tells you to do, in order. If you know y, how can you undo those steps?",
+     "min": 3
+    },
+    {
+     "id": "q5",
+     "q": "The table follows one rule.",
+     "parts": [
+      {
+       "ans": {
+        "type": "expr",
+        "value": "5x-3"
+       },
+       "label": "a",
+       "prompt": "Write the rule. Type the part after the equals sign.",
+       "pre": "y =",
+       "tests": {
+        "ok": [
+         "5x-3",
+         "5x − 3"
+        ],
+        "no": [
+         "3x-5",
+         "5x",
+         "x+5",
+         "5x+3",
+         "5x+7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "47"
+       },
+       "label": "b",
+       "prompt": "What is y when x is 10?",
+       "tests": {
+        "ok": [
+         "47"
+        ],
+        "no": [
+         "50",
+         "53",
+         "27",
+         "37"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "17"
+       },
+       "label": "c",
+       "prompt": "What is x when y is 82?",
+       "tests": {
+        "ok": [
+         "17"
+        ],
+        "no": [
+         "85",
+         "407",
+         "16",
+         "79"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) y goes up by 5 each time, so the rule starts with 5x. For x = 2, 5 × 2 = 10, but y is 7, so 3 must be taken away: y = 5x − 3. Check x = 5: 5 × 5 − 3 = 22",
+      "b) 5 × 10 − 3 = 47",
+      "c) 5x − 3 = 82, so 5x = 85 and x = 17",
+      "Answer: a) y = 5x − 3, b) 47, c) 17"
+     ],
+     "skill": "tab-rule",
+     "hint": "One rule must work for every column of the table, not only for the first one.",
+     "min": 5,
+     "table": {
+      "head": [
+       "x",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "rows": [
+       [
+        "y",
+        "7",
+        "12",
+        "17",
+        "22"
+       ]
+      ]
+     }
+    }
+   ],
+   "learn": {
+    "title": "A rule is a machine",
+    "where": [
+     "The price of a taxi ride often follows a rule: a fixed amount to start, plus the same amount again for every mile. A computer turns that rule into a table in a moment.",
+     "Going the other way, from a table to the rule, is what scientists do when they measure something and look for the pattern."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 131\" width=\"360\" height=\"131\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"131\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"36.0\" y=\"30\" width=\"64\" height=\"46\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"68.0\" y=\"60.0\" font-size=\"21.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">3</text><line x1=\"106.0\" y1=\"53.0\" x2=\"138.0\" y2=\"53.0\" stroke=\"#B9470B\" stroke-width=\"2.5\"/><path d=\"M142.0,53.0 l-9,-6 v12 z\" fill=\"#B9470B\"/><text x=\"124.0\" y=\"24.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\"></text><rect x=\"148.0\" y=\"30\" width=\"64\" height=\"46\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"180.0\" y=\"60.0\" font-size=\"21.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">15</text><line x1=\"218.0\" y1=\"53.0\" x2=\"250.0\" y2=\"53.0\" stroke=\"#B9470B\" stroke-width=\"2.5\"/><path d=\"M254.0,53.0 l-9,-6 v12 z\" fill=\"#B9470B\"/><text x=\"236.0\" y=\"24.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\"></text><rect x=\"260.0\" y=\"30\" width=\"64\" height=\"46\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"292.0\" y=\"60.0\" font-size=\"21.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">17</text><text x=\"104.0\" y=\"110.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"124.6\" y=\"110.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"145.8\" y=\"110.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">5</text><text x=\"166.3\" y=\"110.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"187.5\" y=\"110.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"208.1\" y=\"110.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"229.3\" y=\"110.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">17</text></svg>",
+      "alt": "Three boxes joined by arrows: 3 goes in, 15 in the middle, 17 comes out.",
+      "text": "The rule y = 5x + 2. Put in x = 3. First multiply by 5, then add 2. Out comes y = 17."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 102\" width=\"360\" height=\"102\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"102\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"30.0\" y=\"14\" width=\"300.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"60.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">x</text><text x=\"120.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"180.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"240.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"300.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">4</text><rect x=\"30.0\" y=\"48.0\" width=\"300.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"54.9\" y=\"71.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">y</text><text x=\"114.7\" y=\"71.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">8</text><text x=\"169.4\" y=\"71.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">14</text><text x=\"229.4\" y=\"71.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">20</text><text x=\"289.4\" y=\"71.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">26</text></svg>",
+      "alt": "A table with x 1, 2, 3, 4 in the top row and y 8, 14, 20, 26 below.",
+      "text": "Now find the rule. Each time x goes up by 1, y goes up by 6. So the rule has 6x in it."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 198\" width=\"360\" height=\"198\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"198\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"135.6\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"154.4\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"173.9\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"192.7\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"212.2\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"180.0\" y=\"58.3\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">but y is 8, so 2 is missing</text><text x=\"116.5\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"135.3\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"154.7\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"173.6\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"193.0\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"211.9\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"231.3\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">8</text><text x=\"180.0\" y=\"114.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">test it on the first column</text><text x=\"110.3\" y=\"150.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"129.2\" y=\"150.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"148.6\" y=\"150.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"167.5\" y=\"150.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"186.9\" y=\"150.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"205.7\" y=\"150.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"225.2\" y=\"150.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">26</text><text x=\"180.0\" y=\"170.5\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">and on the last column</text></svg>",
+      "alt": "6 times 1 is 6, but y is 8. 6 times 1 plus 2 is 8. 6 times 4 plus 2 is 26.",
+      "text": "Compare 6x with the real y to find what is missing or too much. The rule is y = 6x + 2. One test is not enough, so check a second column."
+     }
+    ],
+    "example": {
+     "q": "A bowling alley charges $3 for shoes and $7 for each game. What do 6 games cost, and how many games cost $59?",
+     "steps": [
+      "The rule is y = 7x + 3.",
+      "6 games: 7 × 6 + 3 = 45",
+      "7x + 3 = 59, so 7x = 56 and x = 8"
+     ],
+     "answer": "$45 for 6 games, and 8 games for $59"
+    }
+   }
+  },
+  {
+   "name": "Part C: From a table to a graph",
+   "desc": "Every column of the table is one point: x tells how far to go right, and y tells how far to go up. When y changes by the same amount for each step of x, the points lie on a straight line.",
+   "items": [
+    {
+     "id": "q6",
+     "q": "Think about the graph of y = 2x − 1.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "(7, 13)",
+         "(9, 17)",
+         "(8, 14)",
+         "(12, 23)"
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "Which point is not on the graph?"
+      },
+      {
+       "ans": {
+        "type": "pair",
+        "x": "10",
+        "y": "19"
+       },
+       "label": "b",
+       "prompt": "Write the point of this graph that has a y-coordinate of 19.",
+       "tests": {
+        "ok": [
+         "(10, 19)",
+         "10,19",
+         "(10, 19)"
+        ],
+        "no": [
+         "(19, 10)",
+         "(19, 37)",
+         "(9, 19)",
+         "(10, 21)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The points are (1, 1), (2, 3), (3, 5), (4, 7) and (5, 9). They lie on one straight line, because y goes up by 2 for each step of 1 in x.",
+        "look": "Five right points, each one plotted right first and then up, and the words straight line."
+       },
+       "label": "c",
+       "prompt": "On grid paper, make a table for x = 1, 2, 3, 4 and 5 and plot the five points. Then type the five ordered pairs and say what you see."
+      }
+     ],
+     "a": [
+      "a) For x = 8 the rule gives 2 × 8 − 1 = 15, not 14, so (8, 14) is not on the graph.",
+      "b) 2x − 1 = 19, so 2x = 20 and x = 10. The point is (10, 19).",
+      "c) 2 × 1 − 1 = 1, 2 × 2 − 1 = 3, 2 × 3 − 1 = 5, 2 × 4 − 1 = 7, 2 × 5 − 1 = 9",
+      "The five points lie on one straight line.",
+      "Answer: a) (8, 14), b) (10, 19), c) (1, 1), (2, 3), (3, 5), (4, 7), (5, 9)"
+     ],
+     "skill": "tab-graph",
+     "hint": "A point is on the graph when its x and y fit the rule. Test one point at a time.",
+     "min": 8
+    },
+    {
+     "id": "q7",
+     "q": "The graph shows the height of a plant. The plant keeps growing in the same way.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "9"
+       },
+       "label": "a",
+       "prompt": "How tall is the plant after 3 weeks?",
+       "unit": "cm",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "3",
+         "8",
+         "11",
+         "7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "expr",
+        "value": "2x+3"
+       },
+       "label": "b",
+       "prompt": "Write the rule. Type the part after the equals sign.",
+       "pre": "y =",
+       "tests": {
+        "ok": [
+         "2x+3",
+         "2x + 3"
+        ],
+        "no": [
+         "3x+2",
+         "2x",
+         "x+2",
+         "2x+5",
+         "5x"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "33"
+       },
+       "label": "c",
+       "prompt": "How tall will the plant be after 15 weeks?",
+       "unit": "cm",
+       "tests": {
+        "ok": [
+         "33"
+        ],
+        "no": [
+         "30",
+         "45",
+         "47",
+         "6"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Go right to 3, then up to the dot. It is level with 9.",
+      "b) The plant grows 2 cm each week, and it is 3 cm tall at week 0: y = 2x + 3. Check x = 4: 2 × 4 + 3 = 11",
+      "c) 2 × 15 + 3 = 33",
+      "Answer: a) 9 cm, b) y = 2x + 3, c) 33 cm"
+     ],
+     "skill": "tab-graph",
+     "hint": "How tall was the plant at the very start? How much taller is each dot than the one before it?",
+     "min": 5,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 330\" width=\"420\" height=\"330\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"58.0\" y1=\"278\" x2=\"58.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"58.0\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">0</text><line x1=\"114.7\" y1=\"278\" x2=\"114.7\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"114.7\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">1</text><line x1=\"171.3\" y1=\"278\" x2=\"171.3\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"171.3\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"228.0\" y1=\"278\" x2=\"228.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"228.0\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"284.7\" y1=\"278\" x2=\"284.7\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"284.7\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"341.3\" y1=\"278\" x2=\"341.3\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"341.3\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"398.0\" y1=\"278\" x2=\"398.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"398.0\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"58\" y1=\"278.0\" x2=\"398\" y2=\"278.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"283.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">0</text><line x1=\"58\" y1=\"259.2\" x2=\"398\" y2=\"259.2\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"264.2\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">1</text><line x1=\"58\" y1=\"240.5\" x2=\"398\" y2=\"240.5\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"245.5\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">2</text><line x1=\"58\" y1=\"221.7\" x2=\"398\" y2=\"221.7\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"226.7\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">3</text><line x1=\"58\" y1=\"202.9\" x2=\"398\" y2=\"202.9\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"207.9\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"58\" y1=\"184.2\" x2=\"398\" y2=\"184.2\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"189.2\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">5</text><line x1=\"58\" y1=\"165.4\" x2=\"398\" y2=\"165.4\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"170.4\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">6</text><line x1=\"58\" y1=\"146.6\" x2=\"398\" y2=\"146.6\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"151.6\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">7</text><line x1=\"58\" y1=\"127.8\" x2=\"398\" y2=\"127.8\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"132.8\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">8</text><line x1=\"58\" y1=\"109.1\" x2=\"398\" y2=\"109.1\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"114.1\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">9</text><line x1=\"58\" y1=\"90.3\" x2=\"398\" y2=\"90.3\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"95.3\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">10</text><line x1=\"58\" y1=\"71.5\" x2=\"398\" y2=\"71.5\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"76.5\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">11</text><line x1=\"58\" y1=\"52.8\" x2=\"398\" y2=\"52.8\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"57.8\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">12</text><line x1=\"58\" y1=\"34.0\" x2=\"398\" y2=\"34.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"39.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">13</text><line x1=\"58\" y1=\"278\" x2=\"406\" y2=\"278\" stroke=\"#13212B\" stroke-width=\"2.2\"/><line x1=\"58\" y1=\"278\" x2=\"58\" y2=\"26\" stroke=\"#13212B\" stroke-width=\"2.2\"/><text x=\"228.0\" y=\"318.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">weeks (x)</text><text x=\"8.0\" y=\"18.0\" font-size=\"14.0\" text-anchor=\"start\" fill=\"#4E5F69\" font-weight=\"700\">height in cm (y)</text><circle cx=\"58.0\" cy=\"221.7\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"114.7\" cy=\"184.2\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"171.3\" cy=\"146.6\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"228.0\" cy=\"109.1\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"284.7\" cy=\"71.5\" r=\"5.5\" fill=\"#1B6884\"/></svg>",
+       "alt": "A graph with weeks from 0 to 6 across the bottom and height in centimeters from 0 to 13 up the side. Five dots are plotted, one for each week from 0 to 4. They rise in a straight line. Their heights must be read from the grid."
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "q": "Mia plots the points from this table. Her graph is shown. One of her points is in the wrong place.",
+     "parts": [
+      {
+       "ans": {
+        "type": "pair",
+        "x": "6",
+        "y": "2"
+       },
+       "label": "a",
+       "prompt": "Write the ordered pair of the point that is in the wrong place, as Mia plotted it.",
+       "tests": {
+        "ok": [
+         "(6, 2)",
+         "6,2",
+         "(6, 2)"
+        ],
+        "no": [
+         "(2, 6)",
+         "(1, 3)",
+         "(4, 12)",
+         "(3, 9)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "pair",
+        "x": "2",
+        "y": "6"
+       },
+       "label": "b",
+       "prompt": "Write the ordered pair that she should have plotted.",
+       "tests": {
+        "ok": [
+         "(2, 6)",
+         "2,6",
+         "(2, 6)"
+        ],
+        "no": [
+         "(6, 2)",
+         "(2, 5)",
+         "(6, 18)",
+         "(2, 2)"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "She counted one unit too many",
+         "She went right by the y-value and up by the x-value",
+         "She multiplied by the wrong number",
+         "She used negative numbers"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "What did Mia do wrong?"
+      }
+     ],
+     "a": [
+      "a) Three points lie on a straight line. The dot at (6, 2) does not.",
+      "b) The table has x = 2 with y = 6, so the point is (2, 6): 2 right and 6 up.",
+      "c) She went 6 right and 2 up, so she used y first and x second.",
+      "Answer: a) (6, 2), b) (2, 6), c) she swapped the two numbers"
+     ],
+     "skill": "tab-graph",
+     "hint": "Check each column of the table against the dots.",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 330\" width=\"420\" height=\"330\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"58.0\" y1=\"278\" x2=\"58.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"58.0\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">0</text><line x1=\"106.6\" y1=\"278\" x2=\"106.6\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"106.6\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">1</text><line x1=\"155.1\" y1=\"278\" x2=\"155.1\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"155.1\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"203.7\" y1=\"278\" x2=\"203.7\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"203.7\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"252.3\" y1=\"278\" x2=\"252.3\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"252.3\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"300.9\" y1=\"278\" x2=\"300.9\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"300.9\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"349.4\" y1=\"278\" x2=\"349.4\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"349.4\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"398.0\" y1=\"278\" x2=\"398.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"398.0\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">7</text><line x1=\"58\" y1=\"278.0\" x2=\"398\" y2=\"278.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"283.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">0</text><line x1=\"58\" y1=\"259.2\" x2=\"398\" y2=\"259.2\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"264.2\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">1</text><line x1=\"58\" y1=\"240.5\" x2=\"398\" y2=\"240.5\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"245.5\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">2</text><line x1=\"58\" y1=\"221.7\" x2=\"398\" y2=\"221.7\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"226.7\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">3</text><line x1=\"58\" y1=\"202.9\" x2=\"398\" y2=\"202.9\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"207.9\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"58\" y1=\"184.2\" x2=\"398\" y2=\"184.2\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"189.2\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">5</text><line x1=\"58\" y1=\"165.4\" x2=\"398\" y2=\"165.4\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"170.4\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">6</text><line x1=\"58\" y1=\"146.6\" x2=\"398\" y2=\"146.6\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"151.6\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">7</text><line x1=\"58\" y1=\"127.8\" x2=\"398\" y2=\"127.8\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"132.8\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">8</text><line x1=\"58\" y1=\"109.1\" x2=\"398\" y2=\"109.1\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"114.1\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">9</text><line x1=\"58\" y1=\"90.3\" x2=\"398\" y2=\"90.3\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"95.3\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">10</text><line x1=\"58\" y1=\"71.5\" x2=\"398\" y2=\"71.5\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"76.5\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">11</text><line x1=\"58\" y1=\"52.8\" x2=\"398\" y2=\"52.8\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"57.8\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">12</text><line x1=\"58\" y1=\"34.0\" x2=\"398\" y2=\"34.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"39.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">13</text><line x1=\"58\" y1=\"278\" x2=\"406\" y2=\"278\" stroke=\"#13212B\" stroke-width=\"2.2\"/><line x1=\"58\" y1=\"278\" x2=\"58\" y2=\"26\" stroke=\"#13212B\" stroke-width=\"2.2\"/><text x=\"228.0\" y=\"318.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">x</text><text x=\"8.0\" y=\"18.0\" font-size=\"14.0\" text-anchor=\"start\" fill=\"#4E5F69\" font-weight=\"700\">y</text><circle cx=\"106.6\" cy=\"221.7\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"349.4\" cy=\"240.5\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"203.7\" cy=\"109.1\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"252.3\" cy=\"52.8\" r=\"5.5\" fill=\"#1B6884\"/></svg>",
+       "alt": "A graph with x from 0 to 7 and y from 0 to 13. Four dots are plotted. Three of them lie on one straight line that starts at the corner, and one dot lies far below that line on the right."
+      }
+     ],
+     "table": {
+      "head": [
+       "x",
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "rows": [
+       [
+        "y",
+        "3",
+        "6",
+        "9",
+        "12"
+       ]
+      ]
+     }
+    }
+   ],
+   "learn": {
+    "title": "Every column is a point",
+    "where": [
+     "Weather apps, sports apps and doctors turn tables of numbers into graphs because the eye sees a pattern much faster than it can read a table."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\" width=\"360\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"300\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"58.0\" y1=\"248\" x2=\"58.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"58.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">0</text><line x1=\"104.7\" y1=\"248\" x2=\"104.7\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"104.7\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">1</text><line x1=\"151.3\" y1=\"248\" x2=\"151.3\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"151.3\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"198.0\" y1=\"248\" x2=\"198.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"198.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"244.7\" y1=\"248\" x2=\"244.7\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"244.7\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"291.3\" y1=\"248\" x2=\"291.3\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"291.3\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"338.0\" y1=\"248\" x2=\"338.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"338.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"58\" y1=\"248.0\" x2=\"338\" y2=\"248.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"253.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">0</text><line x1=\"58\" y1=\"226.6\" x2=\"338\" y2=\"226.6\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"231.6\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">1</text><line x1=\"58\" y1=\"205.2\" x2=\"338\" y2=\"205.2\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"210.2\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">2</text><line x1=\"58\" y1=\"183.8\" x2=\"338\" y2=\"183.8\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"188.8\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">3</text><line x1=\"58\" y1=\"162.4\" x2=\"338\" y2=\"162.4\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"167.4\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"58\" y1=\"141.0\" x2=\"338\" y2=\"141.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"146.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">5</text><line x1=\"58\" y1=\"119.6\" x2=\"338\" y2=\"119.6\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"124.6\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">6</text><line x1=\"58\" y1=\"98.2\" x2=\"338\" y2=\"98.2\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"103.2\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">7</text><line x1=\"58\" y1=\"76.8\" x2=\"338\" y2=\"76.8\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"81.8\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">8</text><line x1=\"58\" y1=\"55.4\" x2=\"338\" y2=\"55.4\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"60.4\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">9</text><line x1=\"58\" y1=\"34.0\" x2=\"338\" y2=\"34.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"39.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">10</text><line x1=\"58\" y1=\"248\" x2=\"346\" y2=\"248\" stroke=\"#13212B\" stroke-width=\"2.2\"/><line x1=\"58\" y1=\"248\" x2=\"58\" y2=\"26\" stroke=\"#13212B\" stroke-width=\"2.2\"/><text x=\"198.0\" y=\"288.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">x</text><text x=\"8.0\" y=\"18.0\" font-size=\"14.0\" text-anchor=\"start\" fill=\"#4E5F69\" font-weight=\"700\">y</text><circle cx=\"244.7\" cy=\"76.8\" r=\"5.5\" fill=\"#1B6884\"/><text x=\"253.7\" y=\"68.8\" font-size=\"14.0\" text-anchor=\"start\" fill=\"#1B6884\" font-weight=\"700\">(4, 8)</text></svg>",
+      "alt": "One dot on a graph at 4 across and 8 up, labeled (4, 8).",
+      "text": "One column of a table has x = 4 and y = 8. Start at the corner. Go 4 right, then 8 up, and make a dot. Left or right comes first, then up or down."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\" width=\"360\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"300\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"58.0\" y1=\"248\" x2=\"58.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"58.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">0</text><line x1=\"104.7\" y1=\"248\" x2=\"104.7\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"104.7\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">1</text><line x1=\"151.3\" y1=\"248\" x2=\"151.3\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"151.3\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"198.0\" y1=\"248\" x2=\"198.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"198.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"244.7\" y1=\"248\" x2=\"244.7\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"244.7\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"291.3\" y1=\"248\" x2=\"291.3\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"291.3\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"338.0\" y1=\"248\" x2=\"338.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"338.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"58\" y1=\"248.0\" x2=\"338\" y2=\"248.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"253.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">0</text><line x1=\"58\" y1=\"226.6\" x2=\"338\" y2=\"226.6\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"231.6\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">1</text><line x1=\"58\" y1=\"205.2\" x2=\"338\" y2=\"205.2\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"210.2\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">2</text><line x1=\"58\" y1=\"183.8\" x2=\"338\" y2=\"183.8\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"188.8\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">3</text><line x1=\"58\" y1=\"162.4\" x2=\"338\" y2=\"162.4\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"167.4\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"58\" y1=\"141.0\" x2=\"338\" y2=\"141.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"146.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">5</text><line x1=\"58\" y1=\"119.6\" x2=\"338\" y2=\"119.6\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"124.6\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">6</text><line x1=\"58\" y1=\"98.2\" x2=\"338\" y2=\"98.2\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"103.2\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">7</text><line x1=\"58\" y1=\"76.8\" x2=\"338\" y2=\"76.8\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"81.8\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">8</text><line x1=\"58\" y1=\"55.4\" x2=\"338\" y2=\"55.4\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"60.4\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">9</text><line x1=\"58\" y1=\"34.0\" x2=\"338\" y2=\"34.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"39.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">10</text><line x1=\"58\" y1=\"248\" x2=\"346\" y2=\"248\" stroke=\"#13212B\" stroke-width=\"2.2\"/><line x1=\"58\" y1=\"248\" x2=\"58\" y2=\"26\" stroke=\"#13212B\" stroke-width=\"2.2\"/><text x=\"198.0\" y=\"288.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">x</text><text x=\"8.0\" y=\"18.0\" font-size=\"14.0\" text-anchor=\"start\" fill=\"#4E5F69\" font-weight=\"700\">y</text><polyline points=\"104.7,141.0 151.3,119.6 198.0,98.2 244.7,76.8\" fill=\"none\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"104.7\" cy=\"141.0\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"151.3\" cy=\"119.6\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"198.0\" cy=\"98.2\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"244.7\" cy=\"76.8\" r=\"5.5\" fill=\"#1B6884\"/></svg>",
+      "alt": "Four dots that rise in a straight line: 1 across 5 up, 2 across 6 up, 3 across 7 up, 4 across 8 up.",
+      "text": "Here are the points of y = x + 4 for x = 1, 2, 3 and 4. Each step right goes up by the same amount, so the dots line up. A dot off the line means a mistake somewhere."
+     }
+    ],
+    "example": {
+     "q": "Is the point (7, 30) on the graph of y = 4x + 1?",
+     "steps": [
+      "Put x = 7 into the rule: 4 × 7 + 1 = 29",
+      "The rule gives 29, not 30."
+     ],
+     "answer": "No. The point on the graph is (7, 29)."
+    }
+   }
+  },
+  {
+   "name": "Part D: What the graph tells you",
+   "desc": "The y-value at x = 0 is the start. The change in y for each step of 1 in x is the steady rate. When x goes up by more than 1 in the table, divide the change in y by the change in x.",
+   "items": [
+    {
+     "id": "q9",
+     "q": "A candle is lit at hour 0. The graph shows its height for the first 5 hours. It keeps burning in the same way.",
+     "parts": [
+      {
+       "ans": {
+        "type": "expr",
+        "value": "28-4x"
+       },
+       "label": "a",
+       "prompt": "Let x be the hours and y the height in cm. Write the rule. Type the part after the equals sign.",
+       "pre": "y =",
+       "tests": {
+        "ok": [
+         "28-4x",
+         "28 − 4x"
+        ],
+        "no": [
+         "28+4x",
+         "4x-28",
+         "24x",
+         "28-x",
+         "4x"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "b",
+       "prompt": "How tall is the candle after 5 and a half hours?",
+       "unit": "cm",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "8",
+         "4",
+         "50",
+         "22"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "pair",
+        "x": "7",
+        "y": "0"
+       },
+       "label": "c",
+       "prompt": "Write the ordered pair for the point where the graph will meet the x-axis.",
+       "tests": {
+        "ok": [
+         "(7, 0)",
+         "7,0",
+         "(7, 0)"
+        ],
+        "no": [
+         "(0, 7)",
+         "(0, 28)",
+         "(28, 0)",
+         "(7, 28)",
+         "(6, 0)"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) At x = 0 the height is 28. Each hour it drops by 4: y = 28 − 4x. Check x = 5: 28 − 4 × 5 = 8",
+      "b) 28 − 4 × 5.5 = 28 − 22 = 6",
+      "c) On the x-axis the height is 0, so the candle is gone: 28 ÷ 4 = 7 hours. The point is (7, 0).",
+      "Answer: a) y = 28 − 4x, b) 6 cm, c) (7, 0)"
+     ],
+     "skill": "graph-read",
+     "hint": "What does a height of 0 mean for the candle? When does that happen?",
+     "min": 5,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 330\" width=\"420\" height=\"330\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"58.0\" y1=\"278\" x2=\"58.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"58.0\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">0</text><line x1=\"114.7\" y1=\"278\" x2=\"114.7\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"114.7\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">1</text><line x1=\"171.3\" y1=\"278\" x2=\"171.3\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"171.3\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"228.0\" y1=\"278\" x2=\"228.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"228.0\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"284.7\" y1=\"278\" x2=\"284.7\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"284.7\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"341.3\" y1=\"278\" x2=\"341.3\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"341.3\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"398.0\" y1=\"278\" x2=\"398.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"398.0\" y=\"295.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"58\" y1=\"278.0\" x2=\"398\" y2=\"278.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"283.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">0</text><line x1=\"58\" y1=\"247.5\" x2=\"398\" y2=\"247.5\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"252.5\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"58\" y1=\"217.0\" x2=\"398\" y2=\"217.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"222.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">8</text><line x1=\"58\" y1=\"186.5\" x2=\"398\" y2=\"186.5\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"191.5\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">12</text><line x1=\"58\" y1=\"156.0\" x2=\"398\" y2=\"156.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"161.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">16</text><line x1=\"58\" y1=\"125.5\" x2=\"398\" y2=\"125.5\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"130.5\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">20</text><line x1=\"58\" y1=\"95.0\" x2=\"398\" y2=\"95.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"100.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">24</text><line x1=\"58\" y1=\"64.5\" x2=\"398\" y2=\"64.5\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"69.5\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">28</text><line x1=\"58\" y1=\"34.0\" x2=\"398\" y2=\"34.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"39.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">32</text><line x1=\"58\" y1=\"278\" x2=\"406\" y2=\"278\" stroke=\"#13212B\" stroke-width=\"2.2\"/><line x1=\"58\" y1=\"278\" x2=\"58\" y2=\"26\" stroke=\"#13212B\" stroke-width=\"2.2\"/><text x=\"228.0\" y=\"318.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">hours (x)</text><text x=\"8.0\" y=\"18.0\" font-size=\"14.0\" text-anchor=\"start\" fill=\"#4E5F69\" font-weight=\"700\">height in cm (y)</text><circle cx=\"58.0\" cy=\"64.5\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"114.7\" cy=\"95.0\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"171.3\" cy=\"125.5\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"228.0\" cy=\"156.0\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"284.7\" cy=\"186.5\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"341.3\" cy=\"217.0\" r=\"5.5\" fill=\"#1B6884\"/></svg>",
+       "alt": "A graph with hours from 0 to 6 across the bottom and height in centimeters from 0 to 32 up the side. Six dots are plotted, one for each hour from 0 to 5. They fall in a straight line. Their heights must be read from the grid."
+      }
+     ]
+    },
+    {
+     "id": "q10",
+     "q": "The table follows one straight-line rule. Look at how x changes.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3"
+       },
+       "label": "a",
+       "prompt": "How much does y change when x goes up by 1?",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "12",
+         "18",
+         "4",
+         "6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "50"
+       },
+       "label": "b",
+       "prompt": "What number goes in place of the question mark?",
+       "tests": {
+        "ok": [
+         "50"
+        ],
+        "no": [
+         "59",
+         "53",
+         "44",
+         "56"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "expr",
+        "value": "3x+5"
+       },
+       "label": "c",
+       "prompt": "Write the rule. Type the part after the equals sign.",
+       "pre": "y =",
+       "tests": {
+        "ok": [
+         "3x+5",
+         "3x + 5"
+        ],
+        "no": [
+         "3x+11",
+         "12x+5",
+         "3x",
+         "5x+3",
+         "3x+9"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) From x = 2 to x = 6 there are 4 steps, and y goes up by 23 − 11 = 12. For one step that is 12 ÷ 4 = 3",
+      "b) From x = 12 to x = 15 there are 3 steps: 41 + 3 × 3 = 50",
+      "c) At x = 2, y is 11. Go back 2 steps to x = 0: 11 − 2 × 3 = 5, so y = 3x + 5. Check x = 12: 3 × 12 + 5 = 41",
+      "Answer: a) 3, b) 50, c) y = 3x + 5"
+     ],
+     "skill": "graph-read",
+     "hint": "Are the steps in the top row all the same size?",
+     "min": 5,
+     "table": {
+      "head": [
+       "x",
+       "2",
+       "6",
+       "12",
+       "15"
+      ],
+      "rows": [
+       [
+        "y",
+        "11",
+        "23",
+        "41",
+        "?"
+       ]
+      ]
+     }
+    }
+   ],
+   "learn": {
+    "title": "Start, steady change, and the end",
+    "where": [
+     "A phone battery that loses the same amount each hour, a bathtub that drains, a fuel tank on a long flight: one look at the graph tells you where it started, how fast it changes and when it runs out."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\" width=\"360\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"300\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"58.0\" y1=\"248\" x2=\"58.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"58.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">0</text><line x1=\"98.0\" y1=\"248\" x2=\"98.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"98.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">1</text><line x1=\"138.0\" y1=\"248\" x2=\"138.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"138.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"178.0\" y1=\"248\" x2=\"178.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"178.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"218.0\" y1=\"248\" x2=\"218.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"218.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"258.0\" y1=\"248\" x2=\"258.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"258.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"298.0\" y1=\"248\" x2=\"298.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"298.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"338.0\" y1=\"248\" x2=\"338.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"338.0\" y=\"265.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">7</text><line x1=\"58\" y1=\"248.0\" x2=\"338\" y2=\"248.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"253.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">0</text><line x1=\"58\" y1=\"212.3\" x2=\"338\" y2=\"212.3\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"217.3\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">2</text><line x1=\"58\" y1=\"176.7\" x2=\"338\" y2=\"176.7\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"181.7\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">4</text><line x1=\"58\" y1=\"141.0\" x2=\"338\" y2=\"141.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"146.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">6</text><line x1=\"58\" y1=\"105.3\" x2=\"338\" y2=\"105.3\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"110.3\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">8</text><line x1=\"58\" y1=\"69.7\" x2=\"338\" y2=\"69.7\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"74.7\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">10</text><line x1=\"58\" y1=\"34.0\" x2=\"338\" y2=\"34.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"51.0\" y=\"39.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">12</text><line x1=\"58\" y1=\"248\" x2=\"346\" y2=\"248\" stroke=\"#13212B\" stroke-width=\"2.2\"/><line x1=\"58\" y1=\"248\" x2=\"58\" y2=\"26\" stroke=\"#13212B\" stroke-width=\"2.2\"/><text x=\"198.0\" y=\"288.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">hours</text><text x=\"8.0\" y=\"18.0\" font-size=\"14.0\" text-anchor=\"start\" fill=\"#4E5F69\" font-weight=\"700\">liters</text><polyline points=\"58.0,69.7 98.0,105.3 138.0,141.0 178.0,176.7 218.0,212.3 258.0,248.0\" fill=\"none\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"58.0\" cy=\"69.7\" r=\"5.5\" fill=\"#1B6884\"/><text x=\"67.0\" y=\"61.7\" font-size=\"14.0\" text-anchor=\"start\" fill=\"#1B6884\" font-weight=\"700\">start</text><circle cx=\"98.0\" cy=\"105.3\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"138.0\" cy=\"141.0\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"178.0\" cy=\"176.7\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"218.0\" cy=\"212.3\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"258.0\" cy=\"248.0\" r=\"5.5\" fill=\"#1B6884\"/><text x=\"267.0\" y=\"240.0\" font-size=\"14.0\" text-anchor=\"start\" fill=\"#1B6884\" font-weight=\"700\">empty</text></svg>",
+      "alt": "Dots that fall in a straight line from 10 at hour 0 to 0 at hour 5. The first is marked start and the last is marked empty.",
+      "text": "A leaking bucket. At x = 0 the graph shows the start: 10 liters. It loses 2 liters each hour. The rule is y = 10 − 2x. The graph touches the bottom line at x = 5, when nothing is left."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 102\" width=\"360\" height=\"102\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"102\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"40.0\" y=\"14\" width=\"280.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"75.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">x</text><text x=\"145.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"215.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">7</text><text x=\"285.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">11</text><rect x=\"40.0\" y=\"48.0\" width=\"280.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"69.9\" y=\"71.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">y</text><text x=\"134.4\" y=\"71.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">27</text><text x=\"204.4\" y=\"71.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">55</text><text x=\"274.4\" y=\"71.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">83</text></svg>",
+      "alt": "A table with x 3, 7, 11 in the top row and y 27, 55, 83 below.",
+      "text": "Watch the steps of x. Here x jumps by 4 and y jumps by 28. For a step of 1, that is 28 ÷ 4 = 7. To find the start, go back 3 steps from x = 3 to x = 0: 27 − 3 × 7 = 6. The rule is y = 7x + 6."
+     }
+    ],
+    "example": {
+     "q": "An oil lamp holds 90 milliliters of oil. It burns 6 milliliters each hour. When will 30 milliliters be left?",
+     "steps": [
+      "It has to lose 90 − 30 = 60 milliliters.",
+      "60 ÷ 6 = 10 hours"
+     ],
+     "answer": "After 10 hours"
+    }
+   }
+  },
+  {
+   "name": "Counting",
+   "desc": "Fill one place at a time and multiply the choices. If one place has a special rule, decide that place first.",
+   "items": [
+    {
+     "id": "q11",
+     "q": "Four flags hang on one pole, one above another. They are red, blue, green and white. The red flag must not be at the top.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "18"
+       },
+       "prompt": "In how many different orders, from top to bottom, can they hang?",
+       "tests": {
+        "ok": [
+         "18"
+        ],
+        "no": [
+         "24",
+         "6",
+         "12",
+         "27"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The top place has 3 choices, because red may not go there.",
+      "Then 3 flags are left for the second place (red is one of them), then 2, then 1.",
+      "3 × 3 × 2 × 1 = 18",
+      "Answer: 18 orders"
+     ],
+     "skill": "count-arrange",
+     "hint": "Which place has a special rule? How many flags may go there?",
+     "min": 3
+    },
+    {
+     "id": "q12",
+     "q": "The digits 1, 2, 3, 4 and 5 are each used once to make a five-digit number, such as 31,524.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "120"
+       },
+       "label": "a",
+       "prompt": "How many different numbers can be made?",
+       "tests": {
+        "ok": [
+         "120"
+        ],
+        "no": [
+         "25",
+         "15",
+         "24",
+         "3125"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "48"
+       },
+       "label": "b",
+       "prompt": "How many of them are even?",
+       "tests": {
+        "ok": [
+         "48"
+        ],
+        "no": [
+         "60",
+         "72",
+         "24",
+         "2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 5 × 4 × 3 × 2 × 1 = 120",
+      "b) The last digit must be 2 or 4, which is 2 choices. The other four places have 4, 3, 2 and 1 choices: 2 × 4 × 3 × 2 × 1 = 48",
+      "Answer: a) 120, b) 48"
+     ],
+     "skill": "count-arrange",
+     "hint": "What makes a number even? Which place should you decide first?",
+     "min": 5
+    }
+   ],
+   "learn": {
+    "title": "Which place do you fill first?",
+    "where": [
+     "License plates, codes and numbers have places too. When one place has a special rule, fill that place first and the rest is easy."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 150\" width=\"360\" height=\"150\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"150\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20.0\" y=\"20\" width=\"69.5\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"54.8\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">2</text><text x=\"54.8\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">first</text><rect x=\"103.5\" y=\"20\" width=\"69.5\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"138.2\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">3</text><text x=\"138.2\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">second</text><rect x=\"187.0\" y=\"20\" width=\"69.5\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"221.8\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">2</text><text x=\"221.8\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">third</text><rect x=\"270.5\" y=\"20\" width=\"69.5\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"305.2\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">1</text><text x=\"305.2\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">fourth</text><text x=\"95.2\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"113.2\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"131.8\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"149.8\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"168.3\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"186.3\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"204.9\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"222.8\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"241.4\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">12</text></svg>",
+      "alt": "Four boxes with 2, 3, 2 and 1 choices.",
+      "text": "Four children line up, and only Eva or Tom may be first. That place has 2 choices. The other 3 children fill the places left in 3 × 2 × 1 = 6 ways."
+     }
+    ],
+    "example": {
+     "q": "How many three-digit numbers use 4, 6 and 9 once each and start with 9 or 6?",
+     "steps": [
+      "First digit: 2 choices. Then 2 digits are left, then 1.",
+      "2 × 2 × 1 = 4"
+     ],
+     "answer": "4 numbers"
+    },
+    "apply": true
+   }
+  },
+  {
+   "name": "Part E: Real jobs",
+   "desc": "Real decisions. Find each number, compare, then decide and give your reason with the numbers.",
+   "items": [
+    {
+     "id": "q13",
+     "q": "A climbing gym has two plans. The graph shows what each plan costs for 0 to 6 visits in one month. Both patterns go on in the same way. Kim plans 9 visits next month.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "a",
+       "prompt": "For how many visits do the two plans cost the same?",
+       "unit": "visits",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "40",
+         "0",
+         "6",
+         "5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "65"
+       },
+       "label": "b",
+       "prompt": "What do 9 visits cost on Plan A, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "65",
+         "$65"
+        ],
+        "no": [
+         "45",
+         "50",
+         "90",
+         "60"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "90"
+       },
+       "label": "c",
+       "prompt": "What do 9 visits cost on Plan B, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "90",
+         "$90"
+        ],
+        "no": [
+         "60",
+         "65",
+         "110",
+         "45"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Either one, because the cost is the same"
+        ],
+        "correct": 0
+       },
+       "label": "d",
+       "prompt": "Which plan should Kim choose?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "Plan A costs 20 + 5 × 9 = $65 for 9 visits. Plan B costs 10 × 9 = $90. $65 is less, so Plan A saves Kim $25.",
+        "look": "Names both costs for 9 visits ($65 and $90) and says which is less."
+       },
+       "label": "e",
+       "prompt": "Give your reason. Use both costs."
+      }
+     ],
+     "a": [
+      "a) The dots of the two plans meet at 4 visits, where both cost $40.",
+      "b) Plan A starts at 20 and goes up 5 for each visit: 20 + 5 × 9 = 65",
+      "c) Plan B starts at 0 and goes up 10 for each visit: 10 × 9 = 90",
+      "d) 90 − 65 = 25",
+      "Answer: Plan A, because 9 visits cost $65 and Plan B costs $90."
+     ],
+     "skill": "graph-apply",
+     "hint": "The graph stops before 9 visits. What is the start and the steady rise of each plan?",
+     "real": true,
+     "min": 8,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 330\" width=\"420\" height=\"330\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"58.0\" y1=\"278\" x2=\"58.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"58.0\" y=\"301.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">0</text><line x1=\"114.7\" y1=\"278\" x2=\"114.7\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"114.7\" y=\"301.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">1</text><line x1=\"171.3\" y1=\"278\" x2=\"171.3\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"171.3\" y=\"301.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">2</text><line x1=\"228.0\" y1=\"278\" x2=\"228.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"228.0\" y=\"301.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"284.7\" y1=\"278\" x2=\"284.7\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"284.7\" y=\"301.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"341.3\" y1=\"278\" x2=\"341.3\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"341.3\" y=\"301.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"398.0\" y1=\"278\" x2=\"398.0\" y2=\"34\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"398.0\" y=\"301.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"58\" y1=\"278.0\" x2=\"398\" y2=\"278.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"283.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">0</text><line x1=\"58\" y1=\"257.7\" x2=\"398\" y2=\"257.7\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"262.7\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">5</text><line x1=\"58\" y1=\"237.3\" x2=\"398\" y2=\"237.3\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"242.3\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">10</text><line x1=\"58\" y1=\"217.0\" x2=\"398\" y2=\"217.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"222.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">15</text><line x1=\"58\" y1=\"196.7\" x2=\"398\" y2=\"196.7\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"201.7\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">20</text><line x1=\"58\" y1=\"176.3\" x2=\"398\" y2=\"176.3\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"181.3\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">25</text><line x1=\"58\" y1=\"156.0\" x2=\"398\" y2=\"156.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"161.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">30</text><line x1=\"58\" y1=\"135.7\" x2=\"398\" y2=\"135.7\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"140.7\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">35</text><line x1=\"58\" y1=\"115.3\" x2=\"398\" y2=\"115.3\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"120.3\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">40</text><line x1=\"58\" y1=\"95.0\" x2=\"398\" y2=\"95.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"100.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">45</text><line x1=\"58\" y1=\"74.7\" x2=\"398\" y2=\"74.7\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"79.7\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">50</text><line x1=\"58\" y1=\"54.3\" x2=\"398\" y2=\"54.3\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"59.3\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">55</text><line x1=\"58\" y1=\"34.0\" x2=\"398\" y2=\"34.0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.0\" y=\"39.0\" font-size=\"13.0\" text-anchor=\"end\" fill=\"#13212B\">60</text><line x1=\"58\" y1=\"278\" x2=\"406\" y2=\"278\" stroke=\"#13212B\" stroke-width=\"2.2\"/><line x1=\"58\" y1=\"278\" x2=\"58\" y2=\"26\" stroke=\"#13212B\" stroke-width=\"2.2\"/><text x=\"228.0\" y=\"318.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">visits in one month</text><text x=\"8.0\" y=\"18.0\" font-size=\"14.0\" text-anchor=\"start\" fill=\"#4E5F69\" font-weight=\"700\">cost in dollars</text><circle cx=\"58.0\" cy=\"196.7\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"114.7\" cy=\"176.3\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"171.3\" cy=\"156.0\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"228.0\" cy=\"135.7\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"284.7\" cy=\"115.3\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"341.3\" cy=\"95.0\" r=\"5.5\" fill=\"#1B6884\"/><circle cx=\"398.0\" cy=\"74.7\" r=\"5.5\" fill=\"#1B6884\"/><rect x=\"50.0\" y=\"270.0\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.6\"/><rect x=\"106.7\" y=\"229.3\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.6\"/><rect x=\"163.3\" y=\"188.7\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.6\"/><rect x=\"220.0\" y=\"148.0\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.6\"/><rect x=\"276.7\" y=\"107.3\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.6\"/><rect x=\"333.3\" y=\"66.7\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.6\"/><rect x=\"390.0\" y=\"26.0\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.6\"/><circle cx=\"160\" cy=\"14\" r=\"5.5\" fill=\"#1B6884\"/><text x=\"171.0\" y=\"19.0\" font-size=\"14.0\" text-anchor=\"start\" fill=\"#1B6884\" font-weight=\"700\">Plan A</text><rect x=\"263\" y=\"7\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.6\"/><text x=\"281.0\" y=\"19.0\" font-size=\"14.0\" text-anchor=\"start\" fill=\"#B9470B\" font-weight=\"700\">Plan B</text></svg>",
+       "alt": "A graph with visits from 0 to 6 across the bottom and cost from 0 to 60 dollars up the side. Blue dots show Plan A. They start above 0 and rise slowly. Open orange squares show Plan B. They start at 0 and rise faster."
+      }
+     ]
+    },
+    {
+     "id": "q14",
+     "q": "A tank holds at most 400 liters. It already has 40 liters of water in it. A hose adds 15 liters every minute. Someone wants to turn on the hose and come back after 25 minutes. Let x be the minutes and y the liters in the tank.",
+     "parts": [
+      {
+       "ans": {
+        "type": "expr",
+        "value": "15x+40"
+       },
+       "label": "a",
+       "prompt": "Write the rule for the water in the tank. Type the part after the equals sign.",
+       "pre": "y =",
+       "tests": {
+        "ok": [
+         "15x+40",
+         "15x + 40"
+        ],
+        "no": [
+         "40x+15",
+         "15x",
+         "55x",
+         "15x-40",
+         "15x+400"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "415"
+       },
+       "label": "b",
+       "prompt": "What does the rule give for 25 minutes?",
+       "unit": "liters",
+       "tests": {
+        "ok": [
+         "415"
+        ],
+        "no": [
+         "375",
+         "1015",
+         "440",
+         "335"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "24"
+       },
+       "label": "c",
+       "prompt": "After how many minutes is the tank exactly full?",
+       "unit": "minutes",
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "25",
+         "26",
+         "27",
+         "9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, the tank will not overflow",
+         "No, the tank will overflow"
+        ],
+        "correct": 1
+       },
+       "label": "d",
+       "prompt": "Is it safe to come back after 25 minutes?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The tank holds 400 liters and is full after 24 minutes. After 25 minutes the rule gives 415 liters. 415 is more than 400, so 15 liters would spill.",
+        "look": "Compares 415 liters with 400 liters, or 25 minutes with 24 minutes."
+       },
+       "label": "e",
+       "prompt": "Give your reason. Use the numbers you found."
+      }
+     ],
+     "a": [
+      "a) It starts at 40 and gains 15 each minute: y = 15x + 40",
+      "b) 15 × 25 + 40 = 375 + 40 = 415",
+      "c) 15x + 40 = 400, so 15x = 360 and x = 24",
+      "d) 415 is more than 400, and 415 − 400 = 15 liters would spill.",
+      "Answer: no, because the tank is full after 24 minutes and 415 liters is more than it holds."
+     ],
+     "skill": "graph-apply",
+     "hint": "How much room is left in the tank before the hose is turned on?",
+     "real": true,
+     "min": 8
+    }
+   ],
+   "learn": {
+    "title": "Read the graph, then go past its edge",
+    "where": [
+     "Shoppers compare plans with a graph because the cheaper plan can change. Before the lines cross one plan wins, and after they cross the other one does."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"252\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"12\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"45.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"51.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"78.0\" y=\"40.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Find each number the</text><text x=\"78.0\" y=\"62.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">decision needs</text><path d=\"M180.0,82 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"100\" width=\"320\" height=\"52\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"126.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"132.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"78.0\" y=\"132.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Compare the numbers</text><path d=\"M180.0,156 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"174\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"207.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"213.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"78.0\" y=\"202.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Decide, and give the reason</text><text x=\"78.0\" y=\"224.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">with the numbers</text></svg>",
+      "alt": "Three boxes joined by arrows: 1 find each number the decision needs, 2 compare the numbers, 3 decide and give the reason with the numbers.",
+      "text": "When the graph stops too early, find the start and the steady change. The rule carries on after the paper ends."
+     }
+    ],
+    "example": {
+     "q": "Printer A costs $60 and each page costs 5 cents. Printer B costs $90 and each page costs 2 cents. Which is cheaper for 2,000 pages?",
+     "steps": [
+      "Printer A: 0.05 × 2000 = 100, and 60 + 100 = 160",
+      "Printer B: 0.02 × 2000 = 40, and 90 + 40 = 130",
+      "130 is less than 160"
+     ],
+     "answer": "Printer B, because $130 is less than $160."
+    },
+    "apply": true
+   }
+  },
+  {
+   "name": "Part F: Stretch",
+   "desc": "Competition-style problems. Make a small table first, then write a rule and let it do the long part.",
+   "items": [
+    {
+     "id": "q15",
+     "q": "Ana starts with $50 and saves $6 every week. Ben starts with $14 and saves $10 every week.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "9"
+       },
+       "label": "a",
+       "prompt": "After how many weeks do they have the same amount?",
+       "unit": "weeks",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "4",
+         "36",
+         "16",
+         "2.25"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "104"
+       },
+       "label": "b",
+       "prompt": "How much does each of them have then, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "104",
+         "$104"
+        ],
+        "no": [
+         "54",
+         "90",
+         "64",
+         "208"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "20"
+       },
+       "label": "c",
+       "prompt": "After 14 weeks, how many more dollars does Ben have than Ana?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "20",
+         "$20"
+        ],
+        "no": [
+         "4",
+         "36",
+         "56",
+         "134"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) At the start Ana has 50 − 14 = 36 dollars more. Ben gains 10 − 6 = 4 dollars on her every week: 36 ÷ 4 = 9 weeks",
+      "The equation 50 + 6w = 14 + 10w says the same: 36 = 4w, so w = 9.",
+      "b) Ana: 50 + 6 × 9 = 104. Ben: 14 + 10 × 9 = 104",
+      "c) Ben: 14 + 10 × 14 = 154. Ana: 50 + 6 × 14 = 134. 154 − 134 = 20",
+      "Answer: a) 9 weeks, b) $104, c) $20"
+     ],
+     "skill": "graph-apply",
+     "hint": "How big is the gap between them at the start? What happens to the gap each week?",
+     "stretch": true,
+     "min": 6
+    },
+    {
+     "id": "q16",
+     "q": "Sticks make a row of triangles, as shown. Figure 1 has 1 triangle, Figure 2 has 2 triangles, and so on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "41"
+       },
+       "label": "a",
+       "prompt": "How many sticks does Figure 20 need?",
+       "unit": "sticks",
+       "tests": {
+        "ok": [
+         "41"
+        ],
+        "no": [
+         "60",
+         "40",
+         "43",
+         "61"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "49"
+       },
+       "label": "b",
+       "prompt": "Which figure uses exactly 99 sticks? Write its number.",
+       "tests": {
+        "ok": [
+         "49"
+        ],
+        "no": [
+         "33",
+         "50",
+         "98",
+         "199"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, Figure 50",
+         "Yes, Figure 100",
+         "No, because every figure uses an odd number of sticks",
+         "No, because 100 is not a multiple of 3"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "Can a figure in this pattern use exactly 100 sticks?"
+      }
+     ],
+     "a": [
+      "Figure 1 has 3 sticks, Figure 2 has 5 and Figure 3 has 7. Each new triangle needs 2 more sticks, so Figure n has 2n + 1 sticks.",
+      "a) 2 × 20 + 1 = 41",
+      "b) 2n + 1 = 99, so 2n = 98 and n = 49",
+      "c) Twice a number plus 1 is always odd, and 100 is even.",
+      "Answer: a) 41 sticks, b) Figure 49, c) no"
+     ],
+     "skill": "tab-rule",
+     "hint": "Count the sticks in the three figures and put them in a table. How many new sticks does one more triangle need?",
+     "stretch": true,
+     "min": 6,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 116\" width=\"360\" height=\"116\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"24.0\" y1=\"78\" x2=\"46.0\" y2=\"40\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"40\" x2=\"68.0\" y2=\"78\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"24.0\" y1=\"78\" x2=\"68.0\" y2=\"78\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"46.0\" y=\"104.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#13212B\">Figure 1</text><line x1=\"114.0\" y1=\"78\" x2=\"136.0\" y2=\"40\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"136.0\" y1=\"40\" x2=\"158.0\" y2=\"78\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"158.0\" y1=\"78\" x2=\"180.0\" y2=\"40\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"78\" x2=\"158.0\" y2=\"78\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"136.0\" y1=\"40\" x2=\"180.0\" y2=\"40\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"147.0\" y=\"104.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#13212B\">Figure 2</text><line x1=\"226.0\" y1=\"78\" x2=\"248.0\" y2=\"40\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"248.0\" y1=\"40\" x2=\"270.0\" y2=\"78\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"270.0\" y1=\"78\" x2=\"292.0\" y2=\"40\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"292.0\" y1=\"40\" x2=\"314.0\" y2=\"78\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"226.0\" y1=\"78\" x2=\"270.0\" y2=\"78\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"248.0\" y1=\"40\" x2=\"292.0\" y2=\"40\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"270.0\" y1=\"78\" x2=\"314.0\" y2=\"78\" stroke=\"#1B6884\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"270.0\" y=\"104.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#13212B\">Figure 3</text></svg>",
+       "alt": "Three figures made of sticks. Figure 1 is one triangle. Figure 2 is two triangles in a row that share a side. Figure 3 is three triangles in a row, each sharing a side with the next."
+      }
+     ]
+    }
+   ],
+   "learn": {
+    "title": "Small table, then a rule",
+    "where": [
+     "Nobody draws the 100th picture of a pattern. Three small cases, a table and a rule get you there in a minute."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 174\" width=\"360\" height=\"174\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"174\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"80.0\" y=\"14\" width=\"200.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"130.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Tables</text><text x=\"230.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Seats</text><rect x=\"80.0\" y=\"48.0\" width=\"200.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"124.7\" y=\"71.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"224.7\" y=\"71.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><rect x=\"80.0\" y=\"84.0\" width=\"200.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"124.7\" y=\"107.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"224.7\" y=\"107.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><rect x=\"80.0\" y=\"120.0\" width=\"200.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"124.7\" y=\"143.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"224.7\" y=\"143.8\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">8</text></svg>",
+      "alt": "A table: 1 table 4 seats, 2 tables 6 seats, 3 tables 8 seats.",
+      "text": "Square tables are pushed together in one long row. One table seats 4, two seat 6, three seat 8. Each new table adds 2 seats, and the rule is seats = 2 × tables + 2."
+     }
+    ],
+    "example": {
+     "q": "How many tables in one long row seat 50 people?",
+     "steps": [
+      "2 × tables + 2 = 50",
+      "2 × tables = 48, so there are 24 tables",
+      "Check: 2 × 24 + 2 = 50"
+     ],
+     "answer": "24 tables"
+    },
+    "apply": true
+   }
+  }
+ ],
+ "n": 43,
+ "note": "A rule, a table and a graph tell the same story. Each column of the table is a point (x, y). When y changes by the same amount for every step of 1 in x, the points lie on a straight line: the steady change multiplies x, and the y-value at x = 0 is what you add.",
+ "scene": {
+  "title": "Where you will see this",
+  "text": [
+   "A phone battery graph shows the charge going down hour by hour. A running app shows distance going up minute by minute. Behind each picture is a table: a time and a number, again and again. The graph is that table, drawn.",
+   "Companies use the same idea to set prices, and families use it to choose between two plans. One plan may be cheaper at first and cost more later. On a graph you can see the exact place where that changes."
+  ],
+  "ask": "Before you start: find a graph in an app, a newspaper or on a food or energy bill. Say what the bottom of the graph counts and what the side of the graph counts. Then read one point out loud as two numbers."
+ },
+ "scene_key": "Not graded. A battery, weather, step or sleep graph on a phone works well. Look for both axes named, and one point read with the bottom number first.",
+ "min_questions": 12
+}

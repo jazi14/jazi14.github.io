@@ -1,0 +1,1275 @@
+{
+ "schema": 1,
+ "id": "L045",
+ "kind": "lesson",
+ "subject": "math",
+ "strand": "Core",
+ "title": "Multiply and Divide Integers",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4. Use the minus key for a negative number.",
+ "skills": {
+  "pct-of": "Percent of a number",
+  "int-addsub": "Add and subtract integers",
+  "poly-regular": "Angles of regular polygons",
+  "int-mult": "Multiply integers",
+  "int-div": "Divide integers",
+  "int-ooo": "Powers and order of operations with integers",
+  "int-md-apply": "Multiply and divide integers in real problems",
+  "count-arrange-some": "Count orders when only some are used"
+ },
+ "sections": [
+  {
+   "name": "Part A: Review",
+   "desc": "Three problems from older lessons. Write your working, and read each question once more before you type.",
+   "items": [
+    {
+     "id": "q1",
+     "q": "Work out these percents.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "36"
+       },
+       "label": "a",
+       "prompt": "45% of 80",
+       "tests": {
+        "ok": [
+         "36"
+        ],
+        "no": [
+         "3.6",
+         "35",
+         "360",
+         "44"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "69"
+       },
+       "label": "b",
+       "prompt": "115% of 60",
+       "tests": {
+        "ok": [
+         "69"
+        ],
+        "no": [
+         "9",
+         "6.9",
+         "690",
+         "175"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 0.45 × 80 = 36",
+      "b) 115% is 1.15: 1.15 × 60 = 69. It is more than 60 because 115% is more than the whole.",
+      "Answer: a) 36, b) 69"
+     ],
+     "skill": "pct-of",
+     "hint": "Find 10% first. About how big should each answer be?",
+     "tag": "Review of Lesson 44",
+     "min": 4
+    },
+    {
+     "id": "q2",
+     "q": "Work these out. Decide the sign before you type.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "-13"
+       },
+       "label": "a",
+       "prompt": "−14 + 9 − 8",
+       "tests": {
+        "ok": [
+         "-13",
+         "−13"
+        ],
+        "no": [
+         "13",
+         "-31",
+         "3",
+         "-15"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "17"
+       },
+       "label": "b",
+       "prompt": "6 − (−11)",
+       "tests": {
+        "ok": [
+         "17"
+        ],
+        "no": [
+         "-5",
+         "5",
+         "-17",
+         "66"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-4"
+       },
+       "label": "c",
+       "prompt": "−12 − (−8)",
+       "tests": {
+        "ok": [
+         "-4",
+         "−4"
+        ],
+        "no": [
+         "-20",
+         "20",
+         "4",
+         "96"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) −14 + 9 = −5",
+      "−5 − 8 = −13",
+      "b) Subtracting −11 is the same as adding 11: 6 + 11 = 17",
+      "c) −12 + 8 = −4",
+      "Answer: a) −13, b) 17, c) −4"
+     ],
+     "skill": "int-addsub",
+     "hint": "Rewrite every subtraction as adding the opposite. Then move along the number line.",
+     "tag": "Review of Lesson 33",
+     "min": 4
+    },
+    {
+     "id": "q3",
+     "q": "A regular polygon has 20 sides.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "162"
+       },
+       "prompt": "How many degrees is each of its inside angles?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "162",
+         "162°"
+        ],
+        "no": [
+         "18",
+         "3240",
+         "180",
+         "171"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The turn at each corner is 360 ÷ 20 = 18 degrees.",
+      "180 − 18 = 162. Check: 18 × 180 = 3240 and 3240 ÷ 20 = 162",
+      "Answer: 162°"
+     ],
+     "skill": "poly-regular",
+     "hint": "Use the total of all angles, or the turn at each corner. Both ways work.",
+     "tag": "Review of Lesson 42",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "Part B: Multiply integers",
+   "desc": "Multiply the numbers without their signs. Two numbers with different signs give a negative product. Two numbers with the same sign give a positive product. With more factors, go two at a time.",
+   "items": [
+    {
+     "id": "q4",
+     "q": "Multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "-135"
+       },
+       "label": "a",
+       "prompt": "9 × (−15)",
+       "tests": {
+        "ok": [
+         "-135",
+         "−135"
+        ],
+        "no": [
+         "135",
+         "-6",
+         "-45",
+         "6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "72"
+       },
+       "label": "b",
+       "prompt": "−12 × (−6)",
+       "tests": {
+        "ok": [
+         "72"
+        ],
+        "no": [
+         "-72",
+         "-18",
+         "18",
+         "6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "70"
+       },
+       "label": "c",
+       "prompt": "−2 × 5 × (−7)",
+       "tests": {
+        "ok": [
+         "70"
+        ],
+        "no": [
+         "-70",
+         "-4",
+         "14",
+         "-17"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-72"
+       },
+       "label": "d",
+       "prompt": "−3 × (−4) × (−6)",
+       "tests": {
+        "ok": [
+         "-72",
+         "−72"
+        ],
+        "no": [
+         "72",
+         "-13",
+         "13",
+         "-18"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 9 × 15 = 135, and the signs are different, so the product is −135.",
+      "b) 12 × 6 = 72, and the signs are the same, so the product is 72.",
+      "c) −2 × 5 = −10",
+      "−10 × (−7) = 70",
+      "d) −3 × (−4) = 12",
+      "12 × (−6) = −72",
+      "Answer: a) −135, b) 72, c) 70, d) −72"
+     ],
+     "skill": "int-mult",
+     "hint": "Count the negative factors first. That tells you the sign before you multiply anything.",
+     "min": 5
+    },
+    {
+     "id": "q5",
+     "q": "Think about signs only. Do not work out the products.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Only 1",
+         "Only 3",
+         "1 or 3",
+         "1, 2 or 3"
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "Three integers have a negative product. How many of the three can be negative?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Positive",
+         "Negative",
+         "Zero"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Four negative numbers and three positive numbers are multiplied together. What is the product?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Positive",
+         "Negative",
+         "Zero"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "All the integers from −5 to 5 are multiplied together. What is the product?"
+      }
+     ],
+     "a": [
+      "a) Two negative factors make a positive pair, so one negative must be left over: 1 or 3 of them are negative.",
+      "b) 4 negatives make 2 pairs, and positive numbers change nothing. The product is positive.",
+      "c) The list from −5 to 5 has 0 in it, and anything times 0 is 0.",
+      "Answer: a) 1 or 3, b) positive, c) zero"
+     ],
+     "skill": "int-mult",
+     "hint": "Try small numbers such as −1, 1 and −2. In the last part, write out the whole list.",
+     "min": 4
+    }
+   ],
+   "learn": {
+    "title": "Why two negatives make a positive",
+    "where": [
+     "Diving, freezing weather and money owed all use negative numbers, and they often change by the same amount again and again. Repeating a change is multiplying.",
+     "Taking away a debt is good news. If you owe someone and that debt is removed, you are better off. That is a negative times a negative."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 160\" width=\"360\" height=\"160\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"160\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"12\" y1=\"86\" x2=\"348\" y2=\"86\" stroke=\"#13212B\" stroke-width=\"2.4\"/><line x1=\"26.0\" y1=\"80\" x2=\"26.0\" y2=\"92\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"26.0\" y=\"110.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">−14</text><line x1=\"64.5\" y1=\"80\" x2=\"64.5\" y2=\"92\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"64.5\" y=\"110.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">−12</text><line x1=\"103.0\" y1=\"80\" x2=\"103.0\" y2=\"92\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"103.0\" y=\"110.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">−10</text><line x1=\"141.5\" y1=\"80\" x2=\"141.5\" y2=\"92\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"141.5\" y=\"110.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">−8</text><line x1=\"180.0\" y1=\"80\" x2=\"180.0\" y2=\"92\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"110.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">−6</text><line x1=\"218.5\" y1=\"80\" x2=\"218.5\" y2=\"92\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"218.5\" y=\"110.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">−4</text><line x1=\"257.0\" y1=\"80\" x2=\"257.0\" y2=\"92\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"257.0\" y=\"110.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">−2</text><line x1=\"295.5\" y1=\"80\" x2=\"295.5\" y2=\"92\" stroke=\"#13212B\" stroke-width=\"2.6\"/><text x=\"295.5\" y=\"110.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">0</text><line x1=\"334.0\" y1=\"80\" x2=\"334.0\" y2=\"92\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"334.0\" y=\"110.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#13212B\">2</text><path d=\"M295.5,78 Q257.0,28 218.5,78\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.4\"/><path d=\"M218.5,80 l9,-5 l-3,-6 z\" fill=\"#B9470B\"/><text x=\"257.0\" y=\"46.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">−4</text><path d=\"M218.5,78 Q180.0,28 141.5,78\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.4\"/><path d=\"M141.5,80 l9,-5 l-3,-6 z\" fill=\"#B9470B\"/><text x=\"180.0\" y=\"46.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">−4</text><path d=\"M141.5,78 Q103.0,28 64.5,78\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.4\"/><path d=\"M64.5,80 l9,-5 l-3,-6 z\" fill=\"#B9470B\"/><text x=\"103.0\" y=\"46.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">−4</text><circle cx=\"64.5\" cy=\"86\" r=\"6\" fill=\"#1B6884\"/><text x=\"112.5\" y=\"140.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"130.5\" y=\"140.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"149.1\" y=\"140.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">(−4)</text><text x=\"193.3\" y=\"140.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"211.9\" y=\"140.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">−12</text></svg>",
+      "alt": "A number line. Three jumps of negative 4 start at 0 and end at negative 12.",
+      "text": "3 × (−4) means three jumps of 4 to the left. You land on −12. A positive times a negative is negative."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 246\" width=\"360\" height=\"246\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"246\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"50.0\" y=\"14\" width=\"260.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"125.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Multiply</text><text x=\"255.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Product</text><rect x=\"50.0\" y=\"48.0\" width=\"260.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"93.1\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"108.5\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"124.4\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">(−4)</text><text x=\"244.7\" y=\"71.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">−8</text><rect x=\"50.0\" y=\"84.0\" width=\"260.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"93.1\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"108.5\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"124.4\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">(−4)</text><text x=\"244.7\" y=\"107.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">−4</text><rect x=\"50.0\" y=\"120.0\" width=\"260.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"93.1\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">0</text><text x=\"108.5\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"124.4\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">(−4)</text><text x=\"250.0\" y=\"143.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">0</text><rect x=\"50.0\" y=\"156.0\" width=\"260.0\" height=\"36.0\" fill=\"#FBE0CF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"87.8\" y=\"179.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">−1</text><text x=\"113.8\" y=\"179.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"129.7\" y=\"179.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">(−4)</text><text x=\"250.0\" y=\"179.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><rect x=\"50.0\" y=\"192.0\" width=\"260.0\" height=\"36.0\" fill=\"#FBE0CF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"87.8\" y=\"215.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">−2</text><text x=\"113.8\" y=\"215.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"129.7\" y=\"215.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">(−4)</text><text x=\"250.0\" y=\"215.8\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\">8</text></svg>",
+      "alt": "A table. 2 times negative 4 is negative 8. 1 times negative 4 is negative 4. 0 times negative 4 is 0. Negative 1 times negative 4 is 4. Negative 2 times negative 4 is 8.",
+      "text": "Go down the table. The first number drops by 1 and the product goes up by 4 each time. The pattern has to go on past 0, so −1 × (−4) must be 4."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 139\" width=\"360\" height=\"139\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"139\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"105.5\" y=\"36.9\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">(−2)</text><text x=\"149.8\" y=\"36.9\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"168.3\" y=\"36.9\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">(−5)</text><text x=\"212.6\" y=\"36.9\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"231.1\" y=\"36.9\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">10</text><text x=\"180.0\" y=\"56.9\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">one pair of negatives</text><text x=\"68.0\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">(−2)</text><text x=\"112.2\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"130.8\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">(−5)</text><text x=\"175.0\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"193.6\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">(−3)</text><text x=\"237.8\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"256.4\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">−30</text><text x=\"180.0\" y=\"111.5\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">one negative is left over</text></svg>",
+      "alt": "Negative 2 times negative 5 is 10. Negative 2 times negative 5 times negative 3 is negative 30.",
+      "text": "With many factors, pair up the negatives. Each pair turns positive. If one negative is left over and no factor is 0, the product is negative."
+     }
+    ],
+    "example": {
+     "q": "A freezer cools by 3 degrees every hour. It is at 0 degrees now. What will it be in 7 hours, and what was it 2 hours ago?",
+     "steps": [
+      "In 7 hours: 7 × (−3) = −21",
+      "2 hours ago is −2 hours: −2 × (−3) = 6"
+     ],
+     "answer": "−21 degrees in 7 hours, and 6 degrees 2 hours ago"
+    }
+   }
+  },
+  {
+   "name": "Part C: Divide integers",
+   "desc": "The sign rules for dividing are the same as for multiplying: different signs give a negative answer and the same signs give a positive answer. Check a division by multiplying back.",
+   "items": [
+    {
+     "id": "q6",
+     "q": "Find the missing number each time.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "-12"
+       },
+       "label": "a",
+       "prompt": "−96 ÷ 8",
+       "tests": {
+        "ok": [
+         "-12",
+         "−12"
+        ],
+        "no": [
+         "12",
+         "-88",
+         "-104",
+         "11"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "12"
+       },
+       "label": "b",
+       "prompt": "−132 ÷ (−11)",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "-12",
+         "121",
+         "-143",
+         "11"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-13"
+       },
+       "label": "c",
+       "prompt": "Which number times −9 equals 117?",
+       "tests": {
+        "ok": [
+         "-13",
+         "−13"
+        ],
+        "no": [
+         "13",
+         "-126",
+         "126",
+         "108"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-60"
+       },
+       "label": "d",
+       "prompt": "A number divided by −4 equals 15. What is the number?",
+       "tests": {
+        "ok": [
+         "-60",
+         "−60"
+        ],
+        "no": [
+         "60",
+         "11",
+         "-11",
+         "-3.75"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 96 ÷ 8 = 12, and the signs are different: −12",
+      "b) 132 ÷ 11 = 12, and the signs are the same: 12",
+      "c) 117 ÷ 9 = 13, and the product is positive, so both factors are negative: −13",
+      "d) Multiply back: 15 × (−4) = −60. Check: −60 ÷ (−4) = 15",
+      "Answer: a) −12, b) 12, c) −13, d) −60"
+     ],
+     "skill": "int-div",
+     "hint": "Turn each question into a multiplication with a missing number. What sign must that number have?",
+     "min": 5
+    },
+    {
+     "id": "q7",
+     "q": "Sam works out −48 ÷ (−6) + (−3). He writes: \"Everything is negative, so the answer is negative. 48 ÷ 6 = 8, so −48 ÷ (−6) = −8. Then −8 + (−3) = −11.\"",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "He divided 48 by 6 wrongly",
+         "He should have added before dividing",
+         "There is no mistake",
+         "He gave −48 ÷ (−6) the wrong sign"
+        ],
+        "correct": 3
+       },
+       "label": "a",
+       "prompt": "Is there a mistake? If so, what is it?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5"
+       },
+       "label": "b",
+       "prompt": "What is the right answer?",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "-11",
+         "11",
+         "-5",
+         "16"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-24"
+       },
+       "label": "c",
+       "prompt": "Sam changes the plus sign to a times sign. What is −48 ÷ (−6) × (−3)?",
+       "tests": {
+        "ok": [
+         "-24",
+         "−24"
+        ],
+        "no": [
+         "24",
+         "5",
+         "-11",
+         "-5"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The signs of −48 and −6 are the same, so the quotient is positive.",
+      "b) −48 ÷ (−6) = 8",
+      "8 + (−3) = 5",
+      "c) Go from left to right: −48 ÷ (−6) = 8",
+      "8 × (−3) = −24",
+      "Answer: a) a negative divided by a negative is positive, b) 5, c) −24"
+     ],
+     "skill": "int-div",
+     "hint": "Check one step at a time. How can multiplying check a division?",
+     "min": 4
+    }
+   ],
+   "learn": {
+    "title": "Divide by asking what was multiplied",
+    "where": [
+     "When a balloon drops 60 meters in 5 minutes, dividing gives the change for one minute. Weather workers and pilots use this to say how fast something is going down."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 142\" width=\"360\" height=\"142\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"142\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"123.1\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">−20</text><text x=\"167.0\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"186.4\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">5</text><text x=\"205.3\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"224.7\" y=\"37.8\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">?</text><text x=\"180.0\" y=\"58.3\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">what times 5 gives −20?</text><text x=\"116.6\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">−4</text><text x=\"148.3\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"167.8\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">5</text><text x=\"186.6\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"206.0\" y=\"93.9\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">−20</text><text x=\"180.0\" y=\"114.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">so the answer is −4</text></svg>",
+      "alt": "Negative 20 divided by 5. Negative 4 times 5 is negative 20.",
+      "text": "Every division is a multiplication with a missing number. −4 fits, so −20 ÷ 5 = −4."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" width=\"360\" height=\"210\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"210\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"17.5\" y=\"14\" width=\"325.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"80.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Divide</text><text x=\"180.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Answer</text><text x=\"280.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Check</text><rect x=\"17.5\" y=\"48.0\" width=\"325.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"55.8\" y=\"71.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">20</text><text x=\"79.8\" y=\"71.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"94.8\" y=\"71.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">5</text><text x=\"175.3\" y=\"71.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"260.5\" y=\"71.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"275.0\" y=\"71.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"290.1\" y=\"71.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">5</text><rect x=\"17.5\" y=\"84.0\" width=\"325.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"50.8\" y=\"107.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">−20</text><text x=\"84.7\" y=\"107.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"99.8\" y=\"107.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">5</text><text x=\"170.3\" y=\"107.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">−4</text><text x=\"255.5\" y=\"107.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">−4</text><text x=\"280.0\" y=\"107.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"295.0\" y=\"107.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">5</text><rect x=\"17.5\" y=\"120.0\" width=\"325.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"45.1\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">20</text><text x=\"69.1\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"84.2\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">(−5)</text><text x=\"170.3\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">−4</text><text x=\"244.9\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">−4</text><text x=\"269.4\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"284.4\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">(−5)</text><rect x=\"17.5\" y=\"156.0\" width=\"325.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"40.2\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">−20</text><text x=\"74.1\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"89.1\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">(−5)</text><text x=\"175.3\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"249.9\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"264.4\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"279.4\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">(−5)</text></svg>",
+      "alt": "A table of four divisions. 20 divided by 5 is 4. Negative 20 divided by 5 is negative 4. 20 divided by negative 5 is negative 4. Negative 20 divided by negative 5 is 4.",
+      "text": "All four cases side by side. Same signs give a positive answer. Different signs give a negative answer. The check column takes you back to the first number."
+     }
+    ],
+    "example": {
+     "q": "A hiker walks down a mountain. Her height changes by −840 meters in 4 hours. What is the change for each hour?",
+     "steps": [
+      "−840 ÷ 4",
+      "840 ÷ 4 = 210, and the signs are different"
+     ],
+     "answer": "−210 meters each hour"
+    }
+   }
+  },
+  {
+   "name": "Part D: Powers and order",
+   "desc": "A power repeats the base, sign and all, when the base is in parentheses: (−10)³ = −10 × (−10) × (−10). The order of operations does not change: parentheses, powers, multiply and divide, then add and subtract.",
+   "items": [
+    {
+     "id": "q8",
+     "q": "Work out these powers.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "25"
+       },
+       "label": "a",
+       "prompt": "(−5)²",
+       "tests": {
+        "ok": [
+         "25"
+        ],
+        "no": [
+         "-25",
+         "-10",
+         "10",
+         "-7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-32"
+       },
+       "label": "b",
+       "prompt": "(−2)⁵",
+       "tests": {
+        "ok": [
+         "-32",
+         "−32"
+        ],
+        "no": [
+         "32",
+         "-10",
+         "10",
+         "-16"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-38"
+       },
+       "label": "c",
+       "prompt": "−3 × (−4)² + 10",
+       "tests": {
+        "ok": [
+         "-38",
+         "−38"
+        ],
+        "no": [
+         "58",
+         "34",
+         "154",
+         "-78"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) −5 × (−5) = 25",
+      "b) Five negative factors give a negative product, and 2⁵ = 32: −32",
+      "c) The power comes first: (−4)² = 16",
+      "−3 × 16 = −48",
+      "−48 + 10 = −38",
+      "Answer: a) 25, b) −32, c) −38"
+     ],
+     "skill": "int-ooo",
+     "hint": "Write each power out as a multiplication. How many negative factors are there?",
+     "min": 5
+    },
+    {
+     "id": "q9",
+     "q": "Follow the order of operations.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "27"
+       },
+       "label": "a",
+       "prompt": "12 − 5 × (−3)",
+       "tests": {
+        "ok": [
+         "27"
+        ],
+        "no": [
+         "-3",
+         "-21",
+         "21",
+         "-27"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-20"
+       },
+       "label": "b",
+       "prompt": "−4² + 20 ÷ (−5)",
+       "tests": {
+        "ok": [
+         "-20",
+         "−20"
+        ],
+        "no": [
+         "12",
+         "20",
+         "-12",
+         "-4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "19"
+       },
+       "label": "c",
+       "prompt": "The value of −2x + 7 when x = −6",
+       "tests": {
+        "ok": [
+         "19"
+        ],
+        "no": [
+         "-5",
+         "5",
+         "-19",
+         "-1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Multiply first: 5 × (−3) = −15",
+      "12 − (−15) = 12 + 15 = 27",
+      "b) There are no parentheses around −4, so −4² means the opposite of 16, which is −16.",
+      "20 ÷ (−5) = −4",
+      "−16 + (−4) = −20",
+      "c) −2 × (−6) + 7 = 12 + 7 = 19",
+      "Answer: a) 27, b) −20, c) 19"
+     ],
+     "skill": "int-ooo",
+     "hint": "Mark what has to be done first in each line. Which numbers have parentheses around them?",
+     "min": 6
+    }
+   ],
+   "learn": {
+    "title": "The parentheses hold the sign",
+    "where": [
+     "Calculators and spreadsheets do not all read −3² the same way. Parentheses make your meaning clear to a machine and to a person."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 194\" width=\"360\" height=\"194\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"194\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"118.4\" y=\"36.9\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">−3</text><text x=\"148.6\" y=\"36.9\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"167.2\" y=\"36.9\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">(−3)</text><text x=\"211.4\" y=\"36.9\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"230.0\" y=\"36.9\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">9</text><text x=\"180.0\" y=\"56.9\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">this is (−3)²</text><text x=\"75.0\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">−3</text><text x=\"105.2\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"123.8\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">(−3)</text><text x=\"168.0\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"186.6\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">(−3)</text><text x=\"230.8\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"249.4\" y=\"91.5\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">−27</text><text x=\"180.0\" y=\"111.5\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">this is (−3)³</text><text x=\"118.4\" y=\"146.2\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">−(3</text><text x=\"155.6\" y=\"146.2\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"174.2\" y=\"146.2\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">3)</text><text x=\"199.1\" y=\"146.2\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"217.7\" y=\"146.2\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">−9</text><text x=\"180.0\" y=\"166.2\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">this is −3², with no parentheses</text></svg>",
+      "alt": "Negative 3 times negative 3 is 9. Negative 3 times negative 3 times negative 3 is negative 27. The opposite of 3 times 3 is negative 9.",
+      "text": "With parentheses the sign is repeated too. Without them only the 3 is squared, so −3² is the opposite of 9. When the sign is repeated, an even exponent gives a positive answer and an odd exponent gives a negative one."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"252\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"12\" width=\"320\" height=\"52\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"38.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"44.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"78.0\" y=\"44.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">10 − 2 × (−6)</text><path d=\"M180.0,68 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"86\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"119.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"125.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"78.0\" y=\"114.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Multiply first: 2 × (−6) =</text><text x=\"78.0\" y=\"136.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">−12</text><path d=\"M180.0,156 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"174\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"207.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"213.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"78.0\" y=\"202.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">10 − (−12) is 10 + 12, which</text><text x=\"78.0\" y=\"224.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">is 22</text></svg>",
+      "alt": "Three steps. 10 minus 2 times negative 6. Multiply first to get negative 12. 10 minus negative 12 is 22.",
+      "text": "Multiplying comes before subtracting, even when the minus sign comes first in the line. Then subtracting a negative turns into adding."
+     }
+    ],
+    "example": {
+     "q": "Find the value of 4x − 9 when x = −6.",
+     "steps": [
+      "Put −6 in parentheses: 4 × (−6) − 9",
+      "−24 − 9 = −33"
+     ],
+     "answer": "−33"
+    }
+   }
+  },
+  {
+   "name": "Counting",
+   "desc": "When there are fewer places than people or things, multiply once for each place, then stop.",
+   "items": [
+    {
+     "id": "q10",
+     "q": "A coach picks a captain and then a different player as goalkeeper. There are 72 different ways to do this.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "9"
+       },
+       "prompt": "How many players are on the team?",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "8",
+         "36",
+         "72",
+         "12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "There is one choice fewer for goalkeeper than for captain.",
+      "Look for two whole numbers next to each other with the product 72: 9 × 8 = 72",
+      "Answer: 9 players"
+     ],
+     "skill": "count-arrange-some",
+     "hint": "How many ways would there be with 5 players? Is that too many or too few?",
+     "min": 3
+    },
+    {
+     "id": "q11",
+     "q": "Ten different stickers lie on a table. Dan puts three of them in a row on his notebook. The order in the row matters.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "720"
+       },
+       "prompt": "How many different rows of three stickers are possible?",
+       "tests": {
+        "ok": [
+         "720"
+        ],
+        "no": [
+         "1000",
+         "30",
+         "27",
+         "120"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "First place: 10 choices. Second: 9 are left. Third: 8 are left.",
+      "10 × 9 × 8 = 720",
+      "Answer: 720 rows"
+     ],
+     "skill": "count-arrange-some",
+     "hint": "Try it with only 4 stickers and 2 places first. List the rows.",
+     "min": 3
+    }
+   ],
+   "learn": {
+    "title": "Fill the places you have, then stop",
+    "where": [
+     "Phone passcodes without repeated digits, podium places and seats in the front row all work this way: many things to pick from, only a few places."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 150\" width=\"360\" height=\"150\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"150\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"61.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"96.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">6</text><text x=\"96.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">first</text><rect x=\"145.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"180.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">5</text><text x=\"180.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">second</text><rect x=\"229.0\" y=\"20\" width=\"70.0\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"264.0\" y=\"57.0\" font-size=\"24.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">4</text><text x=\"264.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">third</text><text x=\"107.7\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">6</text><text x=\"125.7\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"144.2\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">5</text><text x=\"162.2\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"180.8\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"198.7\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"217.3\" y=\"128.0\" font-size=\"21.0\" text-anchor=\"start\" fill=\"#13212B\">120</text></svg>",
+      "alt": "Three boxes with 6, 5 and 4 choices.",
+      "text": "Six books, but the shelf has room for three. Three places, so three factors. The other three books stay in the box."
+     }
+    ],
+    "example": {
+     "q": "A bus has 5 empty seats. Two people get on and each takes a seat. In how many ways can they sit?",
+     "steps": [
+      "The first person has 5 choices and the second has 4.",
+      "5 × 4 = 20"
+     ],
+     "answer": "20 ways"
+    },
+    "apply": true
+   }
+  },
+  {
+   "name": "Part E: Real jobs",
+   "desc": "Real decisions. Use a negative number for going down, losing or paying out. Find each number, compare, then decide and give your reason with the numbers.",
+   "items": [
+    {
+     "id": "q12",
+     "q": "A small submarine must never go below −200 meters. It is at −20 meters. It goes down 35 meters every minute for 5 minutes and then stops.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "-175"
+       },
+       "label": "a",
+       "prompt": "Write the change in its position over the 5 minutes as a negative number.",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "-175",
+         "−175"
+        ],
+        "no": [
+         "175",
+         "-40",
+         "-7",
+         "-195"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-195"
+       },
+       "label": "b",
+       "prompt": "What is its position when it stops?",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "-195",
+         "−195"
+        ],
+        "no": [
+         "-155",
+         "195",
+         "-175",
+         "155"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, it stays above the limit",
+         "No, it goes below the limit"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Is the submarine safe when it stops?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes",
+         "No"
+        ],
+        "correct": 1
+       },
+       "label": "d",
+       "prompt": "Could it go down for one more minute at the same speed and still be safe?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-28"
+       },
+       "label": "e",
+       "prompt": "On another dive it goes from −20 meters to −188 meters in 6 minutes at a steady speed. What is the change in its position each minute? Use a negative number for going down.",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "-28",
+         "−28"
+        ],
+        "no": [
+         "28",
+         "-168",
+         "-31.3",
+         "-34"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "After 5 minutes the submarine is at −195 meters, which is 5 meters above the limit of −200, so it is safe. One more minute would take it to −230 meters, which is below −200, so it must stop.",
+        "look": "Names −195 and −200 and says which is higher, and gives −230 for one more minute."
+       },
+       "label": "f",
+       "prompt": "Give your reasons for c and d. Use the positions."
+      }
+     ],
+     "a": [
+      "a) 5 × (−35) = −175",
+      "b) −20 + (−175) = −195",
+      "c) −195 is above −200, with 5 meters to spare.",
+      "d) One more minute: −195 − 35 = −230, which is below −200.",
+      "e) The change is −188 − (−20) = −168 meters",
+      "−168 ÷ 6 = −28 meters each minute",
+      "Answer: it is safe at −195 meters, but one more minute would take it to −230 meters, below the limit. On the other dive it changes by −28 meters each minute."
+     ],
+     "skill": "int-md-apply",
+     "hint": "Where does it start, and how far does it move? Sketch a number line that goes down.",
+     "real": true,
+     "min": 8
+    },
+    {
+     "id": "q13",
+     "q": "A lemonade stand loses $45 a day for 6 rainy days. Then it earns $70 a day for 4 sunny days. The owner says: \"We had more rainy days than sunny days, so we must have lost money in all.\"",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "-270"
+       },
+       "label": "a",
+       "prompt": "What is the total change for the rainy days, in dollars? Write a negative number for a loss.",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "-270",
+         "−270",
+         "-$270"
+        ],
+        "no": [
+         "270",
+         "-51",
+         "-39",
+         "-225"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "280"
+       },
+       "label": "b",
+       "prompt": "What is the total change for the sunny days, in dollars?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "280"
+        ],
+        "no": [
+         "-280",
+         "74",
+         "420",
+         "28"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "The owner is right, the stand lost money",
+         "The owner is wrong, the stand made money",
+         "The stand ended exactly even"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "What happened over the 10 days?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The rainy days changed the total by 6 × (−45) = −270 dollars and the sunny days by 4 × 70 = 280 dollars. −270 + 280 = 10, so the stand made $10 in all, even with more rainy days.",
+        "look": "Names both totals (−270 and 280) and the result (10 dollars gained)."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use both totals."
+      }
+     ],
+     "a": [
+      "a) 6 × (−45) = −270",
+      "b) 4 × 70 = 280",
+      "c) −270 + 280 = 10, so the stand gained 10 dollars.",
+      "Answer: the owner is wrong, because −270 and 280 add to 10, a gain of $10."
+     ],
+     "skill": "int-md-apply",
+     "hint": "What does each kind of day add or take away?",
+     "real": true,
+     "min": 6
+    }
+   ],
+   "learn": {
+    "title": "Repeat the change, then add it on",
+    "where": [
+     "Pilots, divers and shop owners track a value that changes by the same amount again and again. Multiply to get the whole change, then add it to where you began. If you know the whole change, divide to get one step."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"252\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"12\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"45.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"51.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"78.0\" y=\"40.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Find each number the</text><text x=\"78.0\" y=\"62.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">decision needs</text><path d=\"M180.0,82 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"100\" width=\"320\" height=\"52\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"126.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"132.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"78.0\" y=\"132.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Compare the numbers</text><path d=\"M180.0,156 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"174\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"207.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"213.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"78.0\" y=\"202.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Decide, and give the reason</text><text x=\"78.0\" y=\"224.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">with the numbers</text></svg>",
+      "alt": "Three boxes joined by arrows: 1 find each number the decision needs, 2 compare the numbers, 3 decide and give the reason with the numbers.",
+      "text": "Use negative numbers for down, colder, lost or paid out. Let the signs do the work, and compare on a number line."
+     }
+    ],
+    "example": {
+     "q": "A small plane must change its height by −900 meters in 6 minutes. So that nobody's ears hurt, the pilot will not go down more than 160 meters in a minute. Is 6 minutes long enough?",
+     "steps": [
+      "Change each minute: −900 ÷ 6 = −150",
+      "That is 150 meters down each minute, and 150 is less than 160"
+     ],
+     "answer": "Yes, because the plane goes down only 150 meters each minute."
+    },
+    "apply": true
+   }
+  },
+  {
+   "name": "Part F: Stretch",
+   "desc": "Competition-style problems. Start with a small case and write every step down.",
+   "items": [
+    {
+     "id": "q14",
+     "q": "In each part there are two integers to think about.",
+     "parts": [
+      {
+       "ans": {
+        "type": "list",
+        "values": [
+         "9",
+         "-4"
+        ]
+       },
+       "label": "a",
+       "prompt": "They multiply to −36 and add to 5. Type both integers with a comma between them, in any order.",
+       "tests": {
+        "ok": [
+         "9, -4",
+         "-4, 9",
+         "−4, 9"
+        ],
+        "no": [
+         "-9, 4",
+         "6, -6",
+         "4, 9",
+         "12, -3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "list",
+        "values": [
+         "-6",
+         "-8"
+        ]
+       },
+       "label": "b",
+       "prompt": "They multiply to 48 and add to −14. Type both integers with a comma between them, in any order.",
+       "tests": {
+        "ok": [
+         "-6, -8",
+         "-8, -6",
+         "−6, −8"
+        ],
+        "no": [
+         "6, 8",
+         "-12, -4",
+         "-6, 8",
+         "-24, -2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-25"
+       },
+       "label": "c",
+       "prompt": "They multiply to 24. What is the least sum they can have? Type one number.",
+       "tests": {
+        "ok": [
+         "-25",
+         "−25"
+        ],
+        "no": [
+         "25",
+         "-10",
+         "-11",
+         "-14",
+         "10"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The product is negative, so one is negative. Pairs for 36 are 1 and 36, 2 and 18, 3 and 12, 4 and 9, 6 and 6. The sum 5 comes from 9 and −4: 9 × (−4) = −36 and 9 + (−4) = 5",
+      "b) The product is positive and the sum is negative, so both are negative. Pairs for 48 are 1 and 48, 2 and 24, 3 and 16, 4 and 12, 6 and 8. The pair that adds to 14 is 6 and 8: −6 × (−8) = 48 and −6 + (−8) = −14",
+      "c) The pairs for 24 are 1 and 24, 2 and 12, 3 and 8, 4 and 6. Two negative numbers also have a positive product, and −1 and −24 have the least sum: −1 + (−24) = −25",
+      "Answer: a) 9 and −4, b) −6 and −8, c) −25"
+     ],
+     "skill": "int-mult",
+     "hint": "The sign of the product tells you about the signs of the two numbers. Then list the factor pairs in order.",
+     "stretch": true,
+     "min": 8
+    },
+    {
+     "id": "q15",
+     "q": "Look at the powers of −1.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1"
+       },
+       "label": "a",
+       "prompt": "(−1)¹⁰⁰",
+       "tests": {
+        "ok": [
+         "1"
+        ],
+        "no": [
+         "-1",
+         "-100",
+         "100",
+         "0"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "-1"
+       },
+       "label": "b",
+       "prompt": "(−1)¹ + (−1)² + (−1)³ + ... + (−1)⁹⁹, the sum of the first 99 powers",
+       "tests": {
+        "ok": [
+         "-1",
+         "−1"
+        ],
+        "no": [
+         "0",
+         "1",
+         "-99",
+         "99"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "50"
+       },
+       "label": "c",
+       "prompt": "How many of the first 99 powers of −1 are negative?",
+       "tests": {
+        "ok": [
+         "50"
+        ],
+        "no": [
+         "49",
+         "99",
+         "1",
+         "51"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 100 negative factors make 50 pairs, and each pair gives 1, so the product is 1.",
+      "b) The powers go −1, 1, −1, 1 and so on. Every two neighbors add to 0. With 99 of them, 49 pairs cancel and the last one, −1, is left.",
+      "c) The powers with an odd exponent are negative: 1, 3, 5, up to 99. That is 50 of them.",
+      "Answer: a) 1, b) −1, c) 50"
+     ],
+     "skill": "int-ooo",
+     "hint": "Work out the first four powers. Then add them one at a time and watch the total.",
+     "stretch": true,
+     "min": 6
+    }
+   ],
+   "learn": {
+    "title": "Let the sign shorten the list",
+    "where": [
+     "Puzzles about two numbers with a given product and sum come back in algebra again and again. The signs cut the work in half before you list a single pair."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 174\" width=\"360\" height=\"174\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"174\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"15.0\" y=\"14\" width=\"330.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"62.5\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Product</text><text x=\"157.5\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Sum</text><text x=\"275.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">The two numbers</text><rect x=\"15.0\" y=\"48.0\" width=\"330.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"30.1\" y=\"71.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">positive</text><text x=\"125.1\" y=\"71.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">positive</text><text x=\"224.1\" y=\"71.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">both</text><text x=\"261.0\" y=\"71.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">positive</text><rect x=\"15.0\" y=\"84.0\" width=\"330.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"30.1\" y=\"107.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">positive</text><text x=\"125.1\" y=\"107.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">negative</text><text x=\"224.1\" y=\"107.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">both</text><text x=\"261.0\" y=\"107.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">negative</text><rect x=\"15.0\" y=\"120.0\" width=\"330.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"30.1\" y=\"143.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">negative</text><text x=\"133.2\" y=\"143.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">either</text><text x=\"234.1\" y=\"143.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">one</text><text x=\"262.9\" y=\"143.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">of</text><text x=\"283.6\" y=\"143.8\" font-size=\"15.0\" text-anchor=\"start\" fill=\"#13212B\">each</text></svg>",
+      "alt": "A table. Product positive and sum positive: both positive. Product positive and sum negative: both negative. Product negative: one of each.",
+      "text": "Read the two signs first. Then list factor pairs in order and stop when the sum fits."
+     }
+    ],
+    "example": {
+     "q": "Two integers multiply to −20 and add to −1. Find them.",
+     "steps": [
+      "One is positive and one is negative. Pairs for 20: 1 and 20, 2 and 10, 4 and 5.",
+      "4 × (−5) = −20 and 4 + (−5) = −1"
+     ],
+     "answer": "4 and −5"
+    },
+    "apply": true
+   }
+  }
+ ],
+ "n": 45,
+ "note": "Multiply or divide the numbers without their signs, then decide the sign. Same signs give a positive answer, and different signs give a negative answer. With many factors, count the negatives: if no factor is 0, an odd number of them makes the product negative.",
+ "scene": {
+  "title": "Where you will see this",
+  "text": [
+   "A diver goes down 9 meters every minute. A town gets 2 degrees colder every hour. A shop pays the same rent every month. Each one repeats a change that goes down, so each one is a multiplication with a negative number.",
+   "Dividing works the other way. If you know how far something dropped and how long it took, dividing gives the drop for each minute or hour. Pilots, divers and weather workers all use that number."
+  ],
+  "ask": "Before you start: ask someone at home about something that goes down by about the same amount again and again, such as the charge of a phone each hour or money spent on lunch each week. Say the change for 4 of those times as a negative number."
+ },
+ "scene_key": "Not graded. A phone losing about 8% an hour changes by about −32% in 4 hours. Look for a negative number for one step, and four steps multiplied, not added to the starting amount by mistake.",
+ "min_questions": 12
+}
