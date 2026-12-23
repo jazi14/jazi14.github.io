@@ -1,0 +1,276 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-23",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: cancelling first, and the part left",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number. Type a fraction like 3/4 and a mixed number like 2 1/2.",
+ "skills": {
+  "frac-mult-simplify": "Multiply fractions, cancelling first",
+  "par-eq": "Angle equations at parallel lines",
+  "frac-mult-apply": "Fraction multiplication in real problems"
+ },
+ "sections": [
+  {
+   "name": "More practice: cancel, solve, then read what is asked",
+   "desc": "Cancel before you multiply. Put x back into the whole angle. In a word problem, find what each part asks: the part taken, the part left, or a fraction of the whole.",
+   "items": [
+    {
+     "id": "s1",
+     "q": "Multiply. Write your answer as a mixed number in simplest form. 8/15 × 25/32 × 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3 3/4",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "3 3/4"
+        ],
+        "no": [
+         "5/12",
+         "3 1/4",
+         "4 3/4"
+        ],
+        "nudge": [
+         "15/4",
+         "1800/480"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Write 9 as 9/1, so the problem is 8/15 × 25/32 × 9/1.",
+      "Cancel: 8 and 32 share 8, so 8 becomes 1 and 32 becomes 4. 25 and 15 share 5, so 25 becomes 5 and 15 becomes 3. 9 and 3 share 3, so 9 becomes 3 and 3 becomes 1.",
+      "Now 1/1 × 5/4 × 3/1 = 15/4",
+      "15/4 = 3 3/4",
+      "Answer: 3 3/4"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "What can you write under the 9 so it looks like a fraction? Which top and bottom numbers share a factor?",
+     "min": 3
+    },
+    {
+     "id": "s2",
+     "q": "Find the value. Write your answer in simplest form. Look for factors that cancel before you multiply anything. 2/3 × 3/5 × 5/7 × 7/9 × 9/11",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/11",
+        "form": "fraction",
+        "simplest": true
+       },
+       "tests": {
+        "ok": [
+         "2/11"
+        ],
+        "no": [
+         "1",
+         "1/11",
+         "2/9",
+         "11/2"
+        ],
+        "nudge": [
+         "1890/10395"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Each bottom number is the same as the next top number: the 3s cancel, then the 5s, the 7s and the 9s.",
+      "Only the first top number, 2, and the last bottom number, 11, are left.",
+      "Answer: 2/11"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Which numbers appear once on top and once on the bottom? After they cancel, which numbers have no partner?",
+     "min": 3
+    },
+    {
+     "id": "e1",
+     "q": "At two parallel lines, two alternate exterior angles measure (7x − 25)° and (4x + 23)°. There is no figure: draw one on your pad.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "16",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "Find x.",
+       "tests": {
+        "ok": [
+         "16"
+        ],
+        "no": [
+         "−16",
+         "2",
+         "26",
+         "18"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "87",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Find the measure of each angle. (Both angles have the same measure.)",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "87"
+        ],
+        "no": [
+         "112",
+         "64",
+         "93",
+         "16"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Alternate exterior angles at parallel lines are equal, so 7x − 25 = 4x + 23.",
+      "Take 4x away from both sides: 3x − 25 = 23.",
+      "Add 25 to both sides: 3x = 48, so x = 16.",
+      "Put x back in: 7 × 16 − 25 = 112 − 25 = 87, and 4 × 16 + 23 = 64 + 23 = 87.",
+      "Answers: a) 16, b) 87 degrees"
+     ],
+     "skill": "par-eq",
+     "hint": "Are alternate exterior angles equal, or do they add to 180°? For part b, what is the angle made of?",
+     "min": 3
+    },
+    {
+     "id": "w1",
+     "q": "A water jug holds 3 3/4 liters. At soccer practice the team drinks 2/5 of the water in the jug.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 1/2",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "How many liters does the team drink? Write a whole number or a mixed number in simplest form.",
+       "unit": "liters",
+       "tests": {
+        "ok": [
+         "1 1/2"
+        ],
+        "no": [
+         "2 1/4",
+         "3 3/4",
+         "1 2/5",
+         "6/20"
+        ],
+        "nudge": [
+         "3/2",
+         "30/20"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2 1/4",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "How many liters are left in the jug? Write a whole number or a mixed number in simplest form.",
+       "unit": "liters",
+       "tests": {
+        "ok": [
+         "2 1/4"
+        ],
+        "no": [
+         "1 1/2",
+         "3 3/4",
+         "2 1/2",
+         "1 3/4"
+        ],
+        "nudge": [
+         "9/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2/5 of 3 3/4 means 2/5 × 15/4.",
+      "Cancel: 2 and 4 share 2, so 2/4 becomes 1/2. 15 and 5 share 5, so 15/5 becomes 3/1. Then 1/1 × 3/2 = 3/2 = 1 1/2",
+      "b) The water left is the whole jug minus the part they drank: 3 3/4 − 1 1/2 = 3 3/4 − 1 2/4 = 2 1/4",
+      "Another way: if they drink 2/5, then 3/5 is left, and 3/5 × 15/4 = 9/4 = 2 1/4",
+      "Answers: a) 1 1/2 liters, b) 2 1/4 liters"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Read each part again. Does it ask for the water they drink, or the water that is left in the jug?",
+     "min": 6
+    },
+    {
+     "id": "w2",
+     "q": "A school band has 40 members. 3/8 of the members play brass instruments. 2/5 of the brass players play the trumpet.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many band members play the trumpet?",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "15",
+         "16",
+         "9",
+         "25"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/20",
+        "form": "fraction",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "What fraction of all 40 band members play the trumpet? Write a fraction in simplest form.",
+       "tests": {
+        "ok": [
+         "3/20"
+        ],
+        "no": [
+         "2/5",
+         "6",
+         "3/8",
+         "1/6"
+        ],
+        "nudge": [
+         "6/40"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Brass players: 3/8 × 40 = 15. Trumpet players: 2/5 × 15 = 6",
+      "b) 6 of the 40 members, so 6/40 = 3/20",
+      "Another way: 3/8 × 2/5 = 6/40 = 3/20",
+      "Answers: a) 6, b) 3/20"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "In part b, which group is the whole?",
+     "min": 6
+    }
+   ]
+  }
+ ]
+}

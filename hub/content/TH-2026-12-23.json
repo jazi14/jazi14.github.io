@@ -1,0 +1,189 @@
+{
+ "schema": 1,
+ "id": "TH-2026-12-23",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking: mirrors, views, nets and hidden squares",
+ "instructions": "Each puzzle has one answer. Think first, use your pad, then type the answer and press Check.",
+ "skills": {
+  "think-spatial": "Thinking: shape and space puzzles (turns, cubes, nets, folds)"
+ },
+ "sections": [
+  {
+   "name": "Shape and space puzzles",
+   "desc": "Picture the shape in your head, then check one part of it at a time. Your pad can help: draw it, flip it, fold it.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Look at the shape and the dashed mirror line beside it. Which picture shows what you would see in the mirror?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "correct": 2
+       },
+       "prompt": "Which picture?"
+      }
+     ],
+     "a": [
+      "In a mirror, left and right swap, but top and bottom stay where they are.",
+      "The full top row stays on top. The column that goes all the way down was on the left, so in the mirror it is on the right.",
+      "The square under the end of the top row was on the right, so in the mirror it is on the left.",
+      "B is the same shape, not mirrored. A is a half turn. D is flipped top to bottom.",
+      "Answer: C"
+     ],
+     "skill": "think-spatial",
+     "hint": "What do you notice about the top row: does it move in a mirror that stands at the side? Now look at the long column. Which side is it on?",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 258\" width=\"360\" height=\"258\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"258\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"110.0\" y=\"22.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">The shape</text><rect x=\"71\" y=\"32\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"71\" y=\"58\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"71\" y=\"84\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"97\" y=\"32\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"97\" y=\"58\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"97\" y=\"84\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"123\" y=\"32\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"123\" y=\"58\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"123\" y=\"84\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"71\" y=\"32\" width=\"26\" height=\"26\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"71\" y=\"58\" width=\"26\" height=\"26\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"71\" y=\"84\" width=\"26\" height=\"26\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"97\" y=\"32\" width=\"26\" height=\"26\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"123\" y=\"32\" width=\"26\" height=\"26\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"123\" y=\"58\" width=\"26\" height=\"26\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><line x1=\"166\" y1=\"26\" x2=\"166\" y2=\"124\" stroke=\"#B9470B\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><text x=\"232.0\" y=\"70.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">mirror</text><text x=\"232.0\" y=\"90.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">line</text><rect x=\"18\" y=\"160\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"18\" y=\"180\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"18\" y=\"200\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"38\" y=\"160\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"38\" y=\"180\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"38\" y=\"200\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"58\" y=\"160\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"58\" y=\"180\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"58\" y=\"200\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"18\" y=\"180\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"18\" y=\"200\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"38\" y=\"200\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"58\" y=\"160\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"58\" y=\"180\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"58\" y=\"200\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"48.0\" y=\"245.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">A</text><rect x=\"104\" y=\"160\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"104\" y=\"180\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"104\" y=\"200\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"124\" y=\"160\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"124\" y=\"180\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"124\" y=\"200\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"144\" y=\"160\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"144\" y=\"180\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"144\" y=\"200\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"104\" y=\"160\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"104\" y=\"180\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"104\" y=\"200\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"124\" y=\"160\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"144\" y=\"160\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"144\" y=\"180\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"134.0\" y=\"245.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">B</text><rect x=\"190\" y=\"160\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"190\" y=\"180\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"190\" y=\"200\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"210\" y=\"160\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"210\" y=\"180\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"210\" y=\"200\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"230\" y=\"160\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"230\" y=\"180\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"230\" y=\"200\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"190\" y=\"160\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"190\" y=\"180\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"210\" y=\"160\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"230\" y=\"160\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"230\" y=\"180\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"230\" y=\"200\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"220.0\" y=\"245.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">C</text><rect x=\"276\" y=\"160\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"276\" y=\"180\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"276\" y=\"200\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"296\" y=\"160\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"296\" y=\"180\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"296\" y=\"200\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"316\" y=\"160\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"316\" y=\"180\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"316\" y=\"200\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><rect x=\"276\" y=\"160\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"276\" y=\"180\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"276\" y=\"200\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"296\" y=\"200\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"316\" y=\"180\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"316\" y=\"200\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"306.0\" y=\"245.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">D</text></svg>",
+       "alt": "A shape on a 3 by 3 grid: the whole top row is shaded, the left column is shaded all the way down, and the square under the right end of the top row is shaded. A dashed mirror line stands to the right of the shape. Below are four answer pictures A, B, C and D on small 3 by 3 grids."
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "q": "The building plan shows a stack of cubes from above. Each number tells how many cubes are stacked on that square. You stand at the front and look straight at the stack. Which picture shows what you see?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "correct": 2
+       },
+       "prompt": "Which picture?"
+      }
+     ],
+     "a": [
+      "From the front, each column you see is as tall as the tallest stack in that column, front or back.",
+      "Left column: the stacks are 3 and 1, so you see 3 cubes. Middle: 1 and 2, so 2. Right: 2 and 1, so 2.",
+      "A shows only the front row. B is the view from the back, where left and right swap. D adds the two rows together.",
+      "Answer: C"
+     ],
+     "skill": "think-spatial",
+     "hint": "Look at the left column of the plan. Can a short stack at the front hide a tall stack behind it? What height do you see?",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 284\" width=\"360\" height=\"284\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"284\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"180.0\" y=\"22.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Building plan, seen from above</text><rect x=\"120\" y=\"34\" width=\"40\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"140.0\" y=\"61.0\" font-size=\"20.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">3</text><rect x=\"160\" y=\"34\" width=\"40\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"180.0\" y=\"61.0\" font-size=\"20.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">1</text><rect x=\"200\" y=\"34\" width=\"40\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"220.0\" y=\"61.0\" font-size=\"20.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">2</text><rect x=\"120\" y=\"74\" width=\"40\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"140.0\" y=\"101.0\" font-size=\"20.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">1</text><rect x=\"160\" y=\"74\" width=\"40\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"180.0\" y=\"101.0\" font-size=\"20.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">2</text><rect x=\"200\" y=\"74\" width=\"40\" height=\"40\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"220.0\" y=\"101.0\" font-size=\"20.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">1</text><text x=\"180.0\" y=\"136.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">FRONT (you stand here)</text><rect x=\"14\" y=\"230\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"34\" y=\"230\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"34\" y=\"210\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"54\" y=\"230\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"250\" x2=\"78\" y2=\"250\" stroke=\"#4E5F69\" stroke-width=\"2\"/><text x=\"44.0\" y=\"272.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">A</text><rect x=\"102\" y=\"230\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"102\" y=\"210\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"122\" y=\"230\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"122\" y=\"210\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"142\" y=\"230\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"142\" y=\"210\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"142\" y=\"190\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><line x1=\"98\" y1=\"250\" x2=\"166\" y2=\"250\" stroke=\"#4E5F69\" stroke-width=\"2\"/><text x=\"132.0\" y=\"272.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">B</text><rect x=\"190\" y=\"230\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"190\" y=\"210\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"190\" y=\"190\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"210\" y=\"230\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"210\" y=\"210\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"230\" y=\"230\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"230\" y=\"210\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><line x1=\"186\" y1=\"250\" x2=\"254\" y2=\"250\" stroke=\"#4E5F69\" stroke-width=\"2\"/><text x=\"220.0\" y=\"272.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">C</text><rect x=\"278\" y=\"230\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"278\" y=\"210\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"278\" y=\"190\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"278\" y=\"170\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"298\" y=\"230\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"298\" y=\"210\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"298\" y=\"190\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"318\" y=\"230\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"318\" y=\"210\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"318\" y=\"190\" width=\"20\" height=\"20\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"1.5\"/><line x1=\"274\" y1=\"250\" x2=\"342\" y2=\"250\" stroke=\"#4E5F69\" stroke-width=\"2\"/><text x=\"308.0\" y=\"272.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">D</text></svg>",
+       "alt": "A building plan seen from above: a grid of 2 rows and 3 columns of squares, each with a number that tells how many cubes are stacked on it. Back row, left to right: 3, 1, 2. Front row, left to right: 1, 2, 1. The word FRONT is under the front row. Below are four answer pictures A, B, C and D, each a flat view made of squares in 3 columns."
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "q": "Three of these flat shapes fold up into a cube with no gaps and no squares on top of each other. One of them does not. Which one does not fold into a cube?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "correct": 2
+       },
+       "prompt": "Which one does not fold?"
+      }
+     ],
+     "a": [
+      "Fold each shape in your head, one square at a time, and see where each square lands.",
+      "In C, the row of 4 folds into a ring. The two squares above the first two squares both fold up to the same side of the cube, so they land on top of each other, and one side of the cube stays open.",
+      "A, B and D each give six different sides.",
+      "Answer: C"
+     ],
+     "skill": "think-spatial",
+     "hint": "Do any two squares try to cover the same side of the cube? Try it with one square as the bottom and fold its neighbours up.",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 222\" width=\"360\" height=\"222\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"222\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"28.0\" y=\"36.0\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">A</text><rect x=\"50\" y=\"46\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"74\" y=\"22\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"98\" y=\"46\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"98\" y=\"70\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"122\" y=\"46\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"74\" y=\"46\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"204.0\" y=\"36.0\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">B</text><rect x=\"274\" y=\"70\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"274\" y=\"46\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"226\" y=\"22\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"250\" y=\"22\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"250\" y=\"46\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"298\" y=\"70\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"28.0\" y=\"144.0\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">C</text><rect x=\"50\" y=\"154\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"74\" y=\"130\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"98\" y=\"154\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"50\" y=\"130\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"122\" y=\"154\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"74\" y=\"154\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"204.0\" y=\"144.0\" font-size=\"18.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">D</text><rect x=\"250\" y=\"130\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"274\" y=\"154\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"322\" y=\"154\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"226\" y=\"130\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"298\" y=\"154\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"274\" y=\"130\" width=\"24\" height=\"24\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2\"/></svg>",
+       "alt": "Four flat shapes A, B, C and D, each made of 6 squares. A: a row of 4 squares, one square above the second and one square below the third. B: a staircase of three steps, two squares in each step. C: a row of 4 squares with two squares above the first two squares of the row. D: a row of 3 squares, then a second row of 3 squares that starts under the right end of the first row."
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "q": "Count every square in this picture, of every size. A square can be made of more than one small square.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "14",
+        "form": "integer"
+       },
+       "prompt": "Number of squares:",
+       "tests": {
+        "ok": [
+         "14"
+        ],
+        "no": [
+         "9",
+         "10",
+         "13",
+         "12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Count by size.",
+      "Small squares, 1 by 1: 9.",
+      "Middle squares, 2 by 2: one in each corner, so 4.",
+      "The whole big square, 3 by 3: 1.",
+      "9 + 4 + 1 = 14",
+      "Answer: 14"
+     ],
+     "skill": "think-spatial",
+     "hint": "What sizes of square can you find? Try a smaller case first: how many squares are in a 2 by 2 grid?",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\" width=\"360\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"180\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"105\" y=\"15\" width=\"50\" height=\"50\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><rect x=\"105\" y=\"65\" width=\"50\" height=\"50\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><rect x=\"105\" y=\"115\" width=\"50\" height=\"50\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><rect x=\"155\" y=\"15\" width=\"50\" height=\"50\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><rect x=\"155\" y=\"65\" width=\"50\" height=\"50\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><rect x=\"155\" y=\"115\" width=\"50\" height=\"50\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><rect x=\"205\" y=\"15\" width=\"50\" height=\"50\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><rect x=\"205\" y=\"65\" width=\"50\" height=\"50\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\"/><rect x=\"205\" y=\"115\" width=\"50\" height=\"50\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\"/></svg>",
+       "alt": "A large square split into a 3 by 3 grid of 9 small squares of the same size."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "How I found it",
+   "desc": "Tell how you solved one puzzle, in your own words.",
+   "items": [
+    {
+     "id": "t5",
+     "q": "How I found it. Choose the hardest puzzle in this set that you got right, or the one you got furthest on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "Example for the counting puzzle: I counted by size. There are 9 small squares. Then I looked for squares made of 4 small ones and found one in each corner, so 4. The whole picture is one more square. I checked by counting the 2 by 2 squares again with my finger."
+       },
+       "prompt": "Write 2 or 3 sentences: which puzzle, what you noticed or tried first, and how you checked your answer."
+      }
+     ],
+     "a": [
+      "Any clear answer that names the puzzle, the first thing noticed or tried, and a check."
+     ],
+     "skill": "think-spatial",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}
