@@ -1,0 +1,985 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-24",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Facts, revision, then practice from Lesson 37",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "par-all": "Find every angle at parallel lines",
+  "frac-mult-compare": "Bigger or smaller without multiplying",
+  "mult-facts": "Times facts",
+  "count-list": "Count with an organised list",
+  "par-test": "Decide if lines are parallel",
+  "frac-mult-apply": "Fractions in word problems",
+  "frac-mult-mixed": "Multiply mixed numbers"
+ },
+ "sections": [
+  {
+   "name": "Revision",
+   "desc": "Skills you have already worked hard on. Keep them fresh.",
+   "items": [
+    {
+     "id": "v1",
+     "q": "Lines m and n are parallel. Find the angles marked a and b.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "108",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "a =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "108"
+        ],
+        "no": [
+         "72",
+         "252"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "72",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "b =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "72"
+        ],
+        "no": [
+         "108",
+         "18"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 108° angle is lower right at the bottom crossing.",
+      "a) a is upper left at the top crossing. Its corresponding angle, upper left at the bottom crossing, is across from the 108° angle, so it is 108°. So a = 108°.",
+      "b) b is lower left at the bottom crossing. It makes a straight line with the 108° angle: 180 − 108 = 72",
+      "Answers: a = 108°, b = 72°"
+     ],
+     "skill": "par-all",
+     "hint": "Every angle here is one of two sizes. Find a corner that links each letter to the given angle.",
+     "min": 2,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"269.6\" y1=\"28\" x2=\"190.4\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"283.6\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"232.1\" y=\"238.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">108°</text><text x=\"227.9\" y=\"73.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text><text x=\"184.6\" y=\"231.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">b</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: 108° at the lower crossing, lower right, a at the upper crossing, upper left, b at the lower crossing, lower left."
+      }
+     ]
+    },
+    {
+     "id": "v2",
+     "q": "Choose the sign that makes each statement true. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "9/10 × 5/7 ___ 5/7"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "3/8 × 1 2/5 ___ 3/8"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "5/6 × 2/9 ___ 2/9 × 5/6"
+      }
+     ],
+     "a": [
+      "a) 9/10 is less than 1, so 9/10 × 5/7 is less than 5/7.",
+      "b) 1 2/5 is greater than 1, so 3/8 × 1 2/5 is greater than 3/8.",
+      "c) Both sides have the same two factors in a different order, so they are equal.",
+      "Answers: less than, greater than, equal"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "For a and b, is the other factor more than 1 or less than 1? For c, look at the factors on each side.",
+     "min": 1
+    },
+    {
+     "id": "v3",
+     "q": "Times facts. Type each answer.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "24",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "8 × 3 =",
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "21",
+         "27"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "56",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "7 × 8 =",
+       "tests": {
+        "ok": [
+         "56"
+        ],
+        "no": [
+         "54",
+         "63"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "54",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "9 × 6 =",
+       "tests": {
+        "ok": [
+         "54"
+        ],
+        "no": [
+         "56",
+         "45"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "8 × 3 = 24",
+      "7 × 8 = 56",
+      "9 × 6 = 54",
+      "Answers: 24, 56, 54"
+     ],
+     "skill": "mult-facts",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "name": "Counting",
+   "desc": "Write the list on your pad. Fix the first choice, go through every other choice, then move on. Then count.",
+   "items": [
+    {
+     "id": "n1",
+     "q": "A kite shop makes kites. A kite is red or green. It has a long tail or a short tail. It is a diamond or a box. Each kite has one of each kind of choice. List every kite on your pad in an order, then count them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8",
+        "form": "integer"
+       },
+       "prompt": "How many different kites are there?",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "4",
+         "6",
+         "2",
+         "12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Fix red with a long tail: diamond, box. That is 2.",
+      "Red with a short tail: diamond, box. That is 2 more, so 4 red kites.",
+      "Green: the same 4 again.",
+      "4 + 4 = 8",
+      "Answer: 8 kites"
+     ],
+     "skill": "count-list",
+     "hint": "How many kites are there if you only choose the colour and the tail? Now each of those can be a diamond or a box.",
+     "min": 2
+    },
+    {
+     "id": "n2",
+     "q": "Ali, Bea and Cy stand in a line for a photo. List every order they can stand in on your pad, then count them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "integer"
+       },
+       "prompt": "How many different orders are there?",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "3",
+         "9",
+         "4",
+         "8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Fix Ali first: Ali Bea Cy, Ali Cy Bea. That is 2.",
+      "Fix Bea first: Bea Ali Cy, Bea Cy Ali. That is 2.",
+      "Fix Cy first: Cy Ali Bea, Cy Bea Ali. That is 2.",
+      "2 + 2 + 2 = 6",
+      "Answer: 6 orders"
+     ],
+     "skill": "count-list",
+     "hint": "Who can stand first? Once the first person is fixed, how many ways can the other two stand? Try it first with only 2 people.",
+     "min": 2
+    }
+   ]
+  },
+  {
+   "name": "Skill check: are the lines parallel?",
+   "desc": "Five questions on your own. Name the pair first: equal, or add to 180°? Then test the angles, or solve for x and put x back in.",
+   "items": [
+    {
+     "id": "p1",
+     "q": "A line t crosses lines m and n. Two same-side interior angles measure 117° and 63°.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, the lines are parallel",
+         "No, the lines are not parallel"
+        ],
+        "correct": 0
+       },
+       "prompt": "Are m and n parallel?"
+      }
+     ],
+     "a": [
+      "Same-side interior angles at parallel lines add to 180°.",
+      "117 + 63 = 180",
+      "Answer: yes, the lines are parallel"
+     ],
+     "skill": "par-test",
+     "min": 1
+    },
+    {
+     "id": "p2",
+     "q": "A line t crosses lines m and n. Two alternate exterior angles measure 128° and 52°.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, the lines are parallel",
+         "No, the lines are not parallel"
+        ],
+        "correct": 1
+       },
+       "prompt": "Are m and n parallel?"
+      }
+     ],
+     "a": [
+      "Alternate exterior angles at parallel lines are equal.",
+      "128 is not equal to 52, so the lines are not parallel.",
+      "Adding to 180° is the test for same-side pairs, not for this pair.",
+      "Answer: no, the lines are not parallel"
+     ],
+     "skill": "par-test",
+     "min": 1
+    },
+    {
+     "id": "p3",
+     "q": "Two alternate interior angles measure (4x + 11)° and (7x − 31)°. There is no figure: draw one on your pad.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "14",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "For which value of x are the lines parallel? x =",
+       "tests": {
+        "ok": [
+         "14"
+        ],
+        "no": [
+         "42",
+         "4",
+         "20"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "67",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Then each of the two angles measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "67"
+        ],
+        "no": [
+         "14",
+         "113",
+         "56"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Alternate interior angles are equal when the lines are parallel.",
+      "4x + 11 = 7x − 31",
+      "Take 4x from both sides: 11 = 3x − 31",
+      "Add 31 to both sides: 42 = 3x, so x = 42 ÷ 3 = 14",
+      "4 × 14 + 11 = 67 and 7 × 14 − 31 = 67",
+      "Answers: x = 14, each angle is 67°"
+     ],
+     "skill": "par-test",
+     "min": 3
+    },
+    {
+     "id": "p4",
+     "q": "Two same-side interior angles measure (5x + 12)° and (3x + 8)°. There is no figure: draw one on your pad.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "20",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "For which value of x are the lines parallel? x =",
+       "tests": {
+        "ok": [
+         "20"
+        ],
+        "no": [
+         "2",
+         "25",
+         "22"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "112",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Then the larger angle measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "112"
+        ],
+        "no": [
+         "68",
+         "20",
+         "90"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Same-side interior angles add to 180° when the lines are parallel.",
+      "(5x + 12) + (3x + 8) = 180, so 8x + 20 = 180",
+      "Take 20 from both sides: 8x = 160, so x = 160 ÷ 8 = 20",
+      "5 × 20 + 12 = 112 and 3 × 20 + 8 = 68. Check: 112 + 68 = 180",
+      "Answers: x = 20, the larger angle is 112°"
+     ],
+     "skill": "par-test",
+     "min": 3
+    },
+    {
+     "id": "p5",
+     "q": "Two corresponding angles measure (9x − 14)° and (5x + 34)°. There is no figure: draw one on your pad.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "12",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "For which value of x are the lines parallel? x =",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "5",
+         "48",
+         "11"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "94",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Then each of the two angles measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "94"
+        ],
+        "no": [
+         "12",
+         "86",
+         "48"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Corresponding angles are equal when the lines are parallel.",
+      "9x − 14 = 5x + 34",
+      "Take 5x from both sides: 4x − 14 = 34",
+      "Add 14 to both sides: 4x = 48, so x = 48 ÷ 4 = 12",
+      "9 × 12 − 14 = 94 and 5 × 12 + 34 = 94",
+      "Answers: x = 12, each angle is 94°"
+     ],
+     "skill": "par-test",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "The part used and the part left",
+   "desc": "The fraction is taken of what you have. Used = fraction × what you have. Left = what you had − used.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Jo has 7/8 of a cake. She gives away 2/7 of the cake she has. Picture 1 of the idea card shows the same idea with milk.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "1 whole cake",
+         "the 7/8 of a cake Jo has",
+         "2/7 of a cake"
+        ],
+        "correct": 1
+       },
+       "prompt": "The 2/7 is taken of which amount?"
+      }
+     ],
+     "a": [
+      "She gives away 2/7 of the cake she has, and she has 7/8 of a cake.",
+      "Answer: the 7/8 of a cake Jo has"
+     ],
+     "skill": "frac-mult-apply",
+     "min": 2
+    },
+    {
+     "id": "t2",
+     "q": "Jo has 7/8 of a cake. She gives away 2/7 of the cake she has. Picture 2 of the idea card shows the same idea with milk.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "2/7 × 7/8",
+         "7/8 − 2/7",
+         "2/7 + 7/8",
+         "1 − 2/7"
+        ],
+        "correct": 0
+       },
+       "prompt": "Which shows the amount of cake Jo gives away?"
+      }
+     ],
+     "a": [
+      "2/7 of 7/8 means 2/7 × 7/8.",
+      "Answer: 2/7 × 7/8"
+     ],
+     "skill": "frac-mult-apply",
+     "min": 2
+    },
+    {
+     "id": "t3",
+     "q": "Jo had 7/8 of a cake. She gave away 2/7 of it, which is 1/4 of a cake. Picture 3 of the idea card shows the same idea with milk.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5/8",
+        "form": "fraction"
+       },
+       "prompt": "How much cake does Jo have left? Write a fraction in simplest form.",
+       "unit": "cake",
+       "tests": {
+        "ok": [
+         "5/8"
+        ],
+        "no": [
+         "3/4",
+         "1/4",
+         "6/8",
+         "5/7"
+        ],
+        "nudge": [
+         "10/16"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "2/7 × 7/8 = 1/4, so she gave away 1/4 of a cake.",
+      "Left is what she had take away what she gave: 7/8 − 1/4 = 7/8 − 2/8 = 5/8",
+      "Answer: 5/8 of a cake"
+     ],
+     "skill": "frac-mult-apply",
+     "min": 2
+    },
+    {
+     "id": "b1",
+     "q": "A tank holds 20 litres of water. Mia uses 3/4 of the water to fill a fish pond.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5",
+        "form": "integer"
+       },
+       "prompt": "How many litres are left in the tank?",
+       "unit": "litres",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "15",
+         "3/4",
+         "1/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Used: 3/4 × 20 = 15 litres.",
+      "Left: 20 − 15 = 5 litres.",
+      "Check: 1/4 of the water is left, and 1/4 × 20 = 5.",
+      "Answer: 5 litres"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "First find how much water she uses. What do you do with that amount to find what stays in the tank?",
+     "min": 2
+    },
+    {
+     "id": "b3",
+     "q": "Leo has 3/5 of a pizza. He eats 1/3 of the pizza he has.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "1/3 × 3/5",
+         "3/5 − 1/3",
+         "3/5 − 1/3 × 3/5",
+         "3/5 + 1/3"
+        ],
+        "correct": 2
+       },
+       "prompt": "Which shows the pizza that is left?"
+      }
+     ],
+     "a": [
+      "The part he eats is 1/3 of 3/5, which is 1/3 × 3/5.",
+      "The part left is what he had take away the part he eats: 3/5 − 1/3 × 3/5.",
+      "3/5 − 1/3 takes away 1/3 of a whole pizza, not 1/3 of his 3/5.",
+      "Answer: 3/5 − 1/3 × 3/5"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "How would you write the part he eats? Then what do you take it away from?",
+     "min": 2
+    },
+    {
+     "id": "b2",
+     "q": "Ana has 6/7 of a bottle of shampoo. She uses 1/3 of it this month.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/7",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "How much of a bottle does she use? Write a fraction in simplest form.",
+       "unit": "bottle",
+       "tests": {
+        "ok": [
+         "2/7"
+        ],
+        "no": [
+         "1/3",
+         "7/10",
+         "6/10"
+        ],
+        "nudge": [
+         "6/21"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4/7",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "How much of a bottle is left? Write a fraction in simplest form.",
+       "unit": "bottle",
+       "tests": {
+        "ok": [
+         "4/7"
+        ],
+        "no": [
+         "2/7",
+         "2/3",
+         "11/21",
+         "5/7"
+        ],
+        "nudge": [
+         "12/21",
+         "8/14"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 1/3 of 6/7 means 1/3 × 6/7.",
+      "Cancel 3 and 6: 1/1 × 2/7 = 2/7",
+      "b) 6/7 − 2/7 = 4/7",
+      "Check: 2/3 of the shampoo is left, and 2/3 × 6/7 = 4/7.",
+      "Answers: 2/7 of a bottle used, 4/7 of a bottle left"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Which amount is the 1/3 taken of? For the part left, start from what she had.",
+     "min": 5
+    },
+    {
+     "id": "b4",
+     "q": "A ribbon is 8/9 of a metre long. Raj cuts off 3/4 of the ribbon for a gift.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/9",
+        "form": "fraction"
+       },
+       "prompt": "How long is the piece of ribbon that is left? Write a fraction in simplest form.",
+       "unit": "metre",
+       "tests": {
+        "ok": [
+         "2/9"
+        ],
+        "no": [
+         "2/3",
+         "1/4",
+         "5/36",
+         "11/36"
+        ],
+        "nudge": [
+         "8/36",
+         "4/18"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Cut off: 3/4 of 8/9 means 3/4 × 8/9.",
+      "Cancel 4 and 8, and 3 and 9: 1/1 × 2/3 = 2/3",
+      "Left: 8/9 − 2/3 = 8/9 − 6/9 = 2/9",
+      "Answer: 2/9 of a metre"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Which amount is the 3/4 taken of? Find the piece cut off, then think about what is left.",
+     "min": 2
+    },
+    {
+     "id": "e1",
+     "q": "Omar has 9/10 of a litre of juice in a jug. He pours 2/3 of the juice into glasses for his friends.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/5",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "How much juice does he pour? Write a fraction in simplest form.",
+       "unit": "litre",
+       "tests": {
+        "ok": [
+         "3/5"
+        ],
+        "no": [
+         "2/3",
+         "11/13",
+         "27/20"
+        ],
+        "nudge": [
+         "18/30",
+         "6/10"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/10",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "How much juice is left in the jug? Write a fraction in simplest form.",
+       "unit": "litre",
+       "tests": {
+        "ok": [
+         "3/10"
+        ],
+        "no": [
+         "3/5",
+         "1/3",
+         "7/30"
+        ],
+        "nudge": [
+         "9/30",
+         "6/20"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2/3 of 9/10 means 2/3 × 9/10.",
+      "Cancel 3 and 9, and 2 and 10: 1/1 × 3/5 = 3/5",
+      "b) 9/10 − 3/5 = 9/10 − 6/10 = 3/10",
+      "Check: 1/3 of the juice is left, and 1/3 × 9/10 = 3/10.",
+      "Answers: 3/5 of a litre poured, 3/10 of a litre left"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Which amount is the 2/3 taken of? For the part left, start from what was in the jug.",
+     "min": 5,
+     "from": "L037/q31",
+     "round": 1,
+     "tag": "Back from Lesson 37"
+    }
+   ],
+   "learn": {
+    "title": "Used, then left",
+    "where": [
+     "Cooks, painters and builders often start with part of something, use a fraction of it, and then need to know how much is left. The fraction is taken of what they have, not of a whole new one."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 74\" width=\"360\" height=\"74\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"74\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"79.5\" y=\"33.3\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"79.5\" y=\"50.9\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">9</text><line x1=\"73.7\" y1=\"36.5\" x2=\"85.2\" y2=\"36.5\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"96.0\" y=\"22.0\" width=\"24.4\" height=\"30\" fill=\"#1B6884\"/><rect x=\"120.4\" y=\"22.0\" width=\"24.4\" height=\"30\" fill=\"#1B6884\"/><rect x=\"144.9\" y=\"22.0\" width=\"24.4\" height=\"30\" fill=\"#1B6884\"/><rect x=\"169.3\" y=\"22.0\" width=\"24.4\" height=\"30\" fill=\"#1B6884\"/><line x1=\"120.4\" y1=\"22.0\" x2=\"120.4\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"144.9\" y1=\"22.0\" x2=\"144.9\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"169.3\" y1=\"22.0\" x2=\"169.3\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"193.8\" y1=\"22.0\" x2=\"193.8\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"218.2\" y1=\"22.0\" x2=\"218.2\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"242.7\" y1=\"22.0\" x2=\"242.7\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"267.1\" y1=\"22.0\" x2=\"267.1\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"291.6\" y1=\"22.0\" x2=\"291.6\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"22.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/></svg>",
+      "alt": "One bar for a whole litre, cut into 9 equal parts. 4 parts are shaded blue: the milk in the jug.",
+      "text": "Start with what you have. Here a jug holds 4/9 of a litre of milk. The fraction you use is taken of this amount."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 128\" width=\"360\" height=\"128\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"128\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"79.5\" y=\"33.3\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"79.5\" y=\"50.9\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">9</text><line x1=\"73.7\" y1=\"36.5\" x2=\"85.2\" y2=\"36.5\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"96.0\" y=\"22.0\" width=\"24.4\" height=\"30\" fill=\"#B9470B\"/><rect x=\"120.4\" y=\"22.0\" width=\"24.4\" height=\"30\" fill=\"#B9470B\"/><rect x=\"144.9\" y=\"22.0\" width=\"24.4\" height=\"30\" fill=\"#B9470B\"/><rect x=\"169.3\" y=\"22.0\" width=\"24.4\" height=\"30\" fill=\"#1B6884\"/><line x1=\"120.4\" y1=\"22.0\" x2=\"120.4\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"144.9\" y1=\"22.0\" x2=\"144.9\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"169.3\" y1=\"22.0\" x2=\"169.3\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"193.8\" y1=\"22.0\" x2=\"193.8\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"218.2\" y1=\"22.0\" x2=\"218.2\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"242.7\" y1=\"22.0\" x2=\"242.7\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"267.1\" y1=\"22.0\" x2=\"267.1\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"291.6\" y1=\"22.0\" x2=\"291.6\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"22.0\" width=\"220\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"135.9\" y=\"88.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"135.9\" y=\"109.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">4</text><line x1=\"129.0\" y1=\"91.9\" x2=\"142.8\" y2=\"91.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"150.9\" y=\"99.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"180.0\" y=\"88.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"180.0\" y=\"109.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">9</text><line x1=\"173.1\" y1=\"91.9\" x2=\"186.9\" y2=\"91.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"195.0\" y=\"99.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"224.1\" y=\"88.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"224.1\" y=\"109.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"217.2\" y1=\"91.9\" x2=\"231.0\" y2=\"91.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/></svg>",
+      "alt": "The same bar. Of the 4 shaded parts, 3 are now orange: the milk used. 1 part stays blue.",
+      "text": "Use 3/4 of the milk. Split the 4 blue parts into 4 equal groups and take 3 of them: 3/4 × 4/9 = 3/9, which is 1/3 of a litre used."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 162\" width=\"360\" height=\"162\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"162\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"113.8\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"113.8\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">9</text><line x1=\"107.0\" y1=\"44.3\" x2=\"120.7\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"128.9\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">−</text><text x=\"157.9\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"157.9\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><line x1=\"151.1\" y1=\"44.3\" x2=\"164.8\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"173.0\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"202.1\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"202.1\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">9</text><line x1=\"195.2\" y1=\"44.3\" x2=\"208.9\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"217.1\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">−</text><text x=\"246.2\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"246.2\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">9</text><line x1=\"239.3\" y1=\"44.3\" x2=\"253.0\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"80.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">what you had, take away the part used</text><text x=\"135.6\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"135.6\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">9</text><line x1=\"128.7\" y1=\"122.5\" x2=\"142.5\" y2=\"122.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"150.6\" y=\"129.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">−</text><text x=\"179.7\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"179.7\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">9</text><line x1=\"172.8\" y1=\"122.5\" x2=\"186.6\" y2=\"122.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"194.7\" y=\"129.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"224.1\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">1</text><text x=\"224.1\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">9</text><line x1=\"216.9\" y1=\"122.5\" x2=\"231.3\" y2=\"122.5\" stroke=\"#1B6884\" stroke-width=\"1.7\"/></svg>",
+      "alt": "4/9 minus 1/3 equals 4/9 minus 3/9, which is 1/9.",
+      "text": "The part left is what you had take away the part used: 4/9 − 1/3 = 1/9 of a litre. It is not 1 − 3/4, because the milk started at 4/9, not at a whole litre."
+     }
+    ],
+    "example": {
+     "q": "A gardener has 5/6 of a bag of soil. She uses 2/5 of it in pots. How much soil is used, and how much is left in the bag?",
+     "steps": [
+      "Used: 2/5 of 5/6 means 2/5 × 5/6.",
+      "Cancel the 5s, then 2 and 6: 2/5 × 5/6 = 1/3.",
+      "Left: 5/6 − 1/3 = 5/6 − 2/6 = 3/6 = 1/2."
+     ],
+     "answer": "1/3 of a bag used, 1/2 of a bag left"
+    }
+   }
+  },
+  {
+   "name": "Mixed numbers: check each times fact",
+   "desc": "Change each mixed number to an improper fraction first. Then check every times fact before you write it, for example 4 × 7 = 28.",
+   "items": [
+    {
+     "id": "s1",
+     "q": "Find 1 2/3 × 5/8. Write your answer as a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 1/24",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "1 1/24"
+        ],
+        "no": [
+         "25/21",
+         "1 4/21",
+         "5/24",
+         "1 5/8",
+         "1 10/24"
+        ],
+        "nudge": [
+         "25/24"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "1 2/3 = 5/3",
+      "No top number shares a factor with a bottom number, so multiply: 5 × 5 = 25 and 3 × 8 = 24",
+      "5/3 × 5/8 = 25/24",
+      "25/24 = 1 1/24",
+      "Answer: 1 1/24"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Change the mixed number first. Check each times fact by adding.",
+     "min": 3
+    },
+    {
+     "id": "e2",
+     "q": "Multiply. Write each answer in simplest form. Use a mixed number when the answer is greater than 1.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/10",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "1 1/2 × 1/5",
+       "tests": {
+        "ok": [
+         "3/10"
+        ],
+        "no": [
+         "1 1/10",
+         "1/10",
+         "3/7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/3",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "1 1/5 × 5/9",
+       "tests": {
+        "ok": [
+         "2/3"
+        ],
+        "no": [
+         "1 1/9",
+         "5/9",
+         "6/14"
+        ],
+        "nudge": [
+         "30/45",
+         "6/9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 3/7",
+        "form": "mixed"
+       },
+       "label": "c",
+       "prompt": "3 1/3 × 3/7",
+       "tests": {
+        "ok": [
+         "1 3/7"
+        ],
+        "no": [
+         "3 1/7",
+         "1 3/10",
+         "10/21"
+        ],
+        "nudge": [
+         "10/7",
+         "30/21",
+         "1 9/21"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 1 1/2 = 3/2, and 3/2 × 1/5 = 3/10",
+      "b) 1 1/5 = 6/5, and 6/5 × 5/9 = 30/45 = 2/3",
+      "c) 3 1/3 = 10/3, and 10/3 × 3/7 = 30/21 = 10/7 = 1 3/7",
+      "Answers: 3/10, 2/3 and 1 3/7"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Keep each mixed number together by changing it to an improper fraction. Check each times fact.",
+     "min": 10,
+     "from": "L037/q23",
+     "round": 1,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  }
+ ]
+}
