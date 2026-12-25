@@ -1,0 +1,202 @@
+{
+ "schema": 1,
+ "id": "CT-2026-12-26",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Contest set 1: five problems, 30 minutes",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. Every answer is a whole number.",
+ "skills": {
+  "contest-mix": "Contest problems"
+ },
+ "sections": [
+  {
+   "name": "Contest problems",
+   "desc": "Read twice, draw or make a table, and try a smaller case. A hard problem is meant to take a while.",
+   "items": [
+    {
+     "id": "p1",
+     "q": "The pages of a booklet are numbered 1, 2, 3 and so on, with no page left out. The page numbers use 57 digits in all.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "33"
+       },
+       "prompt": "How many pages does the booklet have?",
+       "unit": "pages",
+       "tests": {
+        "ok": [
+         "33"
+        ],
+        "no": [
+         "57",
+         "48",
+         "24",
+         "28",
+         "29"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Pages 1 to 9 use 9 digits.",
+      "57 − 9 = 48 digits are left for the two-digit pages.",
+      "48 ÷ 2 = 24 two-digit pages",
+      "9 + 24 = 33",
+      "Answer: 33 pages"
+     ],
+     "skill": "contest-mix",
+     "hint": "How many digits do the first 9 pages use? What changes at page 10?",
+     "min": 4
+    },
+    {
+     "id": "p2",
+     "q": "Two straight cuts, one across and one down, divide a rectangle into four smaller rectangles. The top left piece has an area of 12 square centimeters, the top right piece 18 square centimeters, and the bottom left piece 30 square centimeters.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "45"
+       },
+       "prompt": "What is the area of the bottom right piece?",
+       "unit": "square cm",
+       "tests": {
+        "ok": [
+         "45"
+        ],
+        "no": [
+         "36",
+         "60",
+         "48",
+         "24"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The two left pieces have the same width, and so do the two right pieces.",
+      "The bottom left piece is 30 ÷ 12 = 2.5 times the top left piece, so the bottom row is 2.5 times as tall as the top row.",
+      "The bottom right piece is 2.5 times the top right piece: 2.5 × 18 = 45",
+      "Answer: 45 square centimeters"
+     ],
+     "skill": "contest-mix",
+     "hint": "Draw it. Which side do the two left pieces share? Which side do the two top pieces share?",
+     "min": 5
+    },
+    {
+     "id": "p3",
+     "q": "A drawer holds 7 red socks, 5 blue socks and 4 green socks. The room is dark, so Omar cannot see the colors.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "14"
+       },
+       "prompt": "What is the smallest number of socks he must take out to be sure he has at least 2 socks of each color?",
+       "unit": "socks",
+       "tests": {
+        "ok": [
+         "14"
+        ],
+        "no": [
+         "6",
+         "13",
+         "12",
+         "4",
+         "16"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Think of the worst luck. He could take all 7 red socks and all 5 blue socks first.",
+      "7 + 5 = 12, and he still has no green sock.",
+      "One green sock is not enough: 12 + 1 = 13 can still leave him with only 1 green.",
+      "12 + 2 = 14 makes sure of 2 green. With 14 out, only 2 socks are left in the drawer, so he also has at least 3 blue and 5 red.",
+      "Answer: 14 socks"
+     ],
+     "skill": "contest-mix",
+     "hint": "What is the unluckiest way the first socks could come out?",
+     "min": 5
+    },
+    {
+     "id": "p4",
+     "q": "A shop sells pens only in packs of 5 and packs of 8, and it never opens a pack.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "27"
+       },
+       "prompt": "What is the largest number of pens you cannot buy exactly?",
+       "unit": "pens",
+       "tests": {
+        "ok": [
+         "27"
+        ],
+        "no": [
+         "22",
+         "40",
+         "39",
+         "19",
+         "17"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "List what 5s and 8s can make: 5, 8, 10, 13, 15, 16, 18, 20, 21, 23, 24, 25, 26.",
+      "27 cannot be made: 27, 27 − 8 = 19, 27 − 16 = 11 and 27 − 24 = 3 are not multiples of 5.",
+      "28, 29, 30, 31 and 32 can all be made, and adding one more pack of 5 makes every number after that.",
+      "Answer: 27 pens"
+     ],
+     "skill": "contest-mix",
+     "hint": "Make a list of the numbers you can make. Where do the gaps stop, and how can you be sure there is no later gap?",
+     "min": 6
+    },
+    {
+     "id": "p5",
+     "q": "Two candles have the same height and are lit at the same moment. Each burns down at a steady speed. The first burns out after 4 hours and the second after 6 hours.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3"
+       },
+       "prompt": "After how many hours is the second candle exactly twice as tall as the first?",
+       "unit": "hours",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "2",
+         "2.4",
+         "4",
+         "5",
+         "2 2/5"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Pick a height that 4 and 6 both divide: say 12 parts.",
+      "The first candle loses 12 ÷ 4 = 3 parts an hour, and the second 12 ÷ 6 = 2 parts an hour.",
+      "After 1 hour: 9 and 10. After 2 hours: 6 and 8. After 3 hours: 3 and 6.",
+      "6 = 2 × 3, so the second is twice as tall after 3 hours.",
+      "Answer: 3 hours"
+     ],
+     "skill": "contest-mix",
+     "hint": "What part of each candle is gone after 1 hour?",
+     "min": 6
+    }
+   ]
+  }
+ ],
+ "note": "Five problems in the style of math contests. They are meant to be hard, and two or three right is a good start. Skip one that sticks and come back to it.",
+ "min_questions": 5,
+ "contest": {
+  "minutes": 30
+ }
+}

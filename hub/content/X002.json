@@ -1,0 +1,262 @@
+{
+ "schema": 1,
+ "id": "X002",
+ "kind": "lab",
+ "strand": "body",
+ "title": "Your Heart at Work",
+ "estMin": 40,
+ "question": "What does exercise do to your pulse, and what happens in the minutes after you stop?",
+ "see": [
+  "Runners, soccer players and swimmers check their pulse to see how hard they are working. Many watches do it for them, with a small light that shines into the skin.",
+  "Doctors and nurses check a pulse every day. It helps tell them how the heart is doing."
+ ],
+ "safety": [
+  "A grown-up stays with you for the whole test.",
+  "If you are ill, have asthma, or a doctor has told you to be careful with exercise, do not do this lab until your parents say it is fine.",
+  "Clear the floor so there is nothing to trip on. Wear shoes that do not slip.",
+  "Stop at once and tell the grown-up if you feel dizzy, your chest hurts, or it is hard to breathe.",
+  "Press lightly on your wrist. Never press on your neck.",
+  "Have some water ready for when you finish."
+ ],
+ "gear": [
+  {
+   "item": "A clock or watch that shows seconds",
+   "note": "The timer on this page works too."
+  },
+  {
+   "item": "A clear space on the floor",
+   "note": "Big enough for jumping jacks."
+  },
+  {
+   "item": "A chair",
+   "note": "You sit in it for every count."
+  },
+  {
+   "item": "A grown-up to call the time",
+   "note": "It is hard to count and watch a clock together."
+  },
+  {
+   "item": "A cup of water"
+  }
+ ],
+ "steps": [
+  {
+   "id": "p",
+   "type": "predict",
+   "short": "Predict",
+   "title": "Predict",
+   "text": [
+    "You will count your pulse while you sit still, do 1 minute of jumping jacks, and then sit and count again every minute until 5 minutes have passed.",
+    "Your pulse is the small push you feel each time your heart beats."
+   ],
+   "boxes": [
+    {
+     "id": "p1",
+     "label": "What will your pulse do right after the jumping jacks, and how many minutes will it take to get back to where it started? Why do you think so?",
+     "help": "Write: I think my pulse will ___ because ___. I think it will take ___ minutes to get back to where it started because ___."
+    }
+   ]
+  },
+  {
+   "id": "t",
+   "type": "test",
+   "short": "Test",
+   "title": "Do the test",
+   "text": [
+    "Tick each step when you finish it."
+   ],
+   "fair": "Change only one thing: how long it has been since you exercised. Sit in the same chair, use the same wrist and the same two fingers, and count for 15 seconds every time.",
+   "do": [
+    "Sit still for 5 minutes. No talking.",
+    "Turn one hand palm up. Put the first two fingers of your other hand on the inside of that wrist, just below the thumb. Press lightly until you feel a beat. Do not use your thumb: it has a pulse of its own.",
+    "Count the beats for 15 seconds while the grown-up watches the clock and says start and stop. Write the number in the first row of your table.",
+    "Multiply it by 4. That is your beats in one minute.",
+    "Do jumping jacks for 1 minute. Go at a speed you can keep up.",
+    "Sit down and find your pulse. The grown-up starts the timer on this page and says start. Count for 15 seconds right away, then write it down.",
+    "Count for 15 seconds again when the timer shows 1, 2, 3, 4 and 5 minutes. Stay in the chair in between.",
+    "Multiply every count by 4 to fill the last column.",
+    "Under your table, draw a graph: minutes along the bottom, beats in one minute up the side. Put a dot for each count after exercise and join the dots. Then draw a flat line across at your resting number."
+   ],
+   "record": {
+    "label": "Record your counts and draw the graph",
+    "help": "Draw this table on your pad and fill it in. Draw the graph under it.",
+    "table": {
+     "cols": [
+      "When",
+      "Beats in 15 seconds",
+      "Beats in one minute (× 4)"
+     ],
+     "rows": [
+      "Resting, before exercise",
+      "0 minutes after",
+      "1 minute after",
+      "2 minutes after",
+      "3 minutes after",
+      "4 minutes after",
+      "5 minutes after"
+     ]
+    }
+   },
+   "timer": true
+  },
+  {
+   "id": "e",
+   "type": "write",
+   "short": "Explain",
+   "title": "Explain",
+   "showPrediction": true,
+   "text": [
+    "Look at your table, your graph and your prediction."
+   ],
+   "boxes": [
+    {
+     "id": "e1",
+     "label": "What happened to your pulse? Give your resting number, your highest number, how much faster that is, and when it got close to resting again. If it did not, write: not yet after 5 minutes.",
+     "help": "Use your own numbers. Take the resting number away from the highest one to see how much faster it got.",
+     "model": "My resting pulse was 84 beats in one minute. Right after the jumping jacks it was 152, which is 68 beats faster. It dropped quickly in the first two minutes and was 92 after 5 minutes, close to resting but not quite there."
+    },
+    {
+     "id": "e2",
+     "label": "Why does your heart beat faster when you exercise, and why does it not slow down the moment you stop? Use the word oxygen.",
+     "help": "Compare your body sitting still, jumping, and one minute after you stopped.",
+     "model": "My muscles use more oxygen when they work, and blood carries the oxygen to them. My heart beats faster to send more blood. When I stop, my muscles still need extra oxygen for a few minutes, so my heart slows down little by little."
+    }
+   ]
+  },
+  {
+   "id": "l",
+   "type": "learn",
+   "short": "The science",
+   "title": "What was going on",
+   "text": [
+    "Your heart is a muscle about the size of your fist. Each time it squeezes, it pushes blood through tubes called arteries. The push stretches the artery wall a little, and that small bump is the pulse you felt at your wrist.",
+    "Blood carries oxygen from your lungs to every part of your body. Muscles that are working hard use up oxygen faster, so your brain tells your heart to beat faster and makes you breathe deeper.",
+    "When you stop, your muscles still need extra oxygen for a while, so your heart slows down over a few minutes and not all at once. Hearts that get plenty of exercise usually settle faster."
+   ],
+   "words": [
+    {
+     "w": "Pulse:",
+     "d": "the small push in an artery each time the heart beats."
+    },
+    {
+     "w": "Heart rate:",
+     "d": "how many times the heart beats in one minute."
+    },
+    {
+     "w": "Artery:",
+     "d": "a tube that carries blood away from the heart."
+    }
+   ],
+   "body": "In the last lab, color spread out through water by diffusion. The same thing happens at the end of the trip your blood makes: oxygen spreads out of the blood and into your muscles. Your heart keeps fresh blood arriving so there is always more oxygen to spread."
+  },
+  {
+   "id": "q",
+   "type": "quiz",
+   "short": "Check",
+   "title": "Check your thinking",
+   "intro": "Pick the best answer. Your first answer is your score.",
+   "questions": [
+    {
+     "id": "q1",
+     "q": "Sara counts 23 beats in 15 seconds. How many beats is that in one minute?",
+     "ans": {
+      "type": "choice",
+      "options": [
+       "38",
+       "92",
+       "345"
+      ],
+      "correct": 1
+     },
+     "hint": "How many groups of 15 seconds are in one minute?",
+     "why": "There are 4 groups of 15 seconds in a minute, and 23 × 4 = 92."
+    },
+    {
+     "id": "q2",
+     "q": "Find the mistake. Adam counted his resting pulse sitting down. After running, he counted standing up while he talked to his sister. What is wrong with his test?",
+     "ans": {
+      "type": "choice",
+      "options": [
+       "Nothing is wrong with it",
+       "He should have counted for a whole minute both times",
+       "He changed more than one thing, so he cannot be sure the running made the whole difference"
+      ],
+      "correct": 2
+     },
+     "hint": "List everything that was different between his first count and his second count.",
+     "why": "Standing and talking can change a pulse too, so his test does not show what the running did on its own."
+    },
+    {
+     "id": "q3",
+     "q": "Two friends have the same resting pulse. After the same exercise, Ana is back to resting in 3 minutes and Ben in 6 minutes. What does this show?",
+     "ans": {
+      "type": "choice",
+      "options": [
+       "Ana's heart settles faster after exercise than Ben's",
+       "Ben did not exercise as long as Ana",
+       "Ana's heart is bigger than Ben's"
+      ],
+      "correct": 0
+     },
+     "hint": "Use only what the numbers tell you.",
+     "why": "The numbers show how long each heart took to settle. They say nothing about how big a heart is, and both did the same exercise."
+    }
+   ]
+  }
+ ],
+ "marks": {
+  "rows": [
+   {
+    "k": "predict",
+    "name": "Prediction with a reason",
+    "d": [
+     "No prediction, or no reason.",
+     "A prediction with a reason that does not connect to the test.",
+     "A clear prediction with a sensible reason.",
+     "A clear prediction with a reason that uses what he already knows."
+    ]
+   },
+   {
+    "k": "record",
+    "name": "Table and graph",
+    "d": [
+     "Little or nothing written down.",
+     "Some counts, with gaps, or no graph.",
+     "A full table with every count multiplied by 4, and a graph with the dots in the right places.",
+     "A full, neat table and a graph with both sides labeled and the resting line drawn."
+    ]
+   },
+   {
+    "k": "explain",
+    "name": "Explanation with evidence",
+    "d": [
+     "Says what happened without a reason.",
+     "Gives a reason but no numbers from the test.",
+     "Gives a reason and uses his own numbers as evidence.",
+     "Gives a reason, uses his numbers, and says whether his prediction held up."
+    ]
+   },
+   {
+    "k": "words",
+    "name": "Science words",
+    "d": [
+     "No science words.",
+     "Uses a science word, but not quite right.",
+     "Uses oxygen or pulse correctly.",
+     "Uses oxygen and pulse or heart rate correctly."
+    ]
+   }
+  ]
+ },
+ "next": "Next lab: mystery powders. You will tell white powders apart with safe kitchen tests.",
+ "sources": [
+  {
+   "name": "KidsHealth: how to take a child's pulse",
+   "url": "https://kidshealth.org/NAPNAP/en/parents/take-pulse.html"
+  },
+  {
+   "name": "American Heart Association, STEAM lesson: finding your target heart rate",
+   "url": "https://www2.heart.org/site/DocServer/STEAM_-_Finding_Your_Target_Heart_Rate.pdf"
+  }
+ ]
+}
