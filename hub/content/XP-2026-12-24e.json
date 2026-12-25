@@ -1,0 +1,473 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-24e",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: equal, or add to 180?",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number. Type a fraction like 3/4 and a mixed number like 2 1/2.",
+ "skills": {
+  "par-names": "Naming angle pairs",
+  "par-eq": "Angle equations at parallel lines",
+  "par-test": "Deciding when lines are parallel",
+  "par-supp": "Angles that add to 180 degrees"
+ },
+ "sections": [
+  {
+   "name": "More practice: angle equations",
+   "desc": "Name the pair first, then write the equation. When you have x, put it back into the angle and read the question once more.",
+   "items": [
+    {
+     "id": "e1",
+     "q": "Two parallel lines are crossed by a slanted line. Tap every pair of angles that must be equal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "alternate interior angles",
+         "same-side interior angles",
+         "corresponding angles",
+         "alternate exterior angles",
+         "two angles side by side on one line"
+        ],
+        "correct": [
+         0,
+         2,
+         3
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Alternate interior, corresponding and alternate exterior angles are equal at parallel lines.",
+      "Same-side interior angles add to 180°. So do two angles side by side on one line.",
+      "Answer: alternate interior, corresponding, alternate exterior"
+     ],
+     "skill": "par-names",
+     "hint": "Draw it and mark each pair. Is one of the two angles sharp and the other wide?",
+     "min": 2
+    },
+    {
+     "id": "e2",
+     "q": "At two parallel lines, two alternate interior angles measure (5x + 7)° and (8x − 26)°. There is no figure: draw one on your pad.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "11"
+       },
+       "label": "a",
+       "prompt": "Find x.",
+       "tests": {
+        "ok": [
+         "11"
+        ],
+        "no": [
+         "15 3/13",
+         "6",
+         "33",
+         "19"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "62"
+       },
+       "label": "b",
+       "prompt": "What does each angle measure?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "62",
+         "62°"
+        ],
+        "no": [
+         "11",
+         "55",
+         "88",
+         "118"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The angles are equal: 5x + 7 = 8x − 26",
+      "Take 5x away: 7 = 3x − 26. Add 26: 33 = 3x, so x = 11.",
+      "b) 5 × 11 + 7 = 62, and 8 × 11 − 26 = 62",
+      "Answers: a) 11, b) 62 degrees"
+     ],
+     "skill": "par-eq",
+     "hint": "Are alternate interior angles equal, or do they add to 180°?",
+     "min": 2
+    },
+    {
+     "id": "e3",
+     "q": "At two parallel lines, two same-side interior angles measure (3x + 20)° and (5x − 8)°. There is no figure: draw one on your pad.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "21"
+       },
+       "label": "a",
+       "prompt": "Find x.",
+       "tests": {
+        "ok": [
+         "21"
+        ],
+        "no": [
+         "14",
+         "24",
+         "18 1/2",
+         "96"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "97"
+       },
+       "label": "b",
+       "prompt": "What does the larger angle measure?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "97",
+         "97°"
+        ],
+        "no": [
+         "83",
+         "105",
+         "21",
+         "63"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The angles add to 180°: 3x + 20 + 5x − 8 = 180",
+      "8x + 12 = 180, so 8x = 168 and x = 21.",
+      "b) 3 × 21 + 20 = 83 and 5 × 21 − 8 = 97. The larger one is 97 degrees.",
+      "Answers: a) 21, b) 97 degrees"
+     ],
+     "skill": "par-eq",
+     "hint": "After you find x, work out both angles. Which one does the question want?",
+     "min": 3
+    },
+    {
+     "id": "e4",
+     "q": "Lines m and n are parallel. Look at the two marked angles.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "106"
+       },
+       "label": "a",
+       "prompt": "What does the angle marked (4x + 2)° measure?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "106",
+         "106°"
+        ],
+        "no": [
+         "74",
+         "16",
+         "286",
+         "180"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "26"
+       },
+       "label": "b",
+       "prompt": "Find x.",
+       "tests": {
+        "ok": [
+         "26"
+        ],
+        "no": [
+         "18",
+         "104",
+         "27",
+         "106"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) At line n the upper right angle is 74° too. The marked angle sits beside it on line t, so it measures 180 − 74 = 106 degrees.",
+      "b) 4x + 2 = 106, so 4x = 104 and x = 26.",
+      "Answers: a) 106 degrees, b) 26"
+     ],
+     "skill": "par-eq",
+     "hint": "Is the marked angle sharp or wide? Compare it with 74°.",
+     "min": 2,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"265.0\" y1=\"28\" x2=\"195.0\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"279.0\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"272.9\" y=\"80.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">74°</text><text x=\"258.7\" y=\"238.2\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">(4x + 2)°</text></svg>",
+       "alt": "Two parallel lines m and n are crossed by a slanted line t. At the top line m, the upper right angle is marked 74 degrees. At the bottom line n, the lower right angle is marked (4x + 2) degrees."
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "q": "Lines m and n are not marked parallel. Two corresponding angles measure (7x − 19)° and (4x + 26)°.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "15"
+       },
+       "label": "a",
+       "prompt": "For which value of x are the lines parallel?",
+       "tests": {
+        "ok": [
+         "15"
+        ],
+        "no": [
+         "15 8/11",
+         "45",
+         "7",
+         "21"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "86"
+       },
+       "label": "b",
+       "prompt": "What does each angle measure then?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "86",
+         "86°"
+        ],
+        "no": [
+         "15",
+         "105",
+         "94",
+         "60"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, they are parallel",
+         "No, they are not parallel"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Someone uses x = 14. Are the lines parallel then?"
+      }
+     ],
+     "a": [
+      "a) They are parallel when the angles are equal: 7x − 19 = 4x + 26, so 3x = 45 and x = 15.",
+      "b) 7 × 15 − 19 = 86, and 4 × 15 + 26 = 86",
+      "c) 7 × 14 − 19 = 79, but 4 × 14 + 26 = 82. The angles are not equal.",
+      "Answers: a) 15, b) 86 degrees, c) no"
+     ],
+     "skill": "par-test",
+     "hint": "For part c, put the number into both angles. What do you compare?",
+     "min": 3
+    },
+    {
+     "id": "e6",
+     "q": "At two parallel lines, two alternate exterior angles measure (9x − 20)° and (6x + 16)°. Tom writes 9x − 20 + 6x + 16 = 180.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "He should set the two angles equal",
+         "He should take the angles away from 180",
+         "He added 9x and 6x wrongly",
+         "There is no mistake"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Is there a mistake? If so, what is it?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "12"
+       },
+       "label": "b",
+       "prompt": "Find x.",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "12 4/15",
+         "36",
+         "4",
+         "14"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "88"
+       },
+       "label": "c",
+       "prompt": "What does each angle measure?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "88",
+         "88°"
+        ],
+        "no": [
+         "108",
+         "72",
+         "92",
+         "12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Alternate exterior angles at parallel lines are equal. They do not add to 180°, unless both are 90°.",
+      "b) 9x − 20 = 6x + 16, so 3x = 36 and x = 12.",
+      "c) 9 × 12 − 20 = 88, and 6 × 12 + 16 = 88",
+      "Answers: a) he should set them equal, b) 12, c) 88 degrees"
+     ],
+     "skill": "par-eq",
+     "hint": "Draw the pair and name it. What do you know about that pair at parallel lines?",
+     "min": 3
+    },
+    {
+     "id": "e8",
+     "q": "Three angles sit side by side and make one straight line. They measure 2x°, (3x + 10)° and (x + 20)°.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "25"
+       },
+       "label": "a",
+       "prompt": "Find x.",
+       "tests": {
+        "ok": [
+         "25"
+        ],
+        "no": [
+         "30",
+         "35",
+         "55",
+         "150"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "85"
+       },
+       "label": "b",
+       "prompt": "What does the largest of the three angles measure?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "85",
+         "85°"
+        ],
+        "no": [
+         "25",
+         "75",
+         "50",
+         "45"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Together they make 180°: 2x + 3x + 10 + x + 20 = 180",
+      "6x + 30 = 180, so 6x = 150 and x = 25.",
+      "b) The angles are 50, 85 and 45 degrees. Check: 50 + 85 + 45 = 180",
+      "Answers: a) 25, b) 85 degrees"
+     ],
+     "skill": "par-supp",
+     "hint": "What do angles on a straight line add to? Count all the x terms.",
+     "min": 3
+    },
+    {
+     "id": "e7",
+     "q": "Two same-side interior angles at parallel lines are different sizes. The larger angle is 24° more than twice the smaller angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "52"
+       },
+       "label": "a",
+       "prompt": "What does the smaller angle measure?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "52",
+         "52°"
+        ],
+        "no": [
+         "68",
+         "78",
+         "128",
+         "156"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "128"
+       },
+       "label": "b",
+       "prompt": "What does the larger angle measure?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "128",
+         "128°"
+        ],
+        "no": [
+         "52",
+         "104",
+         "76",
+         "112"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Call the smaller angle x. The larger one is 2x + 24.",
+      "They add to 180°: x + 2x + 24 = 180, so 3x = 156 and x = 52.",
+      "The larger one: 2 × 52 + 24 = 128. Check: 52 + 128 = 180",
+      "Answers: a) 52 degrees, b) 128 degrees"
+     ],
+     "skill": "par-eq",
+     "hint": "Call the smaller angle x. How do you write the larger one with x?",
+     "stretch": true,
+     "min": 3
+    }
+   ]
+  }
+ ]
+}

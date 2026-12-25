@@ -1,0 +1,578 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-24d",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: powers and order of operations",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number. Type a fraction like 3/4 and a mixed number like 2 1/2.",
+ "skills": {
+  "ooo-exp": "Order of operations with exponents",
+  "exp-eval": "Evaluate powers",
+  "ooo": "Order of operations",
+  "exp-apply": "Powers in real problems"
+ },
+ "sections": [
+  {
+   "name": "More practice: powers, step by step, then in stories",
+   "desc": "Rewrite the whole line after every step. In a story, write the first few numbers in a row before you jump ahead.",
+   "items": [
+    {
+     "id": "d1",
+     "q": "Work out each line in the right order. Write down every step.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "47"
+       },
+       "label": "a",
+       "prompt": "11 + 4 × 3²",
+       "tests": {
+        "ok": [
+         "47"
+        ],
+        "no": [
+         "135",
+         "35",
+         "155",
+         "225"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "9"
+       },
+       "label": "b",
+       "prompt": "(16 − 9)² − 5 × 2³",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "352",
+         "49",
+         "-951",
+         "89"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "c",
+       "prompt": "70 − (4² − 3 × 4)³",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "58",
+         "-4",
+         "134",
+         "66"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 3² = 9, then 4 × 9 = 36, then 11 + 36 = 47",
+      "b) 16 − 9 = 7, and 7 × 7 = 49. 2³ = 8 and 5 × 8 = 40. Then 49 − 40 = 9",
+      "c) Inside: 16 − 12 = 4. Then 4 × 4 × 4 = 64, and 70 − 64 = 6",
+      "Answers: a) 47, b) 9, c) 6"
+     ],
+     "skill": "ooo-exp",
+     "hint": "What has to be done first in each line? Copy the rest of the line down each time.",
+     "min": 2
+    },
+    {
+     "id": "d2",
+     "q": "Noor says that 4³ is 12.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "She added 4 and 3",
+         "She multiplied 4 by 3",
+         "She found 3 to the 4th power",
+         "She is right"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "What did Noor do?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "64"
+       },
+       "label": "b",
+       "prompt": "What is 4³?",
+       "tests": {
+        "ok": [
+         "64"
+        ],
+        "no": [
+         "12",
+         "81",
+         "7",
+         "16"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "c",
+       "prompt": "3 raised to which exponent equals 81?",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "27",
+         "3",
+         "5",
+         "9"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 4 × 3 = 12, so she multiplied the two numbers.",
+      "b) 4 × 4 × 4 = 64",
+      "c) 3 × 3 × 3 × 3 = 81, which is four 3s, so the exponent is 4.",
+      "Answers: a) she multiplied 4 by 3, b) 64, c) 4"
+     ],
+     "skill": "exp-eval",
+     "hint": "What does the small raised number tell you to write?",
+     "min": 2
+    },
+    {
+     "id": "d3",
+     "q": "Five adults pay $13 each and 21 children pay $9 each for a zoo trip. The group gets $35 off the total. Kim writes 5 × 13 + 21 × 9 − 35. Ray writes (5 × 13 + 21) × 9 − 35.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Kim's",
+         "Ray's",
+         "Both"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Whose expression matches the real cost?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "219"
+       },
+       "label": "b",
+       "prompt": "How many dollars does the group pay?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "219",
+         "$219"
+        ],
+        "no": [
+         "739",
+         "254",
+         "289",
+         "184"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "c",
+       "prompt": "The group has collected $225. How many dollars are left after they pay?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "6",
+         "$6"
+        ],
+        "no": [
+         "219",
+         "29",
+         "514",
+         "41"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The adults cost 5 × 13 and the children cost 21 × 9. Ray multiplies the adults' money by 9 too, so his is wrong.",
+      "b) 65 + 189 − 35 = 219",
+      "c) 225 − 219 = 6",
+      "Answers: a) Kim's, b) $219, c) $6"
+     ],
+     "skill": "ooo",
+     "hint": "In each expression, which numbers get multiplied by 9?",
+     "min": 3
+    },
+    {
+     "id": "d7",
+     "q": "A square garden bed has sides of 9 feet. Soil costs $4 for each square foot. The budget is $330.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "81"
+       },
+       "label": "a",
+       "prompt": "What is the area of the bed?",
+       "unit": "square feet",
+       "tests": {
+        "ok": [
+         "81"
+        ],
+        "no": [
+         "36",
+         "18",
+         "90"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "324"
+       },
+       "label": "b",
+       "prompt": "How many dollars does the soil cost?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "324",
+         "$324"
+        ],
+        "no": [
+         "144",
+         "36",
+         "85",
+         "330"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "70"
+       },
+       "label": "c",
+       "prompt": "The family thinks about a square bed with sides of 10 feet. How many dollars over the budget would the soil for that bed be?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "70",
+         "$70"
+        ],
+        "no": [
+         "400",
+         "76",
+         "170"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 9 × 9 = 81",
+      "b) 81 × 4 = 324, which fits the budget.",
+      "c) 10 × 10 = 100 and 100 × 4 = 400. Then 400 − 330 = 70",
+      "Answers: a) 81 square feet, b) $324, c) $70"
+     ],
+     "skill": "exp-apply",
+     "hint": "How many squares, 1 foot on each side, fit in one row of the bed? How many rows are there?",
+     "real": true,
+     "min": 3
+    },
+    {
+     "id": "d4",
+     "q": "Look at the ones digits of the powers of 2: 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32, 2⁶ = 64.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8"
+       },
+       "label": "a",
+       "prompt": "What is the ones digit of 2⁷?",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "4",
+         "6",
+         "128",
+         "14"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "b",
+       "prompt": "The ones digits repeat in a cycle. How many digits are in one cycle?",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "5",
+         "6",
+         "2",
+         "3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2"
+       },
+       "label": "c",
+       "prompt": "What is the ones digit of 2²¹?",
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "4",
+         "8",
+         "6",
+         "1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2 × 64 = 128, so the ones digit is 8.",
+      "b) 2, 4, 8, 6 and then 2 again: the cycle has 4 digits.",
+      "c) After 20 powers the cycle has run 5 full times, because 20 ÷ 4 = 5. The 21st power starts a new cycle with 2.",
+      "Answers: a) 8, b) 4, c) 2"
+     ],
+     "skill": "exp-eval",
+     "hint": "Write only the ones digits in a row. When do you see 2 again?",
+     "min": 3
+    },
+    {
+     "id": "d5",
+     "q": "A patch of water plants doubles in size every day. After 1 day it covers 2 square meters, after 2 days 4 square meters, and after 3 days 8 square meters. The pond is 512 square meters.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "64"
+       },
+       "label": "a",
+       "prompt": "How many square meters are covered after 6 days?",
+       "unit": "square meters",
+       "tests": {
+        "ok": [
+         "64"
+        ],
+        "no": [
+         "12",
+         "32",
+         "128",
+         "36"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "9"
+       },
+       "label": "b",
+       "prompt": "After how many days is the whole pond covered?",
+       "unit": "days",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "8",
+         "10",
+         "256",
+         "64"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "8"
+       },
+       "label": "c",
+       "prompt": "After how many days is exactly half of the pond covered?",
+       "unit": "days",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "4.5",
+         "256",
+         "9",
+         "4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2, 4, 8, 16, 32, 64: after 6 days it is 64.",
+      "b) Go on: 128, 256, 512. That is after 9 days.",
+      "c) Half of 512 is 256, and that is one day earlier: after 8 days.",
+      "Answers: a) 64 square meters, b) 9 days, c) 8 days"
+     ],
+     "skill": "exp-apply",
+     "hint": "Make a row with the day above and the size below. What happens on the last day before the pond is full?",
+     "min": 4
+    },
+    {
+     "id": "d6",
+     "q": "A school starts a phone chain. In round 1 the principal calls 3 families. In round 2 each of those 3 families calls 3 new families. Every new round works the same way.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "81"
+       },
+       "label": "a",
+       "prompt": "How many new families are called in round 4?",
+       "unit": "families",
+       "tests": {
+        "ok": [
+         "81"
+        ],
+        "no": [
+         "12",
+         "27",
+         "120",
+         "64"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "120"
+       },
+       "label": "b",
+       "prompt": "How many families are called in rounds 1 to 4 together?",
+       "unit": "families",
+       "tests": {
+        "ok": [
+         "120"
+        ],
+        "no": [
+         "81",
+         "39",
+         "36",
+         "121"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5"
+       },
+       "label": "c",
+       "prompt": "What is the smallest number of rounds after which more than 350 families have been called in all?",
+       "unit": "rounds",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "6",
+         "4",
+         "363",
+         "243"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 3, 9, 27, 81: round 4 has 81 new families.",
+      "b) 3 + 9 + 27 + 81 = 120",
+      "c) Round 5 has 243 new families, and 120 + 243 = 363, which is more than 350.",
+      "Answers: a) 81 families, b) 120 families, c) 5 rounds"
+     ],
+     "skill": "exp-apply",
+     "hint": "Draw round 1 and round 2 with dots. How many dots does every dot get?",
+     "min": 4
+    },
+    {
+     "id": "d8",
+     "q": "Look at 6 + 2 × 5² − 8.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "48"
+       },
+       "label": "a",
+       "prompt": "Find its value as it is written.",
+       "tests": {
+        "ok": [
+         "48"
+        ],
+        "no": [
+         "192",
+         "98",
+         "40",
+         "56"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "(6 + 2) × 5² − 8",
+         "6 + (2 × 5)² − 8",
+         "6 + 2 × (5² − 8)",
+         "They all have the same value"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Parentheses are added in three ways. Which one has the greatest value?"
+      }
+     ],
+     "a": [
+      "a) 5² = 25, then 2 × 25 = 50, then 6 + 50 − 8 = 48",
+      "b) The first is 8 × 25 − 8 = 192. The second is 6 + 100 − 8 = 98. The third is 6 + 2 × 17 = 40.",
+      "Answers: a) 48, b) (6 + 2) × 5² − 8"
+     ],
+     "skill": "ooo-exp",
+     "hint": "Work out each one on its own line. What do the parentheses make you do first?",
+     "stretch": true,
+     "min": 3
+    }
+   ]
+  }
+ ]
+}

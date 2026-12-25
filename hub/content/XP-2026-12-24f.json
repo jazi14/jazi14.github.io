@@ -1,0 +1,536 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-24f",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: big products, remainders and comparing",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number. Type a fraction like 3/4 and a mixed number like 2 1/2.",
+ "skills": {
+  "mult-multi": "Multiply bigger numbers",
+  "remainders": "What a remainder means",
+  "mult-compare": "Times as many",
+  "frac-mult-simplify": "Multiply fractions, cancelling first",
+  "frac-mult-compare": "Is the product bigger or smaller?"
+ },
+ "sections": [
+  {
+   "name": "More practice: multiply, share, compare",
+   "desc": "Estimate first. When something is left over, ask what the story does with it.",
+   "items": [
+    {
+     "id": "h1",
+     "q": "Multiply. Type each answer without commas.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1692"
+       },
+       "label": "a",
+       "prompt": "47 × 36",
+       "tests": {
+        "ok": [
+         "1692"
+        ],
+        "no": [
+         "423",
+         "1682",
+         "1592",
+         "1702"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "11232"
+       },
+       "label": "b",
+       "prompt": "208 × 54",
+       "tests": {
+        "ok": [
+         "11232"
+        ],
+        "no": [
+         "1512",
+         "1872",
+         "11132",
+         "1872"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 47 × 30 = 1410 and 47 × 6 = 282. Then 1410 + 282 = 1692",
+      "b) 208 × 50 = 10400 and 208 × 4 = 832. Then 10400 + 832 = 11232",
+      "Answers: a) 1692, b) 11232"
+     ],
+     "skill": "mult-multi",
+     "hint": "About how big should each product be? Split the second number into tens and ones.",
+     "min": 3
+    },
+    {
+     "id": "h2",
+     "q": "A library packs 158 books into boxes. Every box holds 12 books.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "13"
+       },
+       "label": "a",
+       "prompt": "How many boxes are full?",
+       "unit": "boxes",
+       "tests": {
+        "ok": [
+         "13"
+        ],
+        "no": [
+         "14",
+         "12",
+         "2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2"
+       },
+       "label": "b",
+       "prompt": "How many books are not in a full box?",
+       "unit": "books",
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "13",
+         "10",
+         "14"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "14"
+       },
+       "label": "c",
+       "prompt": "How many boxes are needed to pack every book?",
+       "unit": "boxes",
+       "tests": {
+        "ok": [
+         "14"
+        ],
+        "no": [
+         "13",
+         "15",
+         "2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 13 × 12 = 156, and one more box would need 168. So 13 boxes are full.",
+      "b) 158 − 156 = 2",
+      "c) The 2 books need a box too: 13 + 1 = 14",
+      "Answers: a) 13, b) 2, c) 14"
+     ],
+     "skill": "remainders",
+     "hint": "Write the multiples of 12 near 158. Which one is just below it?",
+     "min": 2
+    },
+    {
+     "id": "h3",
+     "q": "Ms. Lee has $200 for board games. Every game costs $17.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "11"
+       },
+       "label": "a",
+       "prompt": "How many games can she buy?",
+       "unit": "games",
+       "tests": {
+        "ok": [
+         "11"
+        ],
+        "no": [
+         "12",
+         "10",
+         "13",
+         "11 13/17"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "13"
+       },
+       "label": "b",
+       "prompt": "How many dollars are left?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "13",
+         "$13"
+        ],
+        "no": [
+         "4",
+         "11",
+         "30",
+         "187"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "c",
+       "prompt": "How many more dollars does she need to buy one more game?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "4",
+         "$4"
+        ],
+        "no": [
+         "13",
+         "17",
+         "12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 11 × 17 = 187 and 12 × 17 = 204, which is too much. So she can buy 11.",
+      "b) 200 − 187 = 13",
+      "c) 17 − 13 = 4",
+      "Answers: a) 11 games, b) $13, c) $4"
+     ],
+     "skill": "remainders",
+     "hint": "Can she buy a part of a game? What happens to the money that is left?",
+     "min": 2
+    },
+    {
+     "id": "h4",
+     "q": "An oak tree is 72 feet tall. That is 6 times as tall as an apple tree.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "12"
+       },
+       "label": "a",
+       "prompt": "How tall is the apple tree?",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "432",
+         "66",
+         "78"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "60"
+       },
+       "label": "b",
+       "prompt": "How many feet taller is the oak tree than the apple tree?",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "60"
+        ],
+        "no": [
+         "12",
+         "66",
+         "84"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "36"
+       },
+       "label": "c",
+       "prompt": "A pine tree is 3 times as tall as the apple tree. How tall is the pine tree?",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "36"
+        ],
+        "no": [
+         "216",
+         "15",
+         "24"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The oak is the big one, so divide: 72 ÷ 6 = 12",
+      "b) 72 − 12 = 60",
+      "c) 3 × 12 = 36",
+      "Answers: a) 12 feet, b) 60 feet, c) 36 feet"
+     ],
+     "skill": "mult-compare",
+     "hint": "Which tree is the tall one? Draw one short bar and one long bar.",
+     "min": 2
+    },
+    {
+     "id": "h5",
+     "q": "Multiply. Write your answer in simplest form. 8/9 × 15/16 × 3/5 × 4",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2"
+       },
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "1/2",
+         "1",
+         "4",
+         "1/8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Write 4 as 4/1.",
+      "8 and 16 share 8: that leaves 1 and 2. 15 and 5 share 5: that leaves 3 and 1.",
+      "The two 3s on top make 9, which cancels the 9 below. 4 and 2 share 2: that leaves 2 and 1.",
+      "Only a 2 is left on top.",
+      "Answer: 2"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "What can you write under the 4? Then look for a partner for every top number.",
+     "min": 2
+    },
+    {
+     "id": "h6",
+     "q": "Do not multiply. Choose the words that make each statement true.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "less than",
+         "equal to",
+         "greater than"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "7/8 × 9/10 is ___ 9/10"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "less than",
+         "equal to",
+         "greater than"
+        ],
+        "correct": 2
+       },
+       "label": "b",
+       "prompt": "1 1/3 × 5/6 is ___ 5/6"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "less than",
+         "equal to",
+         "greater than"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "3/4 × 8/8 is ___ 3/4"
+      }
+     ],
+     "a": [
+      "a) 7/8 is less than 1, so the product is less than 9/10.",
+      "b) 1 1/3 is more than 1, so the product is greater than 5/6.",
+      "c) 8/8 = 1, so the product is equal to 3/4.",
+      "Answers: a) less than, b) greater than, c) equal to"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Compare the other factor with 1.",
+     "min": 2
+    },
+    {
+     "id": "h7",
+     "q": "Do not multiply. Put these products in order from least to greatest.\nA = 4/7 × 5/6\nB = 4/7 × 1 1/9\nC = 4/7 × 4/7\nD = 4/7 × 1",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "A, C, D, B",
+         "C, A, D, B",
+         "C, A, B, D",
+         "B, D, A, C"
+        ],
+        "correct": 1
+       }
+      }
+     ],
+     "a": [
+      "Every product is 4/7 times another number, so compare the other numbers.",
+      "4/7 = 24/42 and 5/6 = 35/42, so 4/7 is less than 5/6. Next comes 1, and then 1 1/9.",
+      "Answer: C, A, D, B"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "What is the same in all four products? What is different?",
+     "min": 2
+    },
+    {
+     "id": "h8",
+     "q": "A classroom floor is 28 feet long and 24 feet wide. Each carpet tile covers 1 square foot. The tiles are sold in boxes of 45.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "672"
+       },
+       "label": "a",
+       "prompt": "How many tiles cover the floor?",
+       "unit": "tiles",
+       "tests": {
+        "ok": [
+         "672"
+        ],
+        "no": [
+         "52",
+         "104",
+         "662",
+         "168"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "15"
+       },
+       "label": "b",
+       "prompt": "How many boxes must the school buy?",
+       "unit": "boxes",
+       "tests": {
+        "ok": [
+         "15"
+        ],
+        "no": [
+         "14",
+         "14 14/15",
+         "16"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3"
+       },
+       "label": "c",
+       "prompt": "How many tiles are left over after the floor is covered?",
+       "unit": "tiles",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "42",
+         "45",
+         "15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 28 × 24 = 672",
+      "b) 14 × 45 = 630, which is not enough. 15 × 45 = 675, so the school buys 15 boxes.",
+      "c) 675 − 672 = 3",
+      "Answers: a) 672 tiles, b) 15 boxes, c) 3 tiles"
+     ],
+     "skill": "remainders",
+     "hint": "Can the school buy a part of a box? Try some multiples of 45.",
+     "real": true,
+     "min": 4
+    },
+    {
+     "id": "h9",
+     "q": "Zoe thinks of a number between 62 and 72. When she divides it by 8, the remainder is 5.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "69"
+       },
+       "label": "a",
+       "prompt": "What is her number?",
+       "tests": {
+        "ok": [
+         "69"
+        ],
+        "no": [
+         "61",
+         "67",
+         "64",
+         "77"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "b",
+       "prompt": "What is the remainder when she divides her number by 9?",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "5",
+         "7",
+         "3",
+         "1"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Multiples of 8 near there are 56, 64 and 72. 56 + 5 = 61 is too small, 64 + 5 = 69 fits, and 72 + 5 = 77 is too big.",
+      "b) 7 × 9 = 63, and 69 − 63 = 6",
+      "Answers: a) 69, b) 6"
+     ],
+     "skill": "remainders",
+     "hint": "List the multiples of 8 first. Where does a remainder of 5 put you?",
+     "stretch": true,
+     "min": 2
+    }
+   ]
+  }
+ ]
+}
