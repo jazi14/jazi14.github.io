@@ -1,0 +1,755 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-25",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Facts, revision, then practice from Lesson 37",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "par-eq": "Angle equations at parallel lines",
+  "ooo-exp": "Order of operations with powers",
+  "int-sign": "Add and subtract integers",
+  "count-list": "Count with an organised list",
+  "frac-mult-apply": "Fractions in word problems",
+  "frac-mult-mixed": "Multiply mixed numbers"
+ },
+ "sections": [
+  {
+   "name": "Revision",
+   "desc": "Skills you have already worked hard on. Keep them fresh.",
+   "items": [
+    {
+     "id": "r1",
+     "q": "At two parallel lines, two same-side interior angles measure (7x − 14)° and (4x + 7)°. There is no figure: draw one on your pad.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "17",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "Find x.",
+       "tests": {
+        "ok": [
+         "17"
+        ],
+        "no": [
+         "21",
+         "187",
+         "11"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "105",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Find the measure of the larger angle.",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "105"
+        ],
+        "no": [
+         "75",
+         "180",
+         "17"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Same-side interior angles add to 180°.",
+      "(7x − 14) + (4x + 7) = 180, so 11x − 7 = 180.",
+      "11x = 187, so x = 17.",
+      "7 × 17 − 14 = 105 and 4 × 17 + 7 = 75. Check: 105 + 75 = 180.",
+      "Answers: x = 17, the larger angle is 105°"
+     ],
+     "skill": "par-eq",
+     "hint": "Are these two angles equal, or do they add to 180°? When you have x, find both angles and compare them before you type.",
+     "min": 3
+    },
+    {
+     "id": "r2",
+     "q": "Find the value. Follow the order of operations. 4 × (2³ − 5)² − 9",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "27",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "27"
+        ],
+        "no": [
+         "7",
+         "135",
+         "63"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Brackets first: 2³ = 8, and 8 − 5 = 3.",
+      "Power next: 3² = 9.",
+      "Multiply: 4 × 9 = 36.",
+      "Subtract: 36 − 9 = 27",
+      "Answer: 27"
+     ],
+     "skill": "ooo-exp",
+     "hint": "What is inside the brackets? Work that out first, then the power outside.",
+     "min": 2
+    },
+    {
+     "id": "r3",
+     "q": "Find each value.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "-9",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "−17 + 8",
+       "tests": {
+        "ok": [
+         "-9"
+        ],
+        "no": [
+         "9",
+         "-25",
+         "25"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "9",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "−6 − (−15)",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "-21",
+         "21",
+         "-9"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Start at −17 and move 8 to the right: −17 + 8 = −9",
+      "b) Taking away −15 is the same as adding 15: −6 + 15 = 9",
+      "Answers: a) −9, b) 9"
+     ],
+     "skill": "int-sign",
+     "hint": "Picture a number line. Which way do you move, and how far?",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "name": "Counting",
+   "desc": "Write the list on your pad. Fix the first choice, go through every other choice, then move on. Then count.",
+   "items": [
+    {
+     "id": "n1",
+     "q": "An ice cream stand sells each ice cream in a cone, a cup or a bowl. The flavour is vanilla, mango or chocolate. Each ice cream has one holder and one flavour. List every ice cream on your pad in an order, then count them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "9",
+        "form": "integer"
+       },
+       "prompt": "How many different ice creams are there?",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "6",
+         "3",
+         "8",
+         "12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Fix the cone: vanilla, mango, chocolate. That is 3.",
+      "Cup: the same 3 flavours. Bowl: the same 3 flavours.",
+      "3 + 3 + 3 = 9",
+      "Answer: 9 ice creams"
+     ],
+     "skill": "count-list",
+     "hint": "Write cone first. How many flavours can go with a cone? Then do the cup and the bowl the same way.",
+     "min": 2
+    },
+    {
+     "id": "n2",
+     "q": "A sandwich has one bread and one filling. The bread is white or brown. The filling is egg, cheese, tuna, chicken or bean. List every sandwich on your pad in an order, then count them.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "10",
+        "form": "integer"
+       },
+       "prompt": "How many different sandwiches are there?",
+       "tests": {
+        "ok": [
+         "10"
+        ],
+        "no": [
+         "7",
+         "5",
+         "2",
+         "12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Fix white bread: egg, cheese, tuna, chicken, bean. That is 5.",
+      "Brown bread: the same 5 fillings.",
+      "5 + 5 = 10",
+      "Answer: 10 sandwiches"
+     ],
+     "skill": "count-list",
+     "hint": "Write white bread first. How many fillings go with white? Now do brown the same way.",
+     "min": 2
+    }
+   ]
+  },
+  {
+   "name": "Still sure? Two checks",
+   "desc": "You got these right last time. One more right on the first try shows you have them for good.",
+   "items": [
+    {
+     "id": "k1",
+     "q": "A farmer has 5/9 of a tank of fuel. The tractor uses 3/5 of the fuel in the tank today.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/3",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "How much of a tank does the tractor use? Write a fraction in simplest form.",
+       "unit": "tank",
+       "tests": {
+        "ok": [
+         "1/3"
+        ],
+        "no": [
+         "3/5",
+         "2/9",
+         "8/14",
+         "3/45"
+        ],
+        "nudge": [
+         "15/45",
+         "5/15",
+         "3/9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/9",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "How much of a tank is left? Write a fraction in simplest form.",
+       "unit": "tank",
+       "tests": {
+        "ok": [
+         "2/9"
+        ],
+        "no": [
+         "1/3",
+         "2/5",
+         "2/3",
+         "4/9"
+        ],
+        "nudge": [
+         "10/45",
+         "4/18"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 3/5 of 5/9 means 3/5 × 5/9.",
+      "Cancel the 5s, then 3 and 9: 1/1 × 1/3 = 1/3",
+      "b) 5/9 − 1/3 = 5/9 − 3/9 = 2/9",
+      "Check: 2/5 of the fuel is left, and 2/5 × 5/9 = 2/9.",
+      "Answers: 1/3 of a tank used, 2/9 of a tank left"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Which amount is the 3/5 taken of? For the part left, start from what was in the tank.",
+     "min": 3,
+     "from": "L037/q31",
+     "round": 2,
+     "tag": "Back from Lesson 37"
+    },
+    {
+     "id": "k2",
+     "q": "Multiply. Write each answer in simplest form. Use a mixed number when the answer is greater than 1.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "14/27",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "2 1/3 × 2/9",
+       "tests": {
+        "ok": [
+         "14/27"
+        ],
+        "no": [
+         "4/27",
+         "2 2/27",
+         "4 2/3",
+         "7/27"
+        ],
+        "nudge": [
+         "42/81"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4/7",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "1 2/7 × 4/9",
+       "tests": {
+        "ok": [
+         "4/7"
+        ],
+        "no": [
+         "8/63",
+         "1 8/63",
+         "4/9",
+         "36/7"
+        ],
+        "nudge": [
+         "36/63",
+         "12/21"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2 1/3",
+        "form": "mixed"
+       },
+       "label": "c",
+       "prompt": "2 4/5 × 5/6",
+       "tests": {
+        "ok": [
+         "2 1/3"
+        ],
+        "no": [
+         "2 2/3",
+         "1 1/3",
+         "2 4/6",
+         "1 2/3"
+        ],
+        "nudge": [
+         "7/3",
+         "14/6",
+         "2 2/6"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Change each mixed number to an improper fraction first, then cancel and multiply.",
+      "a) Change 2 1/3 to 7/3.",
+      "Then 7/3 × 2/9 = 14/27, and nothing cancels.",
+      "b) 1 2/7 = 9/7. 9/7 × 4/9: cancel the 9s: 1/7 × 4/1 = 4/7",
+      "c) 2 4/5 = 14/5. 14/5 × 5/6: cancel the 5s and 14 with 6: 7/1 × 1/3 = 7/3",
+      "7/3 = 2 1/3",
+      "Answers: a) 14/27, b) 4/7, c) 2 1/3"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Keep each mixed number together by changing it to an improper fraction. Check each times fact before you write it.",
+     "min": 6,
+     "from": "L037/q23",
+     "round": 2,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  },
+  {
+   "name": "A fraction of a recipe",
+   "desc": "Make part of a recipe: multiply each amount by that fraction. Then compare what you need with what you have, over the same bottom number.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "A cookie recipe uses 1 1/4 cups of sugar. You make 2/5 of the recipe. Picture 1 of the idea card shows the same idea.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "1 cup",
+         "2/5 cup",
+         "1 1/4 cups"
+        ],
+        "correct": 2
+       },
+       "prompt": "You need 2/5 of which amount?"
+      }
+     ],
+     "a": [
+      "You make 2/5 of the whole recipe, so you need 2/5 of each amount in it.",
+      "The full recipe uses 1 1/4 cups of sugar, so the 2/5 is taken of 1 1/4 cups.",
+      "Answer: 1 1/4 cups"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Look at picture 1. Which column did each amount in the second column come from?",
+     "min": 1
+    },
+    {
+     "id": "t2",
+     "q": "A cookie recipe uses 1 1/4 cups of sugar. You make 2/5 of the recipe. Picture 2 of the idea card shows the same idea.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "2/5 × 1 1/4",
+         "1 1/4 − 2/5",
+         "1 1/4 + 2/5",
+         "1 − 2/5"
+        ],
+        "correct": 0
+       },
+       "prompt": "Which shows the sugar you need?"
+      }
+     ],
+     "a": [
+      "Taking 2/5 of an amount means multiplying the amount by 2/5.",
+      "The amount is 1 1/4 cups.",
+      "Answer: 2/5 × 1 1/4"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "In picture 2, which sign joins the fraction of the recipe and the amount?",
+     "min": 1
+    },
+    {
+     "id": "t3",
+     "q": "You need 5/8 cup of oil for part of a recipe. The bottle has 2/3 cup of oil. Write both with the bottom number 24 on your pad. Picture 3 of the idea card shows the same idea.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, there is enough oil",
+         "No, there is not enough oil"
+        ],
+        "correct": 0
+       },
+       "prompt": "Is there enough oil?"
+      }
+     ],
+     "a": [
+      "5/8 = 15/24 and 2/3 = 16/24.",
+      "The bottle has 16/24 and you need 15/24, so the bottle has more than you need.",
+      "Answer: Yes, there is enough oil"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "How many 24ths is 5/8? How many 24ths is 2/3? Which is bigger?",
+     "min": 1
+    },
+    {
+     "id": "c1",
+     "q": "A pasta recipe uses 6 cups of water. You make 2/3 of the recipe.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4",
+        "form": "integer"
+       },
+       "prompt": "How many cups of water do you need?",
+       "unit": "cups",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "2",
+         "3",
+         "9",
+         "5"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "2/3 of 6 means 2/3 × 6.",
+      "6 ÷ 3 = 2, then 2 × 2 = 4",
+      "Answer: 4 cups"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "What is 1/3 of the water? Then how much is 2/3?",
+     "min": 1
+    },
+    {
+     "id": "c2",
+     "q": "A sauce recipe uses 3/4 cup of cream. You make 2/3 of the recipe.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/2",
+        "form": "fraction"
+       },
+       "prompt": "How much cream do you need? Write a fraction in simplest form.",
+       "unit": "cup",
+       "tests": {
+        "ok": [
+         "1/2"
+        ],
+        "no": [
+         "3/4",
+         "1/12",
+         "5/7",
+         "17/12"
+        ],
+        "nudge": [
+         "6/12",
+         "2/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "2/3 of 3/4 means 2/3 × 3/4.",
+      "Cancel the 3s, then 2 and 4: 1/1 × 1/2 = 1/2",
+      "Answer: 1/2 cup"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Which amount is the 2/3 taken of? Can you cancel before you multiply?",
+     "min": 2
+    },
+    {
+     "id": "c3",
+     "q": "A bread recipe uses 3 1/3 cups of flour. You make 3/5 of the recipe.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2",
+        "form": "mixed"
+       },
+       "prompt": "How many cups of flour do you need? Write a whole number or a mixed number in simplest form.",
+       "unit": "cups",
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "1 1/5",
+         "3 1/5",
+         "1 1/3",
+         "9 1/5"
+        ],
+        "nudge": [
+         "10/5",
+         "30/15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Change 3 1/3 to an improper fraction: 3 1/3 = 10/3.",
+      "3/5 × 10/3: cancel the 3s, then 5 and 10: 1/1 × 2/1 = 2",
+      "Answer: 2 cups"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Change the mixed number to an improper fraction before you multiply.",
+     "min": 2
+    },
+    {
+     "id": "c4",
+     "q": "A muffin recipe uses 1 1/2 cups of milk. You want to make 2/3 of the recipe. The carton has 3/4 cup of milk left.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "How many cups of milk does 2/3 of the recipe need? Write a whole number or a mixed number in simplest form.",
+       "unit": "cups",
+       "tests": {
+        "ok": [
+         "1"
+        ],
+        "no": [
+         "3/4",
+         "1 1/3",
+         "2/3",
+         "1/3"
+        ],
+        "nudge": [
+         "3/3",
+         "6/6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, there is enough milk",
+         "No, there is not enough milk"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Is there enough milk in the carton?"
+      }
+     ],
+     "a": [
+      "a) 1 1/2 = 3/2, and 2/3 × 3/2 = 6/6 = 1",
+      "b) You need 1 cup and the carton has 3/4 cup. 3/4 is less than 1.",
+      "Answers: a) 1 cup, b) No, there is not enough milk"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "First work out what 2/3 of the recipe needs. Then compare it with the carton.",
+     "min": 3
+    },
+    {
+     "id": "e1",
+     "q": "A lemonade recipe uses 1 3/5 cups of lemon juice. You want to make 3/4 of the recipe. The bottle has 1 1/6 cups of lemon juice left.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 1/5",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "How many cups of lemon juice does 3/4 of the recipe need? Write a mixed number in simplest form.",
+       "unit": "cups",
+       "tests": {
+        "ok": [
+         "1 1/5"
+        ],
+        "no": [
+         "1 3/5",
+         "1 1/6",
+         "3/4",
+         "1 3/20",
+         "3/5"
+        ],
+        "nudge": [
+         "6/5",
+         "1 4/20",
+         "24/20"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, there is enough lemon juice",
+         "No, there is not enough lemon juice"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Do you have enough lemon juice?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "3/4 of the recipe needs 1 1/5 cups of lemon juice. The bottle has 1 1/6 cups. 1 1/5 = 1 6/30 and 1 1/6 = 1 5/30, so the bottle has less than I need. There is not enough lemon juice.",
+        "look": "Names the juice needed (1 1/5 cups) and the juice in the bottle (1 1/6 cups), compares them over the same bottom number, and says there is not enough."
+       },
+       "label": "c",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) 1 3/5 = 8/5. 3/4 × 8/5: cancel 4 and 8: 3/1 × 2/5 = 6/5 = 1 1/5",
+      "b) Compare over thirtieths: 1 1/5 = 1 6/30 and 1 1/6 = 1 5/30.",
+      "1 6/30 is more than 1 5/30, so you need more than you have.",
+      "c) 3/4 of the recipe needs 1 1/5 cups. The bottle has 1 1/6 cups, which is less. There is not enough.",
+      "Answers: a) 1 1/5 cups, b) No, there is not enough lemon juice"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Every ingredient shrinks by the same fraction as the recipe. Work out the juice you need, then compare it with the bottle.",
+     "real": true,
+     "min": 5,
+     "from": "L037/q33",
+     "round": 1,
+     "tag": "Back from Lesson 37"
+    }
+   ],
+   "learn": {
+    "title": "A fraction of a recipe",
+    "where": [
+     "Cooks often make part of a recipe: half a batch of muffins for a small family, or a smaller pot of soup when fewer people are coming. Every ingredient shrinks by the same fraction, so the cook multiplies each amount by that fraction.",
+     "Then the cook checks the cupboard: is the amount needed more or less than the amount there is? Putting both amounts over the same bottom number makes that easy to see."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 164\" width=\"360\" height=\"164\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"164\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"15.0\" y=\"14\" width=\"330.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"65.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Cups of</text><text x=\"172.5\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Full recipe</text><text x=\"287.5\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">5/6 of it</text><rect x=\"15.0\" y=\"48.0\" width=\"330.0\" height=\"49.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"38.0\" y=\"80.3\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">flour</text><text x=\"159.0\" y=\"80.3\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"179.5\" y=\"71.1\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">3</text><text x=\"179.5\" y=\"88.7\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"173.7\" y1=\"74.3\" x2=\"185.2\" y2=\"74.3\" stroke=\"#13212B\" stroke-width=\"1.5\"/><text x=\"281.9\" y=\"80.3\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><rect x=\"15.0\" y=\"97.0\" width=\"330.0\" height=\"49.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"38.0\" y=\"129.3\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">sugar</text><text x=\"159.0\" y=\"129.3\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"179.5\" y=\"120.1\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">1</text><text x=\"179.5\" y=\"137.7\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">8</text><line x1=\"173.7\" y1=\"123.3\" x2=\"185.2\" y2=\"123.3\" stroke=\"#13212B\" stroke-width=\"1.5\"/><text x=\"287.5\" y=\"120.1\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">15</text><text x=\"287.5\" y=\"137.7\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">16</text><line x1=\"277.4\" y1=\"123.3\" x2=\"297.6\" y2=\"123.3\" stroke=\"#13212B\" stroke-width=\"1.5\"/></svg>",
+      "alt": "A table. Full recipe: 3 3/5 cups of flour and 1 1/8 cups of sugar. Five sixths of the recipe: 3 cups of flour and 15/16 cup of sugar.",
+      "text": "A muffin recipe needs 3 3/5 cups of flour and 1 1/8 cups of sugar. To make 5/6 of the recipe, every amount shrinks to 5/6 of itself."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 186\" width=\"360\" height=\"186\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"186\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"130.7\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">5</text><text x=\"130.7\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"123.8\" y1=\"44.3\" x2=\"137.6\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"145.7\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"174.8\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">9</text><text x=\"174.8\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">8</text><line x1=\"167.9\" y1=\"44.3\" x2=\"181.7\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"189.8\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"224.1\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">45</text><text x=\"224.1\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">48</text><line x1=\"212.0\" y1=\"44.3\" x2=\"236.2\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"80.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">5/6 of the sugar: change 1 1/8 to 9/8 first</text><text x=\"152.7\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">45</text><text x=\"152.7\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">48</text><line x1=\"140.7\" y1=\"122.5\" x2=\"164.8\" y2=\"122.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"173.0\" y=\"129.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"207.3\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">15</text><text x=\"207.3\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">16</text><line x1=\"195.2\" y1=\"122.5\" x2=\"219.3\" y2=\"122.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"158.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">cancel or simplify</text></svg>",
+      "alt": "Two lines of math. Five sixths times nine eighths equals forty-five forty-eighths. That equals fifteen sixteenths.",
+      "text": "Taking 5/6 of an amount means multiplying by 5/6. Change a mixed number to an improper fraction first, then multiply and simplify."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 265\" width=\"360\" height=\"265\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"265\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"180.0\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">15</text><text x=\"180.0\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">16</text><line x1=\"167.9\" y1=\"44.3\" x2=\"192.1\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"80.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">the sugar you need</text><text x=\"152.7\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">7</text><text x=\"152.7\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">8</text><line x1=\"145.9\" y1=\"122.5\" x2=\"159.6\" y2=\"122.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"167.8\" y=\"129.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"202.1\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">14</text><text x=\"202.1\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">16</text><line x1=\"190.0\" y1=\"122.5\" x2=\"214.1\" y2=\"122.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"158.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">the sugar in the jar</text><text x=\"152.7\" y=\"196.8\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">15</text><text x=\"152.7\" y=\"217.9\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">16</text><line x1=\"140.7\" y1=\"200.7\" x2=\"164.8\" y2=\"200.7\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"173.0\" y=\"207.9\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">&gt;</text><text x=\"207.3\" y=\"196.8\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">14</text><text x=\"207.3\" y=\"217.9\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">16</text><line x1=\"195.2\" y1=\"200.7\" x2=\"219.3\" y2=\"200.7\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"236.8\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">you need more than you have</text></svg>",
+      "alt": "Three lines. Fifteen sixteenths, the sugar needed. Seven eighths equals fourteen sixteenths, the sugar in the jar. Fifteen sixteenths is more than fourteen sixteenths.",
+      "text": "Then compare what you need with what you have, over the same bottom number. Here the jar has only 7/8 cup, so there is not enough sugar."
+     }
+    ],
+    "example": {
+     "q": "A soup recipe uses 5 1/4 cups of broth. You make 4/7 of the recipe. The carton has 2 5/6 cups of broth. Is there enough?",
+     "steps": [
+      "Need: 4/7 of 5 1/4 = 4/7 × 21/4.",
+      "Cancel the 4s, then 7 and 21: 4/7 × 21/4 = 3 cups.",
+      "Compare over sixths: 3 = 18/6 and 2 5/6 = 17/6.",
+      "18/6 is more than 17/6, so the carton is short."
+     ],
+     "answer": "You need 3 cups and have 2 5/6 cups: not enough broth."
+    }
+   }
+  }
+ ]
+}

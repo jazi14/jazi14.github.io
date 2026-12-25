@@ -1,0 +1,175 @@
+{
+ "schema": 1,
+ "id": "TH-2026-12-25",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking: what do the facts really say?",
+ "instructions": "Each puzzle has one answer. Think first, use your pad, then type the answer and press Check. The last one is a few sentences that an adult reads.",
+ "skills": {
+  "think-words": "Thinking: reasoning in words (which conclusion follows, find the flaw, which fact is missing)"
+ },
+ "sections": [
+  {
+   "name": "Reasoning in words",
+   "desc": "Use only what the facts say. Before you pick, ask: do the facts really tell me this, or am I guessing? Write the facts as short notes on your pad.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Read the two facts.\nFact 1: Every apple in the red basket is ripe.\nFact 2: The apple on the table is not ripe.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "The apple on the table is green.",
+         "Every ripe apple is in the red basket.",
+         "The apple on the table did not come from the red basket.",
+         "The apple on the table came from the red basket."
+        ],
+        "correct": 2
+       },
+       "prompt": "Which sentence must be true?"
+      }
+     ],
+     "a": [
+      "Fact 1 says each apple in the red basket is ripe.",
+      "If the apple on the table had come from the red basket, it would be ripe. But Fact 2 says it is not ripe.",
+      "So it did not come from the red basket.",
+      "Nothing tells us its colour, and Fact 1 does not say that every ripe apple is in the red basket.",
+      "Answer: The apple on the table did not come from the red basket."
+     ],
+     "skill": "think-words",
+     "hint": "Pretend the apple on the table came from the red basket. What would Fact 1 say about it? Does that fit Fact 2?",
+     "min": 2
+    },
+    {
+     "id": "t2",
+     "q": "A school trip costs $6 for each student. The bus leaves at 8 AM. Ms. Rana's class is going on the trip. How much will her class pay in all?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "what time the bus comes back",
+         "how many students are in Ms. Rana's class",
+         "how far away the trip goes",
+         "how many buses the school has"
+        ],
+        "correct": 1
+       },
+       "prompt": "You cannot answer yet. Which one fact do you still need?"
+      }
+     ],
+     "a": [
+      "The total is $6 for each student, added up for every student in the class.",
+      "We know the cost for one student, but not how many students there are.",
+      "The time, the distance and the number of buses do not change what the class pays.",
+      "Answer: how many students are in Ms. Rana's class"
+     ],
+     "skill": "think-words",
+     "hint": "What would you multiply to find the total? Which of those numbers is not in the story?",
+     "min": 2
+    },
+    {
+     "id": "t3",
+     "q": "Leo says: \"Our team won every game this month when I wore my blue socks. So my blue socks make the team win.\"",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "He should try red socks to see if they work better.",
+         "Winning while he wore the socks does not show the socks caused the wins. The team may have won because of how they played.",
+         "Teams cannot win every game in a month.",
+         "Nothing is wrong. His thinking is correct."
+        ],
+        "correct": 1
+       },
+       "prompt": "What is wrong with Leo's thinking?"
+      }
+     ],
+     "a": [
+      "Two things happened at the same time: Leo wore the socks and the team won.",
+      "That alone does not show that one caused the other. The team's practice, skill and the other teams could explain the wins.",
+      "Answer: Winning while he wore the socks does not show the socks caused the wins."
+     ],
+     "skill": "think-words",
+     "hint": "Did the socks ever play in a game? What else could explain why the team won? Try a smaller case: it rained on the day you got a good mark. Did the rain give you the mark?",
+     "min": 3
+    },
+    {
+     "id": "t4",
+     "q": "Read the three facts about a water park.\nFact 1: Every player on the Hawks team is older than 9.\nFact 2: Everyone older than 9 is allowed to ride the big slide.\nFact 3: Rafi is on the Hawks team.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Rafi is 10 years old.",
+         "Everyone who is allowed to ride the big slide is on the Hawks team.",
+         "Rafi is allowed to ride the big slide.",
+         "Rafi is the oldest player on the Hawks team."
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "Which sentence must be true?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Dina is on the Hawks team.",
+         "Dina is not on the Hawks team.",
+         "Dina is younger than 7.",
+         "We cannot tell anything about Dina and the Hawks team."
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Dina is not allowed to ride the big slide. Which sentence about Dina must be true?"
+      }
+     ],
+     "a": [
+      "a) Rafi is on the Hawks, so by Fact 1 he is older than 9.",
+      "By Fact 2, everyone older than 9 is allowed to ride the big slide, so Rafi is allowed to ride it.",
+      "The facts do not give his exact age, do not say he is the oldest, and do not say that only Hawks are allowed to ride.",
+      "b) If Dina were on the Hawks, Fact 1 would make her older than 9 and Fact 2 would let her ride. But she is not allowed to ride.",
+      "So Dina is not on the Hawks team. We do not know her exact age.",
+      "Answers: a) Rafi is allowed to ride the big slide. b) Dina is not on the Hawks team."
+     ],
+     "skill": "think-words",
+     "hint": "Follow Rafi one fact at a time: which fact talks about Hawks players, and which talks about the slide? For part b, pretend Dina is on the Hawks and follow the facts. Does anything clash?",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "How I found it",
+   "desc": "Tell how you solved one puzzle, in your own words.",
+   "items": [
+    {
+     "id": "t5",
+     "q": "How I found it. Choose the hardest puzzle in this set that you got right, or the one you got furthest on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "Example for the water park puzzle: I chose puzzle 4. First I noticed that Fact 1 joins the Hawks to being older than 9, and Fact 2 joins being older than 9 to the slide. Then I followed Rafi through Fact 1 and Fact 2. For Dina I pretended she was a Hawk and saw it clashed with her not riding. I checked each choice against the facts.",
+        "look": "Uses the three sentence starters: names the puzzle, says what was noticed first, gives the steps in order, and says how the answer was checked."
+       },
+       "prompt": "Write 3 sentences. Start them like this. The puzzle I chose was ... First I noticed ... I checked my answer by ..."
+      }
+     ],
+     "a": [
+      "A full answer names the puzzle, the first thing noticed, the steps in order and a check.",
+      "Answer: marked by a parent or your tutor"
+     ],
+     "skill": "think-words",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}
