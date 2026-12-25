@@ -1,0 +1,535 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-24b",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: read what each part asks",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number. Type a fraction like 3/4 and a mixed number like 2 1/2.",
+ "skills": {
+  "frac-mult-apply": "Fraction multiplication in real problems",
+  "frac-mult-simplify": "Multiply fractions, cancelling first"
+ },
+ "sections": [
+  {
+   "name": "More practice: the part, the rest, and a part of a part",
+   "desc": "Before you work, say what the question wants: the part taken, the part left, or a fraction of the whole. A part of a part means multiply.",
+   "items": [
+    {
+     "id": "a1",
+     "q": "A roll of tape is 8 3/4 meters long. Zain uses 2/7 of the roll.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2 1/2",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "How many meters does Zain use? Write a whole number or a mixed number in simplest form.",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "2 1/2"
+        ],
+        "no": [
+         "6 1/4",
+         "8 1/4",
+         "8 3/14",
+         "1 1/4"
+        ],
+        "nudge": [
+         "5/2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6 1/4",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "How many meters are left on the roll? Write a whole number or a mixed number in simplest form.",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "6 1/4"
+        ],
+        "no": [
+         "2 1/2",
+         "8 13/28",
+         "6 1/2",
+         "5 1/4"
+        ],
+        "nudge": [
+         "25/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2/7 of 8 3/4 means 2/7 × 35/4 = 70/28 = 5/2 = 2 1/2",
+      "b) 8 3/4 − 2 1/2 = 8 3/4 − 2 2/4 = 6 1/4",
+      "Another way: 5/7 is left, and 5/7 × 35/4 = 175/28 = 25/4 = 6 1/4",
+      "Answers: a) 2 1/2 meters, b) 6 1/4 meters"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Read part b again. Is it about the tape Zain takes, or the tape that stays on the roll?",
+     "min": 3
+    },
+    {
+     "id": "a2",
+     "q": "Ivy has 5/6 of a pie. She eats 3/10 of the pie she has.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "5/6 × 3/10",
+         "5/6 − 3/10",
+         "5/6 × 7/10",
+         "5/6 + 7/10"
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "Which one gives the pie that is left?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "7/12",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "What fraction of a whole pie is left? Write a fraction in simplest form.",
+       "tests": {
+        "ok": [
+         "7/12"
+        ],
+        "no": [
+         "1/4",
+         "8/15",
+         "5/12",
+         "7/10"
+        ],
+        "nudge": [
+         "35/60"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) She eats 3/10 of what she has, so 7/10 of what she has is left. That is 5/6 × 7/10.",
+      "Taking away 3/10 would be right only if she ate 3/10 of a whole pie.",
+      "b) 5/6 × 7/10 = 35/60 = 7/12",
+      "Check: she eats 5/6 × 3/10 = 15/60 = 1/4, and 5/6 − 1/4 = 10/12 − 3/12 = 7/12",
+      "Answers: a) 5/6 × 7/10, b) 7/12 of a pie"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Is 3/10 a part of a whole pie, or a part of the pie Ivy has? Does the question ask what she eats, or what stays?",
+     "min": 2
+    },
+    {
+     "id": "a3",
+     "q": "Multiply. Write your answer in simplest form. 7/9 × 6/11 × 22/35",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4/15",
+        "simplest": true
+       },
+       "tests": {
+        "ok": [
+         "4/15"
+        ],
+        "no": [
+         "2/15",
+         "4/5",
+         "1/15",
+         "15/4"
+        ],
+        "nudge": [
+         "924/3465"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 and 35 share 7: that leaves 1 and 5.",
+      "6 and 9 share 3: that leaves 2 and 3.",
+      "22 and 11 share 11: that leaves 2 and 1.",
+      "1/3 × 2/1 × 2/5 = 4/15",
+      "Answer: 4/15"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "A top number can cancel with any bottom number, not only the one under it. Which pairs share a factor?",
+     "min": 2
+    },
+    {
+     "id": "a4",
+     "q": "A parking lot has 90 cars. 2/5 of the cars are electric. 3/4 of the electric cars are white.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "27"
+       },
+       "label": "a",
+       "prompt": "How many cars are white electric cars?",
+       "unit": "cars",
+       "tests": {
+        "ok": [
+         "27"
+        ],
+        "no": [
+         "36",
+         "9",
+         "67",
+         "54"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/10",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "What fraction of all 90 cars are white electric cars? Write a fraction in simplest form.",
+       "tests": {
+        "ok": [
+         "3/10"
+        ],
+        "no": [
+         "3/4",
+         "27",
+         "2/5",
+         "1 3/20"
+        ],
+        "nudge": [
+         "27/90",
+         "6/20"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "9"
+       },
+       "label": "c",
+       "prompt": "How many electric cars are not white?",
+       "unit": "cars",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "27",
+         "63",
+         "54",
+         "36"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Electric cars: 2/5 × 90 = 36. White electric cars: 3/4 × 36 = 27",
+      "b) 27/90 = 3/10, and 2/5 × 3/4 = 6/20 = 3/10 says the same.",
+      "c) 36 − 27 = 9",
+      "Answers: a) 27 cars, b) 3/10, c) 9 cars"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Three groups are inside each other. Which group does each part ask about?",
+     "min": 3
+    },
+    {
+     "id": "a5",
+     "q": "A ball is dropped from 125 centimeters. After every bounce it rises to 3/5 of the height it fell from.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "45"
+       },
+       "label": "a",
+       "prompt": "How high does it rise after the second bounce?",
+       "unit": "centimeters",
+       "tests": {
+        "ok": [
+         "45"
+        ],
+        "no": [
+         "75",
+         "27",
+         "50",
+         "150"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "27/125",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "What fraction of the 125 centimeters does it reach after the third bounce? Write a fraction in simplest form.",
+       "tests": {
+        "ok": [
+         "27/125"
+        ],
+        "no": [
+         "9/25",
+         "3/5",
+         "9/15",
+         "27"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "18"
+       },
+       "label": "c",
+       "prompt": "How many centimeters lower is the third bounce than the second?",
+       "unit": "centimeters",
+       "tests": {
+        "ok": [
+         "18"
+        ],
+        "no": [
+         "27",
+         "30",
+         "48",
+         "98"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) First bounce: 3/5 × 125 = 75. Second bounce: 3/5 × 75 = 45",
+      "b) Three bounces: 3/5 × 3/5 × 3/5 = 27/125",
+      "c) The third bounce is 27/125 × 125 = 27 centimeters high: 45 − 27 = 18",
+      "Answers: a) 45 centimeters, b) 27/125, c) 18 centimeters"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Draw the bounces side by side. Where does the ball start to fall from the second time?",
+     "min": 4
+    },
+    {
+     "id": "a6",
+     "q": "A school may use 7/8 of a field. The soccer club asks for 3/7 of the school's part. A rule says that no club may use more than 2/5 of the whole field.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/8",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "What fraction of the whole field does the soccer club ask for? Write a fraction in simplest form.",
+       "tests": {
+        "ok": [
+         "3/8"
+        ],
+        "no": [
+         "3/7",
+         "7/8",
+         "10/15",
+         "1/2"
+        ],
+        "nudge": [
+         "21/56"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, it follows the rule",
+         "No, it breaks the rule"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Does the club's request follow the rule?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "Yes. The club asks for 3/8 = 15/40 of the field, and the rule allows up to 2/5 = 16/40. 15/40 is less than 16/40.",
+        "look": "Both fractions written with the same bottom number (such as 15/40 and 16/40), and which one is smaller."
+       },
+       "label": "c",
+       "prompt": "Give your reason. Write both fractions with the same bottom number and compare them."
+      }
+     ],
+     "a": [
+      "a) 3/7 of 7/8 means 3/7 × 7/8 = 21/56 = 3/8",
+      "b) 3/8 = 15/40 and 2/5 = 16/40",
+      "15/40 is less than 16/40, so the request follows the rule.",
+      "Answers: a) 3/8, b) yes, because 15/40 is less than 16/40"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "The rule is about the whole field. Is 3/7 a part of the whole field, or a part of the school's part?",
+     "real": true,
+     "min": 4
+    },
+    {
+     "id": "a7",
+     "q": "Two shops sell the same bike. The price was $120 at both shops.\nShop A: the price is cut to 5/6 of $120. Today you pay only 9/10 of that sale price.\nShop B: the price is cut to 4/5 of $120. Today you pay only 15/16 of that sale price.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "90"
+       },
+       "label": "a",
+       "prompt": "How many dollars do you pay at Shop A?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "90",
+         "$90"
+        ],
+        "no": [
+         "100",
+         "108",
+         "208",
+         "12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "90"
+       },
+       "label": "b",
+       "prompt": "How many dollars do you pay at Shop B?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "90",
+         "$90"
+        ],
+        "no": [
+         "96",
+         "112.5",
+         "6",
+         "100"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/4",
+        "simplest": true
+       },
+       "label": "c",
+       "prompt": "What fraction of the first price, $120, do you pay at Shop A? Write a fraction in simplest form.",
+       "tests": {
+        "ok": [
+         "3/4"
+        ],
+        "no": [
+         "9/10",
+         "5/6",
+         "1/4",
+         "14/16"
+        ],
+        "nudge": [
+         "90/120",
+         "45/60"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 5/6 × 120 = 100, and 9/10 × 100 = 90",
+      "b) 4/5 × 120 = 96, and 15/16 × 96 = 90",
+      "c) 5/6 × 9/10 = 45/60 = 3/4, and 3/4 × 120 = 90",
+      "The two shops look different, but you pay the same.",
+      "Answers: a) $90, b) $90, c) 3/4"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Find the first sale price. The second fraction is taken of which price?",
+     "real": true,
+     "min": 4
+    },
+    {
+     "id": "a8",
+     "q": "A jug is full of lemonade. Dad drinks 1/3 of it. Then Mom drinks 1/4 of what is left. Then Sam drinks 1/2 of what is left after that.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/4",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "What fraction of the full jug is left at the end? Write a fraction in simplest form.",
+       "tests": {
+        "ok": [
+         "1/4"
+        ],
+        "no": [
+         "1/24",
+         "1/12",
+         "3/4",
+         "1/2"
+        ],
+        "nudge": [
+         "6/24",
+         "3/12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/3",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "The full jug holds 2 2/3 liters. How many liters are left at the end? Write a fraction in simplest form.",
+       "unit": "liter",
+       "tests": {
+        "ok": [
+         "2/3"
+        ],
+        "no": [
+         "2",
+         "1/4",
+         "2 5/12",
+         "1/9"
+        ],
+        "nudge": [
+         "8/12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) After Dad, 2/3 is left. After Mom, 3/4 of that is left. After Sam, 1/2 of that is left.",
+      "2/3 × 3/4 × 1/2 = 6/24 = 1/4",
+      "b) 1/4 × 8/3 = 8/12 = 2/3",
+      "Answers: a) 1/4 of the jug, b) 2/3 liter"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Follow the lemonade that stays in the jug, not the lemonade that people drink.",
+     "stretch": true,
+     "min": 4
+    }
+   ]
+  }
+ ]
+}

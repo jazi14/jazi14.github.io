@@ -1,0 +1,494 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-24",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: mixed numbers at work",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number. Type a fraction like 3/4 and a mixed number like 2 1/2.",
+ "skills": {
+  "frac-mult-mixed": "Multiply mixed numbers",
+  "frac-mult-apply": "Fraction multiplication in real problems"
+ },
+ "sections": [
+  {
+   "name": "More practice: change, cancel, multiply",
+   "desc": "Change every mixed number to an improper fraction first. Cancel, then multiply. Then read the question again: does it ask for that number?",
+   "items": [
+    {
+     "id": "m1",
+     "q": "Work with 1 3/5 × 1 1/4.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8/5",
+        "form": "fraction",
+        "improper": true
+       },
+       "label": "a",
+       "prompt": "Write 1 3/5 as an improper fraction.",
+       "tests": {
+        "ok": [
+         "8/5"
+        ],
+        "no": [
+         "4/5",
+         "9/5",
+         "3/5"
+        ],
+        "nudge": [
+         "1 3/5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2"
+       },
+       "label": "b",
+       "prompt": "Find 1 3/5 × 1 1/4. Write a whole number or a mixed number in simplest form.",
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "1 3/20",
+         "1/2",
+         "2 1/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 1 = 5/5, so 1 3/5 = 5/5 + 3/5 = 8/5",
+      "b) 1 1/4 = 5/4",
+      "8/5 × 5/4: the 5s cancel, and 8 and 4 share 4. That leaves 2/1 × 1/1 = 2",
+      "Answers: a) 8/5, b) 2"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "How many fifths are in 1 whole?",
+     "min": 1
+    },
+    {
+     "id": "m2",
+     "q": "Find 2 1/7 × 1 5/9. Write your answer as a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3 1/3",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "3 1/3"
+        ],
+        "no": [
+         "2 5/63",
+         "3 2/3",
+         "1 1/3",
+         "3/10"
+        ],
+        "nudge": [
+         "10/3"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "2 1/7 = 15/7 and 1 5/9 = 14/9",
+      "15/7 × 14/9: 15 and 9 share 3, and 14 and 7 share 7. That leaves 5/1 × 2/3 = 10/3",
+      "10/3 = 3 1/3",
+      "Answer: 3 1/3"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "After you change both numbers, which top number shares a factor with which bottom number?",
+     "min": 2
+    },
+    {
+     "id": "m3",
+     "q": "Ben finds 4 1/2 × 1 5/9. He writes 9/2 × 14/9. He cancels the two 9s. Then he cancels 14 and 2. He writes 1/1 × 1/1 = 1, so his answer is 1.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "He changed 4 1/2 to the wrong improper fraction",
+         "He is not allowed to cancel the two 9s",
+         "He did not write the number that is left when 14 and 2 are divided by 2",
+         "He should have added the two fractions"
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "What went wrong?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "7"
+       },
+       "label": "b",
+       "prompt": "What is the right answer? Write a whole number or a mixed number in simplest form.",
+       "tests": {
+        "ok": [
+         "7"
+        ],
+        "no": [
+         "1",
+         "14",
+         "4 5/18",
+         "3 1/2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 4 1/2 = 9/2 is right, and the two 9s do cancel.",
+      "14 ÷ 2 = 7 and 2 ÷ 2 = 1, so a 7 is left on top. Ben wrote 1 in its place.",
+      "b) 1/1 × 7/1 = 7",
+      "The answer had to be more than 4 1/2, because 1 5/9 is more than 1.",
+      "Answers: a) he lost the number that was left, b) 7"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Look at 1 5/9. Is it more than 1 or less than 1? What does that tell you about the size of the answer?",
+     "min": 2
+    },
+    {
+     "id": "m4",
+     "q": "Do not multiply exactly. Think about the size of 3 7/8 × 2 1/10.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "6",
+         "8",
+         "11",
+         "14"
+        ],
+        "correct": 1
+       },
+       "prompt": "Which number is it closest to?"
+      }
+     ],
+     "a": [
+      "3 7/8 is a little less than 4, and 2 1/10 is a little more than 2.",
+      "4 × 2 = 8",
+      "Answer: 8"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Which whole number is each mixed number close to?",
+     "min": 1
+    },
+    {
+     "id": "w1",
+     "q": "On a floor plan, 1 inch stands for 4 1/2 feet. A bedroom on the plan is 3 1/3 inches long and 2 1/2 inches wide.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "15"
+       },
+       "label": "a",
+       "prompt": "How long is the real bedroom? Write a whole number or a mixed number in simplest form.",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "15"
+        ],
+        "no": [
+         "12 1/6",
+         "7 5/6",
+         "13 1/2",
+         "12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "11 1/4",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "How wide is the real bedroom? Write a whole number or a mixed number in simplest form.",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "11 1/4"
+        ],
+        "no": [
+         "8 1/4",
+         "7",
+         "9",
+         "11 1/2"
+        ],
+        "nudge": [
+         "45/4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3 3/4",
+        "form": "mixed"
+       },
+       "label": "c",
+       "prompt": "How much longer than wide is the real bedroom? Write a whole number or a mixed number in simplest form.",
+       "unit": "feet",
+       "tests": {
+        "ok": [
+         "3 3/4"
+        ],
+        "no": [
+         "5/6",
+         "4 1/4",
+         "26 1/4",
+         "3 1/4"
+        ],
+        "nudge": [
+         "15/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Every inch stands for 4 1/2 feet, so the length is 3 1/3 × 4 1/2.",
+      "10/3 × 9/2 = 90/6 = 15",
+      "b) 5/2 × 9/2 = 45/4 = 11 1/4",
+      "c) 15 − 11 1/4 = 14 4/4 − 11 1/4 = 3 3/4",
+      "Answers: a) 15 feet, b) 11 1/4 feet, c) 3 3/4 feet"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "If the plan showed exactly 2 inches, how many real feet would that be? What did you do to find it?",
+     "min": 4
+    },
+    {
+     "id": "w2",
+     "q": "A bread recipe uses 2 2/3 cups of flour. Ava wants to make 3/4 of the recipe. She has 1 7/8 cups of flour.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2"
+       },
+       "label": "a",
+       "prompt": "How many cups of flour does 3/4 of the recipe need? Write a whole number or a mixed number in simplest form.",
+       "unit": "cups",
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "2 2/3",
+         "2/3",
+         "1 11/12",
+         "3 5/12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, she has enough flour",
+         "No, she does not have enough flour"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Does Ava have enough flour?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/8",
+        "simplest": true
+       },
+       "label": "c",
+       "prompt": "What is the difference between the flour she has and the flour she needs? Write a fraction in simplest form.",
+       "unit": "cup",
+       "tests": {
+        "ok": [
+         "1/8"
+        ],
+        "no": [
+         "7/8",
+         "1 1/8",
+         "19/24"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 3/4 of 2 2/3 means 3/4 × 8/3 = 24/12 = 2",
+      "b) 1 7/8 is less than 2, so she does not have enough.",
+      "c) 2 − 1 7/8 = 1/8",
+      "Answers: a) 2 cups, b) no, c) 1/8 cup"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Which amount is the 3/4 taken of: the recipe, or the flour Ava has?",
+     "min": 3
+    },
+    {
+     "id": "w3",
+     "q": "A hose pours 5 5/6 gallons of water every minute. It runs for 2 2/5 minutes into an empty tank that holds 20 gallons.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "14"
+       },
+       "label": "a",
+       "prompt": "How many gallons are in the tank now? Write a whole number or a mixed number in simplest form.",
+       "unit": "gallons",
+       "tests": {
+        "ok": [
+         "14"
+        ],
+        "no": [
+         "10 1/3",
+         "8 7/30",
+         "12",
+         "7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "b",
+       "prompt": "How many more gallons does the tank need to be full? Write a whole number or a mixed number in simplest form.",
+       "unit": "gallons",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "14",
+         "9 2/3",
+         "5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "7/10",
+        "simplest": true
+       },
+       "label": "c",
+       "prompt": "What fraction of the tank is full now? Write a fraction in simplest form.",
+       "tests": {
+        "ok": [
+         "7/10"
+        ],
+        "no": [
+         "3/10",
+         "6/14",
+         "14",
+         "10/7"
+        ],
+        "nudge": [
+         "14/20"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 35/6 × 12/5: 35 and 5 share 5, and 12 and 6 share 6. That leaves 7/1 × 2/1 = 14",
+      "b) 20 − 14 = 6",
+      "c) 14 of the 20 gallons: 14/20 = 7/10",
+      "Answers: a) 14 gallons, b) 6 gallons, c) 7/10"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "For part c, what is the whole: the water in the tank, or everything the tank can hold?",
+     "min": 4
+    },
+    {
+     "id": "z1",
+     "q": "A garden is a rectangle, 6 1/4 meters long and 2 2/5 meters wide. A path covers 1/5 of the garden. Flowers cover 1/3 of the part that is not path. The rest is grass.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "15"
+       },
+       "label": "a",
+       "prompt": "What is the area of the whole garden? Write a whole number or a mixed number in simplest form.",
+       "unit": "square meters",
+       "tests": {
+        "ok": [
+         "15"
+        ],
+        "no": [
+         "12 1/10",
+         "8 13/20",
+         "15 2/3",
+         "12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "b",
+       "prompt": "What area do the flowers cover? Write a whole number or a mixed number in simplest form.",
+       "unit": "square meters",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "5",
+         "1",
+         "3",
+         "12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "8/15",
+        "simplest": true
+       },
+       "label": "c",
+       "prompt": "What fraction of the whole garden is grass? Write a fraction in simplest form.",
+       "tests": {
+        "ok": [
+         "8/15"
+        ],
+        "no": [
+         "2/3",
+         "7/15",
+         "4/5",
+         "4/15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 25/4 × 12/5: 25 and 5 share 5, and 12 and 4 share 4. That leaves 5/1 × 3/1 = 15",
+      "b) The path covers 1/5 × 15 = 3 square meters, so 15 − 3 = 12 are not path.",
+      "The flowers cover 1/3 × 12 = 4 square meters.",
+      "c) Grass: 12 − 4 = 8 of the 15 square meters, which is 8/15 of the garden.",
+      "Answers: a) 15 square meters, b) 4 square meters, c) 8/15"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Draw the rectangle and cut it into fifths. Which part are the flowers a third of?",
+     "stretch": true,
+     "min": 4
+    }
+   ]
+  }
+ ]
+}

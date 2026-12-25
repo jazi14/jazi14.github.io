@@ -1,0 +1,741 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-24c",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: place value, patterns and line plots",
+ "instructions": "Work on your pad or in your notebook, then type your answer and press Check. If an answer is a whole number, type just the number. Type a fraction like 3/4 and a mixed number like 2 1/2.",
+ "skills": {
+  "place-value": "Place value",
+  "round-whole": "Rounding",
+  "patterns-rule": "Patterns that follow a rule",
+  "tenths-hundredths": "Tenths and hundredths",
+  "factors-primes": "Factors and primes",
+  "line-plot": "Line plots",
+  "meas-word": "Time and money problems",
+  "symmetry": "Lines of symmetry"
+ },
+ "sections": [
+  {
+   "name": "More practice: numbers, patterns, plots and time",
+   "desc": "Write the numbers down before you decide. Value first, then compare. List first, then count.",
+   "items": [
+    {
+     "id": "g1",
+     "q": "Look at the number 44,404. Every 4 is worth a different amount.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "10"
+       },
+       "label": "a",
+       "prompt": "The 4 in the thousands place is worth how many times as much as the 4 in the hundreds place?",
+       "unit": "times",
+       "tests": {
+        "ok": [
+         "10"
+        ],
+        "no": [
+         "100",
+         "1",
+         "1000"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "100"
+       },
+       "label": "b",
+       "prompt": "The 4 in the ten thousands place is worth how many times as much as the 4 in the hundreds place?",
+       "unit": "times",
+       "tests": {
+        "ok": [
+         "100"
+        ],
+        "no": [
+         "10",
+         "1000",
+         "2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1000"
+       },
+       "label": "c",
+       "prompt": "The 4 in the thousands place is worth how many times as much as the 4 in the ones place?",
+       "unit": "times",
+       "tests": {
+        "ok": [
+         "1000"
+        ],
+        "no": [
+         "100",
+         "10",
+         "10000",
+         "4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The values are 40,000, 4,000, 400 and 4.",
+      "a) 4000 ÷ 400 = 10",
+      "b) 40000 ÷ 400 = 100",
+      "c) 4000 ÷ 4 = 1000",
+      "Answers: a) 10, b) 100, c) 1000"
+     ],
+     "skill": "place-value",
+     "hint": "Write what each 4 is worth as a full number, one under the other.",
+     "min": 1
+    },
+    {
+     "id": "g2",
+     "q": "Round 729,618 to the nearest ten thousand, thousand and hundred. Type each answer without commas.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "730000"
+       },
+       "label": "a",
+       "prompt": "to the nearest ten thousand",
+       "tests": {
+        "ok": [
+         "730000"
+        ],
+        "no": [
+         "720000",
+         "700000",
+         "729000"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "730000"
+       },
+       "label": "b",
+       "prompt": "to the nearest thousand",
+       "tests": {
+        "ok": [
+         "730000"
+        ],
+        "no": [
+         "729000",
+         "720000",
+         "731000"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "729600"
+       },
+       "label": "c",
+       "prompt": "to the nearest hundred",
+       "tests": {
+        "ok": [
+         "729600"
+        ],
+        "no": [
+         "729700",
+         "729620",
+         "730000",
+         "729000"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 729,618 is between 720,000 and 730,000. The next digit is 9, so it rounds up to 730,000.",
+      "b) It is between 729,000 and 730,000. The next digit is 6, so it rounds up to 730,000.",
+      "c) It is between 729,600 and 729,700. The next digit is 1, so it stays at 729,600.",
+      "Answers: a) 730000, b) 730000, c) 729600"
+     ],
+     "skill": "round-whole",
+     "hint": "Which two round numbers is it between? Which one is closer?",
+     "min": 1
+    },
+    {
+     "id": "g3",
+     "q": "A pattern follows this rule: start at 8 and add 6 each time. The 1st number is 8 and the 2nd number is 14.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "74"
+       },
+       "label": "a",
+       "prompt": "What is the 12th number in the pattern?",
+       "tests": {
+        "ok": [
+         "74"
+        ],
+        "no": [
+         "80",
+         "72",
+         "78",
+         "68"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "8"
+       },
+       "label": "b",
+       "prompt": "The number 50 is in the pattern. It is which number in the pattern? Type 3 for the 3rd, 4 for the 4th.",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "7",
+         "9",
+         "6",
+         "50"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) From the 1st number to the 12th number there are 11 steps.",
+      "8 + 11 × 6 = 74",
+      "b) 50 − 8 = 42, and 42 ÷ 6 = 7 steps. After 7 steps you are at the 8th number.",
+      "Answers: a) 74, b) 8"
+     ],
+     "skill": "patterns-rule",
+     "hint": "How many times do you add 6 to get from the 1st number to the 3rd number?",
+     "min": 2
+    },
+    {
+     "id": "g4",
+     "q": "Work with tenths and hundredths.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "60"
+       },
+       "label": "a",
+       "prompt": "6/10 = ?/100. What number replaces the question mark?",
+       "tests": {
+        "ok": [
+         "60"
+        ],
+        "no": [
+         "6",
+         "600",
+         "96"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "22/25"
+       },
+       "label": "b",
+       "prompt": "Find 6/10 + 28/100. Type the sum as a fraction.",
+       "tests": {
+        "ok": [
+         "22/25",
+         "88/100",
+         "44/50"
+        ],
+        "no": [
+         "34/110",
+         "34/100",
+         "34/10"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.88",
+        "form": "decimal"
+       },
+       "label": "c",
+       "prompt": "Write the same sum as a decimal.",
+       "tests": {
+        "ok": [
+         "0.88"
+        ],
+        "no": [
+         "8.8",
+         "0.34",
+         "0.088"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 6/10 = 60/100",
+      "b) 60/100 + 28/100 = 88/100",
+      "c) 88/100 = 0.88",
+      "Answers: a) 60, b) 88/100, c) 0.88"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "Parts must be the same size before you add them. Which is smaller, a tenth or a hundredth?",
+     "min": 1
+    },
+    {
+     "id": "g5",
+     "q": "More tenths and hundredths.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.95",
+        "form": "decimal"
+       },
+       "label": "a",
+       "prompt": "Find 5/100 + 9/10. Type the sum as a decimal.",
+       "tests": {
+        "ok": [
+         "0.95"
+        ],
+        "no": [
+         "0.14",
+         "0.59",
+         "9.5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "0.7 is greater",
+         "0.65 is greater",
+         "They are equal"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Which is greater, 0.7 or 0.65?"
+      }
+     ],
+     "a": [
+      "a) 9/10 = 90/100, and 5/100 + 90/100 = 95/100 = 0.95",
+      "b) 0.7 = 0.70, which is 70 hundredths. 0.65 is 65 hundredths. 70 is more than 65.",
+      "Answers: a) 0.95, b) 0.7 is greater"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "Write both numbers as hundredths.",
+     "min": 1
+    },
+    {
+     "id": "g6",
+     "q": "Find factors, then decide which numbers are prime.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "10"
+       },
+       "label": "a",
+       "prompt": "List every factor of 48 on your pad. How many factors does 48 have, with 1 and 48 counted?",
+       "tests": {
+        "ok": [
+         "10"
+        ],
+        "no": [
+         "5",
+         "8",
+         "9",
+         "12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Prime",
+         "Composite"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Is 57 prime or composite?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "39",
+         "49",
+         "53",
+         "63"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "Which of these numbers is prime?"
+      }
+     ],
+     "a": [
+      "a) The pairs are 1 × 48, 2 × 24, 3 × 16, 4 × 12 and 6 × 8. That is 5 pairs, so 10 factors.",
+      "b) 3 × 19 = 57, so 57 is composite.",
+      "c) 39 = 3 × 13, 49 = 7 × 7 and 63 = 7 × 9. Nothing but 1 and 53 divides 53, so 53 is prime.",
+      "Answers: a) 10, b) composite, c) 53"
+     ],
+     "skill": "factors-primes",
+     "hint": "For part a, write the factors in pairs, starting with 1 × 48. For parts b and c, try dividing by 2, 3, 5 and 7.",
+     "min": 3
+    },
+    {
+     "id": "g7",
+     "q": "A class measured 9 bean sprouts. The heights, in inches, are in the table. Make a line plot on your pad from 2 to 3 1/4, marked in quarter inches.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "a",
+       "prompt": "How many sprouts are taller than 2 1/2 inches?",
+       "unit": "sprouts",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "8",
+         "3",
+         "5",
+         "7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 1/4",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "How much taller is the tallest sprout than the shortest sprout? Write a whole number or a mixed number in simplest form.",
+       "unit": "inches",
+       "tests": {
+        "ok": [
+         "1 1/4"
+        ],
+        "no": [
+         "3/4",
+         "1",
+         "1 1/2",
+         "5 1/4"
+        ],
+        "nudge": [
+         "5/4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "8 1/4",
+        "form": "mixed"
+       },
+       "label": "c",
+       "prompt": "Lay all the sprouts that are 2 3/4 inches tall end to end in a row. How long is the row? Write a whole number or a mixed number in simplest form.",
+       "unit": "inches",
+       "tests": {
+        "ok": [
+         "8 1/4"
+        ],
+        "no": [
+         "2 3/4",
+         "5 1/2",
+         "6 3/4",
+         "9"
+        ],
+        "nudge": [
+         "33/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2 3/4, 2 3/4, 2 3/4, 3, 3 and 3 1/4 are taller than 2 1/2. That is 6 sprouts.",
+      "b) 3 1/4 − 2 = 1 1/4",
+      "c) Three sprouts are 2 3/4 inches tall: 3 × 11/4 = 33/4 = 8 1/4",
+      "Answers: a) 6, b) 1 1/4 inches, c) 8 1/4 inches"
+     ],
+     "skill": "line-plot",
+     "hint": "Put one X on your line for every sprout. Do you have 9 marks?",
+     "min": 3,
+     "table": {
+      "head": [
+       "Sprout",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9"
+      ],
+      "rows": [
+       [
+        "Height",
+        "2",
+        "2 1/2",
+        "2 1/2",
+        "2 3/4",
+        "2 3/4",
+        "2 3/4",
+        "3",
+        "3",
+        "3 1/4"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "g8",
+     "q": "A family wrote down how much milk they drank each day for 8 days. The amounts, in liters, are in the table. Make a line plot on your pad from 0 to 1, marked in quarter liters.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 1/2",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "How much milk did they drink in all on the days with 1/2 liter? Write a whole number or a mixed number in simplest form.",
+       "unit": "liters",
+       "tests": {
+        "ok": [
+         "1 1/2"
+        ],
+        "no": [
+         "1/2",
+         "1",
+         "2",
+         "3/6"
+        ],
+        "nudge": [
+         "3/2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4 1/2",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "How much milk did they drink in all 8 days? Write a whole number or a mixed number in simplest form.",
+       "unit": "liters",
+       "tests": {
+        "ok": [
+         "4 1/2"
+        ],
+        "no": [
+         "2 1/2",
+         "4",
+         "4 1/4",
+         "5"
+        ],
+        "nudge": [
+         "9/2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5"
+       },
+       "label": "c",
+       "prompt": "On how many days did they drink less than 3/4 liter?",
+       "unit": "days",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "2",
+         "3",
+         "7",
+         "4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) There are 3 days with 1/2 liter: 3 × 1/2 = 3/2 = 1 1/2",
+      "b) 2 × 1/4 = 1/2, then 3 × 1/2 = 1 1/2, then 2 × 3/4 = 1 1/2, and one day with 1.",
+      "1/2 + 1 1/2 + 1 1/2 + 1 = 4 1/2",
+      "c) 2 days with 1/4 and 3 days with 1/2 make 5 days.",
+      "Answers: a) 1 1/2 liters, b) 4 1/2 liters, c) 5 days"
+     ],
+     "skill": "line-plot",
+     "hint": "Count the X marks above each amount first. How much milk does each stack stand for?",
+     "min": 4,
+     "table": {
+      "head": [
+       "Day",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "rows": [
+       [
+        "Liters",
+        "1/4",
+        "3/4",
+        "1/2",
+        "1",
+        "1/2",
+        "1/4",
+        "3/4",
+        "1/2"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "g9",
+     "q": "A train leaves at 10:35 AM. The trip takes 2 hours 40 minutes. Tickets cost $8.45 each.",
+     "parts": [
+      {
+       "ans": {
+        "type": "text",
+        "accept": [
+         "1:15",
+         "1:15 PM",
+         "1:15 pm",
+         "1:15pm",
+         "1:15PM",
+         "1:15 p.m.",
+         "1:15 p.m",
+         "1:15p.m.",
+         "1:15 P.M.",
+         "01:15",
+         "13:15"
+        ]
+       },
+       "label": "a",
+       "prompt": "What time does the train arrive? Type the time with a colon, like 3:05.",
+       "tests": {
+        "ok": [
+         "1:15",
+         "1:15 PM",
+         "1:15pm",
+         "13:15"
+        ],
+        "no": [
+         "12:15",
+         "12:75",
+         "1:05",
+         "13:75"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6.2"
+       },
+       "label": "b",
+       "prompt": "Mom pays for 4 tickets with two $20 bills. How many dollars of change does she get?",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "6.2",
+         "$6.20",
+         "6.20"
+        ],
+        "no": [
+         "33.8",
+         "7.2",
+         "31.55",
+         "6.8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2 hours after 10:35 AM is 12:35 PM. 25 more minutes is 1:00 PM, and 15 more is 1:15 PM.",
+      "b) 4 × 8.45 = 33.80, and 40 − 33.80 = 6.20",
+      "Answers: a) 1:15 PM, b) $6.20"
+     ],
+     "skill": "meas-word",
+     "hint": "Add the hours first. How many minutes are left until the next full hour?",
+     "min": 3
+    },
+    {
+     "id": "g10",
+     "q": "Think about folding a shape so that both halves match.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "N",
+         "T",
+         "S",
+         "Z"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "Which capital block letter has exactly one line of symmetry?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5"
+       },
+       "label": "b",
+       "prompt": "How many lines of symmetry does a regular pentagon have? It has 5 equal sides and 5 equal angles.",
+       "unit": "lines",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "1",
+         "10",
+         "0",
+         "2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) T folds onto itself along a line down the middle. N, S and Z can be turned halfway round to match, but no fold makes their halves match.",
+      "b) Every corner has one line, from the corner to the middle of the opposite side. There are 5 corners.",
+      "Answers: a) T, b) 5"
+     ],
+     "skill": "symmetry",
+     "hint": "Draw the shape and test one fold at a time.",
+     "min": 1
+    }
+   ]
+  }
+ ]
+}
