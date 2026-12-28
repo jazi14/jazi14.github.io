@@ -39,11 +39,12 @@
   }
 
   // Fair times of sets newer than the row are worked out from the set's questions once and kept on this device.
-  // A set that cannot be read is tried three times, and again a minute later (a dropped connection is not a missing file).
-  var kept = null, keptFor = '', asked = {}, tries = {}, failed = {}, busy = 0, waiting = [];
+  // rd[id]: how reading that set's file stands. Three quick tries, then its questions are left out of the day and the file
+  // is tried again after a minute, then every ten minutes; what is on the screen does not change until a read succeeds.
+  var kept = null, keptFor = '', rd = {}, used = {}, snap = {}, busy = 0, waiting = [];
   function keptFair(P) {
     if (kept && keptFor === P.key) return kept;
-    var s = H.ls.get('pace.fair'); keptFor = P.key; asked = {}; tries = {}; failed = {};
+    var s = H.ls.get('pace.fair'); keptFor = P.key; rd = {}; snap = {};
     return (kept = s && s.key === P.key && s.sets && typeof s.sets === 'object' ? s.sets : {});
   }
   function fairOf(P, setId, qid) {
@@ -56,23 +57,29 @@
     while (busy < 3 && waiting.length) { (function (id, P) {
       busy++;
       function end(ok) {
-        busy--;
-        if (ok) tries[id] = 0; else { tries[id] = (tries[id] || 0) + 1; failed[id] = Date.now(); if (tries[id] < 3) asked[id] = false; }
-        next(); if (!busy && !waiting.length && shown()) H.refresh();
+        var x = rd[id] || (rd[id] = { n: 0 }), was = !!x.lost; busy--; x.on = false;
+        if (ok) { x.lost = false; x.read = true; } else { x.n++; if (x.n >= 3) { x.lost = true; x.next = Date.now() + (x.n === 3 ? 60000 : 600000); } }
+        next(); if (ok || !was) changed = true;
+        if (!busy && !waiting.length && changed) { changed = false; repaint(); }
       }
       H.math.content(id).then(function (L) {
         if (!L || !L.sections) { end(false); return; }
         var m = {}; L.sections.forEach(function (sec) { (sec.items || []).forEach(function (it) { var f = it && it.id ? fairSec(P, id, it) : null; if (f) m[it.id] = Math.round(f * 10) / 10; }); });
         if (keptFor === P.key) {
           kept[id] = m; var keys = Object.keys(kept);
-          if (keys.length > 150) keys.sort(function (x, y) { return x.replace(/^\D+/, '').localeCompare(y.replace(/^\D+/, '')); }).slice(0, keys.length - 150).forEach(function (k) { if (k !== id) delete kept[k]; });
+          if (keys.length > 150) keys.forEach(function (k) { if (k !== id && !used[k]) delete kept[k]; });   // only sets with no question in the days that are worked out
           H.ls.set('pace.fair', { key: P.key, sets: kept });
         }
         end(true);
       }, function () { end(false); });
     })(waiting.shift(), std() || { key: '' }); }
   }
-  function want(ids) { ids.forEach(function (id) { if (!asked[id]) { asked[id] = true; waiting.push(id); } }); if (waiting.length) next(); }
+  var changed = false;
+  function want(ids) { ids.forEach(function (id) { var x = rd[id] || (rd[id] = { n: 0 }); if (x.on || (x.lost && Date.now() < x.next)) return; x.on = true; waiting.push(id); }); if (waiting.length) next(); }
+  function repaint() {                           // the pace card alone when it is there, so a box someone is typing in is left alone; the whole view when it has yet to appear
+    if (!shown()) return;
+    if (isAdult() && document.getElementById('pace-' + H.views.current)) redraw(H.views.current); else H.refresh();
+  }
 
   // ---------- his days ----------
   var fmt = null, memo = {};
@@ -103,7 +110,7 @@
   // Every day he finished questions, oldest first. A test is left out: its result has its own page.
   function days() {
     var P = std(); if (!P || !H.math) return null;
-    var now = today(), from = H.addDays(now, -LOOK), by = {}, need = {}, open = {};
+    var now = today(), from = H.addDays(now, -LOOK), by = {}, need = {}, open = {}; used = {};
     H.store.col('attempts').forEach(function (A, id) {
       if (!A || !A.q || kindOf(id, A) === 'test') return;
       var mine = false;
@@ -111,11 +118,12 @@
         var Q = A.q[qid]; if (!Q || !Q.done || !Q.at || !(Q.sec > 0)) return;
         var d = dayOf(Q.at); if (!d || d < from || d > now) return;
         if (d === now) mine = true;
+        used[id] = true;
         var D = by[d] || (by[d] = { d: d, qs: [], wait: 0, lost: 0 }), f = fairOf(P, id, qid);
         if (!f) {
-          if ((tries[id] || 0) >= 3 && Date.now() - failed[id] > 60000) { tries[id] = 0; asked[id] = false; }
-          var gone = (tries[id] || 0) >= 3 || (asked[id] && keptFair(P)[id]);   // the set's file is missing, or has no such question: left out of the day
-          if (gone) D.lost++; else { D.wait++; need[id] = true; }
+          var x = rd[id] || {};
+          if (x.lost || (x.read && keptFair(P)[id])) D.lost++; else D.wait++;   // the set's file cannot be read, or has no such question: left out of the day
+          if (!x.read || !keptFair(P)[id]) need[id] = true;
           return;
         }
         D.qs.push({ s: id, q: qid, f: f / 60, t: Math.min(Q.sec, P.cap * f) / 60, raw: Q.sec / 60, ok: Q.first === true, at: String(Q.at) });
@@ -124,7 +132,11 @@
       if (mine && !A.finishedAt && !(s.total > 0 && s.done >= s.total)) open[id] = true;   // a set he is in the middle of today
     });
     want(Object.keys(need));
-    var list = Object.keys(by).sort().map(function (d) { return add(by[d], P); });
+    var list = Object.keys(by).sort().map(function (d) {
+      var D = add(by[d], P);
+      if (!D.wait) return (snap[d] = D);
+      return snap[d] || D;                       // a set just started is still being read: the day stays as it was for that moment
+    });
     return { P: P, now: now, open: open, all: list, ok: list.filter(function (D) { return D.judged; }), wait: list.some(function (D) { return D.wait; }) };
   }
 
@@ -148,7 +160,7 @@
     if (D.is === 'fast') return Math.min(80, EDGE + 5 + (p - b) * 0.65);
     return -Math.min(80, EDGE + 5 + (-p - b) * 1.3);
   }
-  function words(D) { return D.is === 'fast' ? D.pct + '% faster' : D.is === 'slow' ? -D.pct + '% slower' : 'His usual pace'; }
+  function words(D) { return D.is === 'fast' ? (D.pct >= 100 ? 'Over twice as fast' : D.pct + '% faster') : D.is === 'slow' ? -D.pct + '% slower' : 'His usual pace'; }
   function dial(D, P) {
     var a = angle(D, P), tip = pol(a, 100), l = pol(a - 90, 8), r = pol(a + 90, 8);
     var svg = S('svg', { viewBox: '0 0 320 192', class: 'pc-dial', role: 'img', 'aria-label': 'Dial with three parts, slower, usual and faster. The needle points to ' + (D.is === 'fast' ? 'faster' : D.is === 'slow' ? 'slower' : 'usual') + '.' });
@@ -187,32 +199,33 @@
       list.forEach(function (x) { if (x.s === id) skillOf[x.s + '|' + x.q] = null; });
       H.math.content(id).then(function (L) {
         if (!L || !L.sections) return;
-        L.sections.forEach(function (sec) { (sec.items || []).forEach(function (it, i) { if (it && it.id) skillOf[id + '|' + it.id] = (L.skills || {})[it.skill] || null; }); }); done();
-      }, function () { /* the bricks stay without the name */ });
+        L.sections.forEach(function (sec) { (sec.items || []).forEach(function (it, i) { if (it && it.id) skillOf[id + '|' + it.id] = String((L.skills || {})[it.skill] || '').replace(/\borganis/g, 'organiz') || null; }); }); done();
+      }, function () { list.forEach(function (x) { if (x.s === id) delete skillOf[x.s + '|' + x.q]; }); });   // tried again the next time the bricks are drawn
     });
   }
-  function brickClass(x) { var v = x.t / x.f; return v < 0.8 ? 'fast' : v > 1.25 ? 'slow' : 'usual'; }
-  function wall(D) {
-    var W = 318, h = 30, gap = 3, big = Math.max.apply(null, D.qs.map(function (x) { return x.f; })), sc = Math.min(17.6, (W - 1) / big), x = 0, y = 0, rows = [];
+  function brickClass(x, P) { var p = Math.round((x.f / x.t - 1) * 100); return p >= P.band ? 'fast' : p <= -P.band ? 'slow' : 'usual'; }   // the same limits as the day
+  function wall(D, P) {
+    var W = 318, h = 30, gap = 3, big = Math.max.apply(null, D.qs.map(function (x) { return x.f; })), sc = Math.min(17.6, (W - 1) / big), x = 0, y = 0, rows = [], c = { fast: 0, usual: 0, slow: 0 };
     D.qs.forEach(function (q) {
+      var k = brickClass(q, P); c[k]++;
       var bw = Math.max(5, q.f * sc); if (x && x + bw > W) { x = 0; y += h + gap; }
-      rows.push(S('rect', { x: r1(x), y: y, width: r1(Math.min(bw, W - x)), height: h, rx: r1(Math.min(5, bw / 2.5)), class: 'pc-brick ' + brickClass(q) })); x += bw + gap;
+      rows.push(S('rect', { x: r1(x), y: y, width: r1(Math.min(bw, W - x)), height: h, rx: r1(Math.min(5, bw / 2.5)), class: 'pc-brick ' + k })); x += bw + gap;
     });
-    var svg = S('svg', { viewBox: '0 0 ' + W + ' ' + (y + h), class: 'pc-wall', role: 'img', 'aria-label': many(D.n, 'brick', 'bricks') + ', one for each question' });
+    var svg = S('svg', { viewBox: '0 0 ' + W + ' ' + (y + h), class: 'pc-wall', role: 'img', 'aria-label': many(D.n, 'brick', 'bricks') + ', one for each question: ' + c.fast + ' faster, ' + c.usual + ' usual, ' + c.slow + ' slower' });
     rows.forEach(function (r) { svg.append(r); });
     return svg;
   }
-  function wallBlock(D, now) {
-    return el('div', { class: 'pc-wallday' }, el('div', { class: 'pc-line' }, el('b', { text: D.d === now ? 'Today so far' : short(D.d) }), el('b', { class: 'pc-say ' + D.is, text: D.is === 'usual' ? 'His usual' : words(D) })), wall(D),
+  function wallBlock(D, now, P) {
+    return el('div', { class: 'pc-wallday' }, el('div', { class: 'pc-line' }, el('b', { text: D.d === now ? 'Today so far' : short(D.d) }), el('b', { class: 'pc-say ' + D.is, text: D.is === 'usual' ? 'His usual' : words(D) })), wall(D, P),
       el('p', { class: 'small muted', text: many(D.n, 'question', 'questions') + ', fair time ' + mins(D.fair) + ', he took ' + Math.round(D.took) }));
   }
   function key(c, t) { return el('span', { class: 'pc-key' }, el('i', { class: c }), t); }
   function bricks(X, D) {
-    var i = X.ok.indexOf(D), before = i > 0 ? X.ok[i - 1] : null, box = el('div', { class: 'pc-bricks' }, el('h3', { text: 'Every brick is a question. A longer brick is a bigger question.' }), wallBlock(D, X.now), before ? wallBlock(before, X.now) : null,
+    var i = X.ok.indexOf(D), before = i > 0 ? X.ok[i - 1] : null, box = el('div', { class: 'pc-bricks' }, el('h3', { text: 'Every brick is a question. A longer brick is a bigger question.' }), wallBlock(D, X.now, X.P), before ? wallBlock(before, X.now, X.P) : null,
       el('div', { class: 'pc-keys small' }, key('fast', 'faster'), key('usual', 'usual'), key('slow', 'slower')));
-    var over = D.qs.filter(function (x) { return x.t - x.f >= 1 && x.t / x.f > 1.25; }).sort(function (a, b) { return (b.t - b.f) - (a.t - a.f); }).slice(0, 3);
+    var over = D.qs.filter(function (x) { return x.t - x.f >= 1 && brickClass(x, X.P) === 'slow'; }).sort(function (a, b) { return (b.t - b.f) - (a.t - a.f); }).slice(0, 3);
     if (over.length) {
-      names(over, function () { if (shown()) H.refresh(); });
+      names(over, repaint);
       box.append(el('div', { class: 'pc-over' }, el('h3', { text: 'What slowed him down' }), over.map(function (x) {
         return el('div', { class: 'pc-line' }, el('span', { text: skillOf[x.s + '|' + x.q] || 'One question' }), el('b', { class: 'num', text: (r1(x.t - x.f)).toFixed(1) + ' min over' }));
       })));
@@ -222,8 +235,10 @@
 
   // ---------- the adults' card ----------
   var picked = null, openWall = false;           // the day he or she tapped; kept while the page is open
-  function redraw(view, sel) {                   // paint again and keep the keyboard's place
-    H.refresh(); var r = document.querySelector('#v-' + view + ' .pc-card ' + sel); if (r) r.focus({ preventScroll: true });
+  function redraw(view, sel) {                   // this card alone is drawn again: anything being typed elsewhere on the page stays
+    var old = document.getElementById('pace-' + view), a = document.activeElement, was = !sel && old && a && old.contains(a) ? (a.dataset.day ? '[data-day="' + a.dataset.day + '"]' : a.dataset.wall ? '[data-wall]' : null) : sel, card = adultCard(view);
+    if (!old || !card) { H.refresh(); return; }
+    old.replaceWith(card); var r = was ? card.querySelector(was) : null; if (r) r.focus({ preventScroll: true });
   }
   function adultCard(view) {
     if (!isAdult()) return null;
@@ -232,17 +247,18 @@
     var isNow = D && D.d === X.now;
     card.append(el('h2', {}, 'Math pace', D ? el('span', { class: 'foldsub', text: isNow ? 'Today so far' : short(D.d) }) : null));
     if (!D) { card.append(el('p', { class: 'small muted', text: X.wait ? 'Working out his pace.' : 'Too few questions to judge yet.' })); return card; }
-    var hour = el('div', { class: 'pc-top' }, dial(D, X.P), el('div', { class: 'pc-big ' + D.is, text: words(D) }), el('p', { class: 'pc-sub', text: D.is === 'usual' ? 'for the questions he got' : 'than his usual, for the questions he got' }));
+    var hour = el('div', { class: 'pc-top' }, dial(D, X.P), el('div', { class: 'pc-big ' + D.is, text: words(D) }), el('p', { class: 'pc-sub', text: (D.is === 'usual' ? '' : D.pct >= 100 ? 'as his usual, ' : 'than his usual, ') + 'for the questions he got' }));
     var side = el('div', { class: 'pc-side' },
       el('div', { class: 'pc-tiles' }, el('div', { class: 'pc-tile' }, el('span', { text: 'Fair time' }), el('b', { class: 'num', text: mins(D.fair) })), el('div', { class: 'pc-tile ' + D.is }, el('span', { text: 'He took' }), el('b', { class: 'num', text: mins(D.took) }))),
-      D.hasty ? el('p', { class: 'pc-note', text: 'Fast, with ' + many(D.n - D.first, 'miss', 'misses') + ' in ' + D.n + '. Check that he is not rushing.' }) : null,
+      D.hasty ? el('p', { class: 'pc-note', text: 'Fast, with ' + many(D.n - D.first, 'miss', 'misses') + ' in ' + D.n + '. Check that he is not rushing.' })
+        : D.first * 2 < D.n ? el('p', { class: 'pc-note', text: 'Fewer than half were right on the first try, so look at the misses before the pace.' }) : null,
       firstTry(D),
       el('div', { class: 'pc-hist' }, el('div', { class: 'pc-line' }, el('span', { text: X.ok.length > 1 ? 'His last ' + Math.min(SHOW, X.ok.length) + ' math days. Tap one.' : 'His math days' }), el('span', { class: 'pc-key small' }, el('i', { class: 'band' }), 'his usual')),
         chart(X, D.d, function (d) { picked = d === X.ok[X.ok.length - 1].d ? null : d; redraw(view, '[data-day="' + d + '"]'); })));
     card.append(el('div', { class: 'pc-cols' }, hour, side));
     if (last !== D && !picked) card.append(el('p', { class: 'small muted', id: 'pace-few-' + view, text: (last.d === X.now ? 'Today so far: ' : short(last.d) + ': ') + (last.wait ? 'working it out.' : many(last.n + last.lost, 'question', 'questions') + ', too little to judge' + (last.d === X.now ? ' yet.' : '.')) }));
     if (D.raw - D.took >= 3) card.append(el('p', { class: 'small muted', text: 'He spent ' + mins(D.raw) + ' in all. A very long stop on one question is counted only in part.' }));
-    if (D.lost) card.append(el('p', { class: 'small muted', text: many(D.lost, 'question is', 'questions are') + ' left out: the set they came from could not be read.' }));
+    if (D.lost) card.append(el('p', { class: 'small muted', text: many(D.lost, 'question is', 'questions are') + ' left out: the set ' + (D.lost === 1 ? 'it' : 'they') + ' came from could not be read.' }));
     card.append(el('div', { class: 'row' }, el('button', { class: 'btn ghost', type: 'button', 'data-wall': '1', 'aria-expanded': openWall ? 'true' : 'false', text: openWall ? 'Hide the questions' : 'See the questions behind it', onclick: function () { openWall = !openWall; redraw(view, '[data-wall]'); } })));
     if (openWall) card.append(bricks(X, D));
     return card;
@@ -267,12 +283,13 @@
     return svg;
   }
   function raceWords(D) {
-    var gap = Math.round(D.fair) - Math.round(D.took), ahead = many(Math.abs(gap), 'minute', 'minutes'), good = D.first >= 0.85 * D.n;
-    if (D.is === 'fast') return D.hasty ? { t: 'First over the line!', c: 'fast', s: ahead + ' ahead, with some misses.', note: 'Next race: read the question once more before you tap Check.' }
+    var gap = Math.round(D.fair) - Math.round(D.took), ahead = many(Math.abs(gap), 'minute', 'minutes'), good = D.first >= 0.85 * D.n, again = 'Next race: read the question once more before you tap Check.';
+    if (D.is === 'fast' && D.first * 2 < D.n) return { t: 'This race does not count', c: '', off: true, s: 'You were quick, but ' + (D.first ? 'only ' + D.first : 'none') + ' of ' + D.n + (D.first === 1 ? ' was' : ' were') + ' right the first time. A race counts when at least half are right.', note: again };   // guessing never wins
+    if (D.is === 'fast') return D.hasty ? { t: 'First over the line!', c: 'fast', s: ahead + ' ahead, with ' + many(D.n - D.first, 'miss', 'misses') + ' in ' + D.n + '.', note: again }
       : { t: 'You won by ' + ahead + '!', c: 'fast', s: 'You finished ' + many(D.n, 'question', 'questions') + '.' };
     if (D.is === 'slow') return { t: 'Your usual self was first', c: '', s: good ? 'You took your time and got ' + D.first + ' of ' + D.n + ' right the first time. New race next time.' : 'That is OK, some days take longer. New race next time.' };
-    if (gap === 0) return { t: 'A tie!', c: '', s: 'You and your usual self crossed the line together.' };
-    return { t: 'Neck and neck!', c: '', s: gap > 0 ? 'You finished ' + ahead + ' ahead of your usual self.' : 'Your usual self was ' + ahead + ' ahead.' };
+    if (gap === 0) return { t: 'A tie!', c: '', tie: true, s: 'You and your usual self crossed the line together.' };
+    return { t: Math.abs(D.pct) <= 8 ? 'Neck and neck!' : 'A close race!', c: '', s: gap > 0 ? 'You finished ' + ahead + ' ahead of your usual self.' : 'Your usual self was ' + ahead + ' ahead.' };
   }
   // His last math day. Today counts only the sets he has finished, so the race never moves while he works in a set: it is
   // something to look at after the work, never a clock beside it. The next day it counts everything he did. Nothing older
@@ -290,10 +307,10 @@
     var X = days(); if (!X) return null;
     var D = raceDay(X);
     if (!D) return preview ? el('div', { class: 'card pc-race preview', id: 'paceRacePreview' }, el('h2', { text: 'Race your usual self' }), el('p', { class: 'small muted', text: Object.keys(X.open).length ? 'His race shows when he finishes the set he is in.' : 'Nothing to race yet: he needs a day with enough questions.' })) : null;
-    var w = raceWords(D), most = Math.max(D.fair, D.took), you = D.fair >= D.took ? 1 : D.fair / most, usual = D.fair >= D.took ? D.took / most : 1;
+    var w = raceWords(D), most = Math.max(D.fair, D.took), you = w.tie || D.fair >= D.took ? 1 : D.fair / most, usual = w.tie || D.took >= D.fair ? 1 : D.took / most;
     return el('div', { class: 'card pc-race' + (preview ? ' preview' : ''), id: preview ? 'paceRacePreview' : 'paceRace', 'data-day': D.d === X.now ? 'today' : D.d },
       el('h2', {}, 'Race your usual self', el('span', { class: 'foldsub', text: D.d === X.now ? 'Today' : short(D.d) })),
-      el('div', { class: 'pc-cols' }, track(you, usual, 'Two cars on a track. ' + w.t + ' ' + w.s),
+      el('div', { class: 'pc-cols' }, w.off ? null : track(you, usual, 'Two cars on a track. ' + w.t + ' ' + w.s),
         el('div', { class: 'pc-side' }, el('div', {}, el('div', { class: 'pc-rbig ' + w.c, text: w.t }), el('p', { class: 'pc-sub', text: w.s })),
           el('div', { class: 'pc-tiles' }, el('div', { class: 'pc-tile me' }, el('span', { text: 'You' }), el('b', { class: 'num', text: mins(D.took) })), el('div', { class: 'pc-tile' }, el('span', { text: 'Your usual self' }), el('b', { class: 'num', text: mins(D.fair) }))),
           firstTry(D), w.note ? el('p', { class: 'pc-note', text: w.note }) : null, D.part ? el('p', { class: 'small muted', text: 'This counts the sets you finished today.' }) : null)));
@@ -302,7 +319,7 @@
   // ---------- look ----------
   var dark = '--pc-fast:#4CC38A;--pc-fast-soft:#1D4A34;--pc-usual:#8FA3AF;--pc-usual-soft:#3A4756;--pc-slow:#E3AE52;--pc-slow-soft:#4A3A18;--pc-band:#2B3645';
   var css = [
-    ':root{--pc-fast:#1F8A57;--pc-fast-soft:#CFE9DB;--pc-usual:#6F8794;--pc-usual-soft:#D3DFE5;--pc-slow:#D9962B;--pc-slow-soft:#F4DFB4;--pc-band:#DFE8EC}',
+    ':root{--pc-fast:#1F8A57;--pc-fast-soft:#CFE9DB;--pc-usual:#6F8794;--pc-usual-soft:#D3DFE5;--pc-slow:#C27C0E;--pc-slow-soft:#F4DFB4;--pc-band:#DFE8EC}',
     '@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){' + dark + '}}', ':root[data-theme="dark"]{' + dark + '}',
     '.pc-card h2,.pc-race h2{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.pc-card .foldsub,.pc-race .foldsub{color:var(--ink-2);font-family:var(--f-ui);font-size:.95rem;font-weight:400}',
     '.pc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 28px;align-items:center}',
