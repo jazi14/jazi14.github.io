@@ -49,6 +49,7 @@ NAMES = [
     (rb"/\* Writing and Science and research tabs", "tabs.js"),
     (rb"/\* Progress cards", "cards.js"),
     (rb"/\* Highlights first", "highlights.js"),
+    (rb"/\* Helper walkthroughs", "walks.js"),
     (rb"/\* Math helper", "helper.js"),
     (rb"/\* Scratch pad beside each question", "pad.js"),
     (rb"/\* 17 Dec 2026: keep pinned items on the screen", "viewport.js"),

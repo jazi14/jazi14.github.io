@@ -1059,7 +1059,7 @@
     var x = P.items[P.idx], it = x.it, L = P.L, A = P.A, Q = A.q[it.id] || { p: {} }, ro = readOnly(), test = P.test;
     var answeredCount = P.items.filter(function (y) { var q = A.q[y.it.id]; return q && q.done; }).length;
     var right = test ? el('span', { class: 'tclock', id: 'testClock', text: '' }) : el('span', { class: 'count', text: answeredCount + ' / ' + P.items.length });
-    if (!test && window.HubNudge) right = HubNudge.withButton(right, { key: P.id + '.' + it.id, lessonId: P.id, qid: it.id, min: it.min || 3, done: ro || !!Q.done, label: 'Question ' + x.n,
+    if (!test && window.HubNudge) right = HubNudge.withButton(right, { key: P.id + '.' + it.id, lessonId: P.id, qid: it.id, item: it, now: (it.parts.filter(function (p) { return !partResolved(Q.p && Q.p[pkey(p)]) && p.ans.type !== 'self'; })[0] || {}).label || '', min: it.min || 3, done: ro || !!Q.done, label: 'Question ' + x.n,
       wrong: it.parts.filter(function (p) { var ps = Q.p && Q.p[pkey(p)]; return ps && ps.st === 'no'; }).map(pkey),
       wrongAt: it.parts.reduce(function (m, p) { var ps = Q.p && Q.p[pkey(p)]; return ps && ps.st === 'no' && ps.at > m ? ps.at : m; }, '') });
     var card = el('div', { class: 'qcard', id: 'qcard' });
