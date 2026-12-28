@@ -245,6 +245,7 @@
     m.append(mk('div', '', n.nudge));
     var ex = exampleBox(n.example); if (ex) m.append(ex);
     if (n.question) m.append(mk('div', 'wk-ask', n.question));
+    if (adult() && n.options && n.options.length) m.append(mk('div', 'ch-meta', 'Answers he can tap: ' + n.options.join(' | ')));
     if (n.say || n.nudge) {
       var h = btn('linkbtn', 'Hear it', function () { unlockVoice(); if (cur) { stopTalk(cur); paintPanel(); } speak(n.say || n.nudge); });
       h.setAttribute('aria-label', hearLabel + (i + 1)); m.append(h);
@@ -643,13 +644,13 @@
   function tryIt(s, model, text) {
     if (s.busy) return;
     text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
-    var hist = s.tries.slice(-4).map(function (t) { return { his: t.his || '', nudge: t.nudge, example: t.example || [] }; });
+    var hist = s.tries.slice(-4).map(function (t) { return { his: t.his || '', nudge: t.nudge, example: t.example || [], question: t.question || '', options: t.options || [] }; });
     var t0 = panel && panel.querySelector('textarea'); if (t0) t0.value = '';
     s.busy = true; s.msg = ''; s.draft = ''; s.pendingMsg = { his: text }; refresh(s);
     call({ action: 'try', scratchId: s.o.key, model: model, text: text, history: hist }).then(function (j) {
       s.busy = false;
       if (j && j.ok) {
-        s.tries.push({ his: text, nudge: j.nudge, example: j.example || [], say: j.say, kind: j.kind, read: j.read, slip: j.slip, guarded: j.guarded, retried: j.retried, why: j.why, ms: j.ms, model: model });
+        s.tries.push({ his: text, nudge: j.nudge, example: j.example || [], question: j.question || '', options: j.options || [], say: j.say, kind: j.kind, read: j.read, slip: j.slip, guarded: j.guarded, retried: j.retried, why: j.why, ms: j.ms, model: model });
         if (live) live.textContent = j.nudge;
         if (cur === s) speak(j.say || j.nudge);
       } else { s.msg = (j && j.error) || OOPS; s.draft = text; }
