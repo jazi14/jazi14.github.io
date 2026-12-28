@@ -104,6 +104,7 @@
       s.loading = false;
       if (j && j.ok) { s.list = j.list || []; s.left = j.left; s.walks = j.walks || []; s.here = j.here || []; s.loadedAt = Date.now(); }
       else { s.loadFail = true; s.msg = (j && j.error) || OOPS; }
+      if (cur === s && !adult() && !s.mode && !s.offer && !s.busy) begin(s);     // he tapped the icon before this came back
       refresh(s);
     });
   }
@@ -135,6 +136,7 @@
     watchTutor();
     var s = st(o);
     if (cur && cur !== s) close();
+    if (s.walk && cur !== s && s.walk.now !== o.now) { dropOld(s); s.offered = {}; }     // on to the next part: it may offer once more
     var b = mk('button', 'chat-btn'); b.type = 'button';
     b.onclick = function () { unlockVoice(); open(s); };
     s.btn = b; paintBtn(s);
@@ -203,9 +205,12 @@
     if (!byOffer && s.offer) s.offer.seen = true;
     paintBtn(s);
     if (adult()) { s.list = s.list || null; load(s); }
-    if (!adult() && !s.mode && !byOffer) { if (!(s.list || []).length && walkFor(s)) startWalk(s); else s.mode = 'talk'; }
+    if (!adult()) { dropOld(s); if (!s.mode && !byOffer && (s.list || s.loadFail)) begin(s); }
     paintPanel(!byOffer); if (panel._fit) panel._fit();
   }
+  function begin(s) { if (!(s.list || []).length && walkFor(s)) startWalk(s); else s.mode = 'talk'; }
+  // a walkthrough he finished, or one for a part he has since got right, must not be what he finds when he asks again
+  function dropOld(s) { if (s.walk && (s.walk.phase === 'end' || s.walk.now !== s.o.now)) { saveWalk(s); s.walk = null; if (s.mode === 'walk') s.mode = 'talk'; } }
   function close() {
     var s = cur; cur = null; mini = false;
     stopTalk(s);
@@ -340,11 +345,11 @@
     return k ? mine.filter(function (w) { return w.id === k && w.t > (s.loadedAt || 0); }).concat((s.walks || []).filter(function (w) { return w.id === k; })) : [];
   }
   function met(s) { return before(s).filter(function (w) { return w.phase === 'end' || w.phase === 'proof'; }); }   // a walkthrough he left after a step or two is not one to recall
-  function walkFor(s) { try { return window.HubWalks && s.o.item ? HubWalks.pick(s.o.item, before(s).length, s.o.now) : null; } catch (e) { return null; } }
+  function walkFor(s) { try { return window.HubWalks && s.o.item ? HubWalks.pick(s.o.item, before(s).map(function (w) { return w.n; }), s.o.now) : null; } catch (e) { return null; } }
   function startWalk(s) {
     var was = met(s), w = walkFor(s); if (!w) return;
     s.offered.wrong = s.offered.stuck = true; s.mode = 'walk';
-    s.walk = { w: w, phase: was.length ? 'recall' : 'steps', since: was[0] && was[0].at, list: w.steps, i: 0, tries: 0, no: [], again: null, prev: null, val: '', first: 0, asked: 0, proof: null, t0: Date.now(), key: Date.now().toString(36).slice(-10), saved: '' };
+    s.walk = { w: w, phase: was.length ? 'recall' : 'steps', since: was[0] && was[0].at, now: s.o.now, list: w.steps, i: 0, tries: 0, no: [], again: null, prev: null, val: '', first: 0, asked: 0, proof: null, t0: Date.now(), key: Date.now().toString(36).slice(-10), saved: '' };
   }
   function whenSaid(at) {
     var d = Date.parse(at || ''); if (!d) return 'before';
@@ -352,9 +357,10 @@
     return n <= 0 ? 'earlier today' : n === 1 ? 'yesterday' : n < 7 ? 'on ' + DAYS[new Date(d).getDay()] : 'before';
   }
   function walkStep(k) { return k.phase === 'recall' ? Object.assign({ type: 'tap', say: '' }, k.w.recall) : k.phase === 'steps' ? k.list[k.i] : null; }
+  function sayOf(k, x) { return (k.quick ? x.shortSay : x.say) || ''; }
   function walkAsk(k) {
     if (k.phase === 'proof') return 'On your own: ' + k.w.proof.q;
-    if (k.phase === 'end') return k.proof ? 'You did a new one on your own. Now try your question.' : 'Now try your question.';
+    if (k.phase === 'end') return k.proof ? 'You did a new one on your own. ' + (k.w.back || 'Now go back to your question. What will you do first?') : 'Now try your question.';
     var x = walkStep(k); return k.quick && x.short ? x.short : x.ask;
   }
   function walkNext(s, line, missed) {
@@ -391,7 +397,7 @@
     var row = { id: k.w.id, at: k.w.at, phase: k.phase, step: k.i, of: k.list.length, first: k.first, asked: k.asked, recall: k.since ? !!k.quick : null, proof: k.proof, sec: Math.round((Date.now() - k.t0) / 1000), typed: k.typed || '' }, sig = JSON.stringify([row.phase, row.step, row.proof]);
     if (sig === k.saved) return;
     k.saved = sig;
-    if (!k.mine) mine.unshift(k.mine = { id: k.w.id }); k.mine.t = Date.now(); k.mine.at = new Date().toISOString(); k.mine.phase = k.phase; k.mine.proof = k.proof;
+    if (!k.mine) mine.unshift(k.mine = { id: k.w.id, n: k.w.at }); k.mine.t = Date.now(); k.mine.at = new Date().toISOString(); k.mine.phase = k.phase; k.mine.proof = k.proof;
     var body = { action: 'walk', lessonId: s.o.lessonId, qid: s.o.qid, key: k.key, walk: row };
     // one after the other, so a slow first save cannot land on top of the finished one; a failed save gets one more try
     k.chain = (k.chain || Promise.resolve()).then(function () { return call(body); }).then(function (j) {
@@ -432,8 +438,8 @@
     if (x) {
       pic = (k.again && k.again.svg) || (quick && !x.shortSvg ? '' : x.svg) || '';
       if (k.phase === 'recall') side.append(mk('div', 'wk-say', 'You worked on this ' + whenSaid(k.since) + '. See what you remember.'));
-      else if (k.phase === 'steps' && k.i === 0 && !quick) side.append(mk('div', 'wk-say', 'Here is one like yours, with other numbers.'));
-      if (x.say && !quick) side.append(mk('div', 'wk-say', x.say));
+      else if (k.phase === 'steps' && k.i === 0 && !quick) side.append(mk('div', 'wk-say', 'Let\u2019s do another problem first, with other numbers.'));
+      if (sayOf(k, x)) side.append(mk('div', 'wk-say', sayOf(k, x)));
       side.append(mk('div', 'wk-ask', quick && x.short ? x.short : x.ask));
       if (k.again) { var ag = mk('div', 'wk-again', k.again.say); ag.setAttribute('role', 'status'); side.append(ag); }
       if (x.type === 'tap') {
@@ -443,11 +449,11 @@
       } else side.append(numBox(s, '1234567890'.split('').concat(['\u2212', '<']), function (v) { walkTry(s, v); }));
     } else if (k.phase === 'proof') {
       pic = k.w.proof.svg || '';
-      side.append(mk('div', 'wk-say', 'No help on this one. Work it on paper, or tap Shrink and use your pad.'), mk('div', 'wk-ask', k.w.proof.q));
+      side.append(mk('div', 'wk-say', 'No help on this one. Work it out on paper, then type your answer.'), mk('div', 'wk-ask', k.w.proof.q));
       if (k.again) side.append(mk('div', 'wk-again', k.again.say));
       side.append(numBox(s, '1234567890'.split('').concat(k.w.proof.ans.form === 'integer' ? ['\u2212', '<'] : ['/', '<', ' ']), function (v) { walkProof(s, v); }, 'Your answer to the new question'));
     } else {
-      if (k.proof) side.append(mk('div', 'wk-ask', 'Right. You did that one on your own.'), mk('div', 'wk-say', 'Your question works the same way. Go and get it.'));
+      if (k.proof) side.append(mk('div', 'wk-ask', 'Right. You did that one on your own.'), mk('div', 'wk-say', k.w.back || 'Now go back to your question. What will you do first?'));
       else {
         side.append(mk('div', 'wk-ask', 'Not this time. Here is how that one goes:'));
         var wl = mk('div', 'wk-work'); k.w.proof.work.forEach(function (l) { wl.append(mk('div', '', l)); }); side.append(wl);
@@ -461,7 +467,7 @@
     if (pic) { g.classList.add('two'); var p = mk('div', 'wk-pic'); p.innerHTML = pic; g.append(p); }     // our own drawing, never his text
     g.append(side); body.append(g);
     var foot = mk('div', 'ch-foot wk-foot');
-    foot.append(btn('ch-hb', 'Hear it', function () { unlockVoice(); speak(HubWalks.spoken([k.again ? k.again.say : x ? x.say : '', walkAsk(k)].join(' '))); }), mk('span', 'sp'));
+    foot.append(btn('ch-hb', 'Hear it', function () { unlockVoice(); speak(HubWalks.spoken([k.again ? k.again.say : x ? sayOf(k, x) : '', walkAsk(k)].join(' '))); }), mk('span', 'sp'));
     if (k.phase !== 'proof') foot.append(btn('ch-hb', 'Ask me something else', function () { hush(); s.mode = 'talk'; paintPanel(true); }));
     panel.append(head, body, foot);
     if (focus) { var f = touch ? title : panel.querySelector('.wk-num input, .wk-opt:not([disabled]), .ch-chip'); if (f) f.focus({ preventScroll: true }); }
@@ -481,8 +487,12 @@
     help.disabled = s.busy || !room;
     var type = btn('ch-hb', 'Type instead', function () { stopTalk(s); pref('mode', 'type'); paintPanel(true); });
     foot.append(big, words, help, type);
-    if (walkFor(s) || s.walk) foot.append(btn('ch-hb', 'Work one out with me', function () { stopTalk(s); if (!s.walk || s.walk.phase === 'end') startWalk(s); else s.mode = 'walk'; paintPanel(true); }));
+    walkChip(s, foot);
     return foot;
+  }
+  function walkChip(s, to) {
+    if (s.busy || !(s.walk || walkFor(s))) return;
+    to.append(btn('ch-hb', 'Work one out with me', function () { stopTalk(s); if (!s.walk || s.walk.phase === 'end') startWalk(s); else s.mode = 'walk'; paintPanel(true); }));
   }
   function typeFoot(s) {
     var foot = mk('div', 'ch-foot'), A = adult(), room = A ? true : s.left > 0;
@@ -512,6 +522,7 @@
     lab.append(cb, document.createTextNode(' Read replies aloud'));
     opts.append(lab);
     if (!A && Rec && !micOff) opts.append(btn('ch-hb', 'Talk instead', function () { pref('mode', 'talk'); paintPanel(true); }));
+    if (!A) walkChip(s, opts);
     opts.append(mk('span', '', A ? 'Test turns: ' + s.tries.length : s.left + ' left on this question'));
     foot.append(opts);
     if (!Rec || micOff) foot.append(mk('p', 'ch-meta', MICTIP));
