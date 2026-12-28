@@ -33,7 +33,7 @@
   function pref(k, v) { try { if (v === undefined) return localStorage.getItem('nlh.chat.' + k); localStorage.setItem('nlh.chat.' + k, v); } catch (e) { return null; } }
   function call(body) {
     var c = client(); if (!c) return Promise.resolve({ ok: false, error: 'Sign in first.' });
-    body.v = 8;                         // this page shows worked examples apart from the reply text
+    body.v = 9;                         // this page shows the example, the question and its answers apart from the reply text
     return c.functions.invoke('pad-nudge', { body: body }).then(function (r) {
       if (r && r.error) {
         if (r.error.name === 'FunctionsFetchError') return { ok: false, error: NET };
@@ -102,7 +102,7 @@
     s.loading = true; s.loadFail = false;
     call({ action: 'list', lessonId: s.o.lessonId, qid: s.o.qid }).then(function (j) {
       s.loading = false;
-      if (j && j.ok) { s.list = j.list || []; s.left = j.left; s.walks = j.walks || []; s.here = j.here || []; }
+      if (j && j.ok) { s.list = j.list || []; s.left = j.left; s.walks = j.walks || []; s.here = j.here || []; s.loadedAt = Date.now(); }
       else { s.loadFail = true; s.msg = (j && j.error) || OOPS; }
       refresh(s);
     });
@@ -117,8 +117,8 @@
   function refresh(s) { if (s.btn) paintBtn(s); if (cur === s) paintPanel(); }
   function paintBtn(s) {
     var b = s.btn; b.innerHTML = ICON;
-    var n = (s.list || []).length, label;
-    if (adult()) { if (n) b.append(mk('span', 'dot', String(n))); label = 'His chat with the math helper' + (n ? ', ' + n + ' replies' : ''); }
+    var n = (s.list || []).length + (s.here || []).length, label;
+    if (adult()) { if (n) b.append(mk('span', 'dot', String(n))); label = 'His chat with the math helper' + (n ? ', ' + n + (n === 1 ? ' time' : ' times') : ''); }
     else {
       if (s.unread || (s.offer && cur !== s)) b.append(mk('span', 'dot'));
       label = s.unread ? 'Math helper: a new reply is waiting' : 'Math helper: ask for help';
@@ -334,15 +334,17 @@
 
   // ---- working one out together: 32-walks.js holds the problems and checks the steps; this draws them
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var mine = [];                            // walkthroughs since this page opened: a question loaded before one of them does not know it yet
   function before(s) {                      // the times he has worked through this kind before, newest first
     var k = window.HubWalks && s.o.item ? HubWalks.kindOf(s.o.item, s.o.now) : null;
-    return k ? (s.walks || []).filter(function (w) { return w.id === k; }) : [];
+    return k ? mine.filter(function (w) { return w.id === k && w.t > (s.loadedAt || 0); }).concat((s.walks || []).filter(function (w) { return w.id === k; })) : [];
   }
+  function met(s) { return before(s).filter(function (w) { return w.phase === 'end' || w.phase === 'proof'; }); }   // a walkthrough he left after a step or two is not one to recall
   function walkFor(s) { try { return window.HubWalks && s.o.item ? HubWalks.pick(s.o.item, before(s).length, s.o.now) : null; } catch (e) { return null; } }
   function startWalk(s) {
-    var was = before(s), w = walkFor(s); if (!w) return;
+    var was = met(s), w = walkFor(s); if (!w) return;
     s.offered.wrong = s.offered.stuck = true; s.mode = 'walk';
-    s.walk = { w: w, phase: was.length ? 'recall' : 'steps', since: was[0] && was[0].at, list: w.steps, i: 0, tries: 0, no: [], again: null, prev: null, val: '', first: 0, asked: 0, proof: null, t0: Date.now(), saved: '' };
+    s.walk = { w: w, phase: was.length ? 'recall' : 'steps', since: was[0] && was[0].at, list: w.steps, i: 0, tries: 0, no: [], again: null, prev: null, val: '', first: 0, asked: 0, proof: null, t0: Date.now(), key: Date.now().toString(36).slice(-10), saved: '' };
   }
   function whenSaid(at) {
     var d = Date.parse(at || ''); if (!d) return 'before';
@@ -356,16 +358,18 @@
     var x = walkStep(k); return k.quick && x.short ? x.short : x.ask;
   }
   function walkNext(s, line, missed) {
-    var k = s.walk; k.prev = line ? { t: line, miss: missed } : null; k.tries = 0; k.no = []; k.again = null; k.val = '';
+    var k = s.walk; k.prev = line ? { t: line, miss: missed } : null; k.since0 = Date.now(); k.tries = 0; k.no = []; k.again = null; k.val = '';
     if (k.phase === 'recall') { k.phase = 'steps'; k.i = 0; if (!missed) { k.quick = true; k.list = k.w.steps.filter(function (x) { return x.short; }); } }
     else { k.i++; if (k.i >= k.list.length) k.phase = 'proof'; }
     paintPanel(true);
   }
+  function tooSoon(k) { return Math.abs(Date.now() - (k.since0 || 0)) < 350; }     // the second half of a double tap must not answer the next question
   function walkTry(s, v) {                  // v: the option he tapped, or his number as text
+    if (tooSoon(s.walk)) return;
     var k = s.walk, x = walkStep(k), right = x.type === 'tap' ? v === x.correct : Number(String(v).replace(/\u2212/g, '-')) === x.value;
     if (x.type === 'num' && !/^[-\u2212]?\d+$/.test(String(v).trim())) { k.again = { say: 'Type one whole number.' }; paintPanel(); return; }
     k.tries++;
-    if (k.tries === 1 && k.phase === 'steps') k.asked++;
+    if (k.tries === 1 && k.phase === 'steps') { k.asked++; if (k.asked === 1) saveWalk(s); }     // from his first answer on it counts as help
     if (right) { if (k.tries === 1 && k.phase === 'steps') k.first++; walkNext(s, x.done, false); return; }
     if (k.phase === 'recall') { walkNext(s, 'Not that one. Let\u2019s go through it together again.', true); return; }
     if (x.type === 'tap') { k.no.push(v); if (k.no.length >= x.options.length - 1) { walkNext(s, 'It is \u201c' + x.options[x.correct] + '\u201d. ' + x.done.replace(/^Yes[.,:]? ?/, '').replace(/^./, function (c) { return c.toUpperCase(); }), true); return; } }
@@ -374,6 +378,7 @@
     paintPanel();
   }
   function walkProof(s, v) {
+    if (tooSoon(s.walk)) return;
     var k = s.walk, c = window.NLHCheck.check(k.w.proof.ans, String(v).replace(/\u2212/g, '-'));
     if (c.status === 'empty' || c.status === 'bad') { k.again = { say: c.msg || 'Type your answer first.' }; paintPanel(); return; }
     if (c.status === 'nudge') { k.again = { say: c.msg || 'Right amount. Now write it the way the question asks.' }; paintPanel(); return; }
@@ -386,8 +391,12 @@
     var row = { id: k.w.id, at: k.w.at, phase: k.phase, step: k.i, of: k.list.length, first: k.first, asked: k.asked, recall: k.since ? !!k.quick : null, proof: k.proof, sec: Math.round((Date.now() - k.t0) / 1000), typed: k.typed || '' }, sig = JSON.stringify([row.phase, row.step, row.proof]);
     if (sig === k.saved) return;
     k.saved = sig;
-    if (k.phase === 'end') s.walks = [{ id: k.w.id, at: new Date().toISOString(), proof: k.proof }].concat(s.walks || []);
-    call({ action: 'walk', lessonId: s.o.lessonId, qid: s.o.qid, walk: row });
+    if (!k.mine) mine.unshift(k.mine = { id: k.w.id }); k.mine.t = Date.now(); k.mine.at = new Date().toISOString(); k.mine.phase = k.phase; k.mine.proof = k.proof;
+    var body = { action: 'walk', lessonId: s.o.lessonId, qid: s.o.qid, key: k.key, walk: row };
+    // one after the other, so a slow first save cannot land on top of the finished one; a failed save gets one more try
+    k.chain = (k.chain || Promise.resolve()).then(function () { return call(body); }).then(function (j) {
+      if (!j || !j.ok) return new Promise(function (go) { setTimeout(go, 4000); }).then(function () { return call(body); });
+    }).then(null, function () { /* only a note for the adults is missing */ });
   }
   function walkLine(w) {
     var K = window.HubWalks && HubWalks.kinds[w.id];
