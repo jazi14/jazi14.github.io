@@ -1,0 +1,211 @@
+{
+ "schema": 1,
+ "id": "TH-2026-12-28",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking: how does it grow?",
+ "instructions": "Each pattern puzzle has one answer. Think first, use your pad, then type the answer and press Check.",
+ "skills": {
+  "think-patterns": "Thinking: patterns (find the rule, predict a far term)"
+ },
+ "sections": [
+  {
+   "name": "Pattern puzzles",
+   "desc": "Find the rule first, test it on every number or figure you can see, then use it to go far ahead.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Here is a number pattern: 4, 9, 14, 19, ... It keeps going the same way. What is the 10th number in the pattern?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "49",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "49"
+        ],
+        "no": [
+         "50",
+         "44",
+         "54",
+         "40"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Each number is 5 more than the one before.",
+      "The 10th number is 9 steps after the 1st: 9 steps of 5 is 45 more.",
+      "4 + 45 = 49. Check: 4, 9, 14, 19, 24, 29, 34, 39, 44, 49",
+      "Answer: 49"
+     ],
+     "skill": "think-patterns",
+     "hint": "What do you notice about the gaps between the numbers? Try the 5th number first, then count the gaps from the 1st number to the 10th.",
+     "min": 2
+    },
+    {
+     "id": "t2",
+     "q": "Matchsticks make a row of squares. Figure 1 is 1 square, Figure 2 is 2 squares side by side, Figure 3 is 3 squares side by side. Each new square shares one stick with the square before it. How many matchsticks does Figure 8 need?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "25",
+        "form": "integer"
+       },
+       "unit": "matchsticks",
+       "tests": {
+        "ok": [
+         "25"
+        ],
+        "no": [
+         "32",
+         "24",
+         "28",
+         "22"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Figure 1 uses 4 sticks, Figure 2 uses 7, Figure 3 uses 10. Each new square adds 3 sticks.",
+      "Figure 8 adds 7 more squares after Figure 1: 4 + 7 × 3 = 25.",
+      "Answer: 25"
+     ],
+     "skill": "think-patterns",
+     "hint": "Count the sticks in each figure. What do you notice about how many each new square adds? Try Figure 4 first.",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 100\" width=\"360\" height=\"100\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"100\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"164.0\" y1=\"22.0\" x2=\"196.0\" y2=\"22.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"62.0\" x2=\"196.0\" y2=\"62.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"26.0\" x2=\"160.0\" y2=\"58.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"26.0\" x2=\"200.0\" y2=\"58.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"180.0\" y=\"88.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Figure 1</text></svg>",
+       "alt": "Figure 1: one square made of 4 matchsticks."
+      },
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 100\" width=\"360\" height=\"100\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"100\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"144.0\" y1=\"22.0\" x2=\"176.0\" y2=\"22.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"144.0\" y1=\"62.0\" x2=\"176.0\" y2=\"62.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"26.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"22.0\" x2=\"216.0\" y2=\"22.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"62.0\" x2=\"216.0\" y2=\"62.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"26.0\" x2=\"180.0\" y2=\"58.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"26.0\" x2=\"220.0\" y2=\"58.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"180.0\" y=\"88.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Figure 2</text></svg>",
+       "alt": "Figure 2: two squares side by side, made of 7 matchsticks."
+      },
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 100\" width=\"360\" height=\"100\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"100\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"124.0\" y1=\"22.0\" x2=\"156.0\" y2=\"22.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"62.0\" x2=\"156.0\" y2=\"62.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"26.0\" x2=\"120.0\" y2=\"58.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"22.0\" x2=\"196.0\" y2=\"22.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"62.0\" x2=\"196.0\" y2=\"62.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"26.0\" x2=\"160.0\" y2=\"58.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"204.0\" y1=\"22.0\" x2=\"236.0\" y2=\"22.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"204.0\" y1=\"62.0\" x2=\"236.0\" y2=\"62.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"26.0\" x2=\"200.0\" y2=\"58.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"240.0\" y1=\"26.0\" x2=\"240.0\" y2=\"58.0\" stroke=\"#B9470B\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"180.0\" y=\"88.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Figure 3</text></svg>",
+       "alt": "Figure 3: three squares side by side, made of 10 matchsticks."
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "q": "What is the next number in this pattern? 2, 6, 18, 54, ...",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "162",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "162"
+        ],
+        "no": [
+         "90",
+         "108",
+         "72",
+         "216"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Each number is 3 times the one before: 2 × 3 = 6, 6 × 3 = 18, 18 × 3 = 54.",
+      "54 × 3 = 162.",
+      "Answer: 162"
+     ],
+     "skill": "think-patterns",
+     "hint": "What do you do to 2 to get 6? Does the same thing take 6 to 18? Try the pattern 1, 2, 4, 8 first.",
+     "min": 3
+    },
+    {
+     "id": "t4",
+     "q": "Look at the dot triangles. Each figure adds a new row at the bottom. How many dots will Figure 8 have?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "36",
+        "form": "integer"
+       },
+       "unit": "dots",
+       "tests": {
+        "ok": [
+         "36"
+        ],
+        "no": [
+         "28",
+         "45",
+         "24",
+         "16",
+         "64"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Figure 1 has 1 dot, Figure 2 has 3, Figure 3 has 6, Figure 4 has 10.",
+      "Each new figure adds a bottom row with one more dot than the row before: Figure 8 is 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8.",
+      "1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36",
+      "Answer: 36"
+     ],
+     "skill": "think-patterns",
+     "hint": "How many dots does each new figure add? What do you notice about those numbers? Try Figure 5 and Figure 6 first.",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 62\" width=\"360\" height=\"62\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"62\" rx=\"12\" fill=\"#FFFFFF\"/><circle cx=\"180.0\" cy=\"18.0\" r=\"6\" fill=\"#1B6884\"/><text x=\"180.0\" y=\"50.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Figure 1</text></svg>",
+       "alt": "Figure 1: one dot."
+      },
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 82\" width=\"360\" height=\"82\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"82\" rx=\"12\" fill=\"#FFFFFF\"/><circle cx=\"180.0\" cy=\"18.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"170.0\" cy=\"38.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"190.0\" cy=\"38.0\" r=\"6\" fill=\"#1B6884\"/><text x=\"180.0\" y=\"70.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Figure 2</text></svg>",
+       "alt": "Figure 2: a triangle of 3 dots in 2 rows."
+      },
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 102\" width=\"360\" height=\"102\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"102\" rx=\"12\" fill=\"#FFFFFF\"/><circle cx=\"180.0\" cy=\"18.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"170.0\" cy=\"38.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"190.0\" cy=\"38.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"160.0\" cy=\"58.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"180.0\" cy=\"58.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"200.0\" cy=\"58.0\" r=\"6\" fill=\"#1B6884\"/><text x=\"180.0\" y=\"90.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Figure 3</text></svg>",
+       "alt": "Figure 3: a triangle of 6 dots in 3 rows."
+      },
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 122\" width=\"360\" height=\"122\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"122\" rx=\"12\" fill=\"#FFFFFF\"/><circle cx=\"180.0\" cy=\"18.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"170.0\" cy=\"38.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"190.0\" cy=\"38.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"160.0\" cy=\"58.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"180.0\" cy=\"58.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"200.0\" cy=\"58.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"150.0\" cy=\"78.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"170.0\" cy=\"78.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"190.0\" cy=\"78.0\" r=\"6\" fill=\"#1B6884\"/><circle cx=\"210.0\" cy=\"78.0\" r=\"6\" fill=\"#1B6884\"/><text x=\"180.0\" y=\"110.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Figure 4</text></svg>",
+       "alt": "Figure 4: a triangle of 10 dots in 4 rows."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "How I found it",
+   "desc": "Tell how you solved one puzzle, in your own words.",
+   "items": [
+    {
+     "id": "t5",
+     "q": "How I found it. Choose the hardest puzzle in this set that you got right, or the one you got furthest on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "Example for the matchstick puzzle: I counted the sticks in the first three figures: 4, 7 and 10. Each new square added 3 sticks because it shares one side. Figure 8 has 7 more squares than Figure 1, so 4 + 7 × 3 = 25. I checked by working out Figure 4, 13 sticks, and counting a drawing.",
+        "look": "Names the puzzle, says what was noticed or tried first, the steps in order, and how the answer was checked."
+       },
+       "prompt": "Write 2 or 3 full sentences: which puzzle, what you noticed or tried first, and how you checked your answer."
+      }
+     ],
+     "a": [
+      "A full answer names the puzzle, the first thing tried, the steps in order and a check.",
+      "Answer: marked by a parent or your tutor"
+     ],
+     "skill": "think-patterns",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}
