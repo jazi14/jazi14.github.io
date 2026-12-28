@@ -9641,7 +9641,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       recall: { ask: 'Two marked angles on parallel lines: one is wide and one is narrow. What do you know?', options: ['They are equal', 'They add to 180' + DEG, 'They add to 90' + DEG], correct: 1, done: 'Yes. And two that look the same size are equal.' },
       steps: steps, proof: { q: 'Lines m and n are parallel. How many degrees is the larger yellow angle?', svg: lines('sum', PS, P1 < P2 ? pl2 : pl1, P1 < P2 ? pl1 : pl2), ans: { type: 'num', value: String(PB), form: 'integer' },
         work: [p[0] + 'x + ' + p[1] + 'x + ' + p[2] + ' = 180, so ' + (p[0] + p[1]) + 'x = ' + (180 - p[2]) + ' and x = ' + X2 + '.', 'The angles are ' + P1 + DEG + ' and ' + P2 + DEG + '. The larger is ' + PB + DEG + '.'] },
-      back: 'Now look at the two angles in your question. Are they the same size, or is one wide and one narrow? That tells you which equation to write.',
+      back: 'Now look at the two angles in your question. No picture? Draw one first. Are they the same size, or is one wide and one narrow? That tells you which equation to write.',
       shows: [e1, e2, 'x=' + x, String(big), String(small), p[0] + 'x', p[1] + 'x + ' + p[2], 'x=' + X2, String(PB), String(PS)], asks: ['x' + two(a, b), 'k' + c, 'x' + two(p[0], p[1]), 'k' + p[2]] };
   }
   var PAR = [[2, 3, 30, [2, 5, 26]], [2, 4, 36, [3, 4, 33]], [3, 5, 20, [2, 7, 9]], [3, 7, 10, [2, 6, 20]], [2, 8, 30, [3, 6, 9]]];   // the two angles of a pair must look clearly different
@@ -9864,7 +9864,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     watchTutor();
     var s = st(o);
     if (cur && cur !== s) close();
-    if (s.walk && cur !== s && s.walk.now !== o.now) { dropOld(s); s.offered = {}; }     // on to the next part: it may offer once more
+    if (s.walk && cur !== s && s.walk.now !== o.now) { dropOld(s); s.offered = {}; s.firstSeen = Date.now(); }     // on to the next part: it may offer once more
     var b = mk('button', 'chat-btn'); b.type = 'button';
     b.onclick = function () { unlockVoice(); open(s); };
     s.btn = b; paintBtn(s);
@@ -10185,7 +10185,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       else {
         side.append(mk('div', 'wk-ask', 'Not this time. Here is how that one goes:'));
         var wl = mk('div', 'wk-work'); k.w.proof.work.forEach(function (l) { wl.append(mk('div', '', l)); }); side.append(wl);
-        side.append(mk('div', 'wk-say', 'Find the line where yours went another way.'));
+        side.append(mk('div', 'wk-say', 'Find the line where yours went another way.' + (k.w.back ? ' ' + k.w.back : '')));
       }
       var row = mk('div', 'ch-chips');
       row.append(btn('ch-chip on', 'Back to my question', close));

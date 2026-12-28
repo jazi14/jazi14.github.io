@@ -136,7 +136,7 @@
     watchTutor();
     var s = st(o);
     if (cur && cur !== s) close();
-    if (s.walk && cur !== s && s.walk.now !== o.now) { dropOld(s); s.offered = {}; }     // on to the next part: it may offer once more
+    if (s.walk && cur !== s && s.walk.now !== o.now) { dropOld(s); s.offered = {}; s.firstSeen = Date.now(); }     // on to the next part: it may offer once more
     var b = mk('button', 'chat-btn'); b.type = 'button';
     b.onclick = function () { unlockVoice(); open(s); };
     s.btn = b; paintBtn(s);
@@ -457,7 +457,7 @@
       else {
         side.append(mk('div', 'wk-ask', 'Not this time. Here is how that one goes:'));
         var wl = mk('div', 'wk-work'); k.w.proof.work.forEach(function (l) { wl.append(mk('div', '', l)); }); side.append(wl);
-        side.append(mk('div', 'wk-say', 'Find the line where yours went another way.'));
+        side.append(mk('div', 'wk-say', 'Find the line where yours went another way.' + (k.w.back ? ' ' + k.w.back : '')));
       }
       var row = mk('div', 'ch-chips');
       row.append(btn('ch-chip on', 'Back to my question', close));

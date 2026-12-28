@@ -210,7 +210,7 @@
       recall: { ask: 'Two marked angles on parallel lines: one is wide and one is narrow. What do you know?', options: ['They are equal', 'They add to 180' + DEG, 'They add to 90' + DEG], correct: 1, done: 'Yes. And two that look the same size are equal.' },
       steps: steps, proof: { q: 'Lines m and n are parallel. How many degrees is the larger yellow angle?', svg: lines('sum', PS, P1 < P2 ? pl2 : pl1, P1 < P2 ? pl1 : pl2), ans: { type: 'num', value: String(PB), form: 'integer' },
         work: [p[0] + 'x + ' + p[1] + 'x + ' + p[2] + ' = 180, so ' + (p[0] + p[1]) + 'x = ' + (180 - p[2]) + ' and x = ' + X2 + '.', 'The angles are ' + P1 + DEG + ' and ' + P2 + DEG + '. The larger is ' + PB + DEG + '.'] },
-      back: 'Now look at the two angles in your question. Are they the same size, or is one wide and one narrow? That tells you which equation to write.',
+      back: 'Now look at the two angles in your question. No picture? Draw one first. Are they the same size, or is one wide and one narrow? That tells you which equation to write.',
       shows: [e1, e2, 'x=' + x, String(big), String(small), p[0] + 'x', p[1] + 'x + ' + p[2], 'x=' + X2, String(PB), String(PS)], asks: ['x' + two(a, b), 'k' + c, 'x' + two(p[0], p[1]), 'k' + p[2]] };
   }
   var PAR = [[2, 3, 30, [2, 5, 26]], [2, 4, 36, [3, 4, 33]], [3, 5, 20, [2, 7, 9]], [3, 7, 10, [2, 6, 20]], [2, 8, 30, [3, 6, 9]]];   // the two angles of a pair must look clearly different
