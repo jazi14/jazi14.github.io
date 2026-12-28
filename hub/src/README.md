@@ -8,7 +8,7 @@ part it belongs to.
   `05-checker.js` (answer checking), `06-core.js` (store, router, Today list), `08-math.js` (lessons, tests, saving
   his answers), `09-reading.js`, `10-readwrite.js`, `11-research.js`, `13-parent.js`, `14-answers.js` (answer book),
   `21-highlights.js` (Tutor tab), `22-helper.js` (math helper), `23-pad.js` (scratch pad), `24-viewport.js`,
-  `25-fresh.js` (the build stamp and the move to a newer version), and so on.
+  `33-pace.js` (his math pace: the dial, the bricks and his race), `25-fresh.js` (the build stamp and the move to a newer version), and so on.
   The first comment in each file says what it does.
 
 To change the page:

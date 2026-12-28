@@ -331,7 +331,7 @@
     if (!window.HUB_CFG && H.answers && H.answers.allowed && !H.answers.allowed()) { root.replaceChildren(el('div', { class: 'card', id: 'tuLocked' }, el('h2', { text: 'Tutor' }), el('p', { class: 'hint', text: 'Open the Parent tab and enter the PIN first.' }))); return; }
     if (me && me !== 'tutor' && me !== 'parent') { root.replaceChildren(el('div', { class: 'card', id: 'tuLocked' }, el('h2', { text: 'Tutor' }), el('p', { class: 'hint', text: 'This part is for the tutor.' }))); return; }
     var kids = [];
-    [sessionCard, watchCard, tutorNeeds, progressCard, tutorNoteCard, planCard, bookCard, briefCard, howCard].forEach(function (fn) { try { var c = fn(); if (c) kids.push(c); } catch (e) { console.error(e); } });
+    [sessionCard, watchCard, tutorNeeds, function () { return H.pace ? H.pace.card('tutor') : null; }, progressCard, tutorNoteCard, planCard, bookCard, briefCard, howCard].forEach(function (fn) { try { var c = fn(); if (c) kids.push(c); } catch (e) { console.error(e); } });
     root.replaceChildren.apply(root, kids);
   }
   H.views.register('tutor', {

@@ -492,6 +492,7 @@
     var X = H.nx || {}, P = H.store.col('state').get('progress'), out = [];
     function push(fn) { var x = safe(fn); if (x) out.push(x); }
     push(function () { return X.rightNow ? X.rightNow('today') : null; });
+    push(function () { return H.pace ? H.pace.card('today') : null; });   // his math pace, a fair measure (33-pace.js)
     push(function () { return X.listCard ? X.listCard() : null; });
     push(function () { return X.needsCard ? X.needsCard() : null; });
     push(function () { return X.notesCard ? X.notesCard('today') : null; });
@@ -526,13 +527,15 @@
     while (at < kids.length && kids[at].classList && kids[at].classList.contains('banner')) at++;
     if (isAdult()) {
       var c = counted(compute(ctx.today)), cards = adultCards(c);
-      if (showKid) cards.push(el('p', { class: 'foldgroup-label', text: 'What ' + studentName() + ' sees on his Today page (his own device also keeps every point he has earned)' }), missionCard(c, true));
-      kids.splice.apply(kids, [at, 0].concat(cards));
+      if (showKid) cards.push(el('p', { class: 'foldgroup-label', text: 'What ' + studentName() + ' sees on his Today page (his own device also keeps every point he has earned)' }), missionCard(c, true), H.pace ? safe(function () { return H.pace.race(true); }) : null);
+      kids.splice.apply(kids, [at, 0].concat(cards.filter(Boolean)));
       return;
     }
     if (!isKid() || cardHidden()) return;
     var hero = kids.findIndex(function (k) { return k.id === 'upNext'; });
-    kids.splice(hero >= 0 ? hero + 1 : at, 0, missionCard(forKid(ctx.today), false));
+    var mine = [missionCard(forKid(ctx.today), false)], race = H.pace ? safe(function () { return H.pace.race(false); }) : null;   // a race finished today goes on top, yesterday's under his mission
+    if (race) { if (race.getAttribute('data-day') === 'today') mine.unshift(race); else mine.push(race); }
+    kids.splice.apply(kids, [hero >= 0 ? hero + 1 : at, 0].concat(mine));
   });
 
   // ---------- winning moments (his device, while he answers) ----------
