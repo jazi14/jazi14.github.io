@@ -1,0 +1,256 @@
+{
+ "schema": 1,
+ "id": "TH-2027-01-01",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking move 1: what happened, and what did I add?",
+ "instructions": "Read each story slowly. Pick your answers and press Check. Two answers are sentences you write, and an adult reads them.",
+ "skills": {
+  "think-moves": "Thinking moves: what happened, what I added, and the clue that tells"
+ },
+ "sections": [
+  {
+   "name": "Thinking move 1",
+   "desc": "Three short stories. In each one, keep what happened apart from what somebody added.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Zara leaves her blue water bottle on her desk and goes to lunch. When she comes back, her desk is empty. A blue bottle just like hers is on Omar's desk. Zara thinks, \"Omar took my bottle.\"",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "Omar took the bottle.",
+         "Zara's desk is empty.",
+         "There is a blue bottle on Omar's desk.",
+         "Omar wanted a new bottle."
+        ],
+        "correct": [
+         1,
+         2
+        ]
+       },
+       "label": "a",
+       "prompt": "Pick every sentence that tells what Zara saw with her own eyes."
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Zara took her bottle to lunch.",
+         "Zara's bottle is still on her desk.",
+         "The bottle is Omar's, and someone moved Zara's.",
+         "The bottle on Omar's desk is red."
+        ],
+        "correct": 2
+       },
+       "label": "b",
+       "prompt": "What else could explain it? Pick the one that fits the whole story."
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "how much the bottle cost",
+         "whose name is on the bottle",
+         "what Omar had for lunch",
+         "whether Omar likes blue"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Zara wants to find out if her idea is right. Which clue would help her the most?"
+      }
+     ],
+     "a": [
+      "a) Zara saw two things: her desk is empty, and there is a blue bottle on Omar's desk. She did not see Omar take it, and she cannot see what Omar wants.",
+      "b) The story says Zara left her bottle on her desk, her desk is empty now, and the bottle on Omar's desk is blue. So the other three sentences do not fit. Two bottles can look the same, so the one on Omar's desk can be his own.",
+      "c) If the name on it is Omar, the bottle is his and Zara's idea was wrong. If the name is Zara, it is hers, and she can ask how it got there.",
+      "Answers: a) Zara's desk is empty. There is a blue bottle on Omar's desk. b) The bottle is Omar's, and someone moved Zara's. c) whose name is on the bottle"
+     ],
+     "skill": "think-moves",
+     "hint": "Pretend you are Zara, standing beside your desk. What can you see from there? What are you only guessing?",
+     "min": 4
+    },
+    {
+     "id": "t2",
+     "q": "Bilal is playing in a basketball game. After 5 minutes the coach calls him to the bench. Bilal sits down and thinks, \"Coach thinks I am not good enough.\"",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "The coach called Bilal to the bench.",
+         "The coach called Bilal to the bench because he played badly.",
+         "Bilal sat down.",
+         "The coach was angry with Bilal."
+        ],
+        "correct": [
+         1,
+         3
+        ]
+       },
+       "label": "a",
+       "prompt": "This time, find what was added. Pick every sentence that says something the story does not tell you."
+      },
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "The coach wants Bilal to rest and play again later.",
+         "Bilal has not played yet.",
+         "All the players take turns on the bench.",
+         "Bilal is still on the court."
+        ],
+        "correct": [
+         0,
+         2
+        ]
+       },
+       "label": "b",
+       "prompt": "What else could explain it? Pick every one that fits the whole story."
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "how many people are watching",
+         "whether his team wins",
+         "how many points the other team has scored so far",
+         "whether the coach sends him back in later"
+        ],
+        "correct": 3
+       },
+       "label": "c",
+       "prompt": "Bilal wants to find out if his idea is right. Which clue would help him the most?"
+      }
+     ],
+     "a": [
+      "a) The story says the coach called him and he sat down. It does not say why, or that the coach was angry. The word \"because\" added a reason.",
+      "b) Bilal played for 5 minutes and is now on the bench, so \"has not played yet\" and \"still on the court\" do not fit. Resting and taking turns both fit.",
+      "c) If the coach sends him back in, then resting or taking turns fits better than his first idea. If he never goes back in, his first idea may be right. The other three clues tell him nothing about why.",
+      "Answers: a) The coach called Bilal to the bench because he played badly. The coach was angry with Bilal. b) The coach wants Bilal to rest and play again later. All the players take turns on the bench. c) whether the coach sends him back in later"
+     ],
+     "skill": "think-moves",
+     "hint": "Read each choice and ask: does the story say this, or would I be adding it? For part c, ask what Bilal would see next if his idea is right, and what he would see if it is wrong.",
+     "min": 5
+    },
+    {
+     "id": "t3",
+     "q": "This happened in the city of Makkah, about 1,400 years ago. A young woman took her cloth belt and cut it into two strips. You hear only this much, and you think, \"She does not take care of her things.\"",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "She cut her belt because it was old.",
+         "She cut up her best belt.",
+         "She cut her belt into two strips.",
+         "She was in a bad mood."
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "Which sentence says only what the story told you?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "What did she do with the two strips?",
+         "What color was the belt?",
+         "What time of day was it when she cut the belt?",
+         "Where did she buy the belt?"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "You want to find out why she cut it. Which question would help you the most?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "Many answers are right. One is: Maybe she needed two strips of cloth to tie something. If yours fits the story, press Yes.",
+        "look": "One reason of your own that fits a person cutting a belt into two strips. It is not one from part a."
+       },
+       "label": "c",
+       "prompt": "What else could explain it? Write one reason of your own that is not in part a."
+      }
+     ],
+     "a": [
+      "a) The story told you that she cut the belt into two strips. It did not say why, how she felt, or whether the belt was old or her best one.",
+      "b) If she did not care about her things, she may have thrown the strips away. If she needed them, she used them. So ask what she did with the strips.",
+      "c) Any reason that fits the story is a good answer. For example: maybe she needed two strips of cloth to tie something.",
+      "Answers: a) She cut her belt into two strips. b) What did she do with the two strips? c) marked by a parent or your tutor"
+     ],
+     "skill": "think-moves",
+     "hint": "Cover the thought at the end of the story with your hand. What is left is what the story told you. For part c, think of a time when someone cut something up on purpose.",
+     "min": 4
+    }
+   ],
+   "learn": {
+    "title": "What happened, and what did I add?",
+    "where": [
+     "Doctors use this move every day. A child has a fever. That is what happened. \"It is the flu\" is only an idea, so the doctor thinks of other reasons and looks for more clues.",
+     "You can use it whenever you feel sure why somebody did something."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 174\" width=\"360\" height=\"174\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"174\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"12\" y=\"12\" width=\"162\" height=\"150\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><rect x=\"186\" y=\"12\" width=\"162\" height=\"150\" rx=\"12\" fill=\"#FBE0CF\" stroke=\"#B9470B\" stroke-width=\"2\"/><path d=\"M78,38 q15,-15 30,0 q-15,15 -30,0 z\" fill=\"none\" stroke=\"#1B6884\" stroke-width=\"2.4\"/><circle cx=\"93\" cy=\"38\" r=\"4.6\" fill=\"#1B6884\"/><ellipse cx=\"267\" cy=\"33\" rx=\"15\" ry=\"10.5\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2.4\"/><circle cx=\"258\" cy=\"47\" r=\"2.6\" fill=\"#B9470B\"/><circle cx=\"253\" cy=\"53\" r=\"1.7\" fill=\"#B9470B\"/><text x=\"93.0\" y=\"74.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">What happened</text><text x=\"267.0\" y=\"74.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">What I added</text><text x=\"93.0\" y=\"100.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#13212B\">Sam walked past</text><text x=\"93.0\" y=\"120.8\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#13212B\">and did not say hi.</text><text x=\"267.0\" y=\"100.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#13212B\">Sam is mad at me.</text></svg>",
+      "alt": "Two boxes. What happened: Sam walked past and did not say hi. What I added: Sam is mad at me.",
+      "text": "Sam walks past you at recess and does not say hi. That is what happened. \"Sam is mad at me\" is not something you saw. Your mind added it."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 218\" width=\"360\" height=\"218\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"218\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"60\" y=\"12\" width=\"240\" height=\"56\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"180.0\" y=\"46.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Sam did not say hi.</text><path d=\"M128,70 L64,100\" stroke=\"#4E5F69\" stroke-width=\"2.2\" fill=\"none\"/><rect x=\"12\" y=\"102\" width=\"104\" height=\"84\" rx=\"12\" fill=\"#FBE0CF\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"64.0\" y=\"139.6\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#13212B\">Sam is mad</text><text x=\"64.0\" y=\"160.4\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#13212B\">at me.</text><path d=\"M180,70 L180,100\" stroke=\"#4E5F69\" stroke-width=\"2.2\" fill=\"none\"/><rect x=\"128\" y=\"102\" width=\"104\" height=\"84\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><text x=\"180.0\" y=\"139.6\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#13212B\">Sam did</text><text x=\"180.0\" y=\"160.4\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#13212B\">not see me.</text><path d=\"M232,70 L296,100\" stroke=\"#4E5F69\" stroke-width=\"2.2\" fill=\"none\"/><rect x=\"244\" y=\"102\" width=\"104\" height=\"84\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><text x=\"296.0\" y=\"139.6\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#13212B\">Sam was in</text><text x=\"296.0\" y=\"160.4\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#13212B\">a hurry.</text><text x=\"64.0\" y=\"206.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\">my first idea</text><text x=\"238.0\" y=\"206.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#1B6884\">other reasons that fit</text></svg>",
+      "alt": "One thing happened: Sam did not say hi. Three reasons fit it: Sam is mad at me, Sam did not see me, Sam was in a hurry.",
+      "text": "Ask: what else could explain it? Your first idea may be right, but other reasons fit too."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" width=\"360\" height=\"170\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"170\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"180.0\" y=\"32.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">I say hi first. What does Sam do?</text><rect x=\"12\" y=\"46\" width=\"162\" height=\"112\" rx=\"12\" fill=\"#FBE0CF\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"93.0\" y=\"74.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">If Sam is mad</text><text x=\"93.0\" y=\"94.8\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">at me</text><text x=\"93.0\" y=\"134.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#13212B\">Sam turns away.</text><rect x=\"186\" y=\"46\" width=\"162\" height=\"112\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#1B6884\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><text x=\"267.0\" y=\"74.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">If Sam did not</text><text x=\"267.0\" y=\"94.8\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">see me</text><text x=\"267.0\" y=\"134.0\" font-size=\"16.0\" text-anchor=\"middle\" fill=\"#13212B\">Sam says hi back.</text></svg>",
+      "alt": "The clue: I say hi first. If Sam is mad at me, Sam turns away. If Sam did not see me, Sam says hi back.",
+      "text": "Now look for a clue. A good clue will most likely look one way if your first idea is right, and another way if a different reason is right."
+     }
+    ],
+    "example": {
+     "q": "You walk into the kitchen and your little sister is crying. You think, \"She is upset with me.\"",
+     "steps": [
+      "What happened: I walked in, and she was crying.",
+      "What I added: she is upset with me.",
+      "What else could explain it: she bumped her knee, or her toy broke.",
+      "A clue: I ask, \"What happened?\" Does she show me her knee, or does she talk about something I did?"
+     ],
+     "answer": "If she shows me her knee, that reason fits better than my first idea."
+    }
+   }
+  },
+  {
+   "name": "Say what you just did",
+   "desc": "Put your thinking into words. Finish each sentence.",
+   "items": [
+    {
+     "id": "t4",
+     "q": "Here is the rest of the story. She was Asma, the daughter of Abu Bakr. She had made food for the Prophet Muhammad, peace be upon him, for his journey to Madinah. She had nothing to tie the food and the water bag with, only her belt. Her father told her to cut it in two. She tied the water bag with one strip and the food with the other. That is why she was called the one with two belts.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "First I thought she did not take care of her things. Then I found out she tied the food and the water with the two strips. So now I think she cut her belt to help with the journey.",
+        "look": "Three finished sentences. The first gives the first idea about her. The second says what she did with the strips. The third gives a new reason why she cut the belt."
+       },
+       "prompt": "Say what you just did. Write 3 short sentences. Start them like this. First I thought ... Then I found out ... So now I think ... In the last one, tell why she cut the belt."
+      }
+     ],
+     "a": [
+      "Your first idea was about what kind of person she is. Then you found out what she did with the strips, and a new idea fit better.",
+      "That is the move: what happened, what did I add, what else could explain it, and which clue tells me?",
+      "Answer: marked by a parent or your tutor"
+     ],
+     "skill": "think-moves",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}
