@@ -1,0 +1,568 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-29",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Facts, revision, then practice from Lesson 37",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "count-multiply": "Count with a tree and multiply the choices",
+  "frac-mult-apply": "Fraction products in word problems",
+  "frac-mult-mixed": "Multiply mixed numbers"
+ },
+ "sections": [
+  {
+   "name": "Counting",
+   "desc": "For each choice, draw its branches from every end you already have. Multiply the numbers of choices.",
+   "items": [
+    {
+     "id": "n1",
+     "q": "A wrap stand has 5 fillings (chicken, falafel, egg, cheese, beans) and 5 sauces (garlic, mint, chili, tomato, lemon). Each wrap has one filling and one sauce. Draw a tree on your pad. How many different wraps can the stand make?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "25",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "25"
+        ],
+        "no": [
+         "10",
+         "5",
+         "20"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Each of the 5 fillings has 5 sauce branches.",
+      "5 × 5 = 25",
+      "Answer: 25"
+     ],
+     "skill": "count-multiply",
+     "hint": "How many sauce branches grow from one filling? How many fillings are there?",
+     "min": 1
+    },
+    {
+     "id": "n2",
+     "q": "A class plans a trip. It picks one day (Monday or Friday), one bus (red or blue) and one of 7 museums. How many different trip plans can the class make?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "28",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "28"
+        ],
+        "no": [
+         "11",
+         "14",
+         "9"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Day: 2 choices. Bus: 2 choices for each day. Museum: 7 choices for each day and bus.",
+      "2 × 2 × 7 = 28",
+      "Answer: 28"
+     ],
+     "skill": "count-multiply",
+     "hint": "Draw only the first branches: how many ends do the day and the bus give? How many museum branches grow from each end?",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "name": "Check: back from Lesson 37",
+   "desc": "You cleared this yesterday. Get the new version right on the first try and it is yours.",
+   "items": [
+    {
+     "id": "k1",
+     "q": "On a hiking map, 1 inch stands for 8/9 mile. The path from the camp to the lake measures 2 5/8 inches on the map. How long is the real path? Write a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2 1/3",
+        "form": "mixed"
+       },
+       "unit": "miles",
+       "tests": {
+        "ok": [
+         "2 1/3"
+        ],
+        "no": [
+         "2 5/9",
+         "3 1/2",
+         "1 7/9"
+        ],
+        "nudge": [
+         "7/3",
+         "21/9",
+         "2 3/9"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "2 5/8 = 21/8",
+      "21/8 × 8/9: cancel the 8s, then 21 and 9 by 3.",
+      "7/1 × 1/3 = 7/3",
+      "7/3 = 2 1/3",
+      "Answer: 2 1/3 miles"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Change the map length to an improper fraction first. After you cancel, use every number that is left.",
+     "min": 2,
+     "from": "L037/q32",
+     "round": 3,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  },
+  {
+   "name": "Mixed numbers: change, then check",
+   "desc": "Wholes times the bottom, plus the top, gives the new top. Turn it back into a mixed number to check. Then cancel and multiply.",
+   "items": [
+    {
+     "id": "b1",
+     "q": "Change each mixed number to an improper fraction. For part a: 4 wholes are 4 × 5 fifths. Add the 3 fifths that are already there to get the new top. On your pad, check each answer by turning it back into a mixed number.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "23/5",
+        "form": "fraction",
+        "improper": true
+       },
+       "label": "a",
+       "prompt": "4 3/5",
+       "tests": {
+        "ok": [
+         "23/5"
+        ],
+        "no": [
+         "43/5",
+         "17/5",
+         "22/5",
+         "12/5"
+        ],
+        "nudge": [
+         "4 3/5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "44/7",
+        "form": "fraction",
+        "improper": true
+       },
+       "label": "b",
+       "prompt": "6 2/7",
+       "tests": {
+        "ok": [
+         "44/7"
+        ],
+        "no": [
+         "62/7",
+         "15/7",
+         "43/7",
+         "14/7"
+        ],
+        "nudge": [
+         "6 2/7"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 4 × 5 = 20, and 20 + 3 = 23, so 4 3/5 = 23/5. Check: 23 ÷ 5 = 4 with 3 left over.",
+      "b) 6 × 7 = 42, and 42 + 2 = 44, so 6 2/7 = 44/7. Check: 44 ÷ 7 = 6 with 2 left over.",
+      "Answers: 23/5 and 44/7"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "How many fifths are in 4 wholes? Then add the fifths that are already there.",
+     "min": 9
+    },
+    {
+     "id": "b2",
+     "q": "Find 2 2/3 × 1 1/4. The first one is done for you: 2 2/3 = 8/3. Change 1 1/4 yourself and check it by turning it back. Then cancel and multiply. Write your answer as a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3 1/3",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "3 1/3"
+        ],
+        "no": [
+         "2 2/12",
+         "3 2/3",
+         "2 1/6"
+        ],
+        "nudge": [
+         "10/3",
+         "40/12",
+         "3 4/12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "1 × 4 = 4, and 4 + 1 = 5, so 1 1/4 = 5/4.",
+      "8/3 × 5/4: 8 and 4 share 4, so 8 becomes 2 and 4 becomes 1.",
+      "2/3 × 5/1 = 10/3",
+      "10/3 = 3 1/3",
+      "Answer: 3 1/3"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Which top number and which bottom number share a factor?",
+     "min": 5
+    },
+    {
+     "id": "b3",
+     "q": "Ben worked out 2 3/4 × 1 1/3. He wrote 2 3/4 = 9/4 and 1 1/3 = 4/3. Then he cancelled the 4s and got 9/3 = 3. Ben made a mistake when he changed a mixed number.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "11/4",
+        "form": "fraction",
+        "improper": true
+       },
+       "label": "a",
+       "prompt": "What is 2 3/4 as an improper fraction?",
+       "tests": {
+        "ok": [
+         "11/4"
+        ],
+        "no": [
+         "9/4",
+         "23/4",
+         "5/4",
+         "6/4"
+        ],
+        "nudge": [
+         "2 3/4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3 2/3",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "What is the right value of 2 3/4 × 1 1/3? Write a whole number or a mixed number in simplest form.",
+       "tests": {
+        "ok": [
+         "3 2/3"
+        ],
+        "no": [
+         "3",
+         "2 1/4",
+         "3 1/3"
+        ],
+        "nudge": [
+         "11/3",
+         "44/12",
+         "3 8/12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 2 × 4 = 8, and 8 + 3 = 11, so 2 3/4 = 11/4 (Ben added 2 + 3 + 4).",
+      "b) 11/4 × 4/3: cancel the 4s.",
+      "11/1 × 1/3 = 11/3",
+      "11/3 = 3 2/3",
+      "Answers: 11/4 and 3 2/3"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Turn Ben's 9/4 back into a mixed number. Is it 2 3/4?",
+     "min": 9
+    },
+    {
+     "id": "e25",
+     "q": "Find each product. Write each answer as a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4 1/12",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "1 3/4 × 2 1/3",
+       "tests": {
+        "ok": [
+         "4 1/12"
+        ],
+        "no": [
+         "2 1/4",
+         "2 3/12",
+         "4 1/7"
+        ],
+        "nudge": [
+         "49/12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "3 3/5 × 1 2/3",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "3 2/5",
+         "4 2/15",
+         "5"
+        ],
+        "nudge": [
+         "90/15",
+         "6/1"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6 2/7",
+        "form": "mixed"
+       },
+       "label": "c",
+       "prompt": "1 5/6 × 3 3/7",
+       "tests": {
+        "ok": [
+         "6 2/7"
+        ],
+        "no": [
+         "3 15/42",
+         "3 5/14",
+         "5 1/7"
+        ],
+        "nudge": [
+         "44/7",
+         "264/42",
+         "6 12/42"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 1 3/4 × 2 1/3 = 7/4 × 7/3 = 49/12 = 4 1/12",
+      "b) 3 3/5 × 1 2/3 = 18/5 × 5/3. Cancel 5 with 5 and 18 with 3: 6/1 × 1/1 = 6",
+      "c) 1 5/6 × 3 3/7 = 11/6 × 24/7 = 264/42 = 44/7 = 6 2/7",
+      "Answers: 4 1/12, 6 and 6 2/7"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Change every mixed number to an improper fraction and check it by turning it back. Then cancel before you multiply.",
+     "min": 14,
+     "from": "L037/q25",
+     "round": 3,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  },
+  {
+   "name": "Is it under the limit?",
+   "desc": "Find the fraction of the whole first. Then write it and the limit over one bottom number, and say which is bigger. Your reason names both fractions.",
+   "items": [
+    {
+     "id": "g1",
+     "q": "Compare 5/12 and 2/5. Write both over the bottom number 60 on your pad.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "25"
+       },
+       "label": "a",
+       "prompt": "5/12 = ?/60. Type the top number.",
+       "tests": {
+        "ok": [
+         "25"
+        ],
+        "no": [
+         "5",
+         "24",
+         "60",
+         "12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "5/12",
+         "2/5",
+         "They are equal"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Which fraction is bigger?"
+      }
+     ],
+     "a": [
+      "a) 60 ÷ 12 = 5, so 5/12 = 25/60.",
+      "b) 60 ÷ 5 = 12, so 2/5 = 24/60.",
+      "25/60 is more than 24/60, so 5/12 is bigger.",
+      "Answers: 25 and 5/12"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "What do you multiply 12 by to get 60? Do the same to the top.",
+     "min": 4
+    },
+    {
+     "id": "g2",
+     "q": "A club may use 2/3 of the school hall. The stage will take 3/8 of the club's part. A school rule says the stage may cover at most 2/7 of the whole hall.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/4",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of the whole hall would the stage cover? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "1/4"
+        ],
+        "no": [
+         "5/11",
+         "6/11",
+         "25/24",
+         "2/7"
+        ],
+        "nudge": [
+         "6/24",
+         "2/8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, the plan follows the rule",
+         "No, the plan breaks the rule"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Does the plan follow the rule?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The stage would cover 1/4 of the hall. 1/4 = 7/28 and 2/7 = 8/28, so 1/4 is less than 2/7. The plan follows the rule.",
+        "look": "Names 1/4 and 2/7, writes both over one bottom number (such as 28), and says which is bigger."
+       },
+       "label": "c",
+       "prompt": "Give your reason. Name both fractions, write them over the same bottom number, and say which is bigger."
+      }
+     ],
+     "a": [
+      "a) 3/8 of 2/3 means 3/8 × 2/3.",
+      "3/8 × 2/3 = 6/24 = 1/4",
+      "b) 1/4 = 7/28 and 2/7 = 8/28",
+      "7/28 is less than 8/28, so the stage stays under the limit.",
+      "Decision: yes, the plan follows the rule."
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "First find the stage's part of the whole hall. Then put that fraction and the limit over one bottom number.",
+     "min": 6
+    },
+    {
+     "id": "e34",
+     "q": "A farm may use 8/9 of a field for crops. Corn will take 3/4 of the farm's crop part. A farm rule says corn may cover no more than 5/8 of the whole field.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/3",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of the whole field would the corn cover? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "2/3"
+        ],
+        "no": [
+         "11/13",
+         "5/8",
+         "59/36",
+         "11/36"
+        ],
+        "nudge": [
+         "24/36",
+         "4/6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, the plan follows the rule",
+         "No, the plan breaks the rule"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Does the plan follow the rule?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The corn would cover 2/3 of the whole field. 2/3 = 16/24 and 5/8 = 15/24, so 2/3 is more than 5/8. The plan breaks the rule.",
+        "look": "Names the corn fraction (2/3), compares it with 5/8 over one bottom number, and states the decision."
+       },
+       "label": "c",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) 3/4 of 8/9 means 3/4 × 8/9.",
+      "3/4 × 8/9 = 24/36 = 2/3",
+      "b) 2/3 = 16/24 and 5/8 = 15/24",
+      "16/24 is more than 15/24, so the corn would cover more than the rule allows.",
+      "Decision: no, the plan breaks the rule, because 2/3 of the field is more than 5/8 of the field."
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "The corn covers a fraction of a fraction of the field. Compare your product with 5/8 over one bottom number.",
+     "real": true,
+     "min": 6,
+     "from": "L037/q34",
+     "round": 3,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  }
+ ]
+}
