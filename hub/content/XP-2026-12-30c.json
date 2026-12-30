@@ -1,0 +1,336 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-30c",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: is the new road parallel?",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "par-apply": "Parallel lines in real plans"
+ },
+ "sections": [
+  {
+   "name": "More practice: is the new road parallel?",
+   "desc": "Find every corner at m. A parallel line has the same corner in the same spot. Check each plan on its own before you choose.",
+   "items": [
+    {
+     "id": "z1",
+     "q": "A street, line t, crosses Hill Road, line m. The upper right corner where they meet is 64°.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "64",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "What does the lower left corner at m measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "64"
+        ],
+        "no": [
+         "116",
+         "26"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "116",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "What does the upper left corner at m measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "116"
+        ],
+        "no": [
+         "64",
+         "26",
+         "296"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The lower left corner is across from the upper right corner, so it is also 64°.",
+      "b) The upper left corner and the upper right corner make a straight line: 180 − 64 = 116",
+      "Answer: a) 64°, b) 116°"
+     ],
+     "skill": "par-apply",
+     "hint": "Corners across from each other are equal. Corners side by side on a straight line add to 180°.",
+     "min": 3
+    },
+    {
+     "id": "z2",
+     "q": "A transversal t crosses Bay Street, line m. At m the corners are: upper left 103°, upper right 77°, lower left 77°, lower right 103°. A new street n will cross t below m. For n to be parallel to m, each corner at n must match the corner in the same spot at m.\nPlan A: t meets n at 77° in the lower left corner.\nPlan B: t meets n at 77° in the upper left corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, it matches",
+         "No, it does not match"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Does Plan A's corner match the corner in the same spot at m?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, it matches",
+         "No, it does not match"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Does Plan B's corner match the corner in the same spot at m?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Which plans make n parallel to m?"
+      }
+     ],
+     "a": [
+      "a) The lower left corner at m is 77°, and Plan A has 77° there: a match.",
+      "b) The upper left corner at m is 103°, but Plan B has 77° there: no match.",
+      "c) Only Plan A gives a parallel street.",
+      "Answer: a) yes, b) no, c) Plan A"
+     ],
+     "skill": "par-apply",
+     "hint": "Check one plan at a time. Find the corner at m in the same spot and compare.",
+     "min": 4
+    },
+    {
+     "id": "z5",
+     "q": "A transversal t crosses Park Road, line m. At m the upper left corner is 140°. A new road n will cross t below m.\nPlan A: t meets n at 140° in the lower right corner.\nPlan B: t meets n at 40° in the upper right corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, it matches",
+         "No, it does not match"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Does Plan A's corner match the corner in the same spot at m?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, it matches",
+         "No, it does not match"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Does Plan B's corner match the corner in the same spot at m?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "Which plans make n parallel to m?"
+      }
+     ],
+     "a": [
+      "At m: upper left 140°, so upper right 180 − 140 = 40°, lower left 40° and lower right 140°.",
+      "a) Lower right at m is 140°, and Plan A has 140° there: a match.",
+      "b) Upper right at m is 40°, and Plan B has 40° there: a match.",
+      "c) Both plans give a parallel road.",
+      "Answer: a) yes, b) yes, c) both plans"
+     ],
+     "skill": "par-apply",
+     "hint": "First find all four corners at m. Then check each plan in its own spot.",
+     "min": 4
+    },
+    {
+     "id": "z3",
+     "q": "River Street is line m. A bridge path, line t, crosses it with a 48° angle in the upper right corner, as shown. A new street, line n, is planned below it.\nPlan A: the path meets the new street at 132° in the upper right corner.\nPlan B: the path meets the new street at 48° in the lower right corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "48",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "If n is parallel to m, what should the upper right corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "48"
+        ],
+        "no": [
+         "132",
+         "42"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "132",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "If n is parallel to m, what should the lower right corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "132"
+        ],
+        "no": [
+         "48",
+         "42"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 3
+       },
+       "label": "c",
+       "prompt": "Which plan makes the new street parallel to River Street?"
+      }
+     ],
+     "a": [
+      "a) The upper right corner at n matches the upper right corner at m: 48°.",
+      "b) The lower right corner makes a straight line with the upper right corner: 180 − 48 = 132",
+      "c) Plan A has 132° where 48° is needed, and Plan B has 48° where 132° is needed. Neither matches.",
+      "Answer: a) 48°, b) 132°, c) Neither plan"
+     ],
+     "skill": "par-apply",
+     "hint": "Work out both corners at n first. Then check each plan against the corner in its own spot.",
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"339.8\" y1=\"28\" x2=\"120.2\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"353.8\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"327.0\" y=\"79.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">48°</text></svg>",
+       "alt": "River Street m and a planned street n, not marked parallel, cut by a bridge path t. 48° at the top crossing, upper right."
+      }
+     ],
+     "min": 4
+    },
+    {
+     "id": "z4",
+     "q": "Mill Lane is line m. A bike path, line t, crosses it with an 81° angle in the lower left corner, as shown. The town wants a new lane, line n, parallel to Mill Lane.\nPlan A: the bike path meets the new lane at 99° in the upper left corner.\nPlan B: the bike path meets the new lane at 81° in the lower right corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "99",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "If n is parallel to m, what should the upper left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "99"
+        ],
+        "no": [
+         "81",
+         "9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "99",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "If n is parallel to m, what should the lower right corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "99"
+        ],
+        "no": [
+         "81",
+         "9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Which plan makes the new lane parallel to Mill Lane?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "If n is parallel to m, the upper left corner at n is 180 − 81 = 99° and the lower right corner at n is also 99°. Plan A has 99° in the upper left corner, so it is parallel. Plan B has 81° in the lower right corner, not 99°, so it is not parallel.",
+        "look": "Names 99° for both corners and checks each plan against it."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) At m, the upper left corner makes a straight line with the 81° lower left corner: 180 − 81 = 99. The upper left corner at n matches it: 99°",
+      "b) At m, the lower right corner is across from the upper left corner, so it is 99°. The lower right corner at n matches it: 99°",
+      "c) Plan A gives 99° in the upper left corner: a match. Plan B gives 81° in the lower right corner where 99° is needed: no match.",
+      "d) See the model reason.",
+      "Answer: a) 99°, b) 99°, c) Plan A"
+     ],
+     "skill": "par-apply",
+     "hint": "Work out what each corner at n must measure for parallel lines, then check each plan.",
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"249.3\" y1=\"28\" x2=\"210.7\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"263.3\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"212.9\" y=\"123.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">81°</text></svg>",
+       "alt": "Mill Lane m and a planned lane n, not marked parallel, cut by a bike path t. 81° at the top crossing, lower left."
+      }
+     ],
+     "min": 5
+    }
+   ]
+  }
+ ]
+}

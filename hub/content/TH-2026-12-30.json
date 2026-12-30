@@ -1,0 +1,217 @@
+{
+ "schema": 1,
+ "id": "TH-2026-12-30",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Thinking",
+ "title": "Thinking: start at the end, or try a small case",
+ "instructions": "Each puzzle has one answer. Think first, use your pad, then type the answer and press Check.",
+ "skills": {
+  "think-strategy": "Thinking: strategy (smaller cases, working backwards, games)"
+ },
+ "sections": [
+  {
+   "name": "Strategy puzzles",
+   "desc": "Start at the end and undo the steps, or try a smaller case first. Then check your answer forward.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Lina thinks of a number. She adds 7 to it, then doubles the result, and gets 30. What number did Lina think of?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "23",
+         "4",
+         "53",
+         "11",
+         "15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Start at the end and undo each step, last step first.",
+      "Undo the doubling: 30 ÷ 2 = 15.",
+      "Undo adding 7: 15 − 7 = 8.",
+      "Check forward: 8 + 7 = 15 and 15 × 2 = 30.",
+      "Answer: 8"
+     ],
+     "skill": "think-strategy",
+     "hint": "What was the very last thing Lina did? Try a smaller one first: a number plus 1 is 5. What was the number?",
+     "min": 1
+    },
+    {
+     "id": "t2",
+     "q": "A straight path is 12 meters long. A post stands at the start, and then one every 2 meters, so the last post is at the end of the path. How many posts are there?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "7",
+        "form": "integer"
+       },
+       "unit": "posts",
+       "tests": {
+        "ok": [
+         "7"
+        ],
+        "no": [
+         "6",
+         "24",
+         "5",
+         "8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Try a smaller case: a 2 meter path has a post at 0 and at 2, so 2 posts and 1 gap.",
+      "A 12 meter path has 12 ÷ 2 = 6 gaps.",
+      "There is always one more post than gaps: 6 + 1 = 7.",
+      "Answer: 7 posts"
+     ],
+     "skill": "think-strategy",
+     "hint": "What do you notice if the path is only 2 or 4 meters long? Draw it and count the posts.",
+     "min": 1
+    },
+    {
+     "id": "t3",
+     "q": "There are 10 counters on the table. Two players take turns. On each turn a player takes 1 or 2 counters. The player who takes the last counter wins. You go first. How many counters should you take on your first turn so that you can always win, however your friend plays?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1",
+        "form": "integer"
+       },
+       "prompt": "Type 1 or 2.",
+       "unit": "counters",
+       "tests": {
+        "ok": [
+         "1"
+        ],
+        "no": [
+         "2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Try small cases. With 3 counters left on your friend's turn, your friend loses: if your friend takes 1 you take 2, and if your friend takes 2 you take 1.",
+      "The same is true with 6 or 9 left on your friend's turn: you always answer so the two turns together take 3.",
+      "So take 1 counter first and leave 9.",
+      "Answer: 1"
+     ],
+     "skill": "think-strategy",
+     "hint": "What happens if there are only 3 counters left and it is your friend's turn? Try it with real objects.",
+     "min": 1
+    },
+    {
+     "id": "t4",
+     "q": "Sam had some marbles. He gave half of them to his brother. Then he lost 4 marbles. Then he found 10 marbles. Now he has 21 marbles. How many marbles did Sam have at the start?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "30",
+        "form": "integer"
+       },
+       "unit": "marbles",
+       "tests": {
+        "ok": [
+         "30"
+        ],
+        "no": [
+         "15",
+         "22",
+         "7",
+         "14",
+         "70"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Start at the end and undo each step, last step first.",
+      "Undo finding 10: 21 − 10 = 11.",
+      "Undo losing 4: 11 + 4 = 15.",
+      "Undo giving half away: 15 × 2 = 30.",
+      "Check forward: 30 ÷ 2 = 15, 15 − 4 = 11, 11 + 10 = 21.",
+      "Answer: 30 marbles"
+     ],
+     "skill": "think-strategy",
+     "hint": "What happened last? Try a smaller story first: a boy gives half his stickers away and has 3 left. How many did he have?",
+     "min": 1
+    }
+   ],
+   "learn": {
+    "title": "Start at the end, or try a smaller case",
+    "where": [
+     "Detectives work backwards from what they find to what happened first. Builders who plan a fence or a row of lights work out a small piece first, then use the rule for the whole length.",
+     "When a puzzle tells you how it ends, undo the steps from the last one back to the first. When the numbers are big, try the same puzzle with small numbers and look for a rule."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 266\" width=\"360\" height=\"266\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"266\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"131.6\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">5</text><text x=\"152.1\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"173.3\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"193.9\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"215.1\" y=\"39.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">9</text><text x=\"180.0\" y=\"61.2\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">forward: add 4</text><text x=\"124.9\" y=\"98.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">9</text><text x=\"145.4\" y=\"98.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">×</text><text x=\"166.7\" y=\"98.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"187.2\" y=\"98.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"208.4\" y=\"98.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">27</text><text x=\"180.0\" y=\"120.2\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">forward: times 3</text><text x=\"124.9\" y=\"157.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">27</text><text x=\"158.8\" y=\"157.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">÷</text><text x=\"180.0\" y=\"157.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"200.5\" y=\"157.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"221.8\" y=\"157.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">9</text><text x=\"180.0\" y=\"179.2\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">backward: undo times 3 first</text><text x=\"131.6\" y=\"216.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">9</text><text x=\"152.1\" y=\"216.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">−</text><text x=\"173.3\" y=\"216.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"193.9\" y=\"216.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"215.1\" y=\"216.6\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">5</text><text x=\"180.0\" y=\"238.2\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">backward: then undo add 4</text></svg>",
+      "alt": "A number goes forward through add 4 and times 3 to reach 27, then the steps are undone in reverse order to get back to 5.",
+      "text": "Going forward, 5 becomes 27. To go back, undo the last step first: 27 ÷ 3 = 9, then 9 − 4 = 5. Then check by going forward again."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 160\" width=\"360\" height=\"160\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"160\" rx=\"12\" fill=\"#FFFFFF\"/><line x1=\"30\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#13212B\" stroke-width=\"2\"/><rect x=\"53.0\" y=\"50\" width=\"14\" height=\"70\" rx=\"3\" fill=\"#1B6884\"/><text x=\"60.0\" y=\"142.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">post 1</text><rect x=\"133.0\" y=\"50\" width=\"14\" height=\"70\" rx=\"3\" fill=\"#1B6884\"/><text x=\"140.0\" y=\"142.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">post 2</text><rect x=\"213.0\" y=\"50\" width=\"14\" height=\"70\" rx=\"3\" fill=\"#1B6884\"/><text x=\"220.0\" y=\"142.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">post 3</text><rect x=\"293.0\" y=\"50\" width=\"14\" height=\"70\" rx=\"3\" fill=\"#1B6884\"/><text x=\"300.0\" y=\"142.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">post 4</text><line x1=\"69.0\" y1=\"80\" x2=\"131.0\" y2=\"80\" stroke=\"#B9470B\" stroke-width=\"2.5\"/><text x=\"100.0\" y=\"72.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">1 m</text><line x1=\"149.0\" y1=\"80\" x2=\"211.0\" y2=\"80\" stroke=\"#B9470B\" stroke-width=\"2.5\"/><text x=\"180.0\" y=\"72.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">1 m</text><line x1=\"229.0\" y1=\"80\" x2=\"291.0\" y2=\"80\" stroke=\"#B9470B\" stroke-width=\"2.5\"/><text x=\"260.0\" y=\"72.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#B9470B\" font-weight=\"700\">1 m</text><text x=\"180.0\" y=\"28.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">4 posts, 3 gaps</text></svg>",
+      "alt": "A 3 meter fence: four posts in a row with a 1 meter gap between each pair, so 4 posts and 3 gaps.",
+      "text": "Small case: a 3 meter fence with a post every meter needs 4 posts, one more post than gaps. Draw a small case before you work on a big one."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 246\" width=\"360\" height=\"246\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"246\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"15.0\" y=\"14\" width=\"330.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"105.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Left on your turn</text><text x=\"270.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">You can win?</text><rect x=\"15.0\" y=\"48.0\" width=\"330.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"99.4\" y=\"71.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"253.8\" y=\"71.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">yes</text><rect x=\"15.0\" y=\"84.0\" width=\"330.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"99.4\" y=\"107.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"253.8\" y=\"107.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">yes</text><rect x=\"15.0\" y=\"120.0\" width=\"330.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"99.4\" y=\"143.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">3</text><text x=\"253.8\" y=\"143.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">yes</text><rect x=\"15.0\" y=\"156.0\" width=\"330.0\" height=\"36.0\" fill=\"#FBE0CF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"99.4\" y=\"179.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">4</text><text x=\"259.2\" y=\"179.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">no</text><rect x=\"15.0\" y=\"192.0\" width=\"330.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"99.4\" y=\"215.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">5</text><text x=\"253.8\" y=\"215.8\" font-size=\"20.0\" text-anchor=\"start\" fill=\"#13212B\">yes</text></svg>",
+      "alt": "A table for a game where each turn takes 1, 2 or 3 counters: with 1, 2, 3 or 5 left you can win, with 4 left you cannot.",
+      "text": "In a game where you may take 1, 2 or 3 counters and the last counter wins, list small cases. With 4 left on your turn, whatever you take, your friend can take the rest. So you want to leave your friend 4."
+     }
+    ],
+    "example": {
+     "q": "A baker made some rolls. She sold 12 of them, then baked enough to double what was left. Now she has 40 rolls. How many did she make at the start?",
+     "steps": [
+      "Start at the end: 40 rolls after doubling.",
+      "Undo the doubling: 40 ÷ 2 = 20.",
+      "Undo selling 12: 20 + 12 = 32.",
+      "Check forward: 32 − 12 = 20 and 20 × 2 = 40."
+     ],
+     "answer": "32 rolls"
+    }
+   }
+  },
+  {
+   "name": "How I found it",
+   "desc": "Tell how you solved one puzzle, in your own words.",
+   "items": [
+    {
+     "id": "t5",
+     "q": "How I found it. Choose the hardest puzzle in this set that you got right, or the one you got furthest on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "self",
+        "model": "Example: The hardest one was the marbles puzzle. I started at the end with 21 and took away the 10 he found to get 11. Then I added back the 4 he lost to get 15 and doubled it to get 30. I checked by going forward: 30 halved is 15, take away 4 is 11, add 10 is 21.",
+        "look": "Names the puzzle, says what was tried first, gives the steps in order with numbers, and says how the answer was checked."
+       },
+       "prompt": "Write 3 sentences with numbers in them: which puzzle it was and what you tried first, what you did next, and how you checked your answer. Finish every sentence."
+      }
+     ],
+     "a": [
+      "A full answer names the puzzle, gives each step with its numbers and says how it was checked."
+     ],
+     "skill": "think-strategy",
+     "min": 2
+    }
+   ]
+  }
+ ]
+}

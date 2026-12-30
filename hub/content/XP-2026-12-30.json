@@ -1,0 +1,290 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-30",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: powers in stories",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "exp-apply": "Powers in word problems"
+ },
+ "sections": [
+  {
+   "name": "More practice: powers in stories",
+   "desc": "Make a table, one row for each step. Read whether the question asks for an amount or for a number of steps.",
+   "items": [
+    {
+     "id": "x1",
+     "q": "A floor pattern is a square with 7 tiles along each side.",
+     "parts": [
+      {
+       "ans": {
+        "type": "power",
+        "base": "7",
+        "exp": "2"
+       },
+       "label": "a",
+       "prompt": "Write the number of tiles as a power.",
+       "tests": {
+        "ok": [
+         "7^2"
+        ],
+        "no": [
+         "2^7",
+         "7^7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "49"
+       },
+       "label": "b",
+       "prompt": "How many tiles are in the pattern?",
+       "unit": "tiles",
+       "tests": {
+        "ok": [
+         "49"
+        ],
+        "no": [
+         "14",
+         "28",
+         "128"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 7 rows of 7 tiles is 7 × 7 = 7².",
+      "b) 7 × 7 = 49",
+      "Answer: a) 7^2, b) 49 tiles"
+     ],
+     "skill": "exp-apply",
+     "hint": "How many rows are there, and how many tiles in each row?",
+     "min": 4
+    },
+    {
+     "id": "x2",
+     "q": "A plant has 3 leaves. Every week the number of leaves doubles.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "48"
+       },
+       "label": "a",
+       "prompt": "How many leaves does it have after 4 weeks?",
+       "unit": "leaves",
+       "tests": {
+        "ok": [
+         "48"
+        ],
+        "no": [
+         "24",
+         "12",
+         "81",
+         "96"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "b",
+       "prompt": "After how many weeks does it have more than 100 leaves for the first time? Type a number of weeks, not a number of leaves.",
+       "unit": "weeks",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "5",
+         "7",
+         "192",
+         "96"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Make a table: week 0: 3, week 1: 6, week 2: 12, week 3: 24, week 4: 48.",
+      "a) 3 × 2⁴ = 3 × 16 = 48",
+      "b) Week 5: 96, which is not more than 100. Week 6: 192, which is.",
+      "Answer: a) 48 leaves, b) 6 weeks"
+     ],
+     "skill": "exp-apply",
+     "hint": "Make a table with a row for each week. Which column does part b ask for?",
+     "min": 4
+    },
+    {
+     "id": "x3",
+     "q": "A strip of paper is 64 cm long. Each fold doubles the strip over onto itself, so its length is cut in half.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "16"
+       },
+       "label": "a",
+       "prompt": "How long is the strip after 2 folds?",
+       "unit": "cm",
+       "tests": {
+        "ok": [
+         "16"
+        ],
+        "no": [
+         "32",
+         "8",
+         "60"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "b",
+       "prompt": "How many folds does it take to make the strip 4 cm long? Type a number of folds.",
+       "unit": "folds",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "16",
+         "3",
+         "5",
+         "8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "power",
+        "base": "2",
+        "exp": "6"
+       },
+       "label": "c",
+       "prompt": "Write 64 as a power of 2.",
+       "tests": {
+        "ok": [
+         "2^6"
+        ],
+        "no": [
+         "2^32",
+         "8^2",
+         "6^2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 64 ÷ 2 = 32 after 1 fold, 32 ÷ 2 = 16 after 2 folds.",
+      "b) 16 ÷ 2 = 8 after 3 folds, 8 ÷ 2 = 4 after 4 folds.",
+      "c) 2 × 2 × 2 × 2 × 2 × 2 = 64, so 64 = 2⁶.",
+      "Answer: a) 16 cm, b) 4 folds, c) 2^6"
+     ],
+     "skill": "exp-apply",
+     "hint": "Write the length after each fold in a list. Count the folds, not the lengths, for part b.",
+     "min": 6
+    },
+    {
+     "id": "x4",
+     "q": "Two ways to save for 6 weeks.\nPlan A: put in $15 every week.\nPlan B: put in $3 in week 1, and double the amount every week after that: $6 in week 2, $12 in week 3, and so on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "90"
+       },
+       "label": "a",
+       "prompt": "How much does Plan A save in the 6 weeks?",
+       "pre": "$",
+       "tests": {
+        "ok": [
+         "90",
+         "$90"
+        ],
+        "no": [
+         "21",
+         "15",
+         "105"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "96"
+       },
+       "label": "b",
+       "prompt": "How much is put in during week 6 under Plan B?",
+       "pre": "$",
+       "tests": {
+        "ok": [
+         "96",
+         "$96"
+        ],
+        "no": [
+         "48",
+         "192",
+         "18",
+         "36"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "189"
+       },
+       "label": "c",
+       "prompt": "How much does Plan B save in the 6 weeks?",
+       "pre": "$",
+       "tests": {
+        "ok": [
+         "189",
+         "$189"
+        ],
+        "no": [
+         "96",
+         "93",
+         "192",
+         "15"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "They save the same"
+        ],
+        "correct": 1
+       },
+       "label": "d",
+       "prompt": "Which plan saves more in 6 weeks?"
+      }
+     ],
+     "a": [
+      "a) 6 × 15 = 90",
+      "b) Week 6 puts in 3 × 2⁵ = 3 × 32 = 96 dollars.",
+      "c) 3 + 6 + 12 + 24 + 48 + 96 = 189",
+      "d) 189 is more than 90, so Plan B saves more.",
+      "Answer: a) $90, b) $96, c) $189, d) Plan B"
+     ],
+     "skill": "exp-apply",
+     "hint": "List what Plan B puts in each week before you add.",
+     "min": 8
+    }
+   ]
+  }
+ ]
+}
