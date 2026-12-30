@@ -1,0 +1,611 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-30",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Revision, counting, a check, then practice from Lesson 37",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "remainders": "Division with remainders in word problems",
+  "count-multiply": "Count with a tree and multiply the choices",
+  "frac-mult-mixed": "Multiply mixed numbers",
+  "frac-mult-apply": "Fraction products in word problems"
+ },
+ "sections": [
+  {
+   "name": "Revision",
+   "desc": "Find the full groups first. Then ask what the question wants done with the ones left over.",
+   "items": [
+    {
+     "id": "r1",
+     "q": "171 children are going on a trip. Each van holds 12 children.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "15"
+       },
+       "label": "a",
+       "prompt": "How many vans are needed so every child can go?",
+       "unit": "vans",
+       "tests": {
+        "ok": [
+         "15"
+        ],
+        "no": [
+         "14",
+         "3",
+         "14.25"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3"
+       },
+       "label": "b",
+       "prompt": "If the vans are filled one at a time, how many children ride in the last van?",
+       "unit": "children",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "9",
+         "15",
+         "12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "171 ÷ 12: 12 × 14 = 168, and 171 − 168 = 3.",
+      "a) 14 full vans carry 168 children. The other 3 children need one more van: 14 + 1 = 15.",
+      "b) The last van carries the 3 children left over.",
+      "Answer: a) 15 vans, b) 3 children"
+     ],
+     "skill": "remainders",
+     "hint": "Find how many full vans there are first. Do the children left over still need a seat?",
+     "min": 3
+    },
+    {
+     "id": "r2",
+     "q": "A baker has 100 muffins. She sells them only in full boxes of 6. How many full boxes can she sell?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "16"
+       },
+       "unit": "boxes",
+       "tests": {
+        "ok": [
+         "16"
+        ],
+        "no": [
+         "17",
+         "4",
+         "16.6"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "6 × 16 = 96 and 6 × 17 = 102, which is more than 100.",
+      "So 16 full boxes, with 4 muffins left over.",
+      "Answer: 16"
+     ],
+     "skill": "remainders",
+     "hint": "Only full boxes count. What happens to the muffins that do not fill a box?",
+     "min": 2
+    }
+   ]
+  },
+  {
+   "name": "Counting",
+   "desc": "For each choice, draw its branches from every end you already have. Multiply the numbers of choices.",
+   "items": [
+    {
+     "id": "n1",
+     "q": "A lunch deal has 2 kinds of bread (white or brown), 3 fillings (egg, tuna or cheese) and 4 drinks (milk, water, apple juice or orange juice). A lunch is one bread, one filling and one drink. Draw the tree on your pad, or use the multiplication rule. How many different lunches are there?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "24"
+       },
+       "unit": "lunches",
+       "tests": {
+        "ok": [
+         "24"
+        ],
+        "no": [
+         "9",
+         "12",
+         "6"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Each bread has 3 fillings: 2 × 3 = 6 branches.",
+      "Each of those has 4 drinks: 6 × 4 = 24.",
+      "Answer: 24"
+     ],
+     "skill": "count-multiply",
+     "hint": "How many branches are there after the bread and the filling? What does each drink do to every branch?",
+     "min": 1
+    },
+    {
+     "id": "n2",
+     "q": "A bike lock has 3 dials. Each dial shows one of the letters A, B or C. How many different settings can the lock show?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "27"
+       },
+       "unit": "settings",
+       "tests": {
+        "ok": [
+         "27"
+        ],
+        "no": [
+         "9",
+         "6",
+         "3"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Dial 1: 3 choices. Each has 3 choices on dial 2: 3 × 3 = 9.",
+      "Each of those has 3 choices on dial 3: 9 × 3 = 27.",
+      "Answer: 27"
+     ],
+     "skill": "count-multiply",
+     "hint": "How many settings are there for the first two dials? What does the third dial do to each one?",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "name": "Check: back from Lesson 37",
+   "desc": "You got this right yesterday. Get the new version right on the first try and it is yours.",
+   "items": [
+    {
+     "id": "k1",
+     "q": "Multiply. Write each answer as a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4 1/3",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "1 5/8 × 2 2/3",
+       "tests": {
+        "ok": [
+         "4 1/3"
+        ],
+        "no": [
+         "2 5/12",
+         "2 10/24",
+         "3 1/3"
+        ],
+        "nudge": [
+         "13/3",
+         "104/24",
+         "4 8/24"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "9",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "5 1/4 × 1 5/7",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "5 5/28",
+         "6",
+         "8"
+        ],
+        "nudge": [
+         "252/28",
+         "9/1"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3 2/7",
+        "form": "mixed"
+       },
+       "label": "c",
+       "prompt": "2 3/10 × 1 3/7",
+       "tests": {
+        "ok": [
+         "3 2/7"
+        ],
+        "no": [
+         "2 9/70",
+         "2 1/3",
+         "3 1/7"
+        ],
+        "nudge": [
+         "23/7",
+         "230/70"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 1 5/8 = 13/8 and 2 2/3 = 8/3. Cancel the 8s: 13/1 × 1/3 = 13/3 = 4 1/3",
+      "b) 5 1/4 = 21/4 and 1 5/7 = 12/7. Cancel 7 from 21 and 7, and 4 from 12 and 4: 3/1 × 3/1 = 9",
+      "c) 2 3/10 = 23/10 and 1 3/7 = 10/7. Cancel the 10s: 23/1 × 1/7 = 23/7 = 3 2/7",
+      "Answer: a) 4 1/3, b) 9, c) 3 2/7"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Change each mixed number to an improper fraction first, and turn it back to check it. Then cancel and multiply.",
+     "min": 11,
+     "from": "L037/q25",
+     "round": 4,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  },
+  {
+   "name": "Same bottom, then compare",
+   "desc": "Write both fractions over one bottom number. The bigger top is the bigger fraction. Choose only after you compare.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Like the first picture: two equal bars are cut into 10 pieces. 3/5 is 6 of the 10 pieces, and 7/10 is 7 of the 10 pieces. Which fraction is bigger?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "3/5",
+         "7/10",
+         "They are equal"
+        ],
+        "correct": 1
+       }
+      }
+     ],
+     "a": [
+      "Both are now in tenths: 3/5 = 6/10.",
+      "7 pieces is more than 6 pieces, so 7/10 is bigger.",
+      "Answer: 7/10"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Count the shaded pieces in each bar.",
+     "min": 2
+    },
+    {
+     "id": "t2",
+     "q": "Like the second picture: fill the blank. 2/7 = ?/21. Type the top number.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "2",
+         "14",
+         "7"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "21 is 7 × 3, so multiply the top by 3 as well.",
+      "2 × 3 = 6, so 2/7 = 6/21.",
+      "Answer: 6"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "What did the bottom get multiplied by? Do the same to the top.",
+     "min": 2
+    },
+    {
+     "id": "t3",
+     "q": "Like the third picture: a rule says no more than 3/5 of a field. A plan covers 11/20 of the field. Over the same bottom number, the limit is 3/5 = 12/20. Does the plan follow the rule?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, the plan follows the rule",
+         "No, the plan breaks the rule"
+        ],
+        "correct": 0
+       }
+      }
+     ],
+     "a": [
+      "Both are in twentieths: 11/20 and 12/20.",
+      "11 is less than 12, so the plan is under the limit.",
+      "Answer: yes, it follows the rule"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Both fractions have the same bottom number now. Which top is bigger?",
+     "min": 2
+    },
+    {
+     "id": "c1",
+     "q": "Write 5/9 and 7/12 over the bottom number 36 on your pad. Which fraction is bigger?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "5/9",
+         "7/12",
+         "They are equal"
+        ],
+        "correct": 1
+       }
+      }
+     ],
+     "a": [
+      "5/9 = 20/36 (top and bottom times 4).",
+      "7/12 = 21/36 (top and bottom times 3).",
+      "21 is more than 20, so 7/12 is bigger.",
+      "Answer: 7/12"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "What do you multiply 9 by to get 36? And 12? Do the same to each top.",
+     "min": 2
+    },
+    {
+     "id": "c2",
+     "q": "A school rule says a club may use no more than 5/7 of the gym. The club's plan uses 7/10 of the gym. Write both fractions over 70 on your pad, then decide.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, the plan follows the rule",
+         "No, the plan breaks the rule"
+        ],
+        "correct": 0
+       }
+      }
+     ],
+     "a": [
+      "7/10 = 49/70 (times 7). 5/7 = 50/70 (times 10).",
+      "49 is less than 50, so 7/10 is less than 5/7.",
+      "The plan is under the limit.",
+      "Answer: yes, it follows the rule"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Compare only after both fractions are in seventieths.",
+     "min": 2
+    },
+    {
+     "id": "c3",
+     "q": "A farmer may plant 3/5 of a field. Beans will take 2/3 of the planted part. A rule says beans may cover no more than 3/8 of the whole field.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/5",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of the whole field would the beans cover? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "2/5"
+        ],
+        "no": [
+         "5/8",
+         "3/8",
+         "19/15",
+         "1/15"
+        ],
+        "nudge": [
+         "6/15"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, the plan follows the rule",
+         "No, the plan breaks the rule"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Does the plan follow the rule?"
+      }
+     ],
+     "a": [
+      "a) 2/3 of 3/5 means 2/3 × 3/5 = 6/15 = 2/5.",
+      "b) Write both over 40: 2/5 = 16/40 and 3/8 = 15/40.",
+      "16 is more than 15, so 2/5 is more than 3/8.",
+      "Decision: no, the plan breaks the rule."
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Find the beans' part of the whole field first. Then put it and the limit over one bottom number.",
+     "min": 4
+    },
+    {
+     "id": "c4",
+     "q": "A town may use 5/8 of a square for a market. Food stalls will take 2/3 of the market's part. A town rule says food stalls may cover no more than 7/16 of the whole square.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5/12",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of the whole square would the food stalls cover? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "5/12"
+        ],
+        "no": [
+         "7/11",
+         "7/16",
+         "31/24",
+         "1/24"
+        ],
+        "nudge": [
+         "10/24"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, the plan follows the rule",
+         "No, the plan breaks the rule"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Does the plan follow the rule?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The food stalls would cover 5/12 of the square. 5/12 = 20/48 and 7/16 = 21/48, so 5/12 is less than 7/16. The plan follows the rule.",
+        "look": "Names 5/12 and 7/16, writes both over one bottom number (such as 48), and says which is bigger."
+       },
+       "label": "c",
+       "prompt": "Give your reason. Name both fractions, write them over the same bottom number, and say which is bigger."
+      }
+     ],
+     "a": [
+      "a) 2/3 × 5/8 = 10/24 = 5/12.",
+      "b) Write both over 48: 5/12 = 20/48 and 7/16 = 21/48.",
+      "20 is less than 21, so 5/12 is less than 7/16.",
+      "Decision: yes, the plan follows the rule."
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Find the stalls' part first. Then write it and the limit over one bottom number. Choose only after you compare.",
+     "min": 6
+    },
+    {
+     "id": "e34",
+     "q": "A market may use 3/4 of a parking lot on Saturdays. Food trucks will take 4/7 of the market's part. A city rule says food trucks may cover no more than 4/9 of the whole lot.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/7",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of the whole lot would the food trucks cover? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "3/7"
+        ],
+        "no": [
+         "7/11",
+         "4/9",
+         "37/28",
+         "5/28"
+        ],
+        "nudge": [
+         "12/28",
+         "6/14"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, the plan follows the rule",
+         "No, the plan breaks the rule"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Does the plan follow the rule?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The food trucks would cover 3/7 of the whole lot. 3/7 = 27/63 and 4/9 = 28/63, so 3/7 is less than 4/9. The plan follows the rule.",
+        "look": "Names the food truck fraction (3/7), compares it with 4/9 over one bottom number, and states the decision."
+       },
+       "label": "c",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) 4/7 of 3/4 means 4/7 × 3/4 = 12/28 = 3/7.",
+      "b) Write both over 63: 3/7 = 27/63 and 4/9 = 28/63.",
+      "27 is less than 28, so 3/7 is less than 4/9.",
+      "Decision: yes, the plan follows the rule."
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "The trucks cover a fraction of a fraction of the lot. Compare your product with 4/9 by using a common bottom number.",
+     "min": 6,
+     "from": "L037/q34",
+     "round": 4,
+     "tag": "Back from Lesson 37"
+    }
+   ],
+   "learn": {
+    "title": "Same bottom, then the bigger top wins",
+    "where": [
+     "Cooks compare measuring cups such as 1/3 cup and 1/4 cup by thinking of both in the same small pieces. Towns and schools write rules such as \"no more than 1/5 of the lot may be paved\", and a planner checks each plan against that limit before saying yes or no.",
+     "You can only compare tops when the bottoms are the same. So first rewrite both fractions over one bottom number. Then the bigger top is the bigger fraction."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 124\" width=\"360\" height=\"124\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"124\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"79.5\" y=\"33.3\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">5</text><text x=\"79.5\" y=\"50.9\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">6</text><line x1=\"73.7\" y1=\"36.5\" x2=\"85.2\" y2=\"36.5\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"96.0\" y=\"22.0\" width=\"15.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"111.0\" y=\"22.0\" width=\"15.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"126.0\" y=\"22.0\" width=\"15.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"141.0\" y=\"22.0\" width=\"15.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"156.0\" y=\"22.0\" width=\"15.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"171.0\" y=\"22.0\" width=\"15.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"186.0\" y=\"22.0\" width=\"15.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"201.0\" y=\"22.0\" width=\"15.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"216.0\" y=\"22.0\" width=\"15.0\" height=\"30\" fill=\"#1B6884\"/><rect x=\"231.0\" y=\"22.0\" width=\"15.0\" height=\"30\" fill=\"#1B6884\"/><line x1=\"111.0\" y1=\"22.0\" x2=\"111.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"126.0\" y1=\"22.0\" x2=\"126.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"141.0\" y1=\"22.0\" x2=\"141.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"156.0\" y1=\"22.0\" x2=\"156.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"171.0\" y1=\"22.0\" x2=\"171.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"186.0\" y1=\"22.0\" x2=\"186.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"201.0\" y1=\"22.0\" x2=\"201.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"216.0\" y1=\"22.0\" x2=\"216.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"231.0\" y1=\"22.0\" x2=\"231.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"246.0\" y1=\"22.0\" x2=\"246.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"261.0\" y1=\"22.0\" x2=\"261.0\" y2=\"52.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"22.0\" width=\"180\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"282.0\" y=\"42.0\" font-size=\"13.0\" text-anchor=\"start\" fill=\"#4E5F69\" font-weight=\"700\">10 pieces</text><text x=\"75.1\" y=\"83.3\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">11</text><text x=\"75.1\" y=\"100.9\" font-size=\"15.6\" text-anchor=\"middle\" fill=\"#13212B\">12</text><line x1=\"65.1\" y1=\"86.5\" x2=\"85.2\" y2=\"86.5\" stroke=\"#13212B\" stroke-width=\"1.5\"/><rect x=\"96.0\" y=\"72.0\" width=\"15.0\" height=\"30\" fill=\"#B9470B\"/><rect x=\"111.0\" y=\"72.0\" width=\"15.0\" height=\"30\" fill=\"#B9470B\"/><rect x=\"126.0\" y=\"72.0\" width=\"15.0\" height=\"30\" fill=\"#B9470B\"/><rect x=\"141.0\" y=\"72.0\" width=\"15.0\" height=\"30\" fill=\"#B9470B\"/><rect x=\"156.0\" y=\"72.0\" width=\"15.0\" height=\"30\" fill=\"#B9470B\"/><rect x=\"171.0\" y=\"72.0\" width=\"15.0\" height=\"30\" fill=\"#B9470B\"/><rect x=\"186.0\" y=\"72.0\" width=\"15.0\" height=\"30\" fill=\"#B9470B\"/><rect x=\"201.0\" y=\"72.0\" width=\"15.0\" height=\"30\" fill=\"#B9470B\"/><rect x=\"216.0\" y=\"72.0\" width=\"15.0\" height=\"30\" fill=\"#B9470B\"/><rect x=\"231.0\" y=\"72.0\" width=\"15.0\" height=\"30\" fill=\"#B9470B\"/><rect x=\"246.0\" y=\"72.0\" width=\"15.0\" height=\"30\" fill=\"#B9470B\"/><line x1=\"111.0\" y1=\"72.0\" x2=\"111.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"126.0\" y1=\"72.0\" x2=\"126.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"141.0\" y1=\"72.0\" x2=\"141.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"156.0\" y1=\"72.0\" x2=\"156.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"171.0\" y1=\"72.0\" x2=\"171.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"186.0\" y1=\"72.0\" x2=\"186.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"201.0\" y1=\"72.0\" x2=\"201.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"216.0\" y1=\"72.0\" x2=\"216.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"231.0\" y1=\"72.0\" x2=\"231.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"246.0\" y1=\"72.0\" x2=\"246.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"261.0\" y1=\"72.0\" x2=\"261.0\" y2=\"102.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"72.0\" width=\"180\" height=\"30\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2\"/><text x=\"282.0\" y=\"92.0\" font-size=\"13.0\" text-anchor=\"start\" fill=\"#4E5F69\" font-weight=\"700\">11 pieces</text></svg>",
+      "alt": "Two bars of the same size, each cut into 12 equal pieces. 5/6 is 10 pieces shaded. 11/12 is 11 pieces shaded.",
+      "text": "Cut both wholes into the same size pieces. 11 pieces is more than 10 pieces, so 11/12 is bigger than 5/6."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 283\" width=\"360\" height=\"283\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"283\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"152.7\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">4</text><text x=\"152.7\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">5</text><line x1=\"145.9\" y1=\"44.3\" x2=\"159.6\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"167.8\" y=\"51.5\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"202.1\" y=\"40.4\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">28</text><text x=\"202.1\" y=\"61.5\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">35</text><line x1=\"190.0\" y1=\"44.3\" x2=\"214.1\" y2=\"44.3\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"80.4\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">top and bottom times 7</text><text x=\"152.7\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">6</text><text x=\"152.7\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">7</text><line x1=\"145.9\" y1=\"122.5\" x2=\"159.6\" y2=\"122.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"167.8\" y=\"129.7\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"202.1\" y=\"118.6\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">30</text><text x=\"202.1\" y=\"139.7\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">35</text><line x1=\"190.0\" y1=\"122.5\" x2=\"214.1\" y2=\"122.5\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"158.6\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">top and bottom times 5</text><text x=\"87.8\" y=\"196.8\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">30</text><text x=\"87.8\" y=\"217.9\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">35</text><line x1=\"75.7\" y1=\"200.7\" x2=\"99.8\" y2=\"200.7\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"108.0\" y=\"207.9\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">is</text><text x=\"141.1\" y=\"207.9\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">more</text><text x=\"200.2\" y=\"207.9\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">than</text><text x=\"272.2\" y=\"196.8\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">28</text><text x=\"272.2\" y=\"217.9\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">35</text><line x1=\"260.2\" y1=\"200.7\" x2=\"284.3\" y2=\"200.7\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"180.0\" y=\"236.8\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">same bottom, so the bigger top is the bigger</text><text x=\"180.0\" y=\"255.0\" font-size=\"14.0\" text-anchor=\"middle\" fill=\"#4E5F69\">fraction</text></svg>",
+      "alt": "Two fractions rewritten over the bottom number 35, then compared by their tops.",
+      "text": "To get the same pieces, multiply the top and the bottom by the same number. Only then compare the tops: 30 is more than 28, so 6/7 is bigger than 4/5."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 508\" width=\"360\" height=\"508\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"508\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"12\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"45.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"51.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">1</text><text x=\"78.0\" y=\"40.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Find the fraction of the</text><text x=\"78.0\" y=\"62.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">whole</text><path d=\"M180.0,82 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"100\" width=\"320\" height=\"66\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"133.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"139.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><text x=\"78.0\" y=\"128.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Write it and the limit over</text><text x=\"78.0\" y=\"150.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">one bottom number</text><path d=\"M180.0,170 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"188\" width=\"320\" height=\"88\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"232.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"238.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><text x=\"78.0\" y=\"216.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Compare the tops: the</text><text x=\"78.0\" y=\"238.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">bigger top is the bigger</text><text x=\"78.0\" y=\"260.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">fraction</text><path d=\"M180.0,280 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"298\" width=\"320\" height=\"88\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"342.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"348.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">4</text><text x=\"78.0\" y=\"326.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Bigger than the limit</text><text x=\"78.0\" y=\"348.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">breaks the rule. Equal or</text><text x=\"78.0\" y=\"370.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">smaller follows it</text><path d=\"M180.0,390 v12 m-7,-7 l7,8 l7,-8\" stroke=\"#B9470B\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"20\" y=\"408\" width=\"320\" height=\"88\" rx=\"12\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"452.0\" r=\"16\" fill=\"#1B6884\"/><text x=\"50.0\" y=\"458.0\" font-size=\"18.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">5</text><text x=\"78.0\" y=\"436.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">Only now choose, and give</text><text x=\"78.0\" y=\"458.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">both fractions in your</text><text x=\"78.0\" y=\"480.0\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\" font-weight=\"700\">reason</text></svg>",
+      "alt": "Five steps in order: find the fraction, write both over one bottom number, compare the tops, decide, then choose and give the reason.",
+      "text": "For a rule with a limit, do the steps in this order. Choose yes or no only after you have compared."
+     }
+    ],
+    "example": {
+     "q": "A park lets a fair use 9/10 of its lawn. Rides will take 1/3 of the fair's part. A park rule says rides may cover no more than 1/4 of the whole lawn. Do the rides follow the rule?",
+     "steps": [
+      "Rides cover 1/3 of 9/10 of the lawn: 1/3 × 9/10 = 9/30 = 3/10.",
+      "Write both over 20: 3/10 = 6/20 and 1/4 = 5/20.",
+      "6 is more than 5, so 3/10 is more than 1/4.",
+      "More than the limit breaks the rule."
+     ],
+     "answer": "No. The rides would cover 3/10 of the lawn, and 3/10 = 6/20 is more than 1/4 = 5/20."
+    }
+   }
+  }
+ ]
+}
