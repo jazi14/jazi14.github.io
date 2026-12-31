@@ -10318,7 +10318,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (more && (s.late || !s.busy) && (!s.late || Date.now() - s.since < 250000)) {
       if (!s.late) { s.late = 0; s.msg = ''; s.offer = null; if (!s.mode) s.mode = 'talk'; waiting(s); }
       s.late++; s.busy = true; setTimeout(function () { load(s); }, 4000);
-    } else if (s.late) { s.late = 0; s.busy = s.lost = false; if (!grew) s.msg = 'That one did not come through. Tap ' + helpWord(s) + ' once more.'; }
+    } else if (s.late) { s.late = 0; s.busy = s.lost = false; if (!grew) { s.missed = true; s.msg = 'That one did not come through. Tap ' + (s.draft && !voiceMode() ? 'Send' : helpWord(s)) + ' once more.'; } }
   }
   function load(s) {
     if (s.loading) return;
@@ -10328,7 +10328,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (j && j.ok) {
         grew = !!s.list && (j.list || []).length > s.list.length;
         s.list = j.list || []; s.left = j.left; s.walks = j.walks || []; s.here = j.here || []; s.loadedAt = Date.now();
-        if (grew) { s.msg = ''; if (s.draft && s.draft === (s.list[s.list.length - 1].his || '')) s.draft = ''; }      // the reply that did not come back is here now
+        if (grew) { s.msg = ''; if (s.draft && s.pendingMsg && s.draft === s.pendingMsg.his) s.draft = ''; }      // the reply that did not come back is here now
         if (s.late && grew && !(cur === s && panel && !panel.hidden)) s.unread = true;
       } else { s.loadFail = true; if (!s.late) s.msg = (j && j.error) || OOPS; }
       waitOn(s, j, grew);
@@ -11005,13 +11005,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     waiting(s);
     refresh(s);
     var flush = window.HubScratch && HubScratch.flush ? HubScratch.flush(s.o.key) : Promise.resolve(null);
-    flush.then(function (fr) {
+    Promise.race([flush, later(25000).then(function () { return 'fail'; })]).then(function (fr) {
       if (fr === 'fail' || fr === 'big') return { ok: false, error: 'Your pad has not reached the hub yet. Check the connection, then try again.' };
       var body = { action: 'chat', lessonId: s.o.lessonId, qid: s.o.qid, text: text, part: on };
       if (o.intent) body.intent = o.intent;
       if (s.story) body.about = s.story.slice(0, 230);      // the walkthrough he did here: the talk stays in its story
       if (via) body.via = via;
-      return call(body);
+      return Promise.race([call(body), later(130000).then(function () { return { ok: false, error: NET }; })]);      // a call that never answers: look in the list instead
     }).then(function (j) {
       s.busy = false;
       var here = cur === s && panel && !panel.hidden;
@@ -11021,6 +11021,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         else {
           s.list.push({ his: text, intent: o.intent || '', via: via, nudge: j.nudge, example: j.example || [], question: j.question || '', options: j.options || [], part: on, say: j.say, at: new Date().toISOString() });
           s.left = j.left; said = j.say || j.nudge;
+          if (s.missed) { s.missed = false; load(s); }             // an earlier reply was given up on: if the hub has it, it is shown too
           if (mini && cur === s && (o.intent === 'explain' || (j.example && j.example.length))) { mini = false; if (panel._fit) panel._fit(); }
         }
         if (here) {
