@@ -1209,6 +1209,11 @@
       if (first) kids.push(el('div', { class: 'fb ok' }, el('b', { text: 'Correct, first try.' })));
       else if (!anyOut) kids.push(el('div', { class: 'fb info' }, el('b', { text: 'Fixed it on the second try.' })));
       else kids.push(el('div', { class: 'fb out' }, el('b', { text: 'Here is the method.' }), el('p', { text: 'Read each step, then find the step where your work went a different way.' })));
+      if (anyOut && !ro && !adultView() && window.HubNudge && HubNudge.why) {      // from his own number to the idea he missed, then one new question
+        var lost = it.parts.filter(function (p) { var ps = Q.p[pkey(p)]; return p.ans.type !== 'self' && ps && ps.st === 'out'; })[0];
+        var wb = lost && Q.done && HubNudge.why({ key: P.id + '.' + it.id, lessonId: P.id, qid: it.id, item: it, now: lost.label || '', label: 'Question ' + x.n, typed: shownAns(lost, Q.p[pkey(lost)].v), at: Q.at });
+        if (wb) kids.push(wb);
+      }
       if (anyOut || P.showSol === it.id || ro) kids.push(solBlock(it));
       else kids.push(el('div', {}, el('button', { class: 'linkbtn', type: 'button', text: 'See the method', onclick: function () { P.showSol = it.id; paintFeedback(); } })));
       if (!first && !ro) {
@@ -1264,6 +1269,11 @@
     row.classList.remove('nudge', 'bad'); if (cls) row.classList.add(cls);
     var m = H.$('[data-msg="' + k + '"]', row); if (m) { m.textContent = text || ''; m.hidden = !text; }
   }
+  // the same wrong answer typed or picked again (30 Dec 2026: since 1 Dec it had used up his second try on 21 questions)
+  function sameAnswer(a, b) {
+    function n(v) { return Array.isArray(v) ? JSON.stringify(v.slice().sort()) : String(v == null ? '' : v).toLowerCase().replace(/[\u2212\u2013]/g, '-').replace(/\s*([\/:,=+*\u00d7()-])\s*/g, '$1').replace(/\s+/g, ' ').trim(); }
+    return n(a) === n(b);
+  }
   function checkQuestion() {
     if (!P || P.test || readOnly()) return;
     H.sound();
@@ -1288,6 +1298,15 @@
       soft.forEach(function (r) { tellPart(it, r.p, r.v, { st: 'nudge', tries: 0 }); });
       return;                                         // fix the form first; nothing is graded yet
     }
+    // a wrong answer he has not changed is not graded again: it says so, uses no try, and the helper offers there
+    var same = results.filter(function (r) { var ps = Q.p[r.k]; return ps && ps.st === 'no' && r.r.status !== 'ok' && sameAnswer(ps.v, r.v); });
+    results = results.filter(function (r) { return same.indexOf(r) < 0; });
+    same.forEach(function (r) { var ps = Q.p[r.k]; ps.same = (ps.same || 0) + 1; });
+    function saySame() {
+      same.forEach(function (r) { if (!partResolved(Q.p[r.k])) { setMsg(r.k, 'bad', 'Same answer as before, so this did not use a try. Change it, then tap Check.'); var m = H.$('[data-msg="' + r.k + '"]', root); if (m) m.classList.add('same'); } });
+      if (same.length && window.HubNudge && HubNudge.same) HubNudge.same(P.id + '.' + it.id, same[0].p.label || '');
+    }
+    if (!results.length) { save([it.id]); saySame(); return; }
     var changed = false;
     results.forEach(function (r) {
       var ps = Q.p[r.k] = Q.p[r.k] || { tries: 0 };
@@ -1304,6 +1323,7 @@
     leaveTimeInto(it, Q);
     save([it.id]);
     var y = window.scrollY; paintQuestion(); window.scrollTo(0, y);
+    saySame();
     var fb = H.$('#qfb', root); if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest' });
   }
   function leaveTimeInto(it, Q) { var add = P.qsec && P.qsec[it.id]; if (add) { Q.sec = Math.round((Q.sec || 0) + add); P.qsec[it.id] = 0; } }

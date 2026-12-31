@@ -14,7 +14,13 @@
    question's skill the sheet opens on it: a problem like his in other numbers, one small question at a time with a
    picture, then one new question alone. It starts by asking him to recall the idea if he has met it before. Talking is
    one tap away and stays the way in for every other skill; a reply can end in one question with answers to tap.
-   Offers no longer wait for his tutor to be away: the helper comes first, then his tutor. */
+   Offers no longer wait for his tutor to be away: the helper comes first, then his tutor.
+   30 Dec 2026 (from every chat of 28 to 30 Dec; Taimoor said yes to these four): the same wrong answer uses no try and
+   the helper offers there (HubNudge.same, called by checkQuestion); after two wrong tries "Show me why" starts from the
+   number he typed on his own question, now closed, and ends in one new question (HubNudge.why); after an example "Match
+   it to my question" puts it beside his own, with his own numbers to tap; a talk keeps one story, and a tap for help
+   with a question still open asks the same thing one size smaller. Both new parts are written by the server function
+   hub-why, solved a second time there without the answers in view, and checked here; no answer to an open question. */
 (function () {
   'use strict';
   var PER_Q = 8, state = {}, panel = null, live = null, cur = null, mini = false;
@@ -31,10 +37,10 @@
   function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function btn(cls, text, fn) { var b = mk('button', cls, text); b.type = 'button'; if (fn) b.onclick = fn; return b; }
   function pref(k, v) { try { if (v === undefined) return localStorage.getItem('nlh.chat.' + k); localStorage.setItem('nlh.chat.' + k, v); } catch (e) { return null; } }
-  function call(body) {
+  function call(body, fn) {
     var c = client(); if (!c) return Promise.resolve({ ok: false, error: 'Sign in first.' });
-    body.v = 9;                         // this page shows the example, the question and its answers apart from the reply text
-    return c.functions.invoke('pad-nudge', { body: body }).then(function (r) {
+    body.v = 10;                        // this page shows the example, the question and its answers apart from the reply text
+    return c.functions.invoke(fn || 'pad-nudge', { body: body }).then(function (r) {
       if (r && r.error) {
         if (r.error.name === 'FunctionsFetchError') return { ok: false, error: NET };
         var res = r.error.context;
@@ -117,6 +123,7 @@
   }
   function refresh(s) { if (s.btn) paintBtn(s); if (cur === s) paintPanel(); }
   function paintBtn(s) {
+    if (s.why) return;                       // its button is the one with the words "Show me why"
     var b = s.btn; b.innerHTML = ICON;
     var n = (s.list || []).length + (s.here || []).length, label;
     if (adult()) { if (n) b.append(mk('span', 'dot', String(n))); label = 'His chat with the math helper' + (n ? ', ' + n + (n === 1 ? ' time' : ' times') : ''); }
@@ -132,7 +139,7 @@
     if (role() === 'tutor') tutorTell(o.lessonId);
     var fresh = o.key !== lastKey;
     if (fresh) { lastKey = o.key; workedAt = Date.now(); if (state[o.key]) state[o.key].firstSeen = Date.now(); }
-    if (!adult() && o.done) { if (cur && cur.o.key === o.key) close(); var d = state[o.key]; if (d) { d.o = o; d.offer = null; } return right; }
+    if (!adult() && o.done) { if (cur && cur.o.key === o.key && !cur.why) close(); var d = state[o.key]; if (d) { d.o = o; d.offer = null; } return right; }
     watchTutor();
     var s = st(o);
     if (cur && cur !== s) close();
@@ -157,18 +164,20 @@
   }
   function offer(s, why, part) {
     if (s.offered[why] || !canOffer(s)) return;
-    var asked = (s.list || []).length && Date.now() - Date.parse(s.list[s.list.length - 1].at || 0) < STUCK_MS;
+    var asked = why !== 'same' && (s.list || []).length && Date.now() - Date.parse(s.list[s.list.length - 1].at || 0) < STUCK_MS;
     if (asked) return;                       // he used the helper on this question in the last 3 minutes
     s.offered[why] = true;
     var what = part && part !== '_' ? 'part ' + part : 'this one';
     var wk = !s.walk && walkFor(s);
-    s.offer = wk ? { why: why, walk: true, text: (why === 'wrong' ? '' : 'Stuck? ') + 'Let\u2019s work out a smaller one together, one step at a time.' }
-      : { why: why, text: why === 'wrong' ? 'Want some help with ' + what + '? I will ask you one small question at a time.'
+    s.offer = wk ? { why: why, walk: true, text: (why === 'wrong' ? '' : why === 'same' ? 'That is the same answer as before. ' : 'Stuck? ') + 'Let\u2019s work out a smaller one together, one step at a time.' }
+      : { why: why, text: why === 'same' ? 'That is the same answer as before. Want some help with ' + what + '? I will ask you one small question at a time.' : why === 'wrong' ? 'Want some help with ' + what + '? I will ask you one small question at a time.'
       : 'Stuck on this one? I will ask you one small question at a time.' };
     mini = true; open(s, true);
     if (live) live.textContent = s.offer.text;
     speak(s.offer.text);
   }
+  // the same wrong answer again: offer once for that, also after he said he would keep trying
+  function same(key, part) { var s = state[key]; if (s && role() === 'student' && key === lastKey) offer(s, 'same', part); }
   setInterval(function () {                 // about 3 minutes on a question with no Check and no writing for a minute
     var s = null; Object.keys(state).forEach(function (k) { var x = state[k]; if (onScreen(x.btn)) s = x; });
     if (!s || adult() || s.offered.stuck || !s.list || s.list.length || s.walk) return;
@@ -210,7 +219,8 @@
   }
   function begin(s) { if (!(s.list || []).length && walkFor(s)) startWalk(s); else s.mode = 'talk'; }
   // a walkthrough he finished, or one for a part he has since got right, must not be what he finds when he asks again
-  function dropOld(s) { if (s.walk && (s.walk.phase === 'end' || s.walk.now !== s.o.now)) { saveWalk(s); s.walk = null; if (s.mode === 'walk') s.mode = 'talk'; } }
+  function dropOld(s) { if (s.walk && (s.walk.phase === 'end' || s.walk.now !== s.o.now)) { saveWalk(s); s.walk = null; if (s.mode === 'walk') s.mode = 'talk'; }
+    if (s.br && (s.br.end || s.br.now !== s.o.now)) { if (s.mode === 'bridge') s.mode = 'talk'; if (s.br.now !== s.o.now) s.br = null; } }
   function close() {
     var s = cur; cur = null; mini = false;
     stopTalk(s);
@@ -256,7 +266,7 @@
     var m = mk('div', 'ch-msg me');
     if (n.via === 'voice') m.append(mk('span', 'ch-tag', adult() ? 'By voice' : 'You said'));
     if (n.via === 'tap' && adult()) m.append(mk('span', 'ch-tag', 'He tapped'));
-    m.append(mk('div', '', n.intent === 'explain' ? (adult() ? 'He tapped Yes, help me' : 'Yes, help me') : (n.his || 'Help me.')));
+    m.append(mk('div', '', n.intent === 'explain' ? (adult() ? 'He tapped Yes, help me' : 'Yes, help me') : n.intent === 'easier' ? (adult() ? 'He tapped Make it easier' : 'Make it easier') : (n.his || 'Help me.')));
     return m;
   }
 
@@ -267,7 +277,9 @@
     panel.replaceChildren();
     if (mini) { paintMini(s); return; }
     room();
+    if (s.why && !s.walk) { paintWait(s, focus); return; }
     if (!adult() && s.mode === 'walk' && s.walk) { paintWalk(s, focus); return; }
+    if (!adult() && s.mode === 'bridge' && s.br) { paintBridge(s, focus); return; }
     var A = adult(), left = A ? 0 : s.left;
     var head = mk('div', 'ch-head');
     var title = mk('strong', '', A ? 'His chat with the helper, ' + s.o.label : 'Math helper'); title.tabIndex = -1;
@@ -288,6 +300,9 @@
       var oc = mk('div', 'ch-chips');
       opts.forEach(function (t) { oc.append(btn('ch-chip', t, function () { unlockVoice(); stopTalk(s); ask(s, t, { via: 'tap' }); })); });
       body.append(oc);
+    }
+    if (!A && !s.busy && !s.offer && canMatch(s)) {
+      var mc = mk('div', 'ch-chips'); mc.append(btn('ch-chip', 'Match it to my question', function () { unlockVoice(); stopTalk(s); toBridge(s, talkStory(s)); })); body.append(mc);
     }
     if (s.offer && !A) {
       body.append(botMsg({ tag: s.offer.why === 'wrong' ? 'Helper, on its own after your first try' : 'Helper, on its own', nudge: s.offer.text, say: s.offer.text }, 0, 'Hear the offer '));
@@ -316,18 +331,19 @@
   }
   function offerChips(s) {
     var chips = mk('div', 'ch-chips');
+    var say = s.offer && s.offer.why;
     chips.append(s.offer && s.offer.walk ? btn('ch-chip on', 'Start', function () { unlockVoice(); hush(); s.offer = null; mini = false; startWalk(s); paintPanel(true); if (panel._fit) panel._fit(); })
       : btn('ch-chip on', 'Yes, help me', function () { unlockVoice(); s.offer = null; mini = false; s.mode = 'talk'; ask(s, '', { intent: 'explain' }); }),
-      btn('ch-chip', 'I\u2019ll keep trying', function () { s.offer = null; s.offered.wrong = s.offered.stuck = true; hush(); close(); }));
+      btn('ch-chip', say === 'same' ? 'I\u2019ll change my answer' : 'I\u2019ll keep trying', function () { s.offer = null; s.offered.wrong = s.offered.stuck = true; hush(); close(); }));
     return chips;
   }
   function paintMini(s) {
     var bar = mk('div', 'ch-mini');
-    var last = s.mode === 'walk' && s.walk ? walkAsk(s.walk) : s.list && s.list.length ? s.list[s.list.length - 1].nudge : '';
+    var onPage = (s.mode === 'walk' && s.walk) || (s.mode === 'bridge' && s.br), last = s.mode === 'walk' && s.walk ? walkAsk(s.walk) : onPage ? (s.br.pairs[s.br.i] || { ask: 'Write your first line on your pad.' }).ask : s.list && s.list.length ? s.list[s.list.length - 1].nudge : '';
     var line = s.busy ? 'Looking at your pad...' : s.listening ? 'Listening. Talk when you are ready.' : s.offer ? s.offer.text : s.msg || last;
-    bar.append(mk('strong', '', s.listening ? 'Math helper is listening' : 'Math helper'), mk('span', 'ch-mline' + ((s.offer || (s.mode === 'walk' && s.walk)) && !s.listening ? ' full' : ''), line || ''));
+    bar.append(mk('strong', '', s.listening ? 'Math helper is listening' : 'Math helper'), mk('span', 'ch-mline' + ((s.offer || onPage) && !s.listening ? ' full' : ''), line || ''));
     if (s.listening) bar.append(btn('ch-hb', 'Stop', function () { stopTalk(s); paintPanel(); }));
-    else if (voiceMode() && s.left > 0 && !s.busy && s.list && !(s.mode === 'walk' && s.walk)) {
+    else if (voiceMode() && s.left > 0 && !s.busy && s.list && !onPage) {
       var bm = mk('button', 'ch-mic'); bm.type = 'button'; bm.innerHTML = MIC; bm.setAttribute('aria-label', 'Talk to the helper');
       bm.onclick = function () { unlockVoice(); s.talk = true; hush(); listen(s, true); };
       bar.append(bm);
@@ -351,6 +367,7 @@
     var was = met(s), w = walkFor(s); if (!w) return;
     s.offered.wrong = s.offered.stuck = true; s.mode = 'walk';
     s.walk = { w: w, phase: was.length ? 'recall' : 'steps', since: was[0] && was[0].at, now: s.o.now, list: w.steps, i: 0, tries: 0, no: [], again: null, prev: null, val: '', first: 0, asked: 0, proof: null, t0: Date.now(), key: Date.now().toString(36).slice(-10), saved: '' };
+    s.story = w.problem || ''; s.br = null; getBridge(s, s.story);
   }
   function whenSaid(at) {
     var d = Date.parse(at || ''); if (!d) return 'before';
@@ -361,13 +378,14 @@
   function sayOf(k, x) { return (k.quick ? x.shortSay : x.say) || ''; }
   function walkAsk(k) {
     if (k.phase === 'proof') return 'On your own: ' + k.w.proof.q;
+    if (k.phase === 'end' && k.why) return k.proof ? 'You did a new one on your own.' : 'You went through it.';
     if (k.phase === 'end') return k.proof ? 'You did a new one on your own. ' + (k.w.back || 'Now go back to your question. What will you do first?') : 'Now try your question.';
     var x = walkStep(k); return k.quick && x.short ? x.short : x.ask;
   }
   function walkNext(s, line, missed) {
     var k = s.walk; k.prev = line ? { t: line, miss: missed } : null; k.since0 = Date.now(); k.tries = 0; k.no = []; k.again = null; k.val = '';
     if (k.phase === 'recall') { k.phase = 'steps'; k.i = 0; if (!missed) { k.quick = true; k.list = k.w.steps.filter(function (x) { return x.short; }); } }
-    else { k.i++; if (k.i >= k.list.length) k.phase = 'proof'; }
+    else { k.i++; if (k.i >= k.list.length) { k.phase = k.w.proof ? 'proof' : 'end'; if (k.phase === 'end') saveWalk(s); } }
     paintPanel(true);
   }
   function tooSoon(k) { return Math.abs(Date.now() - (k.since0 || 0)) < 350; }     // the second half of a double tap must not answer the next question
@@ -406,7 +424,9 @@
     }).then(null, function () { /* only a note for the adults is missing */ });
   }
   function walkLine(w) {
-    var K = window.HubWalks && HubWalks.kinds[w.id];
+    var K = window.HubWalks && HubWalks.kinds[w.id], ok1 = w.asked ? w.first + ' of ' + w.asked + ' right the first time' : '';
+    if (w.id === 'bridge') return 'He matched the example to his own question' + (ok1 ? ', ' + ok1 : '') + (w.phase === 'end' ? '.' : ', and stopped on the way.');
+    if (w.id === 'why') return 'After two wrong tries he tapped Show me why' + (ok1 ? ', ' + ok1 : '') + '. ' + (w.proof === true ? 'Then he did a new one alone, right.' : w.proof === false ? 'He missed the new one he did alone (he typed ' + w.typed + ').' : w.phase === 'end' ? '' : 'He stopped on the way.');
     return 'He worked one out with the helper: ' + (K ? K.title : w.id) + '. ' + (w.asked ? w.first + ' of ' + w.asked + ' steps right the first time. ' : '') + (w.proof === true ? 'Then he did a new one alone, right.' : w.proof === false ? 'He missed the new one he did alone (he typed ' + w.typed + ').' : 'He stopped before the new one.');
   }
   function numBox(s, keys, go, label) {
@@ -439,7 +459,7 @@
     if (x) {
       pic = (k.again && k.again.svg) || (quick && !x.shortSvg ? '' : x.svg) || '';
       if (k.phase === 'recall') side.append(mk('div', 'wk-say', 'You worked on this ' + whenSaid(k.since) + '. See what you remember.'));
-      else if (k.phase === 'steps' && k.i === 0 && !quick) side.append(mk('div', 'wk-say', 'Let\u2019s do another problem first, with other numbers.'));
+      else if (k.phase === 'steps' && k.i === 0 && !quick && !k.why) side.append(mk('div', 'wk-say', 'Let\u2019s do another problem first, with other numbers.'));
       if (sayOf(k, x)) side.append(mk('div', 'wk-say', sayOf(k, x)));
       side.append(mk('div', 'wk-ask', quick && x.short ? x.short : x.ask));
       if (k.again) { var ag = mk('div', 'wk-again', k.again.say); ag.setAttribute('role', 'status'); side.append(ag); }
@@ -452,28 +472,154 @@
       pic = k.w.proof.svg || '';
       side.append(mk('div', 'wk-say', 'No help on this one. Work it out on paper, then type your answer.'), mk('div', 'wk-ask', k.w.proof.q));
       if (k.again) side.append(mk('div', 'wk-again', k.again.say));
-      side.append(numBox(s, '1234567890'.split('').concat(k.w.proof.ans.form === 'integer' ? ['\u2212', '<'] : ['/', '<', ' ']), function (v) { walkProof(s, v); }, 'Your answer to the new question'));
+      side.append(numBox(s, '1234567890'.split('').concat(k.w.proof.keys || (k.w.proof.ans.form === 'integer' ? ['\u2212', '<'] : ['/', '<', ' '])), function (v) { walkProof(s, v); }, 'Your answer to the new question'));
     } else {
       if (k.proof) side.append(mk('div', 'wk-ask', 'Right. You did that one on your own.'), mk('div', 'wk-say', k.w.back || 'Now go back to your question. What will you do first?'));
+      else if (k.why && k.proof == null) side.append(mk('div', 'wk-ask', 'That is how it goes.'), mk('div', 'wk-say', k.w.back));
       else {
         side.append(mk('div', 'wk-ask', 'Not this time. Here is how that one goes:'));
         var wl = mk('div', 'wk-work'); k.w.proof.work.forEach(function (l) { wl.append(mk('div', '', l)); }); side.append(wl);
         side.append(mk('div', 'wk-say', 'Find the line where yours went another way.' + (k.w.back ? ' ' + k.w.back : '')));
       }
       var row = mk('div', 'ch-chips');
-      row.append(btn('ch-chip on', 'Back to my question', close));
-      if (!k.proof && walkFor(s)) row.append(btn('ch-chip', 'Work out one more', function () { startWalk(s); s.walk.phase = 'steps'; paintPanel(true); }));
+      var br = !k.why && s.br && s.br.state === 'ready' && !s.br.end;
+      if (br) row.append(btn('ch-chip on', 'Match it to my question', function () { hush(); toBridge(s, s.story); }));
+      row.append(btn('ch-chip' + (br ? '' : ' on'), k.why ? 'Done' : 'Back to my question', close));
+      if (!k.why && !k.proof && walkFor(s)) row.append(btn('ch-chip', 'Work out one more', function () { startWalk(s); s.walk.phase = 'steps'; paintPanel(true); }));
       side.append(row);
     }
     if (pic) { g.classList.add('two'); var p = mk('div', 'wk-pic'); p.innerHTML = pic; g.append(p); }     // our own drawing, never his text
     g.append(side); body.append(g);
     var foot = mk('div', 'ch-foot wk-foot');
     foot.append(btn('ch-hb', 'Hear it', function () { unlockVoice(); speak(HubWalks.spoken([k.again ? k.again.say : x ? sayOf(k, x) : '', walkAsk(k)].join(' '))); }), mk('span', 'sp'));
-    if (k.phase !== 'proof') foot.append(btn('ch-hb', 'Ask me something else', function () { hush(); s.mode = 'talk'; paintPanel(true); }));
+    if (k.phase !== 'proof' && !k.why) foot.append(btn('ch-hb', 'Ask me something else', function () { hush(); s.mode = 'talk'; paintPanel(true); }));
     panel.append(head, body, foot);
     if (focus) { var f = touch ? title : panel.querySelector('.wk-num input, .wk-opt:not([disabled]), .ch-chip'); if (f) f.focus({ preventScroll: true }); }
   }
 
+  // ---- "Show me why" (30 Dec 2026): his question is closed after two wrong tries and the page shows the method. This starts
+  // from the number he typed: two or three small questions on his own question, then one new question. The server refuses while
+  // the saved question is still open, and writes it once; it is asked for as soon as the question closes, so it is ready early.
+  var whys = {};
+  function later(ms) { return new Promise(function (go) { setTimeout(go, ms); }); }
+  function patient(body, n) {        // not saved yet, or being written: ask again
+    return call(body, 'hub-why').then(function (j) { return j && !j.ok && (j.notyet || j.wait) && n < 24 ? later(2500).then(function () { return patient(body, n + 1); }) : j; });
+  }
+  function getWhy(w) {
+    if (w.p) return w.p;
+    w.fail = false;
+    return (w.p = patient({ action: 'why', lessonId: w.o.lessonId, qid: w.o.qid }, 0).then(function (j) {
+      if (j && j.ok && j.steps && j.steps.length) w.res = j; else { w.fail = true; w.p = null; }
+      if (w.s && cur === w.s && !w.s.walk) { if (w.res) whyWalk(w); paintPanel(true); if (panel._fit) panel._fit(); }
+    }));
+  }
+  function why(o) {                  // the button, for the feedback under a closed question
+    if (role() !== 'student') return null;
+    var w = whys[o.key] = whys[o.key] || {};
+    w.o = o;
+    if (!w.fail && Date.now() - (Date.parse(o.at) || 0) < 90000) getWhy(w);
+    var box = mk('div', 'whybox'), b = btn('btn', w.seen ? 'Show me why again' : 'Show me why', function () { unlockVoice(); openWhy(w); });
+    b.id = 'qWhy'; w.btn = b; if (w.s) w.s.btn = b;
+    box.append(b, mk('span', 'small muted', 'Starts from your answer' + (o.typed && o.typed.length <= 24 ? ', ' + o.typed : '') + '. A few small questions, then a new one to try.'));
+    return box;
+  }
+  function whyWalk(w) {
+    var r = w.res, o = w.o, wk = null, proof = null, s = w.s;
+    try { wk = window.HubWalks && o.item ? HubWalks.pick(o.item, [], o.now) : null; } catch (e) { wk = null; }
+    if (r.fresh) proof = { q: r.fresh.q, ans: { type: 'num', value: String(r.fresh.answer).replace(/\u2212/g, '-'), simplest: false }, work: r.fresh.work || [], keys: ['/', ' ', '.', '\u2212', '<'] };
+    else if (wk) proof = wk.proof;
+    var W = { id: 'why', at: 0, title: r.title || 'Why it was not that', recall: null, proof: proof, back: 'That was the same kind of question as the one you missed. On to the next one.',
+      steps: r.steps.map(function (x, i) { return { type: 'tap', say: [i ? '' : r.start, x.say].filter(Boolean).join(' '), ask: x.ask, options: x.options, correct: x.correct, again: { say: x.again }, done: x.done }; }) };
+    s.mode = 'walk';
+    s.walk = { w: W, why: true, phase: 'steps', since: null, now: o.now, list: W.steps, i: 0, tries: 0, no: [], again: null, prev: null, val: '', first: 0, asked: 0, proof: null, t0: Date.now(), key: Date.now().toString(36).slice(-10), saved: '' };
+  }
+  function openWhy(w) {
+    var s = w.s = w.s || { why: true, list: [], left: 0, offered: {}, tries: [], walks: [], here: [], mode: 'why' };
+    s.o = w.o; s.btn = w.btn; w.seen = true;
+    if (cur && cur !== s) close();
+    if (s.walk && s.walk.phase === 'end') { saveWalk(s); s.walk = null; }
+    if (w.res && !s.walk) whyWalk(w); else if (!w.res) getWhy(w);
+    cur = s; mini = false; ensurePanel().hidden = false;
+    paintPanel(true); if (panel._fit) panel._fit();
+  }
+  function paintWait(s, focus) {
+    var w = whys[s.o.key] || {}, head = mk('div', 'ch-head'), title = mk('strong', '', 'Show me why'), body = mk('div', 'ch-body'); title.tabIndex = -1;
+    var x = btn('ch-hb', 'Close', close); x.setAttribute('aria-label', 'Close the helper'); head.append(title, x);
+    if (w.fail) body.append(mk('div', 'wk-ask', 'I could not work this one out well enough to show you.'), mk('div', 'wk-say', 'Read the method on the page and go through it with your tutor.'), btn('btn ghost', 'Try once more', function () { getWhy(w); paintPanel(); }));
+    else body.append(mk('div', 'wk-ask', 'Looking at your answer' + (s.o.typed && s.o.typed.length <= 24 ? ', ' + s.o.typed : '') + '\u2026'), mk('div', 'wk-say', 'This can take up to half a minute. Read the method on the page while you wait.'));
+    panel.append(head, body);
+    if (focus && touch) title.focus({ preventScroll: true }); else if (focus) x.focus({ preventScroll: true });
+  }
+
+  // ---- "Match it to my question": the example beside his own question, one number at a time, his tap checked here. The
+  // options are numbers copied from his question; nothing names what to do with them.
+  function getBridge(s, about) {
+    if (!about || adult() || (s.br && s.br.about === about)) return;
+    var b = s.br = { about: about, now: s.o.now, state: 'load', pairs: [], i: 0, no: [], tries: 0, first: 0, asked: 0, again: '', prev: null, end: false, t0: 0, key: Date.now().toString(36).slice(-9) + 'b', saved: '' };
+    b.p = patient({ action: 'bridge', lessonId: s.o.lessonId, qid: s.o.qid, part: s.o.now || '', about: about }, 0).then(function (j) {
+      b.pairs = (j && j.ok && j.pairs) || []; b.state = b.pairs.length ? 'ready' : 'none';
+      if (s.br === b && cur === s && !mini && ((s.mode === 'walk' && s.walk && s.walk.phase === 'end') || s.mode === 'bridge')) paintPanel();
+    });
+  }
+  function talkStory(s) { var n = (s.list || []).filter(function (x) { return x.example && x.example.length; })[0]; return s.story || (n ? n.example.join(' ').slice(0, 230) : ''); }
+  function canMatch(s) { return s.left < PER_Q && (s.list || []).length > 1 && !!talkStory(s) && !(s.br && (s.br.state === 'none' || s.br.end)); }
+  function toBridge(s, about) { if (s.br && s.br.now !== s.o.now) s.br = null; getBridge(s, about); s.mode = 'bridge'; paintPanel(true); if (panel._fit) panel._fit(); }
+  function bridgeTry(s, i) {
+    var b = s.br, x = b.pairs[b.i]; if (!x || tooSoon(b)) return;
+    b.tries++; if (b.tries === 1) { b.asked++; if (!b.t0) b.t0 = Date.now(); }
+    var right = i === x.correct;
+    if (!right) b.no.push(i);
+    if (right || b.no.length >= x.options.length - 1) {
+      if (right && b.tries === 1) b.first++;
+      b.prev = { t: right ? 'Yes. ' + x.role + ': ' + x.options[x.correct] + '.' : 'It is ' + x.options[x.correct] + '. ' + x.role + ' in your question.', miss: !right };
+      b.i++; b.no = []; b.tries = 0; b.again = ''; b.since0 = Date.now();
+      if (b.i >= b.pairs.length) b.end = true;
+      saveBridge(s); paintPanel(true); return;
+    }
+    b.again = x.again; if (b.asked === 1) saveBridge(s); paintPanel();
+  }
+  function saveBridge(s) {
+    var b = s.br, sig = b.i + '|' + b.end; if (!b.asked || sig === b.saved) return; b.saved = sig;
+    var body = { action: 'walk', lessonId: s.o.lessonId, qid: s.o.qid, key: b.key, walk: { id: 'bridge', at: 0, phase: b.end ? 'end' : 'steps', step: b.i, of: b.pairs.length, first: b.first, asked: b.asked, recall: null, proof: null, sec: Math.round((Date.now() - b.t0) / 1000), typed: '' } };
+    b.chain = (b.chain || Promise.resolve()).then(function () { return call(body); }).then(function (j) { if (!j || !j.ok) return later(4000).then(function () { return call(body); }); }).then(null, function () { /* only a note for the adults is missing */ });
+  }
+  function hisQuestion(s) {
+    var it = s.o.item || {}, p = (it.parts || []).filter(function (x) { return (x.label || '') === (s.o.now || ''); })[0] || {}, d = mk('div', 'wk-his');
+    d.append(mk('span', 'ch-tag', 'Your question'), mk('div', '', it.q || '')); if (p.prompt) d.append(mk('div', '', (p.label ? p.label + ') ' : '') + p.prompt));
+    return d;
+  }
+  function paintBridge(s, focus) {
+    var b = s.br, head = mk('div', 'ch-head'), title = mk('strong', '', 'Match it to your question'); title.tabIndex = -1;
+    head.append(title, btn('ch-hb', 'Shrink', function () { shrink(true); }));
+    var c = btn('ch-hb', 'Close', close); c.setAttribute('aria-label', 'Close the helper'); head.append(c);
+    var body = mk('div', 'ch-body'), say = '';
+    if (b.state === 'load') body.append(mk('div', 'wk-ask', 'Putting the two side by side\u2026'));
+    else if (b.state === 'none') { say = 'These two do not line up number by number. Go back to your question and write your first step on your pad.'; body.append(mk('div', 'wk-say', say)); var r0 = mk('div', 'ch-chips'); r0.append(btn('ch-chip on', 'Back to my question', function () { s.mode = 'talk'; close(); })); body.append(r0); }
+    else {
+      var x = b.pairs[b.i], t = mk('table', 'wk-match'), hr = mk('tr'), i;
+      ['', 'The one we did', 'Yours'].forEach(function (h) { hr.append(mk('th', '', h)); }); t.append(hr);
+      for (i = 0; i < b.pairs.length; i++) { var row = mk('tr', i === b.i ? 'now' : ''); row.append(mk('td', '', b.pairs[i].role), mk('td', 'num', b.pairs[i].example), mk('td', 'num mine', i < b.i ? b.pairs[i].options[b.pairs[i].correct] : i === b.i ? '?' : '')); t.append(row); }
+      if (!b.end) body.append(hisQuestion(s));
+      if (b.prev) body.append(mk('div', 'wk-prev' + (b.prev.miss ? ' miss' : ''), (b.prev.miss ? '' : '\u2713 ') + b.prev.t));
+      body.append(t);
+      if (x) {
+        say = x.ask; body.append(mk('div', 'wk-ask', x.ask));
+        if (b.again) { var ag = mk('div', 'wk-again', b.again); ag.setAttribute('role', 'status'); body.append(ag); }
+        var box = mk('div', 'wk-opts row'); x.options.forEach(function (o, j) { var q = btn('wk-opt' + (b.no.indexOf(j) >= 0 ? ' no' : ''), o, function () { bridgeTry(s, j); }); q.disabled = b.no.indexOf(j) >= 0; box.append(q); }); body.append(box);
+      } else {
+        say = 'Your numbers do the same jobs. Write your first line on your pad, the way we started the other one.';
+        body.append(mk('div', 'wk-ask', say)); var r1 = mk('div', 'ch-chips'); r1.append(btn('ch-chip on', 'Back to my question', function () { s.mode = 'talk'; close(); })); body.append(r1);
+      }
+    }
+    var foot = mk('div', 'ch-foot wk-foot');
+    foot.append(btn('ch-hb', 'Hear it', function () { unlockVoice(); speak(window.HubWalks ? HubWalks.spoken([b.again, say].join(' ')) : say); }), mk('span', 'sp'), btn('ch-hb', 'Ask me something else', function () { hush(); s.mode = 'talk'; paintPanel(true); }));
+    panel.append(head, body, foot);
+    if (focus) { var f = touch ? title : panel.querySelector('.wk-opt:not([disabled]), .ch-chip'); if (f) f.focus({ preventScroll: true }); }
+  }
+
+  // with a question of the helper still open, the button for help asks the same thing one size smaller
+  function openAsk(s) { var n = (s.list || [])[(s.list || []).length - 1]; return !!(n && n.question && !adult()); }
+  function helpWord(s) { return openAsk(s) ? 'Make it easier' : 'Help me'; }
   function voiceFoot(s) {
     var foot = mk('div', 'ch-foot ch-voice'), room = s.left > 0 && !!s.list;
     var big = mk('button', 'ch-bigmic' + (s.listening ? ' on' : '')); big.type = 'button'; big.innerHTML = MIC;
@@ -483,8 +629,8 @@
     var words = mk('div', 'ch-vtext');
     var line = !room ? (s.list ? 'That is all the help for this question.' : '') : s.busy ? 'Looking at your pad...' : s.listening ? 'Listening\u2026' : s.talk ? 'Reading it out\u2026' : 'Tap the mic and talk to me';
     words.append(mk('div', 'ch-vst' + (s.listening ? ' on' : ''), line));
-    words.append(mk('div', 'ch-meta', s.listening ? 'Talk to me, or tap Stop. I read every reply out loud.' : 'Or tap Help me. I read every reply out loud.'));
-    var help = btn('btn ghost ch-help', 'Help me', function () { unlockVoice(); stopTalk(s); ask(s, ''); });
+    words.append(mk('div', 'ch-meta', s.listening ? 'Talk to me, or tap Stop. I read every reply out loud.' : 'Or tap ' + helpWord(s) + '. I read every reply out loud.'));
+    var help = btn('btn ghost ch-help', helpWord(s), function () { unlockVoice(); stopTalk(s); ask(s, ''); });
     help.disabled = s.busy || !room;
     var type = btn('ch-hb', 'Type instead', function () { stopTalk(s); pref('mode', 'type'); paintPanel(true); });
     foot.append(big, words, help, type);
@@ -504,8 +650,8 @@
     ta.setAttribute('aria-label', 'Your message to the helper');
     ta.disabled = s.busy || !room;
     r2.append(ta);
-    var send = btn('btn', 'Help me'); send.disabled = s.busy || !room;
-    function label() { send.textContent = ta.value.trim() ? 'Send' : 'Help me'; }
+    var send = btn('btn', helpWord(s)); send.disabled = s.busy || !room;
+    function label() { send.textContent = ta.value.trim() ? 'Send' : helpWord(s); }
     ta.oninput = function () { s.draft = ta.value; label(); };
     if (Rec && !micOff) {
       var mic = mk('button', 'ch-mic' + (rec ? ' on' : '')); mic.type = 'button'; mic.innerHTML = MIC;
@@ -608,6 +754,7 @@
     if (s.busy || s.left <= 0) return;
     text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
     var via = o.via === 'voice' || o.via === 'tap' ? o.via : '';
+    if (!text && !o.intent && openAsk(s)) o.intent = 'easier';
     s.busy = true; s.msg = ''; s.draft = ''; s.dictated = false; s.offer = null; s.mode = 'talk';
     s.pendingMsg = { his: text, intent: o.intent || '', via: via };
     refresh(s);
@@ -616,6 +763,7 @@
       if (fr === 'fail' || fr === 'big') return { ok: false, error: 'Your pad has not reached the hub yet. Check the connection, then try again.' };
       var body = { action: 'chat', lessonId: s.o.lessonId, qid: s.o.qid, text: text };
       if (o.intent) body.intent = o.intent;
+      if (s.story) body.about = s.story.slice(0, 230);      // the walkthrough he did here: the talk stays in its story
       if (via) body.via = via;
       return call(body);
     }).then(function (j) {
@@ -667,5 +815,5 @@
       if (!v || v.hidden || !v.getClientRects().length) tutorTell(null);
     }
   }, 1000);
-  window.HubNudge = { withButton: withButton, close: close, left: function () { if (cur) close(); if (role() === 'tutor') tutorTell(null); } };
+  window.HubNudge = { same: same, why: why, withButton: withButton, close: close, left: function () { if (cur) close(); if (role() === 'tutor') tutorTell(null); } };
 })();

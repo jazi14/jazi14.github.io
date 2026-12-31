@@ -493,6 +493,7 @@
     function push(fn) { var x = safe(fn); if (x) out.push(x); }
     push(function () { return X.rightNow ? X.rightNow('today') : null; });
     push(function () { return H.pace ? H.pace.card('today') : null; });   // his math pace, a fair measure (33-pace.js)
+    push(function () { return H.alerts ? H.alerts.card() : null; });       // study alerts on this phone, parent only (34-alerts.js)
     push(function () { return X.listCard ? X.listCard() : null; });
     push(function () { return X.needsCard ? X.needsCard() : null; });
     push(function () { return X.notesCard ? X.notesCard('today') : null; });

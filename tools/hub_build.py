@@ -54,6 +54,7 @@ NAMES = [
     (rb"/\* Scratch pad beside each question", "pad.js"),
     (rb"/\* 17 Dec 2026: keep pinned items on the screen", "viewport.js"),
     (rb"/\* 17 Dec 2026: an open page moves to the new version", "fresh.js"),
+    (rb"/\* Study alerts", "alerts.js"),
 ]
 
 
