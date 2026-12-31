@@ -9861,7 +9861,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (Notification.permission === 'denied') return set('blocked');
     sub().then(function (s) {
       if (!s) return set('off', note);
-      return call({ action: 'have', endpoint: s.endpoint }).then(function (j) { var is = j && j.ok ? (j.on ? 'on' : 'off') : 'on'; set(is, note ? (is === 'on' ? 'It is on, but the test alert did not arrive. If nothing comes when he starts, turn it off and on again.' : note) : j && j.ok ? '' : 'Could not check with the hub just now.'); });
+      return call({ action: 'have', endpoint: s.endpoint }).then(function (j) { var is = j && j.ok ? (j.on ? 'on' : 'off') : note ? 'off' : 'on'; set(is, note ? (is === 'on' ? 'It is on, but the test alert did not arrive. If nothing comes when he starts, turn it off and on again.' : note) : j && j.ok ? '' : 'Could not check with the hub just now.'); });
     }).then(null, function () { set('off', note); });
   }
   function on() {
@@ -10310,13 +10310,27 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     document.addEventListener(ev, function (e) { var t = e.target; if (t && t.closest && t.closest('.parts, .spad')) workedAt = Date.now(); }, { capture: true, passive: true });
   });
 
+  // the connection dropped while the hub was still writing his reply: keep looking until it is there (the hub gives up after 4 minutes)
+  function waitOn(s, j) {
+    if (adult() || s.why) return;
+    var more = j && j.ok ? !!j.busy : !!s.late;
+    if (more && (s.late || !s.busy) && (s.late || 0) < 64) {
+      if (!s.late) { s.late = 0; s.msg = ''; s.offer = null; if (!s.mode) s.mode = 'talk'; waiting(s); }
+      s.late++; s.busy = true; setTimeout(function () { load(s); }, 4000);
+    } else if (s.late) { s.late = 0; s.busy = false; }
+  }
   function load(s) {
     if (s.loading) return;
     s.loading = true; s.loadFail = false;
     call({ action: 'list', lessonId: s.o.lessonId, qid: s.o.qid }).then(function (j) {
       s.loading = false;
-      if (j && j.ok) { s.list = j.list || []; s.left = j.left; s.walks = j.walks || []; s.here = j.here || []; s.loadedAt = Date.now(); }
-      else { s.loadFail = true; s.msg = (j && j.error) || OOPS; }
+      if (j && j.ok) {
+        var grew = !!s.list && (j.list || []).length > s.list.length;
+        s.list = j.list || []; s.left = j.left; s.walks = j.walks || []; s.here = j.here || []; s.loadedAt = Date.now();
+        if (grew) { s.msg = ''; s.draft = ''; }                 // the reply that did not come back is here now
+        if (s.late && grew && !(cur === s && panel && !panel.hidden)) s.unread = true;
+      } else { s.loadFail = true; if (!s.late) s.msg = (j && j.error) || OOPS; }
+      waitOn(s, j);
       if (cur === s && !adult() && !s.mode && !s.offer && !s.busy) begin(s);     // he tapped the icon before this came back
       refresh(s);
     });
@@ -10452,7 +10466,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     ['#qfb', '#qcard .parts'].forEach(function (q) { var e = document.querySelector(q); if (!e) return; var r = e.getBoundingClientRect(); if (r.height && r.top < top && r.bottom > top - 8) worst = Math.max(worst, r.bottom - top + 12); });
     if (worst) window.scrollBy(0, worst);
   }
-  function shrink(on) { mini = on; paintPanel(!on); if (panel._fit) panel._fit(); room(); }
+  function shrink(on) { mini = on; if (!on && cur) [cur.walk, cur.br].forEach(function (k) { if (k) k.since0 = Date.now(); }); paintPanel(!on); if (panel._fit) panel._fit(); room(); }
 
   function exampleBox(lines) {
     if (!lines || !lines.length) return null;
@@ -10519,7 +10533,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       body.append(botMsg({ tag: s.offer.why === 'wrong' ? 'Helper, on its own after your first try' : 'Helper, on its own', nudge: s.offer.text, say: s.offer.text }, 0, 'Hear the offer '));
       body.append(offerChips(s));
     }
-    if (s.busy) { body.append(hisMsg(s.pendingMsg || { his: 'Help me.' })); body.append(mk('div', 'ch-msg bot', A ? 'Looking at his pad...' : 'Looking at your pad...')); }
+    if (s.busy) { body.append(hisMsg(s.pendingMsg || { his: 'Help me.' })); body.append(mk('div', 'ch-msg bot ch-wait', A ? 'Looking at his pad...' : waitLine(s))); }
     else if (s.listening && s.heard) body.append(mk('div', 'ch-msg me ch-live', s.heard));
     if (A) {
       body.append(mk('p', 'ch-meta', 'Test chat below: it uses his pad and does not count for him.'));
@@ -10551,8 +10565,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function paintMini(s) {
     var bar = mk('div', 'ch-mini');
     var onPage = (s.mode === 'walk' && s.walk) || (s.mode === 'bridge' && s.br), last = s.mode === 'walk' && s.walk ? walkAsk(s.walk) : onPage ? (s.br.pairs[s.br.i] || { ask: s.br.state === 'load' ? 'Putting the two side by side\u2026' : 'Write your first line on your pad.' }).ask : s.list && s.list.length ? s.list[s.list.length - 1].nudge : '';
-    var line = s.busy ? 'Looking at your pad...' : s.listening ? 'Listening. Talk when you are ready.' : s.offer ? s.offer.text : s.msg || last;
-    bar.append(mk('strong', '', s.listening ? 'Math helper is listening' : 'Math helper'), mk('span', 'ch-mline' + ((s.offer || onPage) && !s.listening ? ' full' : ''), line || ''));
+    var line = s.busy ? waitLine(s) : s.listening ? 'Listening. Talk when you are ready.' : s.offer ? s.offer.text : s.msg || last;
+    bar.append(mk('strong', '', s.listening ? 'Math helper is listening' : 'Math helper'), mk('span', 'ch-mline' + (s.busy ? ' ch-wait' : '') + ((s.offer || onPage) && !s.listening ? ' full' : ''), line || ''));
     if (s.listening) bar.append(btn('ch-hb', 'Stop', function () { stopTalk(s); paintPanel(); }));
     else if (voiceMode() && s.left > 0 && !s.busy && s.list && !onPage) {
       var bm = mk('button', 'ch-mic'); bm.type = 'button'; bm.innerHTML = MIC; bm.setAttribute('aria-label', 'Talk to the helper');
@@ -10749,7 +10763,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     s.o = w.o; s.btn = w.btn; w.seen = true;
     if (cur && cur !== s) close();
     if (s.walk && s.walk.phase === 'end') { saveWalk(s); s.walk = null; }
-    if (w.res && !s.walk) whyWalk(w); else if (!w.res) getWhy(w);
+    if (w.res && !s.walk) whyWalk(w); else if (!w.res) getWhy(w); else s.walk.since0 = Date.now();
     cur = s; mini = false; ensurePanel().hidden = false;
     paintPanel(true); if (panel._fit) panel._fit();
   }
@@ -10769,7 +10783,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (!about || adult() || !storyPart(s) || (s.br && s.br.about === about)) return;
     var b = s.br = { about: about, now: s.o.now, state: 'load', pairs: [], i: 0, no: [], tries: 0, first: 0, asked: 0, again: '', prev: null, end: false, t0: 0, key: Date.now().toString(36).slice(-9) + 'b', saved: '' };
     b.p = patient({ action: 'bridge', lessonId: s.o.lessonId, qid: s.o.qid, part: s.o.now || '', about: about }, 0).then(function (j) {
-      b.pairs = (j && j.ok && j.pairs) || []; b.state = b.pairs.length ? 'ready' : j && j.ok ? 'none' : 'fail'; b.since0 = Date.now();
+      b.pairs = (j && j.ok && j.pairs) || []; b.state = b.pairs.length ? 'ready' : j && (j.ok || j.cap) ? 'none' : 'fail'; b.since0 = Date.now();
       if (s.br === b && cur === s && ((!mini && s.mode === 'walk' && s.walk && s.walk.phase === 'end') || s.mode === 'bridge')) paintPanel();
     });
   }
@@ -10847,8 +10861,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     big.disabled = s.busy || !room;
     big.onclick = function () { unlockVoice(); if (s.listening || s.talk) { stopTalk(s); paintPanel(); } else { s.talk = true; hush(); listen(s, true); } };
     var words = mk('div', 'ch-vtext');
-    var line = !room ? (s.list ? 'That is all the help for this question.' : '') : s.busy ? 'Looking at your pad...' : s.listening ? 'Listening\u2026' : s.talk ? 'Reading it out\u2026' : 'Tap the mic and talk to me';
-    words.append(mk('div', 'ch-vst' + (s.listening ? ' on' : ''), line));
+    var line = !room ? (s.list ? 'That is all the help for this question.' : '') : s.busy ? waitLine(s) : s.listening ? 'Listening\u2026' : s.talk ? 'Reading it out\u2026' : 'Tap the mic and talk to me';
+    words.append(mk('div', 'ch-vst' + (s.listening ? ' on' : '') + (s.busy ? ' ch-wait' : ''), line));
     words.append(mk('div', 'ch-meta', s.listening ? 'Talk to me, or tap Stop. I read every reply out loud.' : 'Or tap ' + helpWord(s) + '. I read every reply out loud.'));
     var help = btn('btn ghost ch-help', helpWord(s), function () { unlockVoice(); stopTalk(s); ask(s, ''); });
     help.disabled = s.busy || !room;
@@ -10859,7 +10873,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   function walkChip(s, to) {
     if (s.busy || !(s.walk || walkFor(s))) return;
-    to.append(btn('ch-hb', 'Work one out with me', function () { stopTalk(s); if (!s.walk || s.walk.phase === 'end') startWalk(s); else s.mode = 'walk'; paintPanel(true); }));
+    to.append(btn('ch-hb', 'Work one out with me', function () { stopTalk(s); if (!s.walk || s.walk.phase === 'end') startWalk(s); else { s.mode = 'walk'; s.walk.since0 = Date.now(); } paintPanel(true); }));
   }
   function typeFoot(s) {
     var foot = mk('div', 'ch-foot'), A = adult(), room = A ? true : s.left > 0;
@@ -10969,6 +10983,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function stopMic() { if (rec) { try { rec.stop(); } catch (e) { /* already stopped */ } } }
   function abortMic() { var r = rec; rec = null; if (r) { try { r.abort(); } catch (e) { /* already stopped */ } } }
 
+  // a reply takes about 10 seconds, sometimes 25 (it is checked before he sees it): the line changes, so it does not look stuck
+  function waitLine(s) {
+    var t = s.since ? Date.now() - s.since : 0;
+    return t < 6900 ? 'Looking at your pad...' : t < 15900 ? 'Making a small question for you...' : 'Checking it before you see it...';
+  }
+  function waiting(s) {
+    var at = s.since = Date.now();
+    [7000, 16000].forEach(function (ms) { setTimeout(function () { if (s.busy && s.since === at && cur === s && panel) panel.querySelectorAll('.ch-wait').forEach(function (e) { e.textContent = waitLine(s); }); }, ms); });
+  }
   function ask(s, text, o) {
     o = o || {};
     if (s.busy || s.left <= 0) return;
@@ -10977,6 +11000,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (!text && !o.intent && openAsk(s)) o.intent = 'easier';
     s.busy = true; s.msg = ''; s.draft = ''; s.dictated = false; s.offer = null; s.mode = 'talk';
     s.pendingMsg = { his: text, intent: o.intent || '', via: via };
+    waiting(s);
     refresh(s);
     var flush = window.HubScratch && HubScratch.flush ? HubScratch.flush(s.o.key) : Promise.resolve(null);
     flush.then(function (fr) {
@@ -11004,7 +11028,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       } else {
         s.msg = (j && j.error) || OOPS; s.draft = text; s.talk = false;
         if (j && typeof j.left === 'number') s.left = j.left;
-        else load(s);                       // the reply may be saved although it never came back: show it, and count it
+        if (!j || typeof j.left !== 'number' || j.busy) load(s);                       // the reply may be saved although it never came back: show it, and count it
         if (here && live) live.textContent = s.msg;
       }
       refresh(s);

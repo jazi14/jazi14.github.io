@@ -26,7 +26,7 @@
     if (Notification.permission === 'denied') return set('blocked');
     sub().then(function (s) {
       if (!s) return set('off', note);
-      return call({ action: 'have', endpoint: s.endpoint }).then(function (j) { var is = j && j.ok ? (j.on ? 'on' : 'off') : 'on'; set(is, note ? (is === 'on' ? 'It is on, but the test alert did not arrive. If nothing comes when he starts, turn it off and on again.' : note) : j && j.ok ? '' : 'Could not check with the hub just now.'); });
+      return call({ action: 'have', endpoint: s.endpoint }).then(function (j) { var is = j && j.ok ? (j.on ? 'on' : 'off') : note ? 'off' : 'on'; set(is, note ? (is === 'on' ? 'It is on, but the test alert did not arrive. If nothing comes when he starts, turn it off and on again.' : note) : j && j.ok ? '' : 'Could not check with the hub just now.'); });
     }).then(null, function () { set('off', note); });
   }
   function on() {
