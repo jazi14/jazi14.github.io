@@ -144,6 +144,7 @@
     var s = st(o);
     if (cur && cur !== s) close();
     if (s.walk && cur !== s && s.walk.now !== o.now) { dropOld(s); s.offered = {}; s.firstSeen = Date.now(); }     // on to the next part: it may offer once more
+    if (s.br && s.br.now !== o.now) { s.br = null; if (s.mode === 'bridge') { s.mode = 'talk'; if (cur === s) setTimeout(function () { if (cur === s) paintPanel(); }, 0); } }     // the match was made for the part before
     var b = mk('button', 'chat-btn'); b.type = 'button';
     b.onclick = function () { unlockVoice(); open(s); };
     s.btn = b; paintBtn(s);
@@ -168,14 +169,17 @@
     if (asked) return;                       // he used the helper on this question in the last 3 minutes
     s.offered[why] = true;
     var what = part && part !== '_' ? 'part ' + part : 'this one';
-    var wk = !s.walk && walkFor(s);
-    s.offer = wk ? { why: why, walk: true, text: (why === 'wrong' ? '' : why === 'same' ? 'That is the same answer as before. ' : 'Stuck? ') + 'Let\u2019s work out a smaller one together, one step at a time.' }
+    var going = under(s), wk = going || (!s.walk && walkFor(s));
+    if (going && cur === s) return;         // its step is in the bar already
+    s.offer = wk ? { why: why, walk: true, text: (why === 'wrong' ? '' : why === 'same' ? 'That is the same answer as before. ' : 'Stuck? ') + (going ? 'Let\u2019s go on with the one we started.' : 'Let\u2019s work out a smaller one together, one step at a time.') }
       : { why: why, text: why === 'same' ? 'That is the same answer as before. Want some help with ' + what + '? I will ask you one small question at a time.' : why === 'wrong' ? 'Want some help with ' + what + '? I will ask you one small question at a time.'
       : 'Stuck on this one? I will ask you one small question at a time.' };
     mini = true; open(s, true);
     if (live) live.textContent = s.offer.text;
     speak(s.offer.text);
   }
+  function under(s) { return !!(s.walk && s.walk.asked && s.walk.phase !== 'end' && s.walk.now === s.o.now); }
+  function goWalk(s) { if (under(s)) { s.mode = 'walk'; s.walk.since0 = Date.now(); } else startWalk(s); }
   // the same wrong answer again: offer once for that, also after he said he would keep trying
   function same(key, part) { var s = state[key]; if (s && role() === 'student' && key === lastKey) offer(s, 'same', part); }
   setInterval(function () {                 // about 3 minutes on a question with no Check and no writing for a minute
@@ -296,7 +300,7 @@
     if (A) (s.here || []).forEach(function (w) { body.append(mk('div', 'ch-msg bot', walkLine(w))); });
     (s.list || []).forEach(function (n, i) { body.append(hisMsg(n), botMsg(n, i, 'Hear reply ')); });
     var lastN = (s.list || [])[(s.list || []).length - 1], opts = lastN && lastN.options;
-    if (!A && !s.busy && !s.offer && opts && opts.length && s.left > 0) {
+    if (!A && !s.busy && !s.offer && opts && opts.length && s.left > 0 && openAsk(s)) {
       var oc = mk('div', 'ch-chips');
       opts.forEach(function (t) { oc.append(btn('ch-chip', t, function () { unlockVoice(); stopTalk(s); ask(s, t, { via: 'tap' }); })); });
       body.append(oc);
@@ -332,14 +336,14 @@
   function offerChips(s) {
     var chips = mk('div', 'ch-chips');
     var say = s.offer && s.offer.why;
-    chips.append(s.offer && s.offer.walk ? btn('ch-chip on', 'Start', function () { unlockVoice(); hush(); s.offer = null; mini = false; startWalk(s); paintPanel(true); if (panel._fit) panel._fit(); })
+    chips.append(s.offer && s.offer.walk ? btn('ch-chip on', 'Start', function () { unlockVoice(); hush(); s.offer = null; mini = false; goWalk(s); paintPanel(true); if (panel._fit) panel._fit(); })
       : btn('ch-chip on', 'Yes, help me', function () { unlockVoice(); s.offer = null; mini = false; s.mode = 'talk'; ask(s, '', { intent: 'explain' }); }),
       btn('ch-chip', say === 'same' ? 'I\u2019ll change my answer' : 'I\u2019ll keep trying', function () { s.offer = null; s.offered.wrong = s.offered.stuck = true; hush(); close(); }));
     return chips;
   }
   function paintMini(s) {
     var bar = mk('div', 'ch-mini');
-    var onPage = (s.mode === 'walk' && s.walk) || (s.mode === 'bridge' && s.br), last = s.mode === 'walk' && s.walk ? walkAsk(s.walk) : onPage ? (s.br.pairs[s.br.i] || { ask: 'Write your first line on your pad.' }).ask : s.list && s.list.length ? s.list[s.list.length - 1].nudge : '';
+    var onPage = (s.mode === 'walk' && s.walk) || (s.mode === 'bridge' && s.br), last = s.mode === 'walk' && s.walk ? walkAsk(s.walk) : onPage ? (s.br.pairs[s.br.i] || { ask: s.br.state === 'load' ? 'Putting the two side by side\u2026' : 'Write your first line on your pad.' }).ask : s.list && s.list.length ? s.list[s.list.length - 1].nudge : '';
     var line = s.busy ? 'Looking at your pad...' : s.listening ? 'Listening. Talk when you are ready.' : s.offer ? s.offer.text : s.msg || last;
     bar.append(mk('strong', '', s.listening ? 'Math helper is listening' : 'Math helper'), mk('span', 'ch-mline' + ((s.offer || onPage) && !s.listening ? ' full' : ''), line || ''));
     if (s.listening) bar.append(btn('ch-hb', 'Stop', function () { stopTalk(s); paintPanel(); }));
@@ -366,7 +370,7 @@
   function startWalk(s) {
     var was = met(s), w = walkFor(s); if (!w) return;
     s.offered.wrong = s.offered.stuck = true; s.mode = 'walk';
-    s.walk = { w: w, phase: was.length ? 'recall' : 'steps', since: was[0] && was[0].at, now: s.o.now, list: w.steps, i: 0, tries: 0, no: [], again: null, prev: null, val: '', first: 0, asked: 0, proof: null, t0: Date.now(), key: Date.now().toString(36).slice(-10), saved: '' };
+    s.walk = { w: w, phase: was.length ? 'recall' : 'steps', since: was[0] && was[0].at, now: s.o.now, list: w.steps, i: 0, tries: 0, no: [], again: null, prev: null, val: '', first: 0, asked: 0, proof: null, t0: Date.now(), key: Date.now().toString(36).slice(-10), saved: '', since0: Date.now() };
     s.story = w.problem || ''; s.br = null; getBridge(s, s.story);
   }
   function whenSaid(at) {
@@ -475,7 +479,7 @@
       side.append(numBox(s, '1234567890'.split('').concat(k.w.proof.keys || (k.w.proof.ans.form === 'integer' ? ['\u2212', '<'] : ['/', '<', ' '])), function (v) { walkProof(s, v); }, 'Your answer to the new question'));
     } else {
       if (k.proof) side.append(mk('div', 'wk-ask', 'Right. You did that one on your own.'), mk('div', 'wk-say', k.w.back || 'Now go back to your question. What will you do first?'));
-      else if (k.why && k.proof == null) side.append(mk('div', 'wk-ask', 'That is how it goes.'), mk('div', 'wk-say', k.w.back));
+      else if (k.why && k.proof == null) side.append(mk('div', 'wk-ask', 'That is how it goes.'), mk('div', 'wk-say', k.w.bare));
       else {
         side.append(mk('div', 'wk-ask', 'Not this time. Here is how that one goes:'));
         var wl = mk('div', 'wk-work'); k.w.proof.work.forEach(function (l) { wl.append(mk('div', '', l)); }); side.append(wl);
@@ -509,13 +513,13 @@
     if (w.p) return w.p;
     w.fail = false;
     return (w.p = patient({ action: 'why', lessonId: w.o.lessonId, qid: w.o.qid }, 0).then(function (j) {
-      if (j && j.ok && j.steps && j.steps.length) w.res = j; else { w.fail = true; w.p = null; }
+      if (j && j.ok && j.steps && j.steps.length) w.res = j; else { w.fail = true; w.cap = !!(j && j.cap); w.p = null; }
       if (w.s && cur === w.s && !w.s.walk) { if (w.res) whyWalk(w); paintPanel(true); if (panel._fit) panel._fit(); }
     }));
   }
   function why(o) {                  // the button, for the feedback under a closed question
     if (role() !== 'student') return null;
-    var w = whys[o.key] = whys[o.key] || {};
+    var w = whys[o.key]; if (!w || w.typed !== o.typed) w = whys[o.key] = { typed: o.typed };      // his record was reset: start from the number that is there now
     w.o = o;
     if (!w.fail && Date.now() - (Date.parse(o.at) || 0) < 90000) getWhy(w);
     var box = mk('div', 'whybox'), b = btn('btn', w.seen ? 'Show me why again' : 'Show me why', function () { unlockVoice(); openWhy(w); });
@@ -528,10 +532,10 @@
     try { wk = window.HubWalks && o.item ? HubWalks.pick(o.item, [], o.now) : null; } catch (e) { wk = null; }
     if (r.fresh) proof = { q: r.fresh.q, ans: { type: 'num', value: String(r.fresh.answer).replace(/\u2212/g, '-'), simplest: false }, work: r.fresh.work || [], keys: ['/', ' ', '.', '\u2212', '<'] };
     else if (wk) proof = wk.proof;
-    var W = { id: 'why', at: 0, title: r.title || 'Why it was not that', recall: null, proof: proof, back: 'That was the same kind of question as the one you missed. On to the next one.',
+    var W = { id: 'why', at: 0, title: r.title || 'Why it was not that', recall: null, proof: proof, back: 'That was the same kind of question as the one you missed. On to the next one.', bare: 'On to the next one.',
       steps: r.steps.map(function (x, i) { return { type: 'tap', say: [i ? '' : r.start, x.say].filter(Boolean).join(' '), ask: x.ask, options: x.options, correct: x.correct, again: { say: x.again }, done: x.done }; }) };
     s.mode = 'walk';
-    s.walk = { w: W, why: true, phase: 'steps', since: null, now: o.now, list: W.steps, i: 0, tries: 0, no: [], again: null, prev: null, val: '', first: 0, asked: 0, proof: null, t0: Date.now(), key: Date.now().toString(36).slice(-10), saved: '' };
+    s.walk = { w: W, why: true, phase: 'steps', since: null, now: o.now, list: W.steps, i: 0, tries: 0, no: [], again: null, prev: null, val: '', first: 0, asked: 0, proof: null, t0: Date.now(), since0: Date.now(), key: Date.now().toString(36).slice(-10), saved: '' };
   }
   function openWhy(w) {
     var s = w.s = w.s || { why: true, list: [], left: 0, offered: {}, tries: [], walks: [], here: [], mode: 'why' };
@@ -545,7 +549,8 @@
   function paintWait(s, focus) {
     var w = whys[s.o.key] || {}, head = mk('div', 'ch-head'), title = mk('strong', '', 'Show me why'), body = mk('div', 'ch-body'); title.tabIndex = -1;
     var x = btn('ch-hb', 'Close', close); x.setAttribute('aria-label', 'Close the helper'); head.append(title, x);
-    if (w.fail) body.append(mk('div', 'wk-ask', 'I could not work this one out well enough to show you.'), mk('div', 'wk-say', 'Read the method on the page and go through it with your tutor.'), btn('btn ghost', 'Try once more', function () { getWhy(w); paintPanel(); }));
+    if (w.fail && w.cap) body.append(mk('div', 'wk-ask', 'That is all of these for today.'), mk('div', 'wk-say', 'Read the method on the page and go through it with your tutor.'));
+    else if (w.fail) body.append(mk('div', 'wk-ask', 'I could not work this one out well enough to show you.'), mk('div', 'wk-say', 'Read the method on the page and go through it with your tutor.'), btn('btn ghost', 'Try once more', function () { getWhy(w); paintPanel(); }));
     else body.append(mk('div', 'wk-ask', 'Looking at your answer' + (s.o.typed && s.o.typed.length <= 24 ? ', ' + s.o.typed : '') + '\u2026'), mk('div', 'wk-say', 'This can take up to half a minute. Read the method on the page while you wait.'));
     panel.append(head, body);
     if (focus && touch) title.focus({ preventScroll: true }); else if (focus) x.focus({ preventScroll: true });
@@ -554,16 +559,23 @@
   // ---- "Match it to my question": the example beside his own question, one number at a time, his tap checked here. The
   // options are numbers copied from his question; nothing names what to do with them.
   function getBridge(s, about) {
-    if (!about || adult() || (s.br && s.br.about === about)) return;
+    if (!about || adult() || !storyPart(s) || (s.br && s.br.about === about)) return;
     var b = s.br = { about: about, now: s.o.now, state: 'load', pairs: [], i: 0, no: [], tries: 0, first: 0, asked: 0, again: '', prev: null, end: false, t0: 0, key: Date.now().toString(36).slice(-9) + 'b', saved: '' };
     b.p = patient({ action: 'bridge', lessonId: s.o.lessonId, qid: s.o.qid, part: s.o.now || '', about: about }, 0).then(function (j) {
-      b.pairs = (j && j.ok && j.pairs) || []; b.state = b.pairs.length ? 'ready' : 'none';
-      if (s.br === b && cur === s && !mini && ((s.mode === 'walk' && s.walk && s.walk.phase === 'end') || s.mode === 'bridge')) paintPanel();
+      b.pairs = (j && j.ok && j.pairs) || []; b.state = b.pairs.length ? 'ready' : j && j.ok ? 'none' : 'fail'; b.since0 = Date.now();
+      if (s.br === b && cur === s && ((!mini && s.mode === 'walk' && s.walk && s.walk.phase === 'end') || s.mode === 'bridge')) paintPanel();
     });
   }
   function talkStory(s) { var n = (s.list || []).filter(function (x) { return x.example && x.example.length; })[0]; return s.story || (n ? n.example.join(' ').slice(0, 230) : ''); }
-  function canMatch(s) { return s.left < PER_Q && (s.list || []).length > 1 && !!talkStory(s) && !(s.br && (s.br.state === 'none' || s.br.end)); }
-  function toBridge(s, about) { if (s.br && s.br.now !== s.o.now) s.br = null; getBridge(s, about); s.mode = 'bridge'; paintPanel(true); if (panel._fit) panel._fit(); }
+  // only a part he works out, in a question told in words: in bare arithmetic there is nothing to match (the server says the same)
+  function storyPart(s) {
+    var it = s.o.item || {}, p = (it.parts || []).filter(function (x) { return (x.label || '') === (s.o.now || ''); })[0], t;
+    if (!p || !p.ans || /^(choice|multi|self)$/.test(p.ans.type)) return false;
+    t = (it.q || '') + ' ' + (p.prompt || '');
+    return !/[\u00d7\u00f7+=]|\d\s*\u2212\s*[(\u2212\d]|\dx\b/.test(t) && (t.match(/\d+(?: \d+)?(?:\/\d+)?/g) || []).length > 1;
+  }
+  function canMatch(s) { return storyPart(s) && s.left < PER_Q && (s.list || []).length > 1 && !!talkStory(s) && !(s.br && (s.br.state === 'none' || s.br.end)); }
+  function toBridge(s, about) { if (s.br && (s.br.now !== s.o.now || s.br.state === 'fail')) s.br = null; getBridge(s, about); if (s.br) s.br.since0 = Date.now(); s.mode = 'bridge'; paintPanel(true); if (panel._fit) panel._fit(); }
   function bridgeTry(s, i) {
     var b = s.br, x = b.pairs[b.i]; if (!x || tooSoon(b)) return;
     b.tries++; if (b.tries === 1) { b.asked++; if (!b.t0) b.t0 = Date.now(); }
@@ -594,6 +606,7 @@
     var c = btn('ch-hb', 'Close', close); c.setAttribute('aria-label', 'Close the helper'); head.append(c);
     var body = mk('div', 'ch-body'), say = '';
     if (b.state === 'load') body.append(mk('div', 'wk-ask', 'Putting the two side by side\u2026'));
+    else if (b.state === 'fail') { say = 'I could not reach the hub for this one.'; body.append(mk('div', 'wk-ask', say)); var rf = mk('div', 'ch-chips'); rf.append(btn('ch-chip on', 'Try again', function () { toBridge(s, b.about); }), btn('ch-chip', 'Back to my question', function () { s.mode = 'talk'; close(); })); body.append(rf); }
     else if (b.state === 'none') { say = 'These two do not line up number by number. Go back to your question and write your first step on your pad.'; body.append(mk('div', 'wk-say', say)); var r0 = mk('div', 'ch-chips'); r0.append(btn('ch-chip on', 'Back to my question', function () { s.mode = 'talk'; close(); })); body.append(r0); }
     else {
       var x = b.pairs[b.i], t = mk('table', 'wk-match'), hr = mk('tr'), i;
@@ -618,7 +631,7 @@
   }
 
   // with a question of the helper still open, the button for help asks the same thing one size smaller
-  function openAsk(s) { var n = (s.list || [])[(s.list || []).length - 1]; return !!(n && n.question && !adult()); }
+  function openAsk(s) { var n = (s.list || [])[(s.list || []).length - 1]; return !!(n && n.question && !adult() && (n.part || '') === (s.o.now || '') && n.part != null); }
   function helpWord(s) { return openAsk(s) ? 'Make it easier' : 'Help me'; }
   function voiceFoot(s) {
     var foot = mk('div', 'ch-foot ch-voice'), room = s.left > 0 && !!s.list;
@@ -706,7 +719,7 @@
       if (rec !== me) return;
       rec = null; s.listening = false; s.heard = '';
       var text = said.replace(/\s+/g, ' ').trim();
-      if (s.talk && text && s.offer && s.offer.walk && YES.test(text)) { s.talk = false; hush(); s.offer = null; mini = false; startWalk(s); paintPanel(true); if (panel._fit) panel._fit(); }
+      if (s.talk && text && s.offer && s.offer.walk && YES.test(text)) { s.talk = false; hush(); s.offer = null; mini = false; goWalk(s); paintPanel(true); if (panel._fit) panel._fit(); }
       else if (s.talk && text && s.offer && YES.test(text)) ask(s, '', { intent: 'explain', via: 'voice' });
       else if (s.talk && text && s.offer && NO.test(text)) { s.offer = null; s.offered.wrong = s.offered.stuck = true; s.talk = false; hush(); close(); }
       else if (s.talk && text && FILLER.test(text)) { s.talk = false; s.msg = 'Tap the mic when you want to talk to me.'; if (cur === s) paintPanel(); }
@@ -753,7 +766,7 @@
     o = o || {};
     if (s.busy || s.left <= 0) return;
     text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 300);
-    var via = o.via === 'voice' || o.via === 'tap' ? o.via : '';
+    var via = o.via === 'voice' || o.via === 'tap' ? o.via : '', on = s.o.now || '';
     if (!text && !o.intent && openAsk(s)) o.intent = 'easier';
     s.busy = true; s.msg = ''; s.draft = ''; s.dictated = false; s.offer = null; s.mode = 'talk';
     s.pendingMsg = { his: text, intent: o.intent || '', via: via };
@@ -761,7 +774,7 @@
     var flush = window.HubScratch && HubScratch.flush ? HubScratch.flush(s.o.key) : Promise.resolve(null);
     flush.then(function (fr) {
       if (fr === 'fail' || fr === 'big') return { ok: false, error: 'Your pad has not reached the hub yet. Check the connection, then try again.' };
-      var body = { action: 'chat', lessonId: s.o.lessonId, qid: s.o.qid, text: text };
+      var body = { action: 'chat', lessonId: s.o.lessonId, qid: s.o.qid, text: text, part: on };
       if (o.intent) body.intent = o.intent;
       if (s.story) body.about = s.story.slice(0, 230);      // the walkthrough he did here: the talk stays in its story
       if (via) body.via = via;
@@ -773,7 +786,7 @@
         var said;
         if (j.free) { s.msg = j.nudge; s.draft = text; said = j.nudge; }
         else {
-          s.list.push({ his: text, intent: o.intent || '', via: via, nudge: j.nudge, example: j.example || [], question: j.question || '', options: j.options || [], say: j.say, at: new Date().toISOString() });
+          s.list.push({ his: text, intent: o.intent || '', via: via, nudge: j.nudge, example: j.example || [], question: j.question || '', options: j.options || [], part: on, say: j.say, at: new Date().toISOString() });
           s.left = j.left; said = j.say || j.nudge;
           if (mini && cur === s && (o.intent === 'explain' || (j.example && j.example.length))) { mini = false; if (panel._fit) panel._fit(); }
         }
@@ -784,6 +797,7 @@
       } else {
         s.msg = (j && j.error) || OOPS; s.draft = text; s.talk = false;
         if (j && typeof j.left === 'number') s.left = j.left;
+        else load(s);                       // the reply may be saved although it never came back: show it, and count it
         if (here && live) live.textContent = s.msg;
       }
       refresh(s);

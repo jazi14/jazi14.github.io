@@ -1270,7 +1270,10 @@
     var m = H.$('[data-msg="' + k + '"]', row); if (m) { m.textContent = text || ''; m.hidden = !text; }
   }
   // the same wrong answer typed or picked again (30 Dec 2026: since 1 Dec it had used up his second try on 21 questions)
-  function sameAnswer(a, b) {
+  function sameAnswer(ans, a, b) {
+    if (ans.type === 'num' && typeof a === 'string' && typeof b === 'string') {      // 5 and 5.0, 1/2 and 0.5, 12 and 12 cm are one answer
+      try { var x = C.parseNum(a), y = C.parseNum(b); if (x && y && x.val && y.val && !x.percent === !y.percent && C._r.req(x.val, y.val)) return true; } catch (e) { /* compare the text */ }
+    }
     function n(v) { return Array.isArray(v) ? JSON.stringify(v.slice().sort()) : String(v == null ? '' : v).toLowerCase().replace(/[\u2212\u2013]/g, '-').replace(/\s*([\/:,=+*\u00d7()-])\s*/g, '$1').replace(/\s+/g, ' ').trim(); }
     return n(a) === n(b);
   }
@@ -1299,7 +1302,7 @@
       return;                                         // fix the form first; nothing is graded yet
     }
     // a wrong answer he has not changed is not graded again: it says so, uses no try, and the helper offers there
-    var same = results.filter(function (r) { var ps = Q.p[r.k]; return ps && ps.st === 'no' && r.r.status !== 'ok' && sameAnswer(ps.v, r.v); });
+    var same = results.filter(function (r) { var ps = Q.p[r.k]; return ps && ps.st === 'no' && r.r.status !== 'ok' && sameAnswer(r.p.ans, ps.v, r.v); });
     results = results.filter(function (r) { return same.indexOf(r) < 0; });
     same.forEach(function (r) { var ps = Q.p[r.k]; ps.same = (ps.same || 0) + 1; });
     function saySame() {

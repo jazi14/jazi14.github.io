@@ -20,14 +20,14 @@
   function sub() { return navigator.serviceWorker.getRegistration('./').then(function (r) { return r ? r.pushManager.getSubscription() : null; }); }
   function set(state, msg) { st.state = state; st.msg = msg || ''; st.busy = false; paint(); }
 
-  function look() {                       // is this phone on the list? asked once a visit, and only with the server when it once said yes
+  function look(note) {                       // is this phone on the list? asked once a visit, and only with the server when it once said yes
     looked = true;
     if (!can()) return set(ios() && !fromIcon() ? 'icon' : 'cannot');
     if (Notification.permission === 'denied') return set('blocked');
     sub().then(function (s) {
-      if (!s) return set('off');
-      return call({ action: 'have', endpoint: s.endpoint }).then(function (j) { set(j && j.ok ? (j.on ? 'on' : 'off') : 'on', j && j.ok ? '' : 'Could not check with the hub just now.'); });
-    }).then(null, function () { set('off'); });
+      if (!s) return set('off', note);
+      return call({ action: 'have', endpoint: s.endpoint }).then(function (j) { var is = j && j.ok ? (j.on ? 'on' : 'off') : 'on'; set(is, note ? (is === 'on' ? 'It is on, but the test alert did not arrive. If nothing comes when he starts, turn it off and on again.' : note) : j && j.ok ? '' : 'Could not check with the hub just now.'); });
+    }).then(null, function () { set('off', note); });
   }
   function on() {
     if (st.busy) return;
@@ -43,7 +43,7 @@
       }).then(function (s) {
         return call({ action: 'on', sub: { endpoint: s.endpoint, p256dh: url(s.getKey('p256dh')), auth: url(s.getKey('auth')) } });
       }).then(function (j) { if (!j || !j.ok) throw new Error('on'); set('on', 'A test alert is on its way to this phone.'); });
-    }).then(null, function () { set('off', 'That did not work. Check the connection and tap again.'); });
+    }).then(null, function () { look('That did not work. Check the connection and tap again.'); });     // the hub may have kept the phone although the test did not arrive
   }
   function off() {
     if (st.busy) return;
@@ -67,7 +67,7 @@
   H.alerts = { card: function () {
     if (!(window.HUB_ME && window.HUB_ME.role === 'parent')) return null;
     var card = el('div', { class: 'card alertcard', id: 'alertCard' });
-    if (!looked) setTimeout(look, 0);
+    if (!looked) setTimeout(function () { look(); }, 0);
     fill(card); return card;
   } };
 })();
