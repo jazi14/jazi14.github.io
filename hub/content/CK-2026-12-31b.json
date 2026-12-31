@@ -1,0 +1,714 @@
+{
+ "schema": 1,
+ "id": "CK-2026-12-31b",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Check-up: shapes, charts and units",
+ "instructions": "Work every problem on your pad first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 5/6 and a mixed number like 1 2/3.",
+ "skills": {
+  "shape-classify": "Sorting shapes by their sides and angles",
+  "shape-family": "Shape families",
+  "data-read": "Reading a bar chart",
+  "data-compare": "Comparing two sets of data",
+  "data-question": "Questions that data can answer",
+  "equal-share": "Sharing amounts out equally",
+  "conv-up": "Changing small units to bigger units",
+  "meas-word": "Measurement word problems"
+ },
+ "sections": [
+  {
+   "name": "Shapes",
+   "desc": "Look at the sides and the corners. Parallel sides stay the same distance apart and never meet. A right angle is a square corner.",
+   "items": [
+    {
+     "id": "d1",
+     "q": "Five shapes are labeled A to E. A small square in a corner marks a right angle. A corner with no small square is not a right angle. Sides that look parallel are parallel.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "A",
+         "B",
+         "C",
+         "D",
+         "E"
+        ],
+        "correct": [
+         1,
+         2
+        ]
+       },
+       "label": "a",
+       "prompt": "Which shapes have exactly one pair of parallel sides? Pick every one that fits."
+      },
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "A",
+         "B",
+         "C",
+         "D",
+         "E"
+        ],
+        "correct": [
+         0,
+         2
+        ]
+       },
+       "label": "b",
+       "prompt": "Which shapes have at least one right angle? Pick every one that fits."
+      },
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "A",
+         "B",
+         "C",
+         "D",
+         "E"
+        ],
+        "correct": [
+         0,
+         3
+        ]
+       },
+       "label": "c",
+       "prompt": "Which shapes are parallelograms? Pick every one that fits."
+      }
+     ],
+     "a": [
+      "a) In B and in C the top and the bottom are parallel, and the other two sides are not. A and D have two pairs of parallel sides. E has none.",
+      "b) A has four right angles and C has two. B, D and E have none.",
+      "c) A parallelogram has two pairs of parallel sides. That fits D, and it fits A too: a rectangle is a parallelogram with right angles.",
+      "Answer: a) B and C, b) A and C, c) A and D"
+     ],
+     "skill": "shape-classify",
+     "hint": "Take one shape at a time. Check its top and bottom, then its left and right sides.",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 245\" width=\"440\" height=\"245\" font-family=\"Arial, Helvetica, sans-serif\"><polygon points=\"22.0,70.0 118.0,70.0 118.0,22.0 22.0,22.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polyline points=\"22.0,59.9 32.1,59.9 32.1,70.0\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2\"/><polyline points=\"107.9,70.0 107.9,59.9 118.0,59.9\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2\"/><polyline points=\"118.0,32.1 107.9,32.1 107.9,22.0\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2\"/><polyline points=\"32.1,22.0 32.1,32.1 22.0,32.1\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"70.0\" y=\"92.0\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">A</text><polygon points=\"154.0,70.0 274.0,70.0 250.0,22.0 178.0,22.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text x=\"214.0\" y=\"92.0\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">B</text><polygon points=\"310.0,70.0 406.0,70.0 358.0,22.0 310.0,22.0\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polyline points=\"310.0,59.9 320.1,59.9 320.1,70.0\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2\"/><polyline points=\"320.1,22.0 320.1,32.1 310.0,32.1\" fill=\"none\" stroke=\"#B9470B\" stroke-width=\"2\"/><text x=\"358.0\" y=\"92.0\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">C</text><polygon points=\"70.0,180.4 166.0,180.4 190.0,132.4 94.0,132.4\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text x=\"130.0\" y=\"202.4\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">D</text><polygon points=\"298.0,192.4 334.0,144.4 298.0,132.4 262.0,144.4\" fill=\"#D3E8F0\" stroke=\"#13212B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text x=\"298.0\" y=\"214.4\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B6884\" font-weight=\"700\">E</text></svg>",
+       "alt": "Five four-sided shapes labeled A, B, C, D and E. Small squares mark the right angles."
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "q": "A triangle can be named by its largest angle.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "90"
+       },
+       "label": "a",
+       "prompt": "A triangle has angles of 35° and 55°. How many degrees is the third angle?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "90",
+         "90°"
+        ],
+        "no": [
+         "80",
+         "100",
+         "270",
+         "20"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "An acute triangle",
+         "A right triangle",
+         "An obtuse triangle"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "What kind of triangle is the one in part a?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "An acute triangle",
+         "A right triangle",
+         "An obtuse triangle"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "Another triangle has angles of 25° and 40°. What kind of triangle is it?"
+      }
+     ],
+     "a": [
+      "a) The three angles of a triangle add to 180°: 180 − 35 − 55 = 90",
+      "b) A triangle with a 90° angle is a right triangle.",
+      "c) 180 − 25 − 40 = 115. An angle of more than 90° is obtuse, so it is an obtuse triangle.",
+      "Answer: a) 90°, b) a right triangle, c) an obtuse triangle"
+     ],
+     "skill": "shape-classify",
+     "hint": "Find the angle that is missing first. Then look at the biggest of the three.",
+     "min": 3
+    },
+    {
+     "id": "d3",
+     "q": "Shape families. A shape can belong to more than one family.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "Every square is a rectangle.",
+         "Every rectangle is a square.",
+         "Every square is a rhombus.",
+         "Every parallelogram is a rectangle.",
+         "Every rectangle is a parallelogram."
+        ],
+        "correct": [
+         0,
+         2,
+         4
+        ]
+       },
+       "label": "a",
+       "prompt": "Which sentences are always true? Pick every one that fits."
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Square only",
+         "Rhombus only",
+         "Square and rectangle only",
+         "Square, rectangle, rhombus and parallelogram"
+        ],
+        "correct": 3
+       },
+       "label": "b",
+       "prompt": "A shape has four equal sides and four right angles. Which names fit it?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "A trapezoid",
+         "A parallelogram",
+         "A rhombus",
+         "A rectangle"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "A four-sided shape has exactly one pair of parallel sides. What is it called?"
+      }
+     ],
+     "a": [
+      "A rectangle is any four-sided shape with four right angles. A rhombus is any four-sided shape with four equal sides. A parallelogram is any four-sided shape with two pairs of parallel sides.",
+      "a) A square has four right angles, so it is a rectangle. It has four equal sides, so it is a rhombus. A rectangle has two pairs of parallel sides, so it is a parallelogram. A long rectangle is not a square, and a slanted parallelogram is not a rectangle.",
+      "b) Four equal sides and four right angles make a square, and a square is also a rectangle, a rhombus and a parallelogram.",
+      "c) Exactly one pair of parallel sides makes a trapezoid.",
+      "Answer: a) the first, third and fifth sentences, b) square, rectangle, rhombus and parallelogram, c) a trapezoid"
+     ],
+     "skill": "shape-family",
+     "hint": "For each sentence, try to draw a shape that breaks it. If you can draw one, the sentence is not always true.",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "Charts and data",
+   "desc": "Read the title and the labels before you read the numbers. Check every statement against the numbers.",
+   "items": [
+    {
+     "id": "e1",
+     "q": "The bar chart shows how many people visited a town library on each day from Monday to Friday of one week.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "85"
+       },
+       "label": "a",
+       "prompt": "How many more people visited on Friday than on Tuesday?",
+       "unit": "people",
+       "tests": {
+        "ok": [
+         "85"
+        ],
+        "no": [
+         "275",
+         "95",
+         "60",
+         "40"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "630"
+       },
+       "label": "b",
+       "prompt": "How many people visited in the five days in all?",
+       "unit": "people",
+       "tests": {
+        "ok": [
+         "630"
+        ],
+        "no": [
+         "535",
+         "620",
+         "180",
+         "450"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Friday had more visitors than Monday and Tuesday together.",
+         "Wednesday had 45 more visitors than Thursday.",
+         "Every day had more than 100 visitors.",
+         "Tuesday had twice as many visitors as Thursday."
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Which sentence does the chart support?"
+      }
+     ],
+     "a": [
+      "a) 180 − 95 = 85",
+      "b) 120 + 95 + 140 + 95 + 180 = 630",
+      "c) Wednesday had 140 and Thursday had 95, and 140 − 95 = 45, so that sentence is true. Monday and Tuesday together had 215, which is more than Friday's 180. Tuesday and Thursday had 95 each, which is under 100 and is the same number, not twice as many.",
+      "Answer: a) 85, b) 630, c) Wednesday had 45 more visitors than Thursday"
+     ],
+     "skill": "data-read",
+     "hint": "Read the number on each bar you need before you do anything with it.",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" width=\"360\" height=\"256\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"256\" rx=\"12\" fill=\"#FFFFFF\"/><text x=\"120\" y=\"40.8\" font-size=\"18.0\" text-anchor=\"end\" fill=\"#13212B\">Mon</text><rect x=\"132\" y=\"23.0\" width=\"105.3\" height=\"26\" rx=\"5\" fill=\"#1B6884\"/><text x=\"229.3\" y=\"42.0\" font-size=\"17.0\" text-anchor=\"end\" fill=\"#FFFFFF\" font-weight=\"700\">120</text><text x=\"120\" y=\"86.8\" font-size=\"18.0\" text-anchor=\"end\" fill=\"#13212B\">Tue</text><rect x=\"132\" y=\"69.0\" width=\"83.4\" height=\"26\" rx=\"5\" fill=\"#1B6884\"/><text x=\"207.4\" y=\"88.0\" font-size=\"17.0\" text-anchor=\"end\" fill=\"#FFFFFF\" font-weight=\"700\">95</text><text x=\"120\" y=\"132.8\" font-size=\"18.0\" text-anchor=\"end\" fill=\"#13212B\">Wed</text><rect x=\"132\" y=\"115.0\" width=\"122.9\" height=\"26\" rx=\"5\" fill=\"#1B6884\"/><text x=\"246.9\" y=\"134.0\" font-size=\"17.0\" text-anchor=\"end\" fill=\"#FFFFFF\" font-weight=\"700\">140</text><text x=\"120\" y=\"178.8\" font-size=\"18.0\" text-anchor=\"end\" fill=\"#13212B\">Thu</text><rect x=\"132\" y=\"161.0\" width=\"83.4\" height=\"26\" rx=\"5\" fill=\"#1B6884\"/><text x=\"207.4\" y=\"180.0\" font-size=\"17.0\" text-anchor=\"end\" fill=\"#FFFFFF\" font-weight=\"700\">95</text><text x=\"120\" y=\"224.8\" font-size=\"18.0\" text-anchor=\"end\" fill=\"#13212B\">Fri</text><rect x=\"132\" y=\"207.0\" width=\"158.0\" height=\"26\" rx=\"5\" fill=\"#1B6884\"/><text x=\"282.0\" y=\"226.0\" font-size=\"17.0\" text-anchor=\"end\" fill=\"#FFFFFF\" font-weight=\"700\">180</text></svg>",
+       "alt": "A bar chart named Library visitors each day. Monday 120, Tuesday 95, Wednesday 140, Thursday 95, Friday 180.",
+       "label": "Library visitors each day"
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "q": "Two classes wrote down how many books they read each month.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Sept",
+         "Oct",
+         "Nov",
+         "Dec"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "In which month did Class A read more books than Class B?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "8"
+       },
+       "label": "b",
+       "prompt": "Over the four months, how many more books did Class B read than Class A?",
+       "unit": "books",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "6",
+         "126",
+         "118",
+         "244"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "A bar chart with two bars side by side for each month",
+         "A bar chart with one bar for each class's total over the four months",
+         "A list of the months",
+         "A chart of Class A only"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "The classes want one chart that shows both classes for every month. Which chart fits best?"
+      }
+     ],
+     "a": [
+      "a) Compare month by month: 24 and 30, 31 and 27, 28 and 28, 35 and 41. Class A is ahead only in October.",
+      "b) Class A: 24 + 31 + 28 + 35 = 118",
+      "Class B: 30 + 27 + 28 + 41 = 126",
+      "126 − 118 = 8",
+      "c) Two bars side by side for each month let you compare the classes month by month. It is called a double bar chart. One bar for each class's total would hide the months.",
+      "Answer: a) October, b) 8, c) a bar chart with two bars side by side for each month"
+     ],
+     "skill": "data-compare",
+     "hint": "Go across the table one month at a time, with one finger on each class.",
+     "min": 4,
+     "table": {
+      "head": [
+       "Month",
+       "Sept",
+       "Oct",
+       "Nov",
+       "Dec"
+      ],
+      "rows": [
+       [
+        "Class A",
+        "24",
+        "31",
+        "28",
+        "35"
+       ],
+       [
+        "Class B",
+        "30",
+        "27",
+        "28",
+        "41"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "e3",
+     "q": "A class wants to find out how students get to school. They ask 24 students and write down one word for each: walk, bus, bike or car.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "How many students in the whole school take the bus to school every day?",
+         "Why do some students like to walk?",
+         "Which way of getting to school is used by the most students they asked?",
+         "How many minutes does the bus ride take?"
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "Which question can their data answer?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "b",
+       "prompt": "9 students walk, 8 take the bus and 3 ride a bike. The rest come by car. How many come by car?",
+       "unit": "students",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "20",
+         "5",
+         "44",
+         "3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "The number of bus riders this year",
+         "The number of bus riders in each of the last five years",
+         "The names and the home streets of all of this year's bus riders",
+         "The number of seats on one bus"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Next they want to know whether more students ride the bus now than in past years. Which data do they need to collect?"
+      }
+     ],
+     "a": [
+      "a) Their data is one way of travel for each of the 24 students they asked, so it can show which way those students use most. It says nothing about the rest of the school, about reasons or about minutes.",
+      "b) 9 + 8 + 3 = 20",
+      "24 − 20 = 4",
+      "c) To see a change over the years, they need the number of bus riders for each year. This year's number alone has nothing to be compared with.",
+      "Answer: a) which way is used by the most students they asked, b) 4, c) the number of bus riders in each of the last five years"
+     ],
+     "skill": "data-question",
+     "hint": "What exactly did they write down for each student? What can that tell them, and what can it not?",
+     "min": 3
+    },
+    {
+     "id": "e4",
+     "q": "Five friends picked berries. The table shows how many pounds each friend picked. They put all the berries together and share them equally.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3"
+       },
+       "label": "a",
+       "prompt": "How many pounds of berries are there in all?",
+       "unit": "pounds",
+       "tests": {
+        "ok": [
+         "3"
+        ],
+        "no": [
+         "2 1/2",
+         "5",
+         "2",
+         "3 1/2"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/5",
+        "form": "fraction",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "How many pounds does each friend get after the sharing? Type a fraction.",
+       "unit": "pound",
+       "tests": {
+        "ok": [
+         "3/5"
+        ],
+        "no": [
+         "5/3",
+         "1/2",
+         "3/4",
+         "1 2/3"
+        ],
+        "nudge": [
+         "0.6",
+         "6/10"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Less than before",
+         "The same as before",
+         "More than before"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "One friend picked 1/2 pound. After the sharing, does that friend have more, less or the same?"
+      }
+     ],
+     "a": [
+      "a) 1/4 + 1/2 + 1/2 + 3/4 + 1 = 3",
+      "b) 3 pounds shared equally among 5 friends is 3 ÷ 5 = 3/5",
+      "c) 1/2 = 5/10 and 3/5 = 6/10, so that friend has more than before.",
+      "Answer: a) 3, b) 3/5, c) more than before"
+     ],
+     "skill": "equal-share",
+     "hint": "How many pounds are there altogether? How many friends share them?",
+     "min": 4,
+     "table": {
+      "rows": [
+       [
+        "1/4",
+        "1/2",
+        "1/2",
+        "3/4",
+        "1"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Units",
+   "desc": "Going from a small unit to a bigger unit gives a smaller number. Know how many small units make one big unit: 12 inches in a foot, 1,000 grams in a kilogram, 1,000 milliliters in a liter, 60 minutes in an hour.",
+   "items": [
+    {
+     "id": "f1",
+     "q": "Fill in the missing number. Type a mixed number or a decimal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "7/2"
+       },
+       "label": "a",
+       "prompt": "42 inches = ? feet",
+       "unit": "feet",
+       "show": "3 1/2",
+       "tests": {
+        "ok": [
+         "3 1/2",
+         "3.5"
+        ],
+        "no": [
+         "504",
+         "4",
+         "3.6",
+         "30"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5/2"
+       },
+       "label": "b",
+       "prompt": "2,500 grams = ? kilograms",
+       "unit": "kilograms",
+       "show": "2.5",
+       "tests": {
+        "ok": [
+         "2.5",
+         "2 1/2"
+        ],
+        "no": [
+         "25",
+         "250",
+         "2500000",
+         "0.25"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "9/4"
+       },
+       "label": "c",
+       "prompt": "135 minutes = ? hours",
+       "unit": "hours",
+       "show": "2 1/4",
+       "tests": {
+        "ok": [
+         "2 1/4",
+         "2.25",
+         "2 15/60"
+        ],
+        "no": [
+         "2.35",
+         "1.35",
+         "8100",
+         "2.15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 12 inches make 1 foot: 42 ÷ 12 = 3 6/12 = 3 1/2",
+      "b) 1,000 grams make 1 kilogram: 2500 ÷ 1000 = 2.5",
+      "c) 60 minutes make 1 hour: 135 = 60 + 60 + 15, and 15 minutes is 1/4 of an hour, so it is 2 1/4 hours.",
+      "Answer: a) 3 1/2, b) 2.5, c) 2 1/4"
+     ],
+     "skill": "conv-up",
+     "hint": "How many of the small unit make one of the big unit? Will your answer be a bigger number or a smaller one?",
+     "min": 3
+    },
+    {
+     "id": "f2",
+     "q": "A painter has 3 liters of paint. Each door needs 450 milliliters of paint.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3000"
+       },
+       "label": "a",
+       "prompt": "How many milliliters of paint does the painter have?",
+       "unit": "milliliters",
+       "tests": {
+        "ok": [
+         "3000"
+        ],
+        "no": [
+         "300",
+         "30",
+         "3450",
+         "30000"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "b",
+       "prompt": "How many whole doors can the painter paint?",
+       "unit": "doors",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "7",
+         "0",
+         "66",
+         "5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.3"
+       },
+       "label": "c",
+       "prompt": "How many liters of paint are left over? Type a decimal.",
+       "unit": "liters",
+       "tests": {
+        "ok": [
+         "0.3",
+         "0.30",
+         ".3"
+        ],
+        "no": [
+         "300",
+         "3",
+         "0.03",
+         "0.45"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 3 × 1000 = 3000",
+      "b) 6 × 450 = 2700 and 7 × 450 = 3150. 3150 is more than 3000, so the painter can paint 6 doors.",
+      "c) 3000 − 2700 = 300 milliliters are left, and 300 ÷ 1000 = 0.3",
+      "Answer: a) 3000, b) 6, c) 0.3"
+     ],
+     "skill": "meas-word",
+     "hint": "Put both amounts in the same unit before you compare them.",
+     "min": 5
+    }
+   ]
+  }
+ ],
+ "note": "A check-up, mostly on topics you have not been asked about here before. It shows what to teach next, so a miss here is useful. Work each one on your pad and try your best."
+}

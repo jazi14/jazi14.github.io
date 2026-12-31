@@ -1,0 +1,825 @@
+{
+ "schema": 1,
+ "id": "CK-2026-12-31",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Check-up: big numbers, decimals and fractions",
+ "instructions": "Work every problem on your pad first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 5/6 and a mixed number like 1 2/3.",
+ "skills": {
+  "big-numbers": "Reading, writing and comparing big numbers",
+  "add-sub-multi": "Adding and subtracting big numbers",
+  "place-value-dec": "Place value on both sides of the decimal point",
+  "dec-read": "Reading and writing decimals to thousandths",
+  "dec-compare": "Comparing decimals",
+  "round-dec": "Rounding decimals",
+  "frac-equiv": "Equal fractions",
+  "frac-compare": "Comparing fractions with different bottom numbers",
+  "frac-as-div": "A fraction as a division"
+ },
+ "sections": [
+  {
+   "name": "Big numbers",
+   "desc": "Read a big number in groups of three digits, starting from the left. Line the places up before you add or subtract.",
+   "items": [
+    {
+     "id": "a1",
+     "q": "Write each number in digits. Type it without commas.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "406952"
+       },
+       "label": "a",
+       "prompt": "four hundred six thousand, nine hundred fifty-two",
+       "tests": {
+        "ok": [
+         "406952",
+         "406,952"
+        ],
+        "no": [
+         "4006952",
+         "46952",
+         "406925",
+         "400600952"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "730805"
+       },
+       "label": "b",
+       "prompt": "700,000 + 30,000 + 800 + 5",
+       "tests": {
+        "ok": [
+         "730805"
+        ],
+        "no": [
+         "7385",
+         "738005",
+         "730850",
+         "73805"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "60000"
+       },
+       "label": "c",
+       "prompt": "In 562,418, what is the value of the digit 6? Type the whole value as a number, like 500.",
+       "tests": {
+        "ok": [
+         "60000"
+        ],
+        "no": [
+         "6",
+         "6000",
+         "600000",
+         "60"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Four hundred six thousand is 406 in the thousands group. Nine hundred fifty-two is 952 in the ones group: 406,952.",
+      "b) 7 hundred thousands, 3 ten thousands, 0 thousands, 8 hundreds, 0 tens, 5 ones: 730,805.",
+      "c) The 6 is in the ten thousands place, so it is worth 60,000.",
+      "Answer: a) 406952, b) 730805, c) 60000"
+     ],
+     "skill": "big-numbers",
+     "hint": "Say the number out loud in two groups: the thousands group, then the ones group. Does every place have a digit?",
+     "min": 3
+    },
+    {
+     "id": "a2",
+     "q": "Four towns counted their people. Avon has 318,609. Brook has 381,069. Cedar has 318,960. Dale has 308,996.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Avon",
+         "Brook",
+         "Cedar",
+         "Dale"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "Which town has the most people?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Dale, Cedar, Avon, Brook",
+         "Dale, Avon, Cedar, Brook",
+         "Avon, Cedar, Dale, Brook",
+         "Brook, Cedar, Avon, Dale"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Which list goes from the fewest people to the most?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         ">",
+         "<",
+         "="
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Which sign makes this true? 318,960 ? 318,906"
+      }
+     ],
+     "a": [
+      "Compare from the left, one place at a time.",
+      "a) Brook has 3 hundred thousands and 8 ten thousands. The others have 1 or 0 ten thousands, so Brook has the most.",
+      "b) Dale has 0 ten thousands, so it is the smallest. Avon and Cedar both start 318. Then Avon has 6 hundreds and Cedar has 9 hundreds, so Avon comes before Cedar. Brook is last.",
+      "c) Both have 318 thousands and 9 hundreds. Then 6 tens is more than 0 tens, so 318,960 is greater.",
+      "Answer: a) Brook, b) Dale, Avon, Cedar, Brook, c) >"
+     ],
+     "skill": "big-numbers",
+     "hint": "Write the four numbers under each other with the places lined up. Where is the first place that differs?",
+     "min": 3
+    },
+    {
+     "id": "a3",
+     "q": "A stadium sold 48,675 tickets on Saturday and 53,948 tickets on Sunday.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "102623"
+       },
+       "label": "a",
+       "prompt": "How many tickets is that in all? Type it without commas.",
+       "unit": "tickets",
+       "tests": {
+        "ok": [
+         "102623"
+        ],
+        "no": [
+         "91513",
+         "101613",
+         "102613",
+         "92623"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5273"
+       },
+       "label": "b",
+       "prompt": "How many more tickets were sold on Sunday than on Saturday?",
+       "unit": "tickets",
+       "tests": {
+        "ok": [
+         "5273"
+        ],
+        "no": [
+         "15273",
+         "5333",
+         "5373",
+         "4273"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "62594"
+       },
+       "label": "c",
+       "prompt": "The stadium wants to sell 250,000 tickets this season. It has sold 187,406 so far. How many more does it need to sell?",
+       "unit": "tickets",
+       "tests": {
+        "ok": [
+         "62594"
+        ],
+        "no": [
+         "63594",
+         "62604",
+         "137406",
+         "72594"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 48675 + 53948 = 102623",
+      "b) 53948 − 48675 = 5273",
+      "c) 250000 − 187406 = 62594",
+      "Check c) by adding back: 187406 + 62594 = 250000",
+      "Answer: a) 102623, b) 5273, c) 62594"
+     ],
+     "skill": "add-sub-multi",
+     "hint": "Line the digits up place under place. Check each answer by doing the opposite operation.",
+     "min": 5
+    },
+    {
+     "id": "a4",
+     "q": "In the number 33.33, every digit is a 3, but each 3 is worth a different amount.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "100"
+       },
+       "label": "a",
+       "prompt": "The 3 in the tens place is worth how many times as much as the 3 in the tenths place?",
+       "unit": "times",
+       "tests": {
+        "ok": [
+         "100"
+        ],
+        "no": [
+         "10",
+         "1000",
+         "3",
+         "30"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/10",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "The 3 in the hundredths place is worth what fraction of the 3 in the tenths place? Type a fraction.",
+       "tests": {
+        "ok": [
+         "1/10"
+        ],
+        "no": [
+         "10",
+         "1/100",
+         "3/10",
+         "1/3"
+        ],
+        "nudge": [
+         "0.1"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6.25"
+       },
+       "label": "c",
+       "prompt": "What number is one tenth of 62.5? Type a decimal.",
+       "tests": {
+        "ok": [
+         "6.25"
+        ],
+        "no": [
+         "625",
+         "0.625",
+         "62.05",
+         "6.5"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Each place is worth 10 times the place on its right and one tenth of the place on its left. That stays true across the decimal point.",
+      "a) 3 tens is 30 and 3 tenths is 0.3. Two places apart means 10 times and 10 times again: 100 × 0.3 = 30",
+      "b) 3 hundredths is one tenth of 3 tenths: 0.3 ÷ 10 = 0.03",
+      "c) One tenth of a number moves every digit one place to the right: 62.5 ÷ 10 = 6.25",
+      "Answer: a) 100, b) 1/10, c) 6.25"
+     ],
+     "skill": "place-value-dec",
+     "hint": "Name the place of each 3 you are comparing. How many places apart are they?",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "Decimals",
+   "desc": "After the decimal point the places are tenths, hundredths, thousandths. To compare decimals, line up the decimal points and compare place by place from the left.",
+   "items": [
+    {
+     "id": "b1",
+     "q": "Write each number as a decimal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6.042"
+       },
+       "label": "a",
+       "prompt": "six and forty-two thousandths",
+       "tests": {
+        "ok": [
+         "6.042"
+        ],
+        "no": [
+         "6.42",
+         "6.0042",
+         "642",
+         "6.420"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3.507"
+       },
+       "label": "b",
+       "prompt": "3 + 0.5 + 0.007",
+       "tests": {
+        "ok": [
+         "3.507"
+        ],
+        "no": [
+         "3.57",
+         "3.057",
+         "3.5007",
+         "8.007"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6"
+       },
+       "label": "c",
+       "prompt": "In 8.264, which digit is in the hundredths place? Type one digit.",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "2",
+         "4",
+         "8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Thousandths need three places after the point. Forty-two thousandths is 0.042, so the number is 6.042.",
+      "b) 3 ones, 5 tenths, 0 hundredths, 7 thousandths: 3 + 0.5 + 0.007 = 3.507",
+      "c) After the point come tenths (2), hundredths (6), thousandths (4). The hundredths digit is 6.",
+      "Answer: a) 6.042, b) 3.507, c) 6"
+     ],
+     "skill": "dec-read",
+     "hint": "How many places after the point does the last word of the number name need?",
+     "min": 3
+    },
+    {
+     "id": "b2",
+     "q": "Compare the decimals.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "2.07",
+         "2.068",
+         "They are equal"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Which is greater?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "0.4, 0.45, 0.054, 0.405",
+         "0.054, 0.405, 0.45, 0.4",
+         "0.054, 0.4, 0.405, 0.45",
+         "0.405, 0.054, 0.45, 0.4"
+        ],
+        "correct": 2
+       },
+       "label": "b",
+       "prompt": "Which list goes from least to greatest?"
+      },
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "3.45",
+         "3.405",
+         "3.54",
+         "3.39",
+         "3.499"
+        ],
+        "correct": [
+         0,
+         1,
+         4
+        ]
+       },
+       "label": "c",
+       "prompt": "Which numbers are between 3.4 and 3.5? Pick every one that fits."
+      }
+     ],
+     "a": [
+      "Write every number with the same number of decimal places, then compare.",
+      "a) 2.07 is 2.070, and 70 thousandths is more than 68 thousandths, so 2.07 is greater.",
+      "b) In thousandths: 0.4 is 0.400, 0.45 is 0.450, then 0.405 and 0.054. In order: 0.054, 0.4, 0.405, 0.45.",
+      "c) 3.4 is 3.400 and 3.5 is 3.500. Between them are 3.450, 3.405 and 3.499. 3.54 is more than 3.5, and 3.39 is less than 3.4.",
+      "Answer: a) 2.07, b) 0.054, 0.4, 0.405, 0.45, c) 3.45, 3.405 and 3.499"
+     ],
+     "skill": "dec-compare",
+     "hint": "Give every number the same number of decimal places by writing zeros at the end. What do you see now?",
+     "min": 4
+    },
+    {
+     "id": "b3",
+     "q": "Round each number.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "7.4"
+       },
+       "label": "a",
+       "prompt": "Round 7.386 to the nearest tenth.",
+       "tests": {
+        "ok": [
+         "7.4",
+         "7.40"
+        ],
+        "no": [
+         "7.3",
+         "7.39",
+         "7",
+         "7.5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "7.39"
+       },
+       "label": "b",
+       "prompt": "Round 7.386 to the nearest hundredth.",
+       "tests": {
+        "ok": [
+         "7.39"
+        ],
+        "no": [
+         "7.38",
+         "7.4",
+         "7.386",
+         "7.3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3"
+       },
+       "label": "c",
+       "prompt": "Round 2.96 to the nearest tenth.",
+       "show": "3.0",
+       "tests": {
+        "ok": [
+         "3.0",
+         "3"
+        ],
+        "no": [
+         "2.9",
+         "2.10",
+         "3.1",
+         "2.96"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Look at the digit one place to the right of the place you round to. 5 or more rounds up. Less than 5 stays.",
+      "a) The tenths digit is 3 and the next digit is 8, so the tenths go up: 7.4",
+      "b) The hundredths digit is 8 and the next digit is 6, so the hundredths go up: 7.39",
+      "c) The tenths digit is 9 and the next digit is 6, so the tenths go up. 9 tenths and 1 more tenth make a whole: 3.0",
+      "Answer: a) 7.4, b) 7.39, c) 3.0"
+     ],
+     "skill": "round-dec",
+     "hint": "Which digit decides whether the place you keep goes up or stays?",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "Fractions",
+   "desc": "Equal fractions name the same amount with different numbers. A fraction also means a division: the top number divided by the bottom number.",
+   "items": [
+    {
+     "id": "c1",
+     "q": "Equal fractions.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "15"
+       },
+       "label": "a",
+       "prompt": "3/4 = ?/20. What number replaces the question mark?",
+       "tests": {
+        "ok": [
+         "15"
+        ],
+        "no": [
+         "19",
+         "12",
+         "5",
+         "60"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5"
+       },
+       "label": "b",
+       "prompt": "18/30 = 3/?. What number replaces the question mark?",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "15",
+         "6",
+         "10",
+         "90"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "6/8",
+         "4/6",
+         "10/15",
+         "20/30",
+         "12/13"
+        ],
+        "correct": [
+         1,
+         2,
+         3
+        ]
+       },
+       "label": "c",
+       "prompt": "Which fractions are equal to 2/3? Pick every one that fits."
+      }
+     ],
+     "a": [
+      "Multiply or divide the top and the bottom by the same number.",
+      "a) 4 × 5 = 20, so the top is 3 × 5 = 15",
+      "b) 18 ÷ 6 = 3, so the bottom is 30 ÷ 6 = 5",
+      "c) 4/6, 10/15 and 20/30 all simplify to 2/3. 6/8 simplifies to 3/4, and 12/13 cannot be simplified.",
+      "Answer: a) 15, b) 5, c) 4/6, 10/15 and 20/30"
+     ],
+     "skill": "frac-equiv",
+     "hint": "What was done to the bottom number to get the new bottom number? What must happen to the top?",
+     "min": 3
+    },
+    {
+     "id": "c2",
+     "q": "Compare the fractions. In each part the fractions are parts of wholes of the same size.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "3/5",
+         "4/7",
+         "They are equal"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Which is greater?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "4/9",
+         "6/11",
+         "They are equal"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Which is greater?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "2/3, 5/6, 7/12",
+         "7/12, 5/6, 2/3",
+         "5/6, 2/3, 7/12",
+         "7/12, 2/3, 5/6"
+        ],
+        "correct": 3
+       },
+       "label": "c",
+       "prompt": "Which list goes from least to greatest?"
+      }
+     ],
+     "a": [
+      "a) Use the bottom number 35: 3/5 = 21/35 and 4/7 = 20/35. 21 parts is more than 20 parts, so 3/5 is greater.",
+      "b) Half of 9 is 4 and a half, so 4/9 is less than one half. Half of 11 is 5 and a half, so 6/11 is more than one half. 6/11 is greater.",
+      "c) Use the bottom number 12: 2/3 = 8/12 and 5/6 = 10/12. In order: 7/12, 8/12, 10/12, which is 7/12, 2/3, 5/6.",
+      "Answer: a) 3/5, b) 6/11, c) 7/12, 2/3, 5/6"
+     ],
+     "skill": "frac-compare",
+     "hint": "Can you write both fractions with the same bottom number, or compare each one with a half?",
+     "min": 4
+    },
+    {
+     "id": "c3",
+     "q": "Sharing equally.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4/5",
+        "form": "fraction",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "5 friends share 4 pizzas of the same size equally. How much pizza does each friend get? Type a fraction.",
+       "unit": "of a pizza",
+       "tests": {
+        "ok": [
+         "4/5"
+        ],
+        "no": [
+         "5/4",
+         "1 1/4",
+         "1/5",
+         "1/4"
+        ],
+        "nudge": [
+         "0.8",
+         "8/10"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3 2/5",
+        "form": "mixed"
+       },
+       "label": "b",
+       "prompt": "Write 17 ÷ 5 as a mixed number.",
+       "tests": {
+        "ok": [
+         "3 2/5"
+        ],
+        "no": [
+         "3 2/17",
+         "5 2/3",
+         "3",
+         "2 3/5"
+        ],
+        "nudge": [
+         "17/5",
+         "3.4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4"
+       },
+       "label": "c",
+       "prompt": "29 ÷ 6 lies between two whole numbers that are next to each other. Type the smaller one.",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "5",
+         "6",
+         "29",
+         "3"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 4 pizzas shared by 5 people is 4 ÷ 5 = 4/5",
+      "b) 5 goes into 17 three times, with 2 left over. The 2 left over is shared by 5: 17 ÷ 5 = 3 2/5",
+      "c) 6 × 4 = 24 and 6 × 5 = 30. 29 is between them, so 29 ÷ 6 is between 4 and 5.",
+      "Answer: a) 4/5, b) 3 2/5, c) 4"
+     ],
+     "skill": "frac-as-div",
+     "hint": "Picture the sharing. What does each person get from one whole? Then from all of them?",
+     "min": 4
+    },
+    {
+     "id": "c4",
+     "q": "A 5-meter rope is cut into 8 pieces of equal length.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5/8",
+        "form": "fraction",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "How many meters long is each piece? Type a fraction.",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "5/8"
+        ],
+        "no": [
+         "8/5",
+         "1 3/5",
+         "3/8",
+         "1/8"
+        ],
+        "nudge": [
+         "0.625",
+         "10/16"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Shorter than half a meter",
+         "Longer than half a meter",
+         "Exactly half a meter"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Is each piece longer than half a meter or shorter?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2 1/4",
+        "form": "mixed"
+       },
+       "label": "c",
+       "prompt": "Another rope is 9 meters long and is cut into 4 pieces of equal length. How many meters long is each piece? Type a mixed number.",
+       "unit": "meters",
+       "tests": {
+        "ok": [
+         "2 1/4"
+        ],
+        "no": [
+         "4/9",
+         "2 1/9",
+         "2",
+         "1/4"
+        ],
+        "nudge": [
+         "9/4",
+         "2.25"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 5 meters cut into 8 equal pieces is 5 ÷ 8 = 5/8",
+      "b) One half is 4/8, and 5/8 is more than 4/8, so each piece is longer than half a meter.",
+      "c) 9 ÷ 4 = 2 1/4",
+      "Answer: a) 5/8, b) longer than half a meter, c) 2 1/4"
+     ],
+     "skill": "frac-as-div",
+     "hint": "Which number is being cut up, and how many pieces are there? Which one goes on top?",
+     "min": 4
+    }
+   ]
+  }
+ ],
+ "note": "A check-up, mostly on topics you have not been asked about here before. It shows what to teach next, so a miss here is useful. Work each one on your pad and try your best."
+}
