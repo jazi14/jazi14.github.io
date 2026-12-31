@@ -1,0 +1,932 @@
+{
+ "schema": 1,
+ "id": "CU-2026-12-31",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Revision, counting, a check, then practice from Lessons 37 and 38",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "par-all": "Find every angle at parallel lines",
+  "frac-mult-compare": "Bigger or smaller without multiplying",
+  "count-multiply": "Count with a tree and multiply the choices",
+  "frac-mult-apply": "Fraction products in word problems",
+  "par-apply": "Parallel lines in real jobs",
+  "remainders": "Division with remainders in word problems"
+ },
+ "sections": [
+  {
+   "name": "Revision",
+   "desc": "Angles at parallel lines come in two sizes. A factor less than 1 makes a product smaller; a factor more than 1 makes it bigger.",
+   "items": [
+    {
+     "id": "v1",
+     "q": "Lines m and n are parallel. Find the angles marked a, b and c.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "64",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "a =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "64"
+        ],
+        "no": [
+         "116",
+         "26"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "116",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "b =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "116"
+        ],
+        "no": [
+         "64",
+         "244"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "64",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "c =",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "64"
+        ],
+        "no": [
+         "116",
+         "26"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 116° angle is upper left at the bottom crossing.",
+      "a) a is lower left at the top crossing. Its corresponding angle, lower left at the bottom crossing, makes a straight line with the 116° angle: 180 − 116 = 64. So a = 64°.",
+      "b) b is lower right at the top crossing. Its corresponding angle, lower right at the bottom crossing, is across from the 116° angle, so b = 116°.",
+      "c) c is upper right at the bottom crossing. It makes a straight line with the 116° angle: 180 − 116 = 64. So c = 64°.",
+      "Answers: a = 64°, b = 116°, c = 64°"
+     ],
+     "skill": "par-all",
+     "hint": "Every angle here is one of two sizes. Find a corner that links each letter to the given angle.",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><polygon points=\"400,89 410,95 400,101\" fill=\"#13212B\"/><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><polygon points=\"400,199 410,205 400,211\" fill=\"#13212B\"/><line x1=\"289.5\" y1=\"28\" x2=\"170.5\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"303.5\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"185.2\" y=\"182.2\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">116°</text><text x=\"228.0\" y=\"119.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">a</text><text x=\"274.8\" y=\"129.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">b</text><text x=\"232.0\" y=\"193.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">c</text></svg>",
+       "alt": "Two parallel lines m and n cut by a transversal t. Marked angles: 116° at the lower crossing, upper left, a at the upper crossing, lower left, b at the upper crossing, lower right, c at the lower crossing, upper right."
+      }
+     ]
+    },
+    {
+     "id": "v2",
+     "q": "Choose the sign that makes each statement true. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "7/8 × 4/9 ___ 4/9"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "2 1/3 × 5/11 ___ 5/11"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "4/4 × 3/7 ___ 3/7"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 2
+       },
+       "label": "d",
+       "prompt": "3/4 × 5/9 ___ 5/9 × 3/4"
+      }
+     ],
+     "a": [
+      "a) 7/8 is less than 1, so 7/8 × 4/9 is less than 4/9.",
+      "b) 2 1/3 is greater than 1, so 2 1/3 × 5/11 is greater than 5/11.",
+      "c) 4/4 = 1, so 4/4 × 3/7 is equal to 3/7.",
+      "d) Both sides have the same two factors in a different order, so they are equal.",
+      "Answers: less than, greater than, equal, equal"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "For a to c, compare the other factor with 1. For d, look at the factors on each side.",
+     "min": 2
+    }
+   ]
+  },
+  {
+   "name": "Counting",
+   "desc": "Each place makes its own choice. When a color or digit may be used again, every place has all the choices. Multiply.",
+   "items": [
+    {
+     "id": "n1",
+     "q": "A gym locker has a lock with 2 dials. Each dial shows one of the digits 1, 2 or 3. A setting is one digit on the first dial and one digit on the second dial, and the two digits may be the same. How many different settings can the lock show?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "9",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "6",
+         "5",
+         "3"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The first dial has 3 choices.",
+      "For each of them, the second dial has 3 choices, because a digit may be used again.",
+      "3 × 3 = 9",
+      "Answer: 9"
+     ],
+     "skill": "count-multiply",
+     "hint": "List the settings that start with 1. How many are there? Does the same happen for 2 and for 3?",
+     "min": 2
+    },
+    {
+     "id": "n2",
+     "q": "A flag has 3 stripes: top, middle and bottom. Each stripe is painted red, white or green. Two stripes may have the same color, and all three may be the same color. How many different flags can be made?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "27",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "27"
+        ],
+        "no": [
+         "9",
+         "6",
+         "18"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The top stripe has 3 choices.",
+      "For each one, the middle stripe has 3 choices: 3 × 3 = 9.",
+      "For each of those 9, the bottom stripe has 3 choices: 9 × 3 = 27",
+      "Answer: 27"
+     ],
+     "skill": "count-multiply",
+     "hint": "How many flags are there for just the top two stripes? What does the bottom stripe do to each of them?",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "Check: back from Lesson 37",
+   "desc": "You got this right yesterday. Get the new version right on the first try and it is yours.",
+   "items": [
+    {
+     "id": "k1",
+     "q": "On sports day the school may use 9/10 of the town field. The races will take 5/12 of the school's part. A town rule says races may cover no more than 7/18 of the whole field.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/8",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of the whole field would the races cover? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "3/8"
+        ],
+        "no": [
+         "5/12",
+         "14/22",
+         "7/11"
+        ],
+        "nudge": [
+         "9/24",
+         "45/120"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, the plan follows the rule",
+         "No, the plan breaks the rule"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Does the plan follow the rule?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "The races would cover 3/8 of the whole field. 3/8 = 27/72 and 7/18 = 28/72, so 3/8 is less than 7/18. The plan follows the rule.",
+        "look": "Names 3/8 and 7/18, compares them over one bottom number (such as 72), and states the decision."
+       },
+       "label": "c",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) 9/10 × 5/12: cancel 5 into 10 (leaves 1 and 2) and 3 into 9 and 12 (leaves 3 and 4): 3/2 × 1/4 = 3/8",
+      "Check: 9/10 × 5/12 = 45/120 = 3/8",
+      "b) 3/8 = 27/72 and 7/18 = 28/72. 27 is less than 28, so the races stay under the limit.",
+      "Answer: 3/8; yes, the plan follows the rule"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "The races take a fraction of a fraction of the field. Find that first, then put it and the limit over one bottom number.",
+     "min": 6,
+     "from": "L037/q34",
+     "round": 5,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  },
+  {
+   "name": "Check each plan",
+   "desc": "Find what each corner needs. Then take one plan at a time: its corner, what that corner needs, what the plan gives.",
+   "items": [
+    {
+     "id": "p1",
+     "q": "A new road n must be parallel to an old road m. A rail line crosses both roads. For n to be parallel to m, the rail line must meet n at 128° in the lower right corner and at 128° in the upper left corner.\nPlan A gives 128° in the upper left corner.\nPlan B gives 128° in the lower right corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, it matches",
+         "No, it does not match"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Plan A gives 128° in the upper left corner. The upper left corner needs 128°. Does Plan A match?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, it matches",
+         "No, it does not match"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Plan B gives 128° in the lower right corner. The lower right corner needs 128°. Does Plan B match?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "Which plan makes n parallel to m?"
+      }
+     ],
+     "a": [
+      "a) Upper left needs 128°, Plan A gives 128°: a match.",
+      "b) Lower right needs 128°, Plan B gives 128°: a match.",
+      "c) Both plans match the corner they use.",
+      "Answer: Both plans"
+     ],
+     "skill": "par-apply",
+     "hint": "Check one plan at a time: the corner it uses, what that corner needs, what the plan gives.",
+     "min": 2
+    },
+    {
+     "id": "p2",
+     "q": "A new fence rail n must be parallel to rail m. A diagonal brace crosses both rails. For n to be parallel to m, the brace must meet n at 35° in the upper right corner and at 145° in the lower right corner.\nPlan A gives 145° in the upper right corner.\nPlan B gives 35° in the lower right corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, it matches",
+         "No, it does not match"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "Which corner does Plan A use, and what does that corner need? Does Plan A match?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, it matches",
+         "No, it does not match"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Which corner does Plan B use, and what does that corner need? Does Plan B match?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 3
+       },
+       "label": "c",
+       "prompt": "Which plan makes n parallel to m?"
+      }
+     ],
+     "a": [
+      "a) Plan A uses the upper right corner, which needs 35°. Plan A gives 145°: no match.",
+      "b) Plan B uses the lower right corner, which needs 145°. Plan B gives 35°: no match.",
+      "c) Neither plan gives the angle its corner needs.",
+      "Answer: Neither plan"
+     ],
+     "skill": "par-apply",
+     "hint": "Match the corner name first. A plan can use the right number in the wrong corner.",
+     "min": 2
+    },
+    {
+     "id": "e16",
+     "q": "Oak Avenue is line m. A bus lane, line t, crosses it with a 66° angle in the lower left corner, as shown. The city wants a new avenue, line n, parallel to Oak Avenue. Two plans are drawn.\nPlan A: the bus lane meets the new avenue at 114° in the upper left corner.\nPlan B: the bus lane meets the new avenue at 66° in the upper right corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "114",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "If n is parallel to m, what should the upper left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "114"
+        ],
+        "no": [
+         "66",
+         "24"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "66",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "If n is parallel to m, what should the upper right corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "66"
+        ],
+        "no": [
+         "114",
+         "24"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "Which plan makes the new avenue parallel to Oak Avenue?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "If n is parallel to m, the upper left corner at n is 180 − 66 = 114° and the upper right corner at n is 66°. Plan A has 114° in the upper left corner, so it is parallel. Plan B has 66° in the upper right corner, so it is parallel too. Both plans work.",
+        "look": "Names 114° for the upper left and 66° for the upper right, and checks each plan against its own corner."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) At m, the upper left corner makes a straight line with the 66° lower left corner: 180 − 66 = 114. The upper left corner at n matches it: 114°",
+      "b) At m, the upper right corner is across from the 66° lower left corner, so it is 66°. The upper right corner at n matches it: 66°",
+      "c) Plan A gives 114° in the upper left corner, which needs 114°: a match. Plan B gives 66° in the upper right corner, which needs 66°: a match.",
+      "Decision: Both plans, because each gives the angle its own corner needs."
+     ],
+     "skill": "par-apply",
+     "hint": "Work out what each corner at n must measure for parallel lines, then check each plan on its own.",
+     "min": 8,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"284.3\" y1=\"28\" x2=\"175.7\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"298.3\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"226.0\" y=\"119.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">66°</text></svg>",
+       "alt": "Oak Avenue m and a planned avenue n, not marked parallel, cut by a bus lane t. 66° at the top crossing, lower left."
+      }
+     ],
+     "from": "L038/q16",
+     "round": 4,
+     "tag": "Back from Lesson 38"
+    }
+   ]
+  },
+  {
+   "name": "A reason with the numbers",
+   "desc": "A reason a checker can test names both totals and the difference, then the decision.",
+   "items": [
+    {
+     "id": "w1",
+     "q": "Lena worked out that a scarf costs $27 at Shop A and $32 at Shop B. Shop A is $5 cheaper.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Shop A.",
+         "Shop A is cheaper.",
+         "Shop A charges $27 and Shop B charges $32, so Shop A costs $5 less. Buy the scarf at Shop A.",
+         "$5."
+        ],
+        "correct": 2
+       },
+       "prompt": "Which reason names both prices and the difference?"
+      }
+     ],
+     "a": [
+      "A reason a checker can test names both prices ($27 and $32) and the difference ($5), then says the decision.",
+      "Answer: Shop A charges $27 and Shop B charges $32, so Shop A costs $5 less. Buy the scarf at Shop A."
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "What would a checker need to see to test this reason?",
+     "min": 1
+    },
+    {
+     "id": "e35",
+     "q": "Two shops sell the same bike helmet. The original price is $40 at both shops.\nShop A: the price is cut to 7/8 of the original price. Today you pay only 5/7 of that sale price.\nShop B: the price is cut to 5/6 of the original price. Today you pay only 3/5 of that sale price.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5/8",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of the original price do you pay at Shop A? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "5/8"
+        ],
+        "no": [
+         "12/15",
+         "4/5",
+         "35/40"
+        ],
+        "nudge": [
+         "35/56"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/2",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "What fraction of the original price do you pay at Shop B? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "1/2"
+        ],
+        "no": [
+         "8/11"
+        ],
+        "nudge": [
+         "15/30"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "How many dollars less does the cheaper shop charge?",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "25",
+         "20"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Shop A",
+         "Shop B",
+         "Either one, the prices are the same"
+        ],
+        "correct": 1
+       },
+       "label": "d",
+       "prompt": "Where should you buy the helmet?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "Shop A charges 5/8 of $40, which is $25. Shop B charges 1/2 of $40, which is $20. Shop B costs $5 less, so buy the helmet at Shop B.",
+        "look": "Names both final prices ($25 and $20) and the $5 difference."
+       },
+       "label": "e",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) 7/8 × 5/7 = 35/56 = 5/8",
+      "b) 5/6 × 3/5 = 15/30 = 1/2",
+      "c) 5/8 × 40 = 25 and 1/2 × 40 = 20. 25 − 20 = 5",
+      "d) Shop B is cheaper by $5.",
+      "Answer: 5/8, 1/2, $5, Shop B"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Each shop takes a fraction of a fraction of the price. Then find each price in dollars before you compare.",
+     "min": 10,
+     "from": "L037/q35",
+     "round": 1,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  },
+  {
+   "name": "Full groups and the ones left",
+   "desc": "Divide to find the full groups. Take the full groups away from the total: what is left goes in one more group, and that last group holds only them.",
+   "items": [
+    {
+     "id": "m1",
+     "q": "A shop packs 160 pencils in packs of 14. 11 full packs hold 11 × 14 = 154 pencils.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "integer"
+       },
+       "prompt": "How many pencils are left over after the 11 full packs?",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "14",
+         "11",
+         "154"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "160 − 154 = 6",
+      "Answer: 6"
+     ],
+     "skill": "remainders",
+     "hint": "Take the pencils in the full packs away from all the pencils.",
+     "min": 1
+    },
+    {
+     "id": "m4",
+     "q": "Ravi works out a bus problem. 130 children go to a match, and each bus holds 24 children. He writes: 6 × 24 = 144, so 6 buses are needed, and 144 − 130 = 14, so the last bus carries 14 children.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Ravi is right: the last bus carries 14 children.",
+         "6 buses is right, but 14 is the number of empty seats. 5 full buses carry 120 children, so the last bus carries 130 − 120 = 10 children.",
+         "Only 5 buses are needed, and the last bus carries 10 children.",
+         "7 buses are needed, and the last bus carries 14 children."
+        ],
+        "correct": 1
+       },
+       "prompt": "Which is right?"
+      }
+     ],
+     "a": [
+      "5 × 24 = 120 and 6 × 24 = 144, so 5 buses are full and a 6th bus is needed.",
+      "The last bus carries the children left after the full buses: 130 − 120 = 10",
+      "144 − 130 = 14 counts the empty seats on the last bus, not the children on it.",
+      "Answer: 6 buses, and the last bus carries 10 children."
+     ],
+     "skill": "remainders",
+     "hint": "Who rides the last bus: the children left after the full buses, or the empty seats?",
+     "min": 2
+    },
+    {
+     "id": "m2",
+     "q": "Mia has 95 stickers. A sheet holds 8 stickers.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "11",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many sheets can she fill completely?",
+       "tests": {
+        "ok": [
+         "11"
+        ],
+        "no": [
+         "12",
+         "7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "7",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many stickers are left over?",
+       "tests": {
+        "ok": [
+         "7"
+        ],
+        "no": [
+         "1",
+         "8",
+         "11"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "11 × 8 = 88 and 12 × 8 = 96, which is more than 95, so 11 full sheets.",
+      "95 − 88 = 7",
+      "Answers: 11, 7"
+     ],
+     "skill": "remainders",
+     "hint": "Which multiple of 8 is the biggest one that is not more than 95?",
+     "min": 2
+    },
+    {
+     "id": "m3",
+     "q": "A library has 158 books to pack. A box holds 14 books. The boxes are filled one at a time.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "11",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many boxes are completely full?",
+       "tests": {
+        "ok": [
+         "11"
+        ],
+        "no": [
+         "12",
+         "4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "4",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many books go in the last box?",
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "14",
+         "10",
+         "11"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "12",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "How many boxes are needed for all the books?",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "11",
+         "13"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "158 ÷ 14: 11 × 14 = 154, and 158 − 154 = 4",
+      "a) 11 full boxes",
+      "b) The 4 books left over go in one more box: 4 books in the last box.",
+      "c) 11 + 1 = 12 boxes",
+      "Answers: 11, 4, 12"
+     ],
+     "skill": "remainders",
+     "hint": "Find the full boxes first. Do the books left over still need a box?",
+     "min": 3
+    },
+    {
+     "id": "m5",
+     "q": "212 people wait for a ferry. Each trip carries 25 people. The ferry fills up on every trip until the last one.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "9",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many trips does the ferry make so that everyone crosses?",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "8",
+         "12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "12",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many people are on the last trip?",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "13",
+         "25",
+         "8",
+         "9"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "212 ÷ 25: 8 × 25 = 200, and 212 − 200 = 12",
+      "a) 8 full trips and one more for the 12 left: 9 trips",
+      "b) The last trip carries the 12 left over.",
+      "Answers: 9, 12"
+     ],
+     "skill": "remainders",
+     "hint": "How many full trips are there? Who is still waiting after them?",
+     "min": 3
+    },
+    {
+     "id": "m6",
+     "q": "A summer camp has 263 campers. Each tent sleeps 8 campers. The tents are filled one at a time.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "33",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many tents are needed so every camper has a place?",
+       "tests": {
+        "ok": [
+         "33"
+        ],
+        "no": [
+         "32",
+         "7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "7",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many campers sleep in the last tent?",
+       "tests": {
+        "ok": [
+         "7"
+        ],
+        "no": [
+         "1",
+         "8",
+         "32"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "263 ÷ 8: 32 × 8 = 256, and 263 − 256 = 7",
+      "a) 32 full tents and one more for the 7 left: 33 tents",
+      "b) The last tent holds the 7 campers left over.",
+      "Answers: 33, 7"
+     ],
+     "skill": "remainders",
+     "hint": "Who is left after the full tents?",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}
