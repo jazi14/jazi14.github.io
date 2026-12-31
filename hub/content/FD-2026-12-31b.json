@@ -1,0 +1,681 @@
+{
+ "schema": 1,
+ "id": "FD-2026-12-31b",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Core",
+ "title": "Learn and practice: tenths and hundredths",
+ "instructions": "Go through the idea card first. Then work every problem on your pad and show each step. Type your answer and press Check. You get two tries on each question. Type a decimal with a point, like 2.6.",
+ "skills": {
+  "tenths-hundredths": "Tenths and hundredths as fractions and decimals"
+ },
+ "sections": [
+  {
+   "name": "Tenths and hundredths",
+   "desc": "One tenth is ten hundredths. To add tenths and hundredths, turn the tenths into hundredths first. In a decimal, the first place after the point is tenths and the second is hundredths.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Picture a square like the one in the first picture, but with 5 whole columns shaded. 5/10 = ?/100. Type the top number.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "50"
+       },
+       "tests": {
+        "ok": [
+         "50"
+        ],
+        "no": [
+         "5",
+         "500"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Each column holds 10 small boxes. 5 columns hold 5 × 10 = 50 boxes.",
+      "Answer: 50"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "How many small boxes are in one column?",
+     "min": 1
+    },
+    {
+     "id": "t2",
+     "q": "Picture a square like the one in the second picture, but with 3 whole columns and 4 more small boxes shaded. How many small boxes are shaded in all? Type the number of small boxes.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "34"
+       },
+       "tests": {
+        "ok": [
+         "34"
+        ],
+        "no": [
+         "7",
+         "43",
+         "304"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "3 columns are 30 small boxes. 30 + 4 = 34 small boxes, which is 34 hundredths.",
+      "Answer: 34"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "First say how many small boxes the 3 whole columns hold.",
+     "min": 1
+    },
+    {
+     "id": "t3",
+     "q": "Like the third picture: look at the decimal 0.59. Which digit is in the tenths place?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5"
+       },
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "9",
+         "0",
+         "59"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The first place after the point is the tenths place. In 0.59 that digit is 5.",
+      "Answer: 5"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "Which place comes first after the point?",
+     "min": 1
+    },
+    {
+     "id": "t4",
+     "q": "Like the table: write 9/100 as a decimal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.09",
+        "form": "decimal"
+       },
+       "tests": {
+        "ok": [
+         "0.09",
+         ".09"
+        ],
+        "no": [
+         "0.9",
+         "0.009",
+         "9"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9 hundredths has no tenths, so a 0 holds the tenths place.",
+      "Answer: 0.09"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "How many tenths are there? Which digit goes in the tenths place?",
+     "min": 1
+    },
+    {
+     "id": "d1",
+     "q": "Change tenths and hundredths. Type the missing number.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "40"
+       },
+       "label": "a",
+       "prompt": "4/10 = ?/100",
+       "tests": {
+        "ok": [
+         "40"
+        ],
+        "no": [
+         "4",
+         "400"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "80"
+       },
+       "label": "b",
+       "prompt": "8/10 = ?/100",
+       "tests": {
+        "ok": [
+         "80"
+        ],
+        "no": [
+         "8",
+         "800"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "9"
+       },
+       "label": "c",
+       "prompt": "90/100 = ?/10",
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "90",
+         "900"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 4 tenths is 4 × 10 = 40 hundredths.",
+      "b) 8 tenths is 8 × 10 = 80 hundredths.",
+      "c) 90 hundredths fill 9 whole columns, which is 9 tenths.",
+      "Answer: a) 40, b) 80, c) 9"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "One tenth is the same amount as how many hundredths?",
+     "min": 2
+    },
+    {
+     "id": "d2",
+     "q": "Write each fraction as a decimal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.43",
+        "form": "decimal"
+       },
+       "label": "a",
+       "prompt": "43/100. Type a decimal.",
+       "tests": {
+        "ok": [
+         "0.43"
+        ],
+        "no": [
+         "4.3",
+         "43",
+         "0.043"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.5",
+        "form": "decimal"
+       },
+       "label": "b",
+       "prompt": "5/10. Type a decimal.",
+       "tests": {
+        "ok": [
+         "0.5",
+         "0.50",
+         ".5"
+        ],
+        "no": [
+         "0.05",
+         "5",
+         "5.10"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.03",
+        "form": "decimal"
+       },
+       "label": "c",
+       "prompt": "3/100. Type a decimal.",
+       "tests": {
+        "ok": [
+         "0.03"
+        ],
+        "no": [
+         "0.3",
+         "0.003",
+         "3"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 43 hundredths is 4 tenths and 3 hundredths: 0.43.",
+      "b) 5 tenths: 0.5.",
+      "c) 3 hundredths has no tenths, so a 0 holds the tenths place: 0.03.",
+      "Answer: a) 0.43, b) 0.5, c) 0.03"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "Say each one in words first: how many tenths, and how many hundredths?",
+     "min": 3
+    },
+    {
+     "id": "d3",
+     "q": "Write each decimal as a fraction with 100 on the bottom. Type the top number.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "61"
+       },
+       "label": "a",
+       "prompt": "0.61 = ?/100",
+       "tests": {
+        "ok": [
+         "61"
+        ],
+        "no": [
+         "6",
+         "610"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "30"
+       },
+       "label": "b",
+       "prompt": "0.3 = ?/100",
+       "tests": {
+        "ok": [
+         "30"
+        ],
+        "no": [
+         "3",
+         "300"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "8"
+       },
+       "label": "c",
+       "prompt": "0.08 = ?/100",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "80",
+         "800"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 0.61 is 6 tenths and 1 hundredth: 60 + 1 = 61 hundredths.",
+      "b) 0.3 is 3 tenths, and 3 tenths is 30 hundredths.",
+      "c) 0.08 has 0 tenths and 8 hundredths: 8 hundredths.",
+      "Answer: a) 61, b) 30, c) 8"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "Read the tenths digit and the hundredths digit one at a time.",
+     "min": 3
+    },
+    {
+     "id": "d4",
+     "q": "Work out 8/10 + 11/100 on your pad.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "91"
+       },
+       "label": "a",
+       "prompt": "8/10 + 11/100 = ?/100. Type the top number.",
+       "tests": {
+        "ok": [
+         "91"
+        ],
+        "no": [
+         "19",
+         "811"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.91",
+        "form": "decimal"
+       },
+       "label": "b",
+       "prompt": "Now write that sum as a decimal.",
+       "tests": {
+        "ok": [
+         "0.91"
+        ],
+        "no": [
+         "9.1",
+         "91",
+         "0.19"
+        ],
+        "nudge": [
+         "91/100"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 8/10 = 80/100. Then 80/100 + 11/100 = 91/100.",
+      "b) 91/100 = 0.91",
+      "Answer: a) 91, b) 0.91"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "The two fractions do not have the same bottom number yet. Which one do you change?",
+     "min": 3
+    },
+    {
+     "id": "d5",
+     "q": "Add. Type each sum as a decimal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.56",
+        "form": "decimal"
+       },
+       "label": "a",
+       "prompt": "5/10 + 6/100",
+       "tests": {
+        "ok": [
+         "0.56"
+        ],
+        "no": [
+         "0.11",
+         "5.6",
+         "56"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.24",
+        "form": "decimal"
+       },
+       "label": "b",
+       "prompt": "14/100 + 1/10",
+       "tests": {
+        "ok": [
+         "0.24"
+        ],
+        "no": [
+         "0.15",
+         "1.5",
+         "24"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.72",
+        "form": "decimal"
+       },
+       "label": "c",
+       "prompt": "4/10 + 32/100",
+       "tests": {
+        "ok": [
+         "0.72"
+        ],
+        "no": [
+         "0.36",
+         "7.2",
+         "72"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 50/100 + 6/100 = 56/100 = 0.56",
+      "b) 14/100 + 10/100 = 24/100 = 0.24",
+      "c) 40/100 + 32/100 = 72/100 = 0.72",
+      "Answer: a) 0.56, b) 0.24, c) 0.72"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "Turn the tenths into hundredths on your pad before you add.",
+     "min": 4
+    },
+    {
+     "id": "d6",
+     "q": "Leo says: \"1/10 + 5/100 = 6/100, because 1 + 5 = 6.\" Check his work on your pad.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Add the bottom numbers too",
+         "Change 5/100 into 5/10",
+         "Change 1/10 into 10/100",
+         "Nothing. Leo is right."
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "What should Leo have done first?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.15",
+        "form": "decimal"
+       },
+       "label": "b",
+       "prompt": "Type the right sum as a decimal.",
+       "tests": {
+        "ok": [
+         "0.15"
+        ],
+        "no": [
+         "0.06",
+         "0.6",
+         "1.5",
+         "15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) The pieces are not the same size. 1 tenth is 10 hundredths, so first change 1/10 into 10/100.",
+      "b) 10/100 + 5/100 = 15/100 = 0.15",
+      "Answer: a) change 1/10 into 10/100, b) 0.15"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "Are a tenth and a hundredth the same size of piece?",
+     "min": 3
+    },
+    {
+     "id": "d7",
+     "q": "Zoe walks 3/10 of a mile to the park. Then she walks 38/100 of a mile to the library. She gets a badge when she has walked 1 whole mile, which is 100 hundredths of a mile.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.68",
+        "form": "decimal"
+       },
+       "label": "a",
+       "prompt": "How far has she walked in all? Type a decimal.",
+       "unit": "mile",
+       "tests": {
+        "ok": [
+         "0.68"
+        ],
+        "no": [
+         "0.41",
+         "6.8",
+         "68"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "32"
+       },
+       "label": "b",
+       "prompt": "How many more hundredths of a mile must she walk to get the badge? Type the number of hundredths.",
+       "tests": {
+        "ok": [
+         "32"
+        ],
+        "no": [
+         "68",
+         "42",
+         "22"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "0.32",
+        "form": "decimal"
+       },
+       "label": "c",
+       "prompt": "Write the distance she still has to walk as a decimal.",
+       "unit": "mile",
+       "tests": {
+        "ok": [
+         "0.32"
+        ],
+        "no": [
+         "0.68",
+         "3.2",
+         "32"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 3/10 = 30/100. Then 30/100 + 38/100 = 68/100 = 0.68 of a mile.",
+      "b) 100 hundredths − 68 hundredths = 32 hundredths.",
+      "c) 32/100 = 0.32 of a mile.",
+      "Answer: a) 0.68, b) 32, c) 0.32"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "Write every amount in hundredths of a mile.",
+     "min": 6
+    },
+    {
+     "id": "d8",
+     "q": "Work out 9/10 + 35/100 on your pad. The sum is more than 1 whole. Put the whole in the ones place.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "125"
+       },
+       "label": "a",
+       "prompt": "9/10 + 35/100 = ?/100. Type the top number.",
+       "tests": {
+        "ok": [
+         "125"
+        ],
+        "no": [
+         "44",
+         "935",
+         "25"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1.25",
+        "form": "decimal"
+       },
+       "label": "b",
+       "prompt": "Now write that sum as a decimal.",
+       "tests": {
+        "ok": [
+         "1.25"
+        ],
+        "no": [
+         "0.125",
+         "12.5",
+         "125",
+         "0.44"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 9/10 = 90/100. Then 90/100 + 35/100 = 125/100.",
+      "b) 125 hundredths is 100 hundredths and 25 more. 100 hundredths is 1 whole, so the sum is 1.25.",
+      "Answer: a) 125, b) 1.25"
+     ],
+     "skill": "tenths-hundredths",
+     "hint": "How many hundredths make 1 whole? What is left after that?",
+     "min": 3
+    }
+   ],
+   "learn": {
+    "title": "Tenths and hundredths",
+    "where": [
+     "Money works this way. A dime is one tenth of a dollar and a penny is one hundredth of a dollar, and 10 pennies make 1 dime. A price such as $0.79 means 79 hundredths of a dollar.",
+     "A meter stick works the same way: 1 centimeter is one hundredth of a meter, and 10 centimeters is one tenth of a meter. Race times and many measurements are written in tenths and hundredths."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 288\" width=\"360\" height=\"288\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"288\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"80.0\" y=\"16.0\" width=\"200\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"80.0\" y=\"16.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"80.0\" y=\"36.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"80.0\" y=\"56.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"80.0\" y=\"76.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"80.0\" y=\"96.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"80.0\" y=\"116.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"80.0\" y=\"136.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"80.0\" y=\"156.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"80.0\" y=\"176.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"80.0\" y=\"196.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"100.0\" y=\"16.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"100.0\" y=\"36.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"100.0\" y=\"56.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"100.0\" y=\"76.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"100.0\" y=\"96.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"100.0\" y=\"116.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"100.0\" y=\"136.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"100.0\" y=\"156.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"100.0\" y=\"176.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><rect x=\"100.0\" y=\"196.0\" width=\"20.0\" height=\"20.0\" fill=\"#D3E8F0\"/><line x1=\"100.0\" y1=\"16\" x2=\"100.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"120.0\" y1=\"16\" x2=\"120.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"140.0\" y1=\"16\" x2=\"140.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"160.0\" y1=\"16\" x2=\"160.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"180.0\" y1=\"16\" x2=\"180.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"200.0\" y1=\"16\" x2=\"200.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"220.0\" y1=\"16\" x2=\"220.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"240.0\" y1=\"16\" x2=\"240.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"260.0\" y1=\"16\" x2=\"260.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"36.0\" x2=\"280.0\" y2=\"36.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"56.0\" x2=\"280.0\" y2=\"56.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"76.0\" x2=\"280.0\" y2=\"76.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"96.0\" x2=\"280.0\" y2=\"96.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"116.0\" x2=\"280.0\" y2=\"116.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"136.0\" x2=\"280.0\" y2=\"136.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"156.0\" x2=\"280.0\" y2=\"156.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"176.0\" x2=\"280.0\" y2=\"176.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"196.0\" x2=\"280.0\" y2=\"196.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"80.0\" y=\"16.0\" width=\"200\" height=\"200\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"147.5\" y=\"250.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"147.5\" y=\"271.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">10</text><line x1=\"135.5\" y1=\"253.9\" x2=\"159.6\" y2=\"253.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/><text x=\"167.8\" y=\"261.1\" font-size=\"24.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"207.3\" y=\"250.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">20</text><text x=\"207.3\" y=\"271.1\" font-size=\"18.7\" text-anchor=\"middle\" fill=\"#13212B\">100</text><line x1=\"190.0\" y1=\"253.9\" x2=\"224.5\" y2=\"253.9\" stroke=\"#13212B\" stroke-width=\"1.7\"/></svg>",
+      "alt": "A square cut into 100 small boxes, in 10 columns of 10. 2 whole columns are shaded.",
+      "text": "The square is one whole, and 100 hundredths make 1 whole. Each column is one tenth, and each small box is one hundredth. One column holds 10 boxes, so 2 tenths is the same amount as 20 hundredths."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 284\" width=\"360\" height=\"284\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"284\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"80.0\" y=\"16.0\" width=\"200\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"80.0\" y=\"16.0\" width=\"20.0\" height=\"200\" fill=\"#D3E8F0\"/><rect x=\"100.0\" y=\"16.0\" width=\"20.0\" height=\"200\" fill=\"#D3E8F0\"/><rect x=\"120.0\" y=\"16.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"120.0\" y=\"36.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"120.0\" y=\"56.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"120.0\" y=\"76.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"120.0\" y=\"96.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"120.0\" y=\"116.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><rect x=\"120.0\" y=\"136.0\" width=\"20.0\" height=\"20.0\" fill=\"#1B6884\"/><line x1=\"100.0\" y1=\"16\" x2=\"100.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"36.0\" x2=\"280.0\" y2=\"36.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"120.0\" y1=\"16\" x2=\"120.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"56.0\" x2=\"280.0\" y2=\"56.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"140.0\" y1=\"16\" x2=\"140.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"76.0\" x2=\"280.0\" y2=\"76.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"160.0\" y1=\"16\" x2=\"160.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"96.0\" x2=\"280.0\" y2=\"96.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"180.0\" y1=\"16\" x2=\"180.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"116.0\" x2=\"280.0\" y2=\"116.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"200.0\" y1=\"16\" x2=\"200.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"136.0\" x2=\"280.0\" y2=\"136.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"220.0\" y1=\"16\" x2=\"220.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"156.0\" x2=\"280.0\" y2=\"156.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"240.0\" y1=\"16\" x2=\"240.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"176.0\" x2=\"280.0\" y2=\"176.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"260.0\" y1=\"16\" x2=\"260.0\" y2=\"216\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"196.0\" x2=\"280.0\" y2=\"196.0\" stroke=\"#9DB2BE\" stroke-width=\"1.5\"/><rect x=\"80.0\" y=\"16.0\" width=\"200\" height=\"200\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"120.5\" y=\"248.1\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">2</text><text x=\"120.5\" y=\"267.4\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">10</text><line x1=\"109.4\" y1=\"251.6\" x2=\"131.6\" y2=\"251.6\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"139.1\" y=\"258.2\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"175.2\" y=\"248.1\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">7</text><text x=\"175.2\" y=\"267.4\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">100</text><line x1=\"159.4\" y1=\"251.6\" x2=\"191.1\" y2=\"251.6\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"198.6\" y=\"258.2\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"234.7\" y=\"248.1\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">27</text><text x=\"234.7\" y=\"267.4\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">100</text><line x1=\"218.9\" y1=\"251.6\" x2=\"250.6\" y2=\"251.6\" stroke=\"#13212B\" stroke-width=\"1.6\"/></svg>",
+      "alt": "A square cut into 100 small boxes. 2 whole columns are shaded light, and 7 more boxes in the next column are shaded dark.",
+      "text": "To add tenths and hundredths, first turn the tenths into hundredths. 2 tenths is 20 hundredths, and 7 more makes 27 hundredths. Add the tops only. The bottom stays 100."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 146\" width=\"360\" height=\"146\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"146\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"40.0\" y=\"20\" width=\"78\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"79.0\" y=\"57.0\" font-size=\"26.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">0</text><text x=\"79.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">ones</text><circle cx=\"133.0\" cy=\"68\" r=\"5\" fill=\"#13212B\"/><rect x=\"148.0\" y=\"20\" width=\"78\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"187.0\" y=\"57.0\" font-size=\"26.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">2</text><text x=\"187.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">tenths</text><rect x=\"242.0\" y=\"20\" width=\"78\" height=\"56\" rx=\"10\" fill=\"#D3E8F0\" stroke=\"#1B6884\" stroke-width=\"2\"/><text x=\"281.0\" y=\"57.0\" font-size=\"26.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">7</text><text x=\"281.0\" y=\"96.0\" font-size=\"13.0\" text-anchor=\"middle\" fill=\"#4E5F69\" font-weight=\"700\">hundredths</text><text x=\"145.6\" y=\"117.9\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">27</text><text x=\"145.6\" y=\"137.2\" font-size=\"17.2\" text-anchor=\"middle\" fill=\"#13212B\">100</text><line x1=\"129.7\" y1=\"121.4\" x2=\"161.4\" y2=\"121.4\" stroke=\"#13212B\" stroke-width=\"1.6\"/><text x=\"168.9\" y=\"128.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">=</text><text x=\"188.3\" y=\"128.0\" font-size=\"22.0\" text-anchor=\"start\" fill=\"#13212B\">0.27</text></svg>",
+      "alt": "Three boxes for the ones, tenths and hundredths places, with a decimal point after the ones: 0 ones, 2 tenths, 7 hundredths.",
+      "text": "A decimal is another way to write tenths and hundredths. The first place after the point is the tenths place. The second place is the hundredths place. So 27 hundredths is written 0.27."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 206\" width=\"360\" height=\"206\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"206\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"50.0\" y=\"14\" width=\"260.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"115.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Fraction</text><text x=\"245.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Decimal</text><rect x=\"50.0\" y=\"48.0\" width=\"260.0\" height=\"46.8\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"115.0\" y=\"70.1\" font-size=\"14.8\" text-anchor=\"middle\" fill=\"#13212B\">7</text><text x=\"115.0\" y=\"86.8\" font-size=\"14.8\" text-anchor=\"middle\" fill=\"#13212B\">10</text><line x1=\"105.4\" y1=\"73.2\" x2=\"124.6\" y2=\"73.2\" stroke=\"#13212B\" stroke-width=\"1.5\"/><text x=\"231.8\" y=\"78.9\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">0.7</text><rect x=\"50.0\" y=\"94.8\" width=\"260.0\" height=\"46.8\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"115.0\" y=\"116.9\" font-size=\"14.8\" text-anchor=\"middle\" fill=\"#13212B\">7</text><text x=\"115.0\" y=\"133.5\" font-size=\"14.8\" text-anchor=\"middle\" fill=\"#13212B\">100</text><line x1=\"101.3\" y1=\"119.9\" x2=\"128.7\" y2=\"119.9\" stroke=\"#13212B\" stroke-width=\"1.5\"/><text x=\"226.5\" y=\"125.6\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">0.07</text><rect x=\"50.0\" y=\"141.5\" width=\"260.0\" height=\"46.8\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"115.0\" y=\"163.6\" font-size=\"14.8\" text-anchor=\"middle\" fill=\"#13212B\">70</text><text x=\"115.0\" y=\"180.3\" font-size=\"14.8\" text-anchor=\"middle\" fill=\"#13212B\">100</text><line x1=\"101.3\" y1=\"166.7\" x2=\"128.7\" y2=\"166.7\" stroke=\"#13212B\" stroke-width=\"1.5\"/><text x=\"226.5\" y=\"172.4\" font-size=\"19.0\" text-anchor=\"start\" fill=\"#13212B\">0.70</text></svg>",
+      "alt": "A table: 7 tenths is 0.7, 7 hundredths is 0.07, and 70 hundredths is 0.70.",
+      "text": "Watch the zeros. 7 hundredths has no tenths, so a 0 holds the tenths place: 0.07. And 0.70 is the same amount as 0.7, because 70 hundredths is 7 tenths."
+     }
+    ],
+    "example": {
+     "q": "Sam has 7 dimes and 4 pennies. What part of a dollar is that, as a fraction and as a decimal?",
+     "steps": [
+      "7 dimes is 7/10 of a dollar. 4 pennies is 4/100 of a dollar.",
+      "Turn the tenths into hundredths: 7/10 = 70/100.",
+      "Add the tops: 70/100 + 4/100 = 74/100.",
+      "Write it as a decimal: 74/100 = 0.74."
+     ],
+     "answer": "74/100 of a dollar, which is $0.74."
+    }
+   }
+  }
+ ],
+ "note": "A short lesson on one new idea. Go through the card first, then do the questions on your pad."
+}
