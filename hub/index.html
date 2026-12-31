@@ -10311,26 +10311,28 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   });
 
   // the connection dropped while the hub was still writing his reply: keep looking until it is there (the hub gives up after 4 minutes)
-  function waitOn(s, j) {
+  function waitOn(s, j, grew) {
     if (adult() || s.why) return;
-    var more = j && j.ok ? !!j.busy : !!s.late;
-    if (more && (s.late || !s.busy) && (s.late || 0) < 64) {
+    var more = j && j.ok ? !!j.busy : !!(s.late || s.lost);      // lost: he asked, and neither the reply nor the list has come back yet
+    if (j && j.ok) s.lost = false;
+    if (more && (s.late || !s.busy) && (!s.late || Date.now() - s.since < 250000)) {
       if (!s.late) { s.late = 0; s.msg = ''; s.offer = null; if (!s.mode) s.mode = 'talk'; waiting(s); }
       s.late++; s.busy = true; setTimeout(function () { load(s); }, 4000);
-    } else if (s.late) { s.late = 0; s.busy = false; }
+    } else if (s.late) { s.late = 0; s.busy = s.lost = false; if (!grew) s.msg = 'That one did not come through. Tap ' + helpWord(s) + ' once more.'; }
   }
   function load(s) {
     if (s.loading) return;
     s.loading = true; s.loadFail = false;
-    call({ action: 'list', lessonId: s.o.lessonId, qid: s.o.qid }).then(function (j) {
-      s.loading = false;
+    Promise.race([call({ action: 'list', lessonId: s.o.lessonId, qid: s.o.qid }), later(15000).then(function () { return { ok: false, error: NET }; })]).then(function (j) {
+      s.loading = false; var grew = false, was = s.late;
       if (j && j.ok) {
-        var grew = !!s.list && (j.list || []).length > s.list.length;
+        grew = !!s.list && (j.list || []).length > s.list.length;
         s.list = j.list || []; s.left = j.left; s.walks = j.walks || []; s.here = j.here || []; s.loadedAt = Date.now();
-        if (grew) { s.msg = ''; s.draft = ''; }                 // the reply that did not come back is here now
+        if (grew) { s.msg = ''; if (s.draft && s.draft === (s.list[s.list.length - 1].his || '')) s.draft = ''; }      // the reply that did not come back is here now
         if (s.late && grew && !(cur === s && panel && !panel.hidden)) s.unread = true;
       } else { s.loadFail = true; if (!s.late) s.msg = (j && j.error) || OOPS; }
-      waitOn(s, j);
+      waitOn(s, j, grew);
+      if (was && s.late && !grew) return;                      // still waiting: nothing on the sheet has changed, so it is not drawn again under his finger
       if (cur === s && !adult() && !s.mode && !s.offer && !s.busy) begin(s);     // he tapped the icon before this came back
       refresh(s);
     });
@@ -11026,7 +11028,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           speak(said, function () { if (s.talk && cur === s && !j.free) whenQuiet(function () { listen(s, false); }); else if (s.talk) { s.talk = false; if (cur === s) paintPanel(); } });
         } else { s.unread = true; s.talk = false; }
       } else {
-        s.msg = (j && j.error) || OOPS; s.draft = text; s.talk = false;
+        s.msg = (j && j.error) || OOPS; s.draft = text; s.talk = false; s.lost = !!j && j.error === NET;
         if (j && typeof j.left === 'number') s.left = j.left;
         if (!j || typeof j.left !== 'number' || j.busy) load(s);                       // the reply may be saved although it never came back: show it, and count it
         if (here && live) live.textContent = s.msg;
