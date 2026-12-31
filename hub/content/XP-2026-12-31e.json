@@ -1,0 +1,193 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-31e",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: cancel before you multiply",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "frac-mult-simplify": "Simplify the product"
+ },
+ "sections": [
+  {
+   "name": "Cancel first",
+   "desc": "A top number and a bottom number that share a factor can cancel, even in different fractions. Cancel everything you can, then multiply.",
+   "items": [
+    {
+     "id": "e1",
+     "q": "Find 2/3 × 9/10 × 5/6. Cancel first. Write your answer in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/2",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "1/2"
+        ],
+        "no": [
+         "16/19",
+         "90"
+        ],
+        "nudge": [
+         "90/180",
+         "45/90"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Cancel 2 with 10 (1 and 5), 9 with 3 (3 and 1), then 5 with 5 and 3 with 6 (1 and 2).",
+      "2/3 × 9/10 × 5/6 = 90/180 = 1/2",
+      "Answer: 1/2"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Find a top number and a bottom number that share a factor. They do not have to be in the same fraction.",
+     "min": 3
+    },
+    {
+     "id": "e2",
+     "q": "Find 4/9 × 3/8 × 6/5. Cancel first. Write your answer in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/5",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "1/5"
+        ],
+        "no": [
+         "13/22",
+         "1/2"
+        ],
+        "nudge": [
+         "72/360",
+         "2/10"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "4 and 8 share 4: 4 becomes 1 and 8 becomes 2. 3 and 9 share 3: 3 becomes 1 and 9 becomes 3.",
+      "The 6 on top cancels with the 3 and the 2 on the bottom. Only 1/5 is left.",
+      "Check: 4/9 × 3/8 × 6/5 = 72/360 = 1/5",
+      "Answer: 1/5"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Start with the 4 and the 8. What is left to cancel after that?",
+     "min": 3
+    },
+    {
+     "id": "e3",
+     "q": "Find 7/12 × 8/21 × 9/2. Cancel first. Write your answer as a whole number or a fraction in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "1"
+        ],
+        "no": [
+         "24/35"
+        ],
+        "nudge": [
+         "504/504",
+         "2/2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7 and 21 share 7: 7 becomes 1 and 21 becomes 3.",
+      "8 and 12 share 4: 8 becomes 2 and 12 becomes 3. The 2 on top and the 2 on the bottom cancel.",
+      "The 9 on top cancels with the two 3s on the bottom. Everything is 1.",
+      "Check: 7/12 × 8/21 × 9/2 = 504/504 = 1",
+      "Answer: 1"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Which bottom number shares a factor with 7? Which share a factor with 8 and with 9?",
+     "min": 3
+    },
+    {
+     "id": "e4",
+     "q": "Find 2/5 × 5/9 × 9/11. Look for factors that cancel before you multiply anything. Write your answer in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/11",
+        "form": "fraction"
+       },
+       "tests": {
+        "ok": [
+         "2/11"
+        ],
+        "no": [
+         "16/25",
+         "1",
+         "1/11"
+        ],
+        "nudge": [
+         "90/495"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The 5 on the bottom cancels with the 5 on top, and the 9 on the bottom cancels with the 9 on top.",
+      "Only the first top, 2, and the last bottom, 11, are left: 2/11",
+      "Check: 2 × 5 × 9 = 90 and 5 × 9 × 11 = 495; 90/495 = 2/11",
+      "Answer: 2/11"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "Each bottom number appears again as a top number in the next fraction. What is left after they cancel?",
+     "min": 3
+    },
+    {
+     "id": "e5",
+     "q": "2/3 of a class sing in the choir. 3/4 of the choir sing at the concert. 4/5 of the singers at the concert wear red.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/5",
+        "form": "fraction"
+       },
+       "prompt": "What fraction of the whole class sing at the concert in red? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "2/5"
+        ],
+        "no": [
+         "9/12",
+         "4/5"
+        ],
+        "nudge": [
+         "24/60"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "4/5 × 3/4 × 2/3: the 4s cancel and the 3s cancel.",
+      "4/5 × 3/4 × 2/3 = 24/60 = 2/5",
+      "Answer: 2/5"
+     ],
+     "skill": "frac-mult-simplify",
+     "hint": "The singers in red are a part of a part of a part. Write the three fractions in a row and cancel.",
+     "min": 3
+    }
+   ]
+  }
+ ]
+}

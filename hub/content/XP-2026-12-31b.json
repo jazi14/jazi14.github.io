@@ -1,0 +1,308 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-31b",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: the part that is left",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "frac-mult-apply": "Fraction products in word problems"
+ },
+ "sections": [
+  {
+   "name": "The part left",
+   "desc": "Take the part away from the whole first. A part of what is left is a part of that smaller amount.",
+   "items": [
+    {
+     "id": "b1",
+     "q": "Sam has a whole cake. He eats 1/5 of it.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4/5",
+        "form": "fraction"
+       },
+       "prompt": "What fraction of the cake is left?",
+       "tests": {
+        "ok": [
+         "4/5"
+        ],
+        "no": [
+         "1/5",
+         "1/4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The whole cake is 5/5. 5/5 − 1/5 = 4/5",
+      "Answer: 4/5"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "The whole cake is one whole. How many fifths is that?",
+     "min": 1
+    },
+    {
+     "id": "b2",
+     "q": "A garden plot is 3/5 of an acre. Rosa plants flowers on 1/3 of the plot and grass on the rest.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/3",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of the plot is grass?",
+       "tests": {
+        "ok": [
+         "2/3"
+        ],
+        "no": [
+         "1/3",
+         "2/5"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/5",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "How many acres are grass? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "2/5"
+        ],
+        "no": [
+         "1/5",
+         "4/15",
+         "2/3"
+        ],
+        "nudge": [
+         "6/15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) Flowers take 1/3, so 2/3 of the plot is grass.",
+      "b) 2/3 of 3/5 acre: 2/3 × 3/5 = 6/15 = 2/5",
+      "Answers: 2/3, 2/5 acre"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "First the part of the plot that is grass. Then take that part of the plot's size.",
+     "min": 3
+    },
+    {
+     "id": "b3",
+     "q": "A rope is 12 m long. Ana cuts off 1/3 of it. Then she cuts off 1/4 of the piece that is left.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How long is the rope after the first cut?",
+       "unit": "m",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "4",
+         "9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How long is the second piece she cuts off?",
+       "unit": "m",
+       "tests": {
+        "ok": [
+         "2"
+        ],
+        "no": [
+         "3",
+         "1"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "6",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "How long is the rope at the end?",
+       "unit": "m",
+       "tests": {
+        "ok": [
+         "6"
+        ],
+        "no": [
+         "5",
+         "7",
+         "4"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 1/3 × 12 = 4 m cut off. 12 − 4 = 8",
+      "b) 1/4 × 8 = 2",
+      "c) 8 − 2 = 6",
+      "Answers: 8 m, 2 m, 6 m"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "The second cut is a part of what is left, not of 12 m.",
+     "min": 3
+    },
+    {
+     "id": "b4",
+     "q": "In a class, 1/4 of the children go home by bus. 2/3 of the other children walk home. The rest are picked up by car.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/2",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of the whole class walk home? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "1/2"
+        ],
+        "no": [
+         "2/3",
+         "1/6",
+         "3/4"
+        ],
+        "nudge": [
+         "6/12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/4",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "What fraction of the whole class are picked up by car? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "1/4"
+        ],
+        "no": [
+         "1/3",
+         "1/12",
+         "1/2"
+        ],
+        "nudge": [
+         "3/12"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) After the bus riders, 3/4 of the class is left. 2/3 of 3/4: 2/3 × 3/4 = 6/12 = 1/2",
+      "b) 1 − 1/4 − 1/2 = 1/4",
+      "Answers: 1/2, 1/4"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "What fraction of the class is left after the bus riders? The walkers are a part of that.",
+     "min": 3
+    },
+    {
+     "id": "b5",
+     "q": "A water tank holds 80 liters when full. On Monday 1/4 of the water is used. On Tuesday 1/2 of what is left is used.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "60",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many liters are left after Monday?",
+       "tests": {
+        "ok": [
+         "60"
+        ],
+        "no": [
+         "20",
+         "40"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "30",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many liters are used on Tuesday?",
+       "tests": {
+        "ok": [
+         "30"
+        ],
+        "no": [
+         "40",
+         "20"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/8",
+        "form": "fraction"
+       },
+       "label": "c",
+       "prompt": "What fraction of the full tank is left after Tuesday? Write it in simplest form.",
+       "tests": {
+        "ok": [
+         "3/8"
+        ],
+        "no": [
+         "30",
+         "1/4",
+         "1/2"
+        ],
+        "nudge": [
+         "30/80"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 1/4 × 80 = 20 used. 80 − 20 = 60",
+      "b) 1/2 × 60 = 30",
+      "c) 60 − 30 = 30 liters left. 30/80 = 3/8",
+      "Answers: 60, 30, 3/8"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Part c asks for a fraction of the full tank.",
+     "min": 4
+    }
+   ]
+  }
+ ]
+}

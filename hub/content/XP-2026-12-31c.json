@@ -1,0 +1,347 @@
+{
+ "schema": 1,
+ "id": "XP-2026-12-31c",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "More practice: powers in stories, count the steps",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "exp-apply": "Powers in word problems"
+ },
+ "sections": [
+  {
+   "name": "Count the steps",
+   "desc": "Start the list at step 0. Each step multiplies by the same number. The number of steps is the power.",
+   "items": [
+    {
+     "id": "c1",
+     "q": "A box holds 6 bags. Each bag holds 6 packets. Each packet holds 6 stickers.",
+     "parts": [
+      {
+       "ans": {
+        "type": "power",
+        "base": "6",
+        "exp": "3"
+       },
+       "label": "a",
+       "prompt": "Write the number of stickers in the box as a power of 6.",
+       "tests": {
+        "ok": [
+         "6^3"
+        ],
+        "no": [
+         "6^2",
+         "3^6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "216",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many stickers are in the box?",
+       "tests": {
+        "ok": [
+         "216"
+        ],
+        "no": [
+         "18",
+         "36"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 6 bags × 6 packets × 6 stickers = 6³",
+      "b) 6 × 6 = 36 packets, and 36 × 6 = 216 stickers",
+      "Answers: 6³, 216"
+     ],
+     "skill": "exp-apply",
+     "hint": "How many packets are in the box? How many stickers are in each packet?",
+     "min": 2
+    },
+    {
+     "id": "c2",
+     "q": "A cube is built from small blocks. It is 4 blocks long, 4 blocks wide and 4 blocks tall.",
+     "parts": [
+      {
+       "ans": {
+        "type": "power",
+        "base": "4",
+        "exp": "3"
+       },
+       "label": "a",
+       "prompt": "Write the number of blocks as a power of 4.",
+       "tests": {
+        "ok": [
+         "4^3"
+        ],
+        "no": [
+         "4^2",
+         "3^4"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "64",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many blocks are in the cube?",
+       "tests": {
+        "ok": [
+         "64"
+        ],
+        "no": [
+         "12",
+         "16"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 4 × 4 × 4 = 4³",
+      "b) 4 × 4 = 16 blocks in one layer, 16 × 4 = 64",
+      "Answers: 4³, 64"
+     ],
+     "skill": "exp-apply",
+     "hint": "How many blocks are in one layer? How many layers are there?",
+     "min": 2
+    },
+    {
+     "id": "c3",
+     "q": "A dish starts with 5 cells at hour 0. The number of cells doubles every hour.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "10",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many cells are there after 1 hour?",
+       "tests": {
+        "ok": [
+         "10"
+        ],
+        "no": [
+         "5",
+         "7"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "40",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many cells are there after 3 hours?",
+       "tests": {
+        "ok": [
+         "40"
+        ],
+        "no": [
+         "20",
+         "80",
+         "30"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Hour 0: 5. Hour 1: 5 × 2 = 10. Hour 2: 10 × 2 = 20. Hour 3: 20 × 2 = 40",
+      "Answers: 10, 40"
+     ],
+     "skill": "exp-apply",
+     "hint": "Make a table that starts with hour 0 and 5 cells.",
+     "min": 2
+    },
+    {
+     "id": "c4",
+     "q": "Before day 1, only Ana knows a story. On day 1, Ana tells it to 3 friends. On day 2, each of them tells it to 3 new friends. Every day, each new listener tells 3 new friends.",
+     "parts": [
+      {
+       "ans": {
+        "type": "power",
+        "base": "3",
+        "exp": "4"
+       },
+       "label": "a",
+       "prompt": "Write the number of new listeners on day 4 as a power of 3.",
+       "tests": {
+        "ok": [
+         "3^4"
+        ],
+        "no": [
+         "3^3",
+         "4^3"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "81",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many new listeners are there on day 4?",
+       "tests": {
+        "ok": [
+         "81"
+        ],
+        "no": [
+         "12",
+         "27",
+         "243"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Day 1: 3. Day 2: 3 × 3 = 9. Day 3: 9 × 3 = 27. Day 4: 27 × 3 = 81",
+      "a) 3 × 3 × 3 × 3 = 3⁴",
+      "b) 81",
+      "Answers: 3⁴, 81"
+     ],
+     "skill": "exp-apply",
+     "hint": "Day 1 is 3, which is one 3. How many 3s are multiplied on day 4?",
+     "min": 3
+    },
+    {
+     "id": "c5",
+     "q": "In a game, level 0 has 1 monster. At each new level the number of monsters triples.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "27",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many monsters are there at level 3?",
+       "tests": {
+        "ok": [
+         "27"
+        ],
+        "no": [
+         "9",
+         "81",
+         "12"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "5",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "At which level are there 243 monsters? Type a level number, not a number of monsters.",
+       "tests": {
+        "ok": [
+         "5"
+        ],
+        "no": [
+         "6",
+         "4",
+         "243"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Level 0: 1. Level 1: 3. Level 2: 9. Level 3: 27. Level 4: 81. Level 5: 243",
+      "a) 27",
+      "b) 243 monsters at level 5.",
+      "Answers: 27, 5"
+     ],
+     "skill": "exp-apply",
+     "hint": "Write level 0 first, then one line for each level. Count the levels, not the lines.",
+     "min": 3
+    },
+    {
+     "id": "c6",
+     "q": "A sheet of paper is 1 layer thick. Each time Omar folds it in half, the number of layers doubles.",
+     "parts": [
+      {
+       "ans": {
+        "type": "power",
+        "base": "2",
+        "exp": "5"
+       },
+       "label": "a",
+       "prompt": "Write the number of layers after 5 folds as a power of 2.",
+       "tests": {
+        "ok": [
+         "2^5"
+        ],
+        "no": [
+         "5^2",
+         "2^6"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "32",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many layers is that?",
+       "tests": {
+        "ok": [
+         "32"
+        ],
+        "no": [
+         "10",
+         "25",
+         "64"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "8",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "How many folds give 256 layers?",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "7",
+         "9",
+         "128"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "After 1 fold: 2 layers. Each fold multiplies by 2.",
+      "a) After 5 folds: 2 × 2 × 2 × 2 × 2 = 2⁵",
+      "b) 32",
+      "c) 2, 4, 8, 16, 32, 64, 128, 256 is 8 doublings, so 8 folds.",
+      "Answers: 2⁵, 32, 8"
+     ],
+     "skill": "exp-apply",
+     "hint": "Make a list: folds on one side, layers on the other, starting with 0 folds and 1 layer.",
+     "min": 4
+    }
+   ]
+  }
+ ]
+}
