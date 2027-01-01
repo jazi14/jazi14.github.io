@@ -1,0 +1,883 @@
+{
+ "schema": 1,
+ "id": "CU-2027-01-01",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Revision, counting, checks, then practice from Lesson 37",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "exp-10": "Powers of 10",
+  "par-eq": "Equations with angles at parallel lines",
+  "count-multiply": "Count with a tree and multiply the choices",
+  "par-apply": "Parallel lines in real jobs",
+  "frac-mult-mixed": "Multiply mixed numbers",
+  "frac-mult-apply": "Fraction products in word problems",
+  "frac-mult-compare": "Bigger or smaller without multiplying"
+ },
+ "sections": [
+  {
+   "name": "Revision",
+   "desc": "A power of 10 is a 1 followed by that many zeros. Alternate and corresponding angles at parallel lines are equal; same-side interior angles add to 180°.",
+   "items": [
+    {
+     "id": "v1",
+     "q": "Each number is written in expanded form with powers of 10. Find its value.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "70053"
+       },
+       "label": "a",
+       "prompt": "7 × 10⁴ + 5 × 10¹ + 3",
+       "tests": {
+        "ok": [
+         "70053",
+         "70,053"
+        ],
+        "no": [
+         "7053",
+         "753",
+         "70530"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "904000"
+       },
+       "label": "b",
+       "prompt": "9 × 10⁵ + 4 × 10³",
+       "tests": {
+        "ok": [
+         "904000",
+         "904,000"
+        ],
+        "no": [
+         "94000",
+         "9400000",
+         "940000"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 7 × 10,000 = 70,000",
+      "5 × 10 = 50",
+      "70,000 + 50 + 3 = 70,053",
+      "b) 9 × 100,000 = 900,000",
+      "4 × 1,000 = 4,000",
+      "900,000 + 4,000 = 904,000",
+      "Answers: a) 70,053, b) 904,000"
+     ],
+     "skill": "exp-10",
+     "hint": "Write each power of 10 as a plain number first. Which places have no digit?",
+     "min": 3
+    },
+    {
+     "id": "v2",
+     "q": "Two alternate interior angles at parallel lines measure (6x − 14)° and (4x + 22)°. A student wrote the equation (6x − 14) + (4x + 22) = 180. Find the mistake, then finish the problem the right way.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "The two angles should be equal, not add to 180°",
+         "The two angles should add to 90°",
+         "The equation is the right kind, but a number is copied wrong",
+         "There is no mistake"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "What is the mistake?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "18",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "x =",
+       "tests": {
+        "ok": [
+         "18"
+        ],
+        "no": [
+         "17.2",
+         "4",
+         "36"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "94",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "Each of the two angles measures",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "94"
+        ],
+        "no": [
+         "86",
+         "18",
+         "76"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Alternate interior angles at parallel lines are equal. They add to 180° only when both are 90°.",
+      "The right equation is 6x − 14 = 4x + 22.",
+      "Take 4x from both sides: 2x − 14 = 22.",
+      "Add 14 to both sides: 2x = 36.",
+      "x = 36 ÷ 2 = 18.",
+      "6 × 18 − 14 = 94 and 4 × 18 + 22 = 94, so both angles are 94°.",
+      "Answer: the angles should be equal; x = 18; each angle is 94°."
+     ],
+     "skill": "par-eq",
+     "hint": "What kind of pair are these two angles, and what is true about that kind of pair?",
+     "min": 7
+    }
+   ]
+  },
+  {
+   "name": "Counting",
+   "desc": "Each place makes its own choice. When a choice may be used again, every place has all the choices. Multiply the numbers of choices.",
+   "items": [
+    {
+     "id": "n1",
+     "q": "A bike lock has 2 dials. Each dial shows the letter A or the letter B. A setting is one letter on the first dial and one letter on the second dial, and the two letters may be the same. List every setting on your pad. How many different settings are there?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "2",
+         "3",
+         "8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "First dial A: AA and AB.",
+      "First dial B: BA and BB.",
+      "2 × 2 = 4",
+      "Answer: 4"
+     ],
+     "skill": "count-multiply",
+     "hint": "Start with every setting whose first letter is A. Does the same happen when the first letter is B?",
+     "min": 2
+    },
+    {
+     "id": "n2",
+     "q": "A suitcase lock has 2 dials. Each dial shows one of the digits 1, 2, 3 or 4. A setting is one digit on the first dial and one digit on the second dial, and the two digits may be the same. How many different settings can the lock show?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "16",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "16"
+        ],
+        "no": [
+         "8",
+         "32",
+         "12",
+         "6"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The first dial has 4 choices.",
+      "For each of them, the second dial has 4 choices, because a digit may be used again.",
+      "4 × 4 = 16",
+      "Answer: 16"
+     ],
+     "skill": "count-multiply",
+     "hint": "How many settings start with 1? Is it the same for each first digit?",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "Check: back from Lesson 38",
+   "desc": "You got this right yesterday. Get the new version right on the first try and it is yours.",
+   "items": [
+    {
+     "id": "k1",
+     "q": "Bay Road is line m. A cycle path, line t, crosses it with a 58° angle in the upper right corner, as shown. The town wants a new road, line n, parallel to Bay Road. Two plans are drawn.\nPlan A: the cycle path meets the new road at 58° in the lower right corner.\nPlan B: the cycle path meets the new road at 122° in the upper left corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "122",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "If n is parallel to m, what should the lower right corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "122"
+        ],
+        "no": [
+         "58",
+         "32"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "122",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "If n is parallel to m, what should the upper left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "122"
+        ],
+        "no": [
+         "58",
+         "32"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Which plan makes the new road parallel to Bay Road?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "If n is parallel to m, the lower right corner at n is 180 − 58 = 122° and the upper left corner at n is also 122°. Plan A has 58° in the lower right corner, not 122°, so it is not parallel. Plan B has 122° in the upper left corner, so it is parallel.",
+        "look": "Names 122° for both corners and checks each plan against its own corner."
+       },
+       "label": "d",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) At m, the lower right corner makes a straight line with the 58° upper right corner: 180 − 58 = 122. The lower right corner at n matches it: 122°",
+      "b) At m, the upper left corner is across from the lower right corner, so it is 122° too. The upper left corner at n matches it: 122°",
+      "c) Plan A gives 58° in the lower right corner, which needs 122°: no match. Plan B gives 122° in the upper left corner, which needs 122°: a match.",
+      "Decision: Plan B, because only its angle matches what its own corner needs."
+     ],
+     "skill": "par-apply",
+     "hint": "Work out what each corner at n must measure for parallel lines, then check each plan against its own corner.",
+     "min": 5,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"306.2\" y1=\"28\" x2=\"153.8\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"320.2\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"309.8\" y=\"75.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">58°</text></svg>",
+       "alt": "Bay Road m and a planned road n, not marked parallel, cut by a cycle path t. 58° at the top crossing, upper right."
+      }
+     ],
+     "from": "L038/q16",
+     "round": 5,
+     "tag": "Back from Lesson 38"
+    }
+   ]
+  },
+  {
+   "name": "Skill check: Multiply mixed numbers",
+   "desc": "Change each mixed number to an improper fraction, cancel, multiply, then write the answer as a whole number or a mixed number in simplest form.",
+   "items": [
+    {
+     "id": "s1",
+     "q": "Multiply 1 5/9 × 2 4/7. Write your answer as a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "4"
+        ],
+        "no": [
+         "2 20/63",
+         "4 1/7",
+         "3 5/7"
+        ],
+        "nudge": [
+         "252/63",
+         "36/9"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "1 5/9 = 14/9 and 2 4/7 = 18/7",
+      "Cancel 7 from 14 and 7, and 9 from 18 and 9: 2/1 × 2/1",
+      "2/1 × 2/1 = 4/1 = 4",
+      "Answer: 4"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Change each mixed number to a fraction first. Which tops and bottoms share a factor?",
+     "min": 3
+    },
+    {
+     "id": "s2",
+     "q": "Multiply 1 1/8 × 2 4/9. Write your answer as a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2 3/4",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "2 3/4"
+        ],
+        "no": [
+         "2 4/72",
+         "2 1/18",
+         "2 1/4"
+        ],
+        "nudge": [
+         "11/4",
+         "198/72",
+         "2 54/72"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "1 1/8 = 9/8 and 2 4/9 = 22/9",
+      "Cancel 9 from 9 and 9, and 2 from 22 and 8: 1/4 × 11/1",
+      "1/4 × 11/1 = 11/4 = 2 3/4",
+      "Answer: 2 3/4"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Change each mixed number to a fraction first. Which tops and bottoms share a factor?",
+     "min": 3
+    },
+    {
+     "id": "s3",
+     "q": "Multiply 1 7/9 × 2 5/8. Write your answer as a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4 2/3",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "4 2/3"
+        ],
+        "no": [
+         "2 35/72",
+         "4 1/3",
+         "4 1/2"
+        ],
+        "nudge": [
+         "14/3",
+         "336/72",
+         "4 48/72"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "1 7/9 = 16/9 and 2 5/8 = 21/8",
+      "Cancel 8 from 16 and 8, and 3 from 21 and 9: 2/3 × 7/1",
+      "2/3 × 7/1 = 14/3 = 4 2/3",
+      "Answer: 4 2/3"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Change each mixed number to a fraction first. Which tops and bottoms share a factor?",
+     "min": 3
+    },
+    {
+     "id": "s4",
+     "q": "Multiply 1 1/6 × 4 5/7. Write your answer as a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "5 1/2",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "5 1/2"
+        ],
+        "no": [
+         "4 5/42",
+         "5 1/3",
+         "4 1/2"
+        ],
+        "nudge": [
+         "11/2",
+         "231/42",
+         "5 21/42"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "1 1/6 = 7/6 and 4 5/7 = 33/7",
+      "Cancel 7 from 7 and 7, and 3 from 33 and 6: 1/2 × 11/1",
+      "1/2 × 11/1 = 11/2 = 5 1/2",
+      "Answer: 5 1/2"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Change each mixed number to a fraction first. Which tops and bottoms share a factor?",
+     "min": 3
+    },
+    {
+     "id": "s5",
+     "q": "Multiply 1 1/9 × 2 5/8. Write your answer as a whole number or a mixed number in simplest form.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2 11/12",
+        "form": "mixed"
+       },
+       "tests": {
+        "ok": [
+         "2 11/12"
+        ],
+        "no": [
+         "2 5/72",
+         "3 1/12",
+         "2 1/2"
+        ],
+        "nudge": [
+         "35/12",
+         "210/72",
+         "2 66/72"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "1 1/9 = 10/9 and 2 5/8 = 21/8",
+      "Cancel 2 from 10 and 8, and 3 from 21 and 9: 5/3 × 7/4",
+      "5/3 × 7/4 = 35/12 = 2 11/12",
+      "Answer: 2 11/12"
+     ],
+     "skill": "frac-mult-mixed",
+     "hint": "Change each mixed number to a fraction first. Which tops and bottoms share a factor?",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "name": "A fraction of the price, then dollars",
+   "desc": "When a question asks what fraction of the price you pay, multiply the two fractions and write one fraction. Find dollars only when a question asks for dollars. A reason names both prices and the difference.",
+   "items": [
+    {
+     "id": "b1",
+     "q": "A coat's price is cut to 5/9 of the original price. Today you pay only 3/5 of that sale price. The fraction of the original price you pay is 5/9 × 3/5.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/3",
+        "form": "fraction"
+       },
+       "prompt": "Work it out. Write your answer as a fraction in simplest form.",
+       "tests": {
+        "ok": [
+         "1/3"
+        ],
+        "no": [
+         "8/14",
+         "25/27",
+         "1/5",
+         "1/45"
+        ],
+        "nudge": [
+         "15/45",
+         "3/9",
+         "5/15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "5/9 × 3/5: cancel 5 with 5 and 3 into 9 (leaves 3).",
+      "1/3 × 1/1 = 1/3",
+      "Check: 5/9 × 3/5 = 15/45 = 1/3",
+      "Answer: 1/3"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Which top and bottom share a factor? Cancel before you multiply.",
+     "min": 2
+    },
+    {
+     "id": "b2",
+     "q": "A lamp costs $80 before any sale. It is cut to 7/10 of the original price, and today you pay only 4/7 of that sale price.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "2/5",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of the original price do you pay? Write your answer as a fraction in simplest form.",
+       "tests": {
+        "ok": [
+         "2/5"
+        ],
+        "no": [
+         "11/17",
+         "32",
+         "7/10",
+         "2/70"
+        ],
+        "nudge": [
+         "28/70",
+         "4/10"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "32"
+       },
+       "label": "b",
+       "prompt": "How many dollars do you pay?",
+       "pre": "$",
+       "tests": {
+        "ok": [
+         "32",
+         "$32"
+        ],
+        "no": [
+         "80",
+         "56",
+         "2"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 7/10 × 4/7: cancel 7 with 7 and 2 from 4 and 10: 1/5 × 2/1 = 2/5",
+      "b) 2/5 of $80: 80 ÷ 5 = 16 and 16 × 2 = 32",
+      "Check: 7/10 × 80 = 56 and 4/7 × 56 = 32",
+      "Answers: 2/5, $32"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Part a asks for a fraction, so no dollars yet. Part b asks for dollars.",
+     "min": 4
+    },
+    {
+     "id": "b4",
+     "q": "Omar worked out that a jigsaw puzzle costs $18 at Store P and $21 at Store Q.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Store P is cheaper.",
+         "Store P charges $18 and Store Q charges $21, so Store P costs $3 less. Buy the puzzle at Store P.",
+         "Store P charges $18, so buy it there.",
+         "The difference is $3."
+        ],
+        "correct": 1
+       },
+       "prompt": "Which reason names both prices and the difference?"
+      }
+     ],
+     "a": [
+      "A reason a checker can test names both prices ($18 and $21) and the difference (21 − 18 = 3), then says the decision.",
+      "Answer: Store P charges $18 and Store Q charges $21, so Store P costs $3 less. Buy the puzzle at Store P."
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "What would a checker need to see to test this reason?",
+     "min": 1
+    },
+    {
+     "id": "b3",
+     "q": "A question says: A backpack's original price is $48. It is cut to 7/8 of the original price, and today you pay only 2/7 of that sale price. What fraction of the original price do you pay?\nMaya wrote: $12.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Maya is right.",
+         "The question asks for a fraction of the original price, not a number of dollars.",
+         "The question asks for dollars, but the right amount is $36.",
+         "Maya should add the fractions, 7/8 + 2/7."
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "What went wrong?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/4",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "What is the right answer to the question? Write a fraction in simplest form.",
+       "tests": {
+        "ok": [
+         "1/4"
+        ],
+        "no": [
+         "12",
+         "2/56",
+         "9/15"
+        ],
+        "nudge": [
+         "14/56",
+         "2/8"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "7/8 × 2/7 = 14/56 = 1/4, a fraction of the original price.",
+      "1/4 × 48 = 12 is the price in dollars, which the question did not ask for.",
+      "Answer: the question asks for a fraction; the answer is 1/4."
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Read the last sentence of the question again. Does it ask for a fraction or for dollars?",
+     "min": 4
+    },
+    {
+     "id": "e35",
+     "q": "Two online sellers offer the same pair of headphones. The original price is $56 at both sellers.\nSeller A: the price is cut to 8/9 of the original price. Today you pay only 9/14 of that sale price.\nSeller B: the price is cut to 9/10 of the original price. Today you pay only 5/12 of that sale price.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "4/7",
+        "form": "fraction"
+       },
+       "label": "a",
+       "prompt": "What fraction of the original price do you pay at Seller A? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "4/7"
+        ],
+        "no": [
+         "17/23",
+         "32",
+         "8/126",
+         "4/126"
+        ],
+        "nudge": [
+         "72/126",
+         "36/63",
+         "8/14"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "3/8",
+        "form": "fraction"
+       },
+       "label": "b",
+       "prompt": "What fraction of the original price do you pay at Seller B? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "3/8"
+        ],
+        "no": [
+         "14/22",
+         "21",
+         "3/120",
+         "9/120"
+        ],
+        "nudge": [
+         "45/120",
+         "9/24",
+         "15/40"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "11"
+       },
+       "label": "c",
+       "prompt": "How many dollars less does the cheaper seller charge?",
+       "pre": "$",
+       "tests": {
+        "ok": [
+         "11",
+         "$11"
+        ],
+        "no": [
+         "32",
+         "21",
+         "53"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Seller A",
+         "Seller B",
+         "Either one, the prices are the same"
+        ],
+        "correct": 1
+       },
+       "label": "d",
+       "prompt": "Where should you buy the headphones?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "Seller A charges 4/7 of $56, which is $32. Seller B charges 3/8 of $56, which is $21. Seller B costs $11 less, so buy the headphones at Seller B.",
+        "look": "Names both final prices ($32 and $21) and the $11 difference."
+       },
+       "label": "e",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) 8/9 × 9/14: cancel 9 with 9 and 2 from 8 and 14: 4/1 × 1/7 = 4/7",
+      "b) 9/10 × 5/12: cancel 3 from 9 and 12 and 5 from 5 and 10: 3/2 × 1/4 = 3/8",
+      "c) 56 ÷ 7 = 8 and 8 × 4 = 32. 56 ÷ 8 = 7 and 7 × 3 = 21. 32 − 21 = 11",
+      "d) Seller B is cheaper by $11.",
+      "Answer: 4/7, 3/8, $11, Seller B"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Each seller takes a fraction of a fraction of the price. Then find each price in dollars before you compare.",
+     "min": 10,
+     "from": "L037/q35",
+     "round": 2,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  },
+  {
+   "name": "Compare the other factor with 1",
+   "desc": "Find the factor that is not repeated. Less than 1 makes the product smaller, more than 1 makes it bigger, and exactly 1 keeps it the same.",
+   "items": [
+    {
+     "id": "c1",
+     "q": "Do not multiply. Look at 5/6 × 7/9 ___ 7/9.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Less than 1",
+         "Equal to 1",
+         "More than 1"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Look at the factor that is not repeated on the right side. Is it less than 1, equal to 1, or more than 1?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Choose the sign that makes the statement true."
+      }
+     ],
+     "a": [
+      "a) 5/6 is less than 1, because its top is less than its bottom.",
+      "b) A factor less than 1 makes the product smaller, so 5/6 × 7/9 is less than 7/9.",
+      "Answers: less than 1, <"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Which factor is not repeated on the right? Compare it with 1.",
+     "min": 1
+    },
+    {
+     "id": "c2",
+     "q": "Do not multiply. Look at 1 3/8 × 4/7 ___ 4/7.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Less than 1",
+         "Equal to 1",
+         "More than 1"
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "Look at the factor that is not repeated on the right side. Is it less than 1, equal to 1, or more than 1?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Choose the sign that makes the statement true."
+      }
+     ],
+     "a": [
+      "a) 1 3/8 is more than 1, because it is 1 and a bit more.",
+      "b) A factor more than 1 makes the product bigger, so 1 3/8 × 4/7 is greater than 4/7.",
+      "Answers: more than 1, >"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Which factor is not repeated on the right? Compare it with 1.",
+     "min": 1
+    }
+   ]
+  }
+ ]
+}
