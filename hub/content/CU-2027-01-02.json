@@ -1,0 +1,1252 @@
+{
+ "schema": 1,
+ "id": "CU-2027-01-02",
+ "kind": "catchup",
+ "subject": "math",
+ "strand": "Mixed",
+ "title": "Revision, counting, a check, two skill checks, then practice from Lesson 37",
+ "instructions": "Work every problem on paper first and show each step. Then type your answer and press Check. You get two tries on each question. Type a fraction like 3/4, a mixed number like 2 1/2, and a power like 3^4.",
+ "skills": {
+  "remainders": "What the remainder means",
+  "frac-mult-compare": "Bigger or smaller without multiplying",
+  "count-multiply": "Count with a tree and multiply the choices",
+  "frac-mult-apply": "Fraction products in word problems",
+  "par-apply": "Parallel lines in real jobs",
+  "exp-apply": "Powers in real jobs"
+ },
+ "sections": [
+  {
+   "name": "Revision",
+   "desc": "The last bus or page holds what is left after the full ones. A factor less than 1 makes a product smaller; more than 1 makes it bigger.",
+   "items": [
+    {
+     "id": "r1",
+     "q": "318 fans ride buses to a game. Each bus holds 40 fans. The buses are filled one at a time.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many buses are needed so every fan gets a seat?",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "7",
+         "9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "38",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "How many fans ride in the last bus?",
+       "tests": {
+        "ok": [
+         "38"
+        ],
+        "no": [
+         "2",
+         "40",
+         "18"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) 40 × 7 = 280 and 40 × 8 = 320. 7 full buses carry 280 fans, and 318 − 280 = 38 fans are still waiting, so one more bus is needed: 8 buses.",
+      "b) The last bus carries the fans left after 7 full buses: 318 − 280 = 38.",
+      "Answers: a) 8, b) 38"
+     ],
+     "skill": "remainders",
+     "hint": "How many fans fit in the full buses? Who is still waiting after that?",
+     "min": 4
+    },
+    {
+     "id": "r2",
+     "q": "Lena has 125 photos. One album page holds 9 photos. She fills the pages one at a time. How many photos are on the last page?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "8",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "1",
+         "13",
+         "14",
+         "9"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "9 × 13 = 117, and 9 × 14 = 126 is more than 125.",
+      "13 full pages hold 117 photos.",
+      "125 − 117 = 8",
+      "Answer: 8"
+     ],
+     "skill": "remainders",
+     "hint": "How many pages can she fill completely? How many photos are still in her hand?",
+     "min": 2
+    },
+    {
+     "id": "v1",
+     "q": "Choose the sign that makes the statement true. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "<",
+         ">",
+         "="
+        ],
+        "correct": 1
+       },
+       "prompt": "6/7 × 2 1/4 ___ 6/7"
+      }
+     ],
+     "a": [
+      "2 1/4 is more than 1.",
+      "Multiplying by a number more than 1 makes 6/7 bigger.",
+      "Answer: >"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "Find the factor that is not repeated on the right. Is it less than 1, equal to 1, or more than 1?",
+     "min": 1
+    },
+    {
+     "id": "v2",
+     "q": "Tap every product that is greater than 5/8. Do not multiply.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "5/8 × 9/10",
+         "5/8 × 4/3",
+         "5/8 × 7/7",
+         "5/8 × 1 1/6",
+         "5/8 × 3/11"
+        ],
+        "correct": [
+         1,
+         3
+        ]
+       }
+      }
+     ],
+     "a": [
+      "Compare each other factor with 1.",
+      "9/10 and 3/11 are less than 1: the product is less than 5/8.",
+      "7/7 is equal to 1: the product is equal to 5/8.",
+      "4/3 and 1 1/6 are more than 1: the product is greater than 5/8.",
+      "Answer: 5/8 × 4/3 and 5/8 × 1 1/6"
+     ],
+     "skill": "frac-mult-compare",
+     "hint": "For each one, look at the factor that is not 5/8. Is it less than 1, equal to 1, or more than 1?",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "name": "Counting",
+   "desc": "Each place makes its own choice. When a choice may be used again, every place has all the choices. Multiply the numbers of choices, not the number of places.",
+   "items": [
+    {
+     "id": "n1",
+     "q": "A gym locker lock has 2 dials. Each dial shows the digit 1, 2 or 3. A setting is one digit on the first dial and one digit on the second dial, and the two digits may be the same. List every setting on your pad. How many different settings are there?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "9",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "9"
+        ],
+        "no": [
+         "6",
+         "3",
+         "18",
+         "5"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "First dial 1: 11, 12, 13.",
+      "First dial 2: 21, 22, 23.",
+      "First dial 3: 31, 32, 33.",
+      "3 rows of 3: 3 × 3 = 9",
+      "Answer: 9"
+     ],
+     "skill": "count-multiply",
+     "hint": "Write every setting that starts with 1. How many rows like that will your list have?",
+     "min": 2
+    },
+    {
+     "id": "n2",
+     "q": "A garden gate opens with a code of 2 button presses, a first press and then a second press. Each press is one of 5 colours: red, blue, green, yellow or white. The same colour may be pressed twice. How many different codes are there?",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "25",
+        "form": "integer"
+       },
+       "tests": {
+        "ok": [
+         "25"
+        ],
+        "no": [
+         "10",
+         "7",
+         "20",
+         "15"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "The first press has 5 choices.",
+      "For each first colour, the second press also has 5 choices.",
+      "5 × 5 = 25",
+      "Answer: 25"
+     ],
+     "skill": "count-multiply",
+     "hint": "How many codes start with red? Is it the same for every first colour?",
+     "min": 2
+    }
+   ]
+  },
+  {
+   "name": "Check: back from Lesson 37",
+   "desc": "You got this right yesterday. Get the new version right on the first try and it is yours.",
+   "items": [
+    {
+     "id": "k1",
+     "q": "Two stores sell the same school backpack. The original price is $42 at both stores.\nStore A: the price is cut to 11/12 of the original price. Today you pay only 4/7 of that sale price.\nStore B: the price is cut to 7/9 of the original price. Today you pay only 3/7 of that sale price.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "11/21",
+        "form": "fraction",
+        "simplest": true
+       },
+       "label": "a",
+       "prompt": "What fraction of the original price do you pay at Store A? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "11/21"
+        ],
+        "no": [
+         "15/19",
+         "22",
+         "11/7"
+        ],
+        "nudge": [
+         "44/84"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1/3",
+        "form": "fraction",
+        "simplest": true
+       },
+       "label": "b",
+       "prompt": "What fraction of the original price do you pay at Store B? Write your answer in simplest form.",
+       "tests": {
+        "ok": [
+         "1/3"
+        ],
+        "no": [
+         "10/16",
+         "14",
+         "3/7"
+        ],
+        "nudge": [
+         "21/63",
+         "3/9"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "8",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "How many dollars less does the cheaper store charge?",
+       "tests": {
+        "ok": [
+         "8"
+        ],
+        "no": [
+         "14",
+         "22",
+         "36"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Store A",
+         "Store B",
+         "Either one, the prices are the same"
+        ],
+        "correct": 1
+       },
+       "label": "d",
+       "prompt": "Where should you buy the backpack?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "Store A charges 11/21 of $42, which is $22. Store B charges 1/3 of $42, which is $14. Store B costs $8 less, so buy the backpack at Store B.",
+        "look": "Names both final prices ($14 and $22) and the $8 difference."
+       },
+       "label": "e",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) 11/12 × 4/7: cancel 4 into 12 to get 11/3 × 1/7 = 11/21",
+      "b) 7/9 × 3/7 = 21/63 = 1/3. Cancel first: the 7s cancel, and 3 goes into 9 three times, leaving 1/3.",
+      "c) Store A: 42 × 11/21 = 22 dollars. Store B: 42 × 1/3 = 14 dollars. 22 − 14 = 8",
+      "d) Store B, because it costs less.",
+      "Answers: a) 11/21, b) 1/3, c) 8, d) Store B"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Part a asks for a fraction of the original price, not dollars. Which two fractions belong to Store A, and can anything cancel before you multiply?",
+     "min": 9,
+     "from": "L037/q35",
+     "round": 3,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  },
+  {
+   "name": "Skill check: Parallel lines in real jobs",
+   "desc": "If n is parallel to m, every corner at n matches the same corner at m. Check each plan against its own corner before you choose.",
+   "items": [
+    {
+     "id": "p1",
+     "q": "Harbor Street is line m. A walking trail, line t, crosses it with a 63° angle in the lower right corner, as shown. The town wants a new road, line n, parallel to Harbor Street. Two plans are drawn.\nPlan A: the walking trail meets the new road at 63° in the upper left corner.\nPlan B: the walking trail meets the new road at 63° in the lower left corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "63",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "If n is parallel to m, what should the upper left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "63"
+        ],
+        "no": [
+         "117"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "117",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "If n is parallel to m, what should the lower left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "117"
+        ],
+        "no": [
+         "63"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Which plan makes the new road parallel to Harbor Street?"
+      }
+     ],
+     "a": [
+      "a) At m the upper left corner is across from, so equal to, the 63° lower right corner. The upper left corner at n matches it: 63°",
+      "b) At m the lower left corner makes a straight line with a 63° corner: 180 − 63 = 117. The lower left corner at n matches it: 117°",
+      "c) Plan A gives 63° where 63° is needed: a match. Plan B gives 63° where 117° is needed: no match.",
+      "Answer: Plan A"
+     ],
+     "skill": "par-apply",
+     "hint": "Is the corner each plan names across from the marked corner, or next to it on a straight line?",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"167.8\" y1=\"28\" x2=\"292.2\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"181.8\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"231.0\" y=\"118.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">63°</text></svg>",
+       "alt": "Harbor Street m and a planned road n, not marked parallel, cut by line t. 63° at the top crossing, lower right."
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "q": "Mill Road is line m. A stream path, line t, crosses it with a 76° angle in the upper left corner, as shown. The town wants a new road, line n, parallel to Mill Road. Two plans are drawn.\nPlan A: the stream path meets the new road at 104° in the lower left corner.\nPlan B: the stream path meets the new road at 76° in the lower right corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "104",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "If n is parallel to m, what should the lower left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "104"
+        ],
+        "no": [
+         "76"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "76",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "If n is parallel to m, what should the lower right corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "76"
+        ],
+        "no": [
+         "104"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "Which plan makes the new road parallel to Mill Road?"
+      }
+     ],
+     "a": [
+      "a) At m the lower left corner makes a straight line with a 76° corner: 180 − 76 = 104. The lower left corner at n matches it: 104°",
+      "b) At m the lower right corner is across from, so equal to, the 76° upper left corner. The lower right corner at n matches it: 76°",
+      "c) Plan A gives 104° where 104° is needed: a match. Plan B gives 76° where 76° is needed: a match.",
+      "Answer: Both plans"
+     ],
+     "skill": "par-apply",
+     "hint": "Is the corner each plan names across from the marked corner, or next to it on a straight line?",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"199.6\" y1=\"28\" x2=\"260.4\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"213.6\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"189.5\" y=\"80.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">76°</text></svg>",
+       "alt": "Mill Road m and a planned road n, not marked parallel, cut by line t. 76° at the top crossing, upper left."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "q": "Lake Avenue is line m. A rail line, line t, crosses it with a 44° angle in the lower left corner, as shown. The town wants a new avenue, line n, parallel to Lake Avenue. Two plans are drawn.\nPlan A: the rail line meets the new avenue at 136° in the upper right corner.\nPlan B: the rail line meets the new avenue at 44° in the lower right corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "44",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "If n is parallel to m, what should the upper right corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "44"
+        ],
+        "no": [
+         "136"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "136",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "If n is parallel to m, what should the lower right corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "136"
+        ],
+        "no": [
+         "44"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 3
+       },
+       "label": "c",
+       "prompt": "Which plan makes the new avenue parallel to Lake Avenue?"
+      }
+     ],
+     "a": [
+      "a) At m the upper right corner is across from, so equal to, the 44° lower left corner. The upper right corner at n matches it: 44°",
+      "b) At m the lower right corner makes a straight line with a 44° corner: 180 − 44 = 136. The lower right corner at n matches it: 136°",
+      "c) Plan A gives 136° where 44° is needed: no match. Plan B gives 44° where 136° is needed: no match.",
+      "Answer: Neither plan"
+     ],
+     "skill": "par-apply",
+     "hint": "Is the corner each plan names across from the marked corner, or next to it on a straight line?",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"356.3\" y1=\"28\" x2=\"103.7\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"370.3\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"238.7\" y=\"120.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">44°</text></svg>",
+       "alt": "Lake Avenue m and a planned avenue n, not marked parallel, cut by line t. 44° at the top crossing, lower left."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "q": "School Lane is line m. A bike path, line t, crosses it with an 81° angle in the upper right corner, as shown. The town wants a new lane, line n, parallel to School Lane. Two plans are drawn.\nPlan A: the bike path meets the new lane at 81° in the upper left corner.\nPlan B: the bike path meets the new lane at 99° in the lower right corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "99",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "If n is parallel to m, what should the upper left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "99"
+        ],
+        "no": [
+         "81"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "99",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "If n is parallel to m, what should the lower right corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "99"
+        ],
+        "no": [
+         "81"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Which plan makes the new lane parallel to School Lane?"
+      }
+     ],
+     "a": [
+      "a) At m the upper left corner makes a straight line with a 81° corner: 180 − 81 = 99. The upper left corner at n matches it: 99°",
+      "b) At m the lower right corner makes a straight line with a 81° corner: 180 − 81 = 99. The lower right corner at n matches it: 99°",
+      "c) Plan A gives 81° where 99° is needed: no match. Plan B gives 99° where 99° is needed: a match.",
+      "Answer: Plan B"
+     ],
+     "skill": "par-apply",
+     "hint": "Is the corner each plan names across from the marked corner, or next to it on a straight line?",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"249.3\" y1=\"28\" x2=\"210.7\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"263.3\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"264.6\" y=\"78.9\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">81°</text></svg>",
+       "alt": "School Lane m and a planned lane n, not marked parallel, cut by line t. 81° at the top crossing, upper right."
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "q": "Park Drive is line m. A tram track, line t, crosses it with a 52° angle in the lower right corner, as shown. The town wants a new drive, line n, parallel to Park Drive. Two plans are drawn.\nPlan A: the tram track meets the new drive at 52° in the lower left corner.\nPlan B: the tram track meets the new drive at 128° in the upper left corner.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "128",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "If n is parallel to m, what should the lower left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "128"
+        ],
+        "no": [
+         "52"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "52",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "If n is parallel to m, what should the upper left corner at n measure?",
+       "unit": "°",
+       "tests": {
+        "ok": [
+         "52"
+        ],
+        "no": [
+         "128"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B",
+         "Both plans",
+         "Neither plan"
+        ],
+        "correct": 3
+       },
+       "label": "c",
+       "prompt": "Which plan makes the new drive parallel to Park Drive?"
+      }
+     ],
+     "a": [
+      "a) At m the lower left corner makes a straight line with a 52° corner: 180 − 52 = 128. The lower left corner at n matches it: 128°",
+      "b) At m the upper left corner is across from, so equal to, the 52° lower right corner. The upper left corner at n matches it: 52°",
+      "c) Plan A gives 52° where 128° is needed: no match. Plan B gives 128° where 52° is needed: no match.",
+      "Answer: Neither plan"
+     ],
+     "skill": "par-apply",
+     "hint": "Is the corner each plan names across from the marked corner, or next to it on a straight line?",
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 300\" width=\"460\" height=\"300\" font-family=\"Arial, Helvetica, sans-serif\"><line x1=\"36\" y1=\"95\" x2=\"424\" y2=\"95\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"101.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">m</text><line x1=\"36\" y1=\"205\" x2=\"424\" y2=\"205\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"440.0\" y=\"211.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">n</text><line x1=\"134.7\" y1=\"28\" x2=\"325.3\" y2=\"272\" stroke=\"#13212B\" stroke-width=\"2.5\"/><text x=\"148.7\" y=\"34.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">t</text><text x=\"233.8\" y=\"123.8\" font-size=\"16\" text-anchor=\"middle\" fill=\"#13212B\">52°</text></svg>",
+       "alt": "Park Drive m and a planned drive n, not marked parallel, cut by line t. 52° at the top crossing, lower right."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Skill check: Powers in real jobs",
+   "desc": "Write doubling pay day by day or as a power of 2, and find each area before the cost. Compare both totals before you choose.",
+   "items": [
+    {
+     "id": "x1",
+     "q": "A pet shop needs help for 8 days, and it offers two ways to pay you. Plan A pays $70 every day. Plan B pays $2 on day 1, and the pay doubles every day after that: day 2 pays $4, day 3 pays $8, and so on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "560",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "Total pay for the 8 days under Plan A",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "560"
+        ],
+        "no": [
+         "78",
+         "490"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "510",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Total pay for the 8 days under Plan B",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "510"
+        ],
+        "no": [
+         "256",
+         "254",
+         "512"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Which plan should you take for this 8 day job?"
+      }
+     ],
+     "a": [
+      "a) 70 × 8 = 560",
+      "b) Day by day: 2, 4, 8, 16, 32, 64, 128, 256.",
+      "2 + 4 + 8 + 16 + 32 + 64 + 128 + 256 = 510",
+      "c) 560 is more than 510, so Plan A pays more.",
+      "Answers: a) 560, b) 510, c) Plan A"
+     ],
+     "skill": "exp-apply",
+     "hint": "For Plan B, write the pay for each day in a row before you add. What is day 8's pay?",
+     "min": 4
+    },
+    {
+     "id": "x2",
+     "q": "A library needs help for 9 days, and it offers two ways to pay your club. Plan A pays $120 every day. Plan B pays $5 on day 1, and the pay doubles every day after that: day 2 pays $10, day 3 pays $20, and so on.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1080",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "Total pay for the 9 days under Plan A",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "1080",
+         "1,080"
+        ],
+        "no": [
+         "129",
+         "960"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1280",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Pay on day 9 alone under Plan B",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "1280",
+         "1,280"
+        ],
+        "no": [
+         "2560",
+         "640",
+         "45"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "2555",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "Total pay for the 9 days under Plan B",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "2555",
+         "2,555"
+        ],
+        "no": [
+         "2560",
+         "1280",
+         "1275"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Plan A",
+         "Plan B"
+        ],
+        "correct": 1
+       },
+       "label": "d",
+       "prompt": "Which plan should the club take for these 9 days?"
+      }
+     ],
+     "a": [
+      "a) 120 × 9 = 1080",
+      "b) Day 9 pays 5 × 2⁸ = 5 × 256 = 1280",
+      "c) 5 + 10 + 20 + 40 + 80 + 160 + 320 + 640 + 1280 = 2555",
+      "d) 2555 is more than 1080, so Plan B pays more.",
+      "Answers: a) 1,080, b) 1,280, c) 2,555, d) Plan B"
+     ],
+     "skill": "exp-apply",
+     "hint": "How many times has the pay doubled by day 9? Write the days in a row.",
+     "min": 6
+    },
+    {
+     "id": "x3",
+     "q": "A family wants to tile a kitchen floor. Tile costs $6 for each square foot, and the budget is $1,000. Design 1 is a square room that is 13 feet on each side. Design 2 is a rectangular room that is 10 feet by 16 feet.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1014",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "Cost of Design 1",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "1014",
+         "1,014"
+        ],
+        "no": [
+         "156",
+         "169",
+         "312"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "960",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Cost of Design 2",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "960"
+        ],
+        "no": [
+         "160",
+         "156"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Design 1",
+         "Design 2",
+         "Both designs",
+         "Neither design"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Which design fits the budget?"
+      }
+     ],
+     "a": [
+      "a) Area: 13² = 13 × 13 = 169 square feet. Cost: 169 × 6 = 1014",
+      "b) Area: 10 × 16 = 160 square feet. Cost: 160 × 6 = 960",
+      "c) 1014 is more than 1000 and 960 is less than 1000, so only Design 2 fits.",
+      "Answers: a) 1,014, b) 960, c) Design 2"
+     ],
+     "skill": "exp-apply",
+     "hint": "What is the area of the square room? What do you do with the area to find the cost?",
+     "min": 4
+    },
+    {
+     "id": "x4",
+     "q": "A patch of moss doubles in size every week. After 1 week it covers 2 square centimeters, after 2 weeks 4 square centimeters, and after 3 weeks 8 square centimeters.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "128",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "How many square centimeters does it cover after 7 weeks?",
+       "tests": {
+        "ok": [
+         "128"
+        ],
+        "no": [
+         "14",
+         "64",
+         "256"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "12",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "After how many weeks does it cover more than 4,000 square centimeters for the first time? Type a number of weeks.",
+       "tests": {
+        "ok": [
+         "12"
+        ],
+        "no": [
+         "11",
+         "4096",
+         "13"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "16384",
+        "form": "integer"
+       },
+       "label": "c",
+       "prompt": "After 14 weeks it covers 2¹⁴ square centimeters. Fourteen 2s multiplied together is the same as seven 2s times seven 2s, which is 2⁷ × 2⁷. Find the value of 2¹⁴.",
+       "tests": {
+        "ok": [
+         "16384",
+         "16,384"
+        ],
+        "no": [
+         "256",
+         "28",
+         "8192",
+         "32768"
+        ]
+       }
+      }
+     ],
+     "a": [
+      "a) After 7 weeks: 2⁷ = 128",
+      "b) 2¹¹ = 2048 is less than 4000 and 2¹² = 4096 is more, so after 12 weeks.",
+      "c) 2⁷ × 2⁷ = 128 × 128 = 16384",
+      "Answers: a) 128, b) 12, c) 16,384"
+     ],
+     "skill": "exp-apply",
+     "hint": "Which power of 2 matches the number of weeks? Keep doubling past 2,000.",
+     "min": 4
+    },
+    {
+     "id": "x5",
+     "q": "A school wants to carpet a reading room. Carpet costs $9 for each square foot, and the budget is $1,100. Design 1 is a square room that is 11 feet on each side. Design 2 is a rectangular room that is 10 feet by 13 feet.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1089",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "Cost of Design 1",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "1089",
+         "1,089"
+        ],
+        "no": [
+         "99",
+         "121",
+         "198"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "1170",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Cost of Design 2",
+       "unit": "dollars",
+       "tests": {
+        "ok": [
+         "1170",
+         "1,170"
+        ],
+        "no": [
+         "130",
+         "207"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Design 1",
+         "Design 2",
+         "Both designs",
+         "Neither design"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Which design fits the budget?"
+      }
+     ],
+     "a": [
+      "a) Area: 11² = 11 × 11 = 121 square feet. Cost: 121 × 9 = 1089",
+      "b) Area: 10 × 13 = 130 square feet. Cost: 130 × 9 = 1170",
+      "c) 1089 is less than 1100 and 1170 is more, so only Design 1 fits.",
+      "Answers: a) 1,089, b) 1,170, c) Design 1"
+     ],
+     "skill": "exp-apply",
+     "hint": "What is the area of each room first? Then compare each cost with the budget.",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "name": "Same bottom number, then decide",
+   "desc": "To compare two mixed numbers, write both over the same bottom number. Decide only after you compare, and name both amounts in your reason.",
+   "items": [
+    {
+     "id": "w1",
+     "q": "Two bottles of water hold 1 5/6 liters and 1 7/9 liters.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "33",
+        "form": "integer"
+       },
+       "label": "a",
+       "prompt": "Write 1 5/6 as a fraction with the bottom number 18. What is its top number?",
+       "tests": {
+        "ok": [
+         "33"
+        ],
+        "no": [
+         "23",
+         "15",
+         "11"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "32",
+        "form": "integer"
+       },
+       "label": "b",
+       "prompt": "Write 1 7/9 as a fraction with the bottom number 18. What is its top number?",
+       "tests": {
+        "ok": [
+         "32"
+        ],
+        "no": [
+         "25",
+         "14",
+         "16"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "The 1 5/6 liter bottle",
+         "The 1 7/9 liter bottle",
+         "They hold the same"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "Look at your two top numbers. Which bottle holds more water?"
+      }
+     ],
+     "a": [
+      "a) 1 5/6 = 11/6 = 33/18, because 11 × 3 = 33 and 6 × 3 = 18",
+      "b) 1 7/9 = 16/9 = 32/18, because 16 × 2 = 32 and 9 × 2 = 18",
+      "c) 33/18 is more than 32/18, so the 1 5/6 liter bottle holds more.",
+      "Answers: a) 33, b) 32, c) the 1 5/6 liter bottle"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Change each mixed number to a fraction first. What do you multiply the bottom by to get 18?",
+     "min": 6
+    },
+    {
+     "id": "w2",
+     "q": "Omar needs 1 2/9 cups of sugar for a cake. The bag has 1 1/6 cups left. He says: \"1/6 is a bigger piece than 1/9, so 1 1/6 is more than 1 2/9. I have enough.\"",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Omar is right: the bag has enough sugar.",
+         "Omar compared the size of one piece, not the whole amounts. The bag holds less sugar than he needs.",
+         "The two amounts are equal, so there is just enough.",
+         "Omar is wrong about the pieces, but the bag still holds more than he needs."
+        ],
+        "correct": 1
+       },
+       "prompt": "Which is right?"
+      }
+     ],
+     "a": [
+      "Write both over 18: 1 2/9 = 11/9 = 22/18 and 1 1/6 = 7/6 = 21/18.",
+      "21/18 is less than 22/18, so the bag holds less than he needs.",
+      "Omar looked at the size of one piece, not at how many pieces each amount has.",
+      "Answer: there is not enough sugar."
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Write both amounts with the same bottom number. Which top number is bigger?",
+     "min": 2
+    },
+    {
+     "id": "e33",
+     "q": "A granola bar recipe uses 2 4/5 cups of oats. You want to make 5/8 of the recipe. The oat jar has 1 7/10 cups left.",
+     "parts": [
+      {
+       "ans": {
+        "type": "num",
+        "value": "1 3/4",
+        "form": "mixed"
+       },
+       "label": "a",
+       "prompt": "How many cups of oats does 5/8 of the recipe need? Write a mixed number in simplest form.",
+       "tests": {
+        "ok": [
+         "1 3/4"
+        ],
+        "no": [
+         "1 1/4",
+         "2 1/4",
+         "1 3/10"
+        ],
+        "nudge": [
+         "7/4",
+         "14/8",
+         "1 6/8"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes, there are enough oats",
+         "No, there are not enough oats"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Do you have enough oats?"
+      },
+      {
+       "ans": {
+        "type": "self",
+        "model": "5/8 of the recipe needs 1 3/4 cups of oats. The jar has 1 7/10 cups. Over 20, that is 35/20 and 34/20, so 1 7/10 is less than 1 3/4 and there are not enough oats.",
+        "look": "Names the amount needed (1 3/4 cups) and the amount in the jar (1 7/10 cups), and compares them."
+       },
+       "label": "c",
+       "prompt": "Give your reason. Use the numbers."
+      }
+     ],
+     "a": [
+      "a) 2 4/5 = 14/5. 5/8 × 14/5: cancel the 5s and 2 from 8 and 14: 1/4 × 7/1 = 7/4 = 1 3/4",
+      "b) Over 20: 1 3/4 = 35/20 and 1 7/10 = 34/20. 34/20 is less than 35/20, so there are not enough oats.",
+      "Answers: a) 1 3/4, b) no"
+     ],
+     "skill": "frac-mult-apply",
+     "hint": "Find what 5/8 of the recipe needs first. Then write that amount and the jar's amount with the same bottom number.",
+     "min": 6,
+     "from": "L037/q33",
+     "round": 2,
+     "tag": "Back from Lesson 37"
+    }
+   ]
+  }
+ ]
+}
