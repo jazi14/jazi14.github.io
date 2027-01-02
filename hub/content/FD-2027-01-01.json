@@ -1,0 +1,646 @@
+{
+ "schema": 1,
+ "id": "FD-2027-01-01",
+ "kind": "practice",
+ "subject": "math",
+ "strand": "Geometry",
+ "title": "Learn and practice: what is what in shapes",
+ "instructions": "Go through the idea card first. Look at each picture before you answer. You can draw on your pad. You get two tries on each question.",
+ "skills": {
+  "shape-family": "Names of four-sided shapes"
+ },
+ "sections": [
+  {
+   "name": "What is what",
+   "desc": "Count the pairs of parallel sides. 1 pair: trapezoid. 2 pairs: parallelogram. Then look for extras. 4 right angles: rectangle. 4 equal sides: rhombus. Both: square.",
+   "items": [
+    {
+     "id": "t1",
+     "q": "Look at the shape.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "0 pairs",
+         "1 pair",
+         "2 pairs"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "How many pairs of parallel sides does it have?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Parallelogram",
+         "Rectangle",
+         "Rhombus",
+         "Trapezoid"
+        ],
+        "correct": 3
+       },
+       "label": "b",
+       "prompt": "What is it called?"
+      }
+     ],
+     "a": [
+      "a) The left side and the right side are parallel. The top and the bottom are not: they get farther apart as they go to the right. That is 1 pair.",
+      "b) Exactly 1 pair makes a trapezoid.",
+      "Answer: a) 1 pair, b) trapezoid"
+     ],
+     "skill": "shape-family",
+     "hint": "Look at the left and right sides first. Then look at the top and the bottom.",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 152\" width=\"360\" height=\"152\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"152\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"132.0,112.0 228.0,136.0 228.0,16.0 132.0,40.0\" fill=\"#D3E8F0\"/><line x1=\"132.0\" y1=\"112.0\" x2=\"228.0\" y2=\"136.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"228.0\" y1=\"136.0\" x2=\"228.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"228.0\" y1=\"16.0\" x2=\"132.0\" y2=\"40.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"132.0\" y1=\"40.0\" x2=\"132.0\" y2=\"112.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
+       "alt": "A four-sided shape. Its left and right sides go straight up. Its top slants up and its bottom slants down to the right."
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "q": "This shape has 2 pairs of parallel sides. It has no right angles, and its sides are not all equal. What is it called?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Trapezoid",
+         "Parallelogram",
+         "Rectangle",
+         "Rhombus"
+        ],
+        "correct": 1
+       }
+      }
+     ],
+     "a": [
+      "2 pairs of parallel sides make a parallelogram. There is nothing extra, so that is its only name.",
+      "Answer: parallelogram"
+     ],
+     "skill": "shape-family",
+     "hint": "Is there anything extra, or only the 2 pairs?",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 164\" width=\"360\" height=\"164\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"164\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"158.0,148.0 202.0,126.0 202.0,16.0 158.0,38.0\" fill=\"#D3E8F0\"/><line x1=\"158.0\" y1=\"148.0\" x2=\"202.0\" y2=\"126.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"202.0\" y1=\"126.0\" x2=\"202.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"202.0\" y1=\"16.0\" x2=\"158.0\" y2=\"38.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"158.0\" y1=\"38.0\" x2=\"158.0\" y2=\"148.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
+       "alt": "A tall four-sided shape that leans. Opposite sides are parallel."
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "q": "This shape has 2 pairs of parallel sides. Now look for an extra.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "4 right angles",
+         "4 equal sides",
+         "Both",
+         "Nothing"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "What extra does it have?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Trapezoid",
+         "Rectangle",
+         "Rhombus",
+         "Square"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "What is it called?"
+      }
+     ],
+     "a": [
+      "a) Every corner has the small square, so it has 4 right angles. Two sides are long and two are short, so the sides are not all equal.",
+      "b) 2 pairs and 4 right angles make a rectangle.",
+      "Answer: a) 4 right angles, b) rectangle"
+     ],
+     "skill": "shape-family",
+     "hint": "Look at the corners. Then compare a long side with a short side.",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 152\" width=\"360\" height=\"152\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"152\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"156.0,136.0 204.0,136.0 204.0,16.0 156.0,16.0\" fill=\"#D3E8F0\"/><polyline points=\"156.0,124.0 168.0,124.0 168.0,136.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"192.0,136.0 192.0,124.0 204.0,124.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"204.0,28.0 192.0,28.0 192.0,16.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"168.0,16.0 168.0,28.0 156.0,28.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><line x1=\"156.0\" y1=\"136.0\" x2=\"204.0\" y2=\"136.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"204.0\" y1=\"136.0\" x2=\"204.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"204.0\" y1=\"16.0\" x2=\"156.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"156.0\" y1=\"16.0\" x2=\"156.0\" y2=\"136.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
+       "alt": "A tall four-sided shape with a right angle marked in every corner."
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "q": "The green marks show that all four sides are equal. There are no right angles. What is this shape called?",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Rectangle",
+         "Square",
+         "Trapezoid",
+         "Rhombus"
+        ],
+        "correct": 3
+       }
+      }
+     ],
+     "a": [
+      "It has 4 equal sides and no right angles, so it is a rhombus. A square would need right angles too.",
+      "Answer: rhombus"
+     ],
+     "skill": "shape-family",
+     "hint": "Which extra does it have: right angles, equal sides, or both?",
+     "min": 1,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 164\" width=\"360\" height=\"164\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"164\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"180.0,148.0 224.0,82.0 180.0,16.0 136.0,82.0\" fill=\"#D3E8F0\"/><line x1=\"180.0\" y1=\"148.0\" x2=\"224.0\" y2=\"82.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"208.7\" y1=\"119.4\" x2=\"195.3\" y2=\"110.6\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"224.0\" y1=\"82.0\" x2=\"180.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"208.7\" y1=\"44.6\" x2=\"195.3\" y2=\"53.4\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"180.0\" y1=\"16.0\" x2=\"136.0\" y2=\"82.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"151.3\" y1=\"44.6\" x2=\"164.7\" y2=\"53.4\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"136.0\" y1=\"82.0\" x2=\"180.0\" y2=\"148.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"151.3\" y1=\"119.4\" x2=\"164.7\" y2=\"110.6\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/></svg>",
+       "alt": "A four-sided shape standing on a point, like a diamond on a playing card. Marks show that its four sides are equal."
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "q": "Four shapes are labeled A to D. Small corner squares mark right angles. Green marks show 4 equal sides. No corner squares means no right angles. No green marks means the sides are not all equal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "Which one is the trapezoid?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "Which one is the rhombus?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "correct": 3
+       },
+       "label": "c",
+       "prompt": "Which one is the rectangle?"
+      }
+     ],
+     "a": [
+      "a) C has exactly 1 pair of parallel sides, so it is the trapezoid.",
+      "b) A has 4 equal sides and no right angles, so it is the rhombus.",
+      "c) D has 4 right angles. Turning a shape does not change its name, so D is the rectangle. B has 2 pairs and nothing extra, so it is a plain parallelogram.",
+      "Answer: a) C, b) A, c) D"
+     ],
+     "skill": "shape-family",
+     "hint": "Count the pairs of parallel sides of each shape. Then look for marks.",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 134\" width=\"360\" height=\"134\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"134\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"13.0,96.0 113.0,96.0 173.0,16.0 73.0,16.0\" fill=\"#D3E8F0\"/><line x1=\"13.0\" y1=\"96.0\" x2=\"113.0\" y2=\"96.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"104.0\" x2=\"63.0\" y2=\"88.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"113.0\" y1=\"96.0\" x2=\"173.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"149.4\" y1=\"60.8\" x2=\"136.6\" y2=\"51.2\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"173.0\" y1=\"16.0\" x2=\"73.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"123.0\" y1=\"8.0\" x2=\"123.0\" y2=\"24.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"73.0\" y1=\"16.0\" x2=\"13.0\" y2=\"96.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"36.6\" y1=\"51.2\" x2=\"49.4\" y2=\"60.8\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><text x=\"93.0\" y=\"122.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">A</text><polygon points=\"207.0,96.0 307.0,96.0 347.0,36.0 247.0,36.0\" fill=\"#D3E8F0\"/><line x1=\"207.0\" y1=\"96.0\" x2=\"307.0\" y2=\"96.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"307.0\" y1=\"96.0\" x2=\"347.0\" y2=\"36.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"347.0\" y1=\"36.0\" x2=\"247.0\" y2=\"36.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"247.0\" y1=\"36.0\" x2=\"207.0\" y2=\"96.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"277.0\" y=\"122.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">B</text></svg>",
+       "alt": "Shape A leans and has four equal sides marked. Shape B leans and has no marks."
+      },
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 146\" width=\"360\" height=\"146\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"146\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"36.5,108.0 174.5,108.0 128.5,39.0 59.5,39.0\" fill=\"#D3E8F0\"/><line x1=\"36.5\" y1=\"108.0\" x2=\"174.5\" y2=\"108.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"174.5\" y1=\"108.0\" x2=\"128.5\" y2=\"39.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"128.5\" y1=\"39.0\" x2=\"59.5\" y2=\"39.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"59.5\" y1=\"39.0\" x2=\"36.5\" y2=\"108.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"105.5\" y=\"134.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">C</text><polygon points=\"208.5,62.0 300.5,108.0 323.5,62.0 231.5,16.0\" fill=\"#D3E8F0\"/><polyline points=\"213.9,51.3 224.6,56.6 219.2,67.4\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"289.8,102.6 295.1,91.9 305.9,97.3\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"318.1,72.7 307.4,67.4 312.8,56.6\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"242.2,21.4 236.9,32.1 226.1,26.7\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><line x1=\"208.5\" y1=\"62.0\" x2=\"300.5\" y2=\"108.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"300.5\" y1=\"108.0\" x2=\"323.5\" y2=\"62.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"323.5\" y1=\"62.0\" x2=\"231.5\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"231.5\" y1=\"16.0\" x2=\"208.5\" y2=\"62.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"266.0\" y=\"134.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">D</text></svg>",
+       "alt": "Shape C has a long bottom and a short top that are parallel. Shape D is turned and has four marked right angles."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "q": "One shape can have more than one name. Small corner squares mark right angles. Green marks show 4 equal sides. No corner squares means no right angles. No green marks means the sides are not all equal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "Trapezoid",
+         "Parallelogram",
+         "Rectangle",
+         "Rhombus",
+         "Square"
+        ],
+        "correct": [
+         1,
+         3
+        ]
+       },
+       "prompt": "Tap every name that fits this shape."
+      }
+     ],
+     "a": [
+      "It has 2 pairs of parallel sides, so it is a parallelogram.",
+      "It has 4 equal sides, so it is a rhombus.",
+      "It has no right angles, so it is not a rectangle and not a square.",
+      "Answer: parallelogram and rhombus"
+     ],
+     "skill": "shape-family",
+     "hint": "Go down the list one name at a time. Ask what each name needs.",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 128\" width=\"360\" height=\"128\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"128\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"84.0,112.0 204.0,112.0 276.0,16.0 156.0,16.0\" fill=\"#D3E8F0\"/><line x1=\"84.0\" y1=\"112.0\" x2=\"204.0\" y2=\"112.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"144.0\" y1=\"120.0\" x2=\"144.0\" y2=\"104.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"204.0\" y1=\"112.0\" x2=\"276.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"246.4\" y1=\"68.8\" x2=\"233.6\" y2=\"59.2\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"276.0\" y1=\"16.0\" x2=\"156.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"8.0\" x2=\"216.0\" y2=\"24.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"156.0\" y1=\"16.0\" x2=\"84.0\" y2=\"112.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"113.6\" y1=\"59.2\" x2=\"126.4\" y2=\"68.8\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/></svg>",
+       "alt": "A four-sided shape that leans, with four equal sides marked and no right angles."
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "q": "Now this one. Small corner squares mark right angles. Green marks show 4 equal sides. No corner squares means no right angles. No green marks means the sides are not all equal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "multi",
+        "options": [
+         "Trapezoid",
+         "Parallelogram",
+         "Rectangle",
+         "Rhombus",
+         "Square"
+        ],
+        "correct": [
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "prompt": "Tap every name that fits this shape."
+      }
+     ],
+     "a": [
+      "It has 2 pairs of parallel sides, so it is a parallelogram.",
+      "It has 4 right angles, so it is a rectangle. It has 4 equal sides, so it is a rhombus. It has both, so it is a square.",
+      "It has 2 pairs, and a trapezoid has exactly 1, so it is not a trapezoid.",
+      "Answer: parallelogram, rectangle, rhombus and square"
+     ],
+     "skill": "shape-family",
+     "hint": "Check every name on the list. What does each name need?",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 152\" width=\"360\" height=\"152\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"152\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"150.0,136.0 240.0,106.0 210.0,16.0 120.0,46.0\" fill=\"#D3E8F0\"/><polyline points=\"146.2,124.6 157.6,120.8 161.4,132.2\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"228.6,109.8 224.8,98.4 236.2,94.6\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"213.8,27.4 202.4,31.2 198.6,19.8\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"131.4,42.2 135.2,53.6 123.8,57.4\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><line x1=\"150.0\" y1=\"136.0\" x2=\"240.0\" y2=\"106.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"197.5\" y1=\"128.6\" x2=\"192.5\" y2=\"113.4\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"240.0\" y1=\"106.0\" x2=\"210.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"232.6\" y1=\"58.5\" x2=\"217.4\" y2=\"63.5\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"210.0\" y1=\"16.0\" x2=\"120.0\" y2=\"46.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"162.5\" y1=\"23.4\" x2=\"167.5\" y2=\"38.6\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"120.0\" y1=\"46.0\" x2=\"150.0\" y2=\"136.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"127.4\" y1=\"93.5\" x2=\"142.6\" y2=\"88.5\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/></svg>",
+       "alt": "A turned four-sided shape with four marked right angles and four equal sides."
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "q": "Always, sometimes or never? Draw the shapes on your pad if it helps.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Always",
+         "Sometimes",
+         "Never"
+        ],
+        "correct": 1
+       },
+       "label": "a",
+       "prompt": "A rectangle is a square."
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Always",
+         "Sometimes",
+         "Never"
+        ],
+        "correct": 0
+       },
+       "label": "b",
+       "prompt": "A rhombus is a parallelogram."
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Always",
+         "Sometimes",
+         "Never"
+        ],
+        "correct": 2
+       },
+       "label": "c",
+       "prompt": "A trapezoid has 2 pairs of parallel sides."
+      }
+     ],
+     "a": [
+      "a) A rectangle is a square only when its 4 sides are equal. A long rectangle is not a square. So sometimes.",
+      "b) A rhombus has 2 pairs of parallel sides every time, so it is always a parallelogram.",
+      "c) A trapezoid has exactly 1 pair, so never.",
+      "Answer: a) sometimes, b) always, c) never"
+     ],
+     "skill": "shape-family",
+     "hint": "Try to draw one that fits the sentence and one that breaks it. If you can draw both, it is sometimes.",
+     "min": 4
+    },
+    {
+     "id": "s5",
+     "q": "What shape am I? Draw each one on your pad first. Use the name that says the most about the shape.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Trapezoid",
+         "Parallelogram",
+         "Rectangle",
+         "Rhombus",
+         "Square"
+        ],
+        "correct": 3
+       },
+       "label": "a",
+       "prompt": "I have 4 sides, and each one is 6 cm long. One of my angles is 70°."
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Trapezoid",
+         "Parallelogram",
+         "Rectangle",
+         "Rhombus",
+         "Square"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "I have 2 pairs of parallel sides. My sides are 5 cm, 9 cm, 5 cm and 9 cm. I have no right angles."
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Trapezoid",
+         "Parallelogram",
+         "Rectangle",
+         "Rhombus",
+         "Square"
+        ],
+        "correct": 4
+       },
+       "label": "c",
+       "prompt": "I have 4 sides, and each one is 8 cm long. All my angles are 90°."
+      }
+     ],
+     "a": [
+      "a) 4 equal sides always make 2 pairs of parallel sides. A 70° angle is not a right angle. So it is a rhombus.",
+      "b) 2 pairs, sides not all equal, no right angles: a parallelogram.",
+      "c) Both extras: a square.",
+      "Answer: a) rhombus, b) parallelogram, c) square"
+     ],
+     "skill": "shape-family",
+     "hint": "Underline the extras in each clue: right angles, equal sides, both, or nothing.",
+     "min": 4
+    },
+    {
+     "id": "s6",
+     "q": "Zain looks at this shape and says: \"It is a square, so it cannot be a rhombus.\" Small corner squares mark right angles. Green marks show 4 equal sides. No corner squares means no right angles. No green marks means the sides are not all equal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Yes. A square is never a rhombus.",
+         "No. It is a rhombus and not a square.",
+         "No. It has 4 equal sides, so it is a rhombus too."
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "Is Zain right?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Trapezoid",
+         "Rhombus",
+         "Square"
+        ],
+        "correct": 1
+       },
+       "label": "b",
+       "prompt": "Zain pushes a corner. The sides stay equal, but there are no right angles now. What is the shape called now?"
+      }
+     ],
+     "a": [
+      "a) A rhombus is any four-sided shape with 4 equal sides. A square has 4 equal sides, so a square is a rhombus too.",
+      "b) It lost the right angles, so it is not a square now. It still has 4 equal sides, so it is still a rhombus.",
+      "Answer: a) no, it is a rhombus too, b) rhombus"
+     ],
+     "skill": "shape-family",
+     "hint": "What does a shape need to be called a rhombus? Does this one have it?",
+     "min": 3,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 136\" width=\"360\" height=\"136\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"136\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"128.0,120.0 232.0,120.0 232.0,16.0 128.0,16.0\" fill=\"#D3E8F0\"/><polyline points=\"128.0,108.0 140.0,108.0 140.0,120.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"220.0,120.0 220.0,108.0 232.0,108.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"232.0,28.0 220.0,28.0 220.0,16.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"140.0,16.0 140.0,28.0 128.0,28.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><line x1=\"128.0\" y1=\"120.0\" x2=\"232.0\" y2=\"120.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"128.0\" x2=\"180.0\" y2=\"112.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"232.0\" y1=\"120.0\" x2=\"232.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"240.0\" y1=\"68.0\" x2=\"224.0\" y2=\"68.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"232.0\" y1=\"16.0\" x2=\"128.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"8.0\" x2=\"180.0\" y2=\"24.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"128.0\" y1=\"16.0\" x2=\"128.0\" y2=\"120.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"68.0\" x2=\"136.0\" y2=\"68.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/></svg>",
+       "alt": "A four-sided shape with four marked right angles and four equal sides."
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "q": "A carpenter cuts four boards, each 36 inches long, and joins them to make a square table frame. She measures one corner. It is 80°, and the boards opposite each other are parallel.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "A rectangle",
+         "A trapezoid",
+         "A rhombus",
+         "A square"
+        ],
+        "correct": 2
+       },
+       "label": "a",
+       "prompt": "What shape is the frame now?"
+      },
+      {
+       "ans": {
+        "type": "num",
+        "value": "90"
+       },
+       "label": "b",
+       "prompt": "How many degrees should each corner be for a square?",
+       "unit": "degrees",
+       "tests": {
+        "ok": [
+         "90",
+         "90°"
+        ],
+        "no": [
+         "80",
+         "360",
+         "45"
+        ]
+       }
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "The angles at the corners",
+         "The lengths of the boards",
+         "Both the lengths and the angles"
+        ],
+        "correct": 0
+       },
+       "label": "c",
+       "prompt": "What does she have to fix?"
+      }
+     ],
+     "a": [
+      "a) The 4 sides are equal, and 80° is not a right angle, so the frame is a rhombus.",
+      "b) Every corner of a square is a right angle: 90°.",
+      "c) The 4 sides are equal already. Only the angles are wrong. She pushes the frame until each corner is 90°.",
+      "Answer: a) a rhombus, b) 90°, c) the angles at the corners"
+     ],
+     "skill": "shape-family",
+     "hint": "Which extra does a square need, and which ones does the frame have already?",
+     "real": true,
+     "min": 4
+    },
+    {
+     "id": "s8",
+     "q": "A tile shop has three boxes. Box 1 is for tiles that are rectangles. Box 2 is for tiles that are rhombuses but not rectangles. Box 3 is for every other tile. Small corner squares mark right angles. Green marks show 4 equal sides. No corner squares means no right angles. No green marks means the sides are not all equal.",
+     "parts": [
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Box 1",
+         "Box 2",
+         "Box 3"
+        ],
+        "correct": 0
+       },
+       "label": "a",
+       "prompt": "Which box does tile P go in?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Box 1",
+         "Box 2",
+         "Box 3"
+        ],
+        "correct": 2
+       },
+       "label": "b",
+       "prompt": "Which box does tile Q go in?"
+      },
+      {
+       "ans": {
+        "type": "choice",
+        "options": [
+         "Box 1",
+         "Box 2",
+         "Box 3"
+        ],
+        "correct": 1
+       },
+       "label": "c",
+       "prompt": "Which box does tile R go in?"
+      }
+     ],
+     "a": [
+      "a) Tile P is a square. A square has 4 right angles, so it is a rectangle and goes in Box 1.",
+      "b) Tile Q is a parallelogram with no right angles and sides that are not all equal. It is not a rectangle and not a rhombus, so it goes in Box 3.",
+      "c) Tile R has 4 equal sides and no right angles. It is a rhombus and not a rectangle, so it goes in Box 2.",
+      "Answer: a) Box 1, b) Box 3, c) Box 2"
+     ],
+     "skill": "shape-family",
+     "hint": "Start with Box 1 each time: does the tile have 4 right angles?",
+     "real": true,
+     "min": 4,
+     "figs": [
+      {
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 174\" width=\"360\" height=\"174\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"174\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"66.0,136.0 126.0,116.0 106.0,56.0 46.0,76.0\" fill=\"#D3E8F0\"/><polyline points=\"62.2,124.6 73.6,120.8 77.4,132.2\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"114.6,119.8 110.8,108.4 122.2,104.6\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"109.8,67.4 98.4,71.2 94.6,59.8\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"57.4,72.2 61.2,83.6 49.8,87.4\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><line x1=\"66.0\" y1=\"136.0\" x2=\"126.0\" y2=\"116.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"98.5\" y1=\"133.6\" x2=\"93.5\" y2=\"118.4\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"126.0\" y1=\"116.0\" x2=\"106.0\" y2=\"56.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"123.6\" y1=\"83.5\" x2=\"108.4\" y2=\"88.5\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"106.0\" y1=\"56.0\" x2=\"46.0\" y2=\"76.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"73.5\" y1=\"58.4\" x2=\"78.5\" y2=\"73.6\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"46.0\" y1=\"76.0\" x2=\"66.0\" y2=\"136.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"48.4\" y1=\"108.5\" x2=\"63.6\" y2=\"103.5\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><text x=\"86.0\" y=\"162.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">P</text><polygon points=\"160.0,136.0 200.0,116.0 200.0,16.0 160.0,36.0\" fill=\"#D3E8F0\"/><line x1=\"160.0\" y1=\"136.0\" x2=\"200.0\" y2=\"116.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"116.0\" x2=\"200.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"16.0\" x2=\"160.0\" y2=\"36.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"36.0\" x2=\"160.0\" y2=\"136.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"180.0\" y=\"162.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Q</text><polygon points=\"274.0,136.0 314.0,76.0 274.0,16.0 234.0,76.0\" fill=\"#D3E8F0\"/><line x1=\"274.0\" y1=\"136.0\" x2=\"314.0\" y2=\"76.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"300.7\" y1=\"110.4\" x2=\"287.3\" y2=\"101.6\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"314.0\" y1=\"76.0\" x2=\"274.0\" y2=\"16.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"300.7\" y1=\"41.6\" x2=\"287.3\" y2=\"50.4\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"274.0\" y1=\"16.0\" x2=\"234.0\" y2=\"76.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"247.3\" y1=\"41.6\" x2=\"260.7\" y2=\"50.4\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"234.0\" y1=\"76.0\" x2=\"274.0\" y2=\"136.0\" stroke=\"#13212B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"247.3\" y1=\"110.4\" x2=\"260.7\" y2=\"101.6\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><text x=\"274.0\" y=\"162.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">R</text></svg>",
+       "alt": "Tile P is turned, with four right angles and four equal sides marked. Tile Q leans and has no marks. Tile R stands on a point and has four equal sides marked."
+      }
+     ]
+    }
+   ],
+   "learn": {
+    "title": "What is what: four-sided shapes",
+    "where": [
+     "Carpenters, tile makers and builders use these names every day, because each name is a promise about the sides and the corners. Most doors are rectangles. If the corners of the door are not right angles, it will not fit its rectangular frame.",
+     "Home plate and the three bases on a baseball field make a square. Many classroom tables are trapezoids, because two of them fit together, long side to long side, to make a six-sided table."
+    ],
+    "steps": [
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 117\" width=\"360\" height=\"117\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"117\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"26.5,79.0 152.5,79.0 110.5,16.0 47.5,16.0\" fill=\"#D3E8F0\"/><line x1=\"26.5\" y1=\"79.0\" x2=\"152.5\" y2=\"79.0\" stroke=\"#1F6FB2\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"152.5\" y1=\"79.0\" x2=\"110.5\" y2=\"16.0\" stroke=\"#4E5F69\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"110.5\" y1=\"16.0\" x2=\"47.5\" y2=\"16.0\" stroke=\"#1F6FB2\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"47.5\" y1=\"16.0\" x2=\"26.5\" y2=\"79.0\" stroke=\"#4E5F69\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"89.5\" y=\"105.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Trapezoid</text><polygon points=\"186.5,79.0 291.5,79.0 333.5,16.0 228.5,16.0\" fill=\"#D3E8F0\"/><line x1=\"186.5\" y1=\"79.0\" x2=\"291.5\" y2=\"79.0\" stroke=\"#1F6FB2\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"291.5\" y1=\"79.0\" x2=\"333.5\" y2=\"16.0\" stroke=\"#B9470B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"333.5\" y1=\"16.0\" x2=\"228.5\" y2=\"16.0\" stroke=\"#1F6FB2\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"228.5\" y1=\"16.0\" x2=\"186.5\" y2=\"79.0\" stroke=\"#B9470B\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"260.0\" y=\"105.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Parallelogram</text></svg>",
+      "alt": "A trapezoid with one pair of parallel sides in blue, and a parallelogram with one pair in blue and one pair in orange.",
+      "text": "Count the pairs of parallel sides first. Parallel sides stay the same distance apart and never meet. Here each parallel pair is blue or orange. Gray sides are not parallel. A trapezoid has exactly 1 pair. A parallelogram has 2 pairs."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 138\" width=\"360\" height=\"138\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"138\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"16.0,100.0 142.0,100.0 142.0,37.0 16.0,37.0\" fill=\"#D3E8F0\"/><polyline points=\"16.0,88.0 28.0,88.0 28.0,100.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"130.0,100.0 130.0,88.0 142.0,88.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"142.0,49.0 130.0,49.0 130.0,37.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"28.0,37.0 28.0,49.0 16.0,49.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><line x1=\"16.0\" y1=\"100.0\" x2=\"142.0\" y2=\"100.0\" stroke=\"#1F6FB2\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"100.0\" x2=\"142.0\" y2=\"37.0\" stroke=\"#B9470B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"37.0\" x2=\"16.0\" y2=\"37.0\" stroke=\"#1F6FB2\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"37.0\" x2=\"16.0\" y2=\"100.0\" stroke=\"#B9470B\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"79.0\" y=\"126.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Rectangle</text><polygon points=\"176.0,100.0 281.0,100.0 344.0,16.0 239.0,16.0\" fill=\"#D3E8F0\"/><line x1=\"176.0\" y1=\"100.0\" x2=\"281.0\" y2=\"100.0\" stroke=\"#1F6FB2\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"228.5\" y1=\"108.0\" x2=\"228.5\" y2=\"92.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"281.0\" y1=\"100.0\" x2=\"344.0\" y2=\"16.0\" stroke=\"#B9470B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"318.9\" y1=\"62.8\" x2=\"306.1\" y2=\"53.2\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"344.0\" y1=\"16.0\" x2=\"239.0\" y2=\"16.0\" stroke=\"#1F6FB2\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"291.5\" y1=\"8.0\" x2=\"291.5\" y2=\"24.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"239.0\" y1=\"16.0\" x2=\"176.0\" y2=\"100.0\" stroke=\"#B9470B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"201.1\" y1=\"53.2\" x2=\"213.9\" y2=\"62.8\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><text x=\"260.0\" y=\"126.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Rhombus</text></svg>",
+      "alt": "A rectangle with four marked right angles, and a rhombus with four marked equal sides. Both have two pairs of parallel sides.",
+      "text": "These two have 2 pairs, so both are parallelograms. Each one has something extra. A rectangle has 4 right angles: a small square marks a right angle, which is 90°. A rhombus has 4 equal sides: the green marks show equal sides. 4 equal sides always make 2 pairs, and so do 4 right angles."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 158\" width=\"360\" height=\"158\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"158\" rx=\"12\" fill=\"#FFFFFF\"/><polygon points=\"128.0,120.0 232.0,120.0 232.0,16.0 128.0,16.0\" fill=\"#D3E8F0\"/><polyline points=\"128.0,108.0 140.0,108.0 140.0,120.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"220.0,120.0 220.0,108.0 232.0,108.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"232.0,28.0 220.0,28.0 220.0,16.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><polyline points=\"140.0,16.0 140.0,28.0 128.0,28.0\" fill=\"none\" stroke=\"#13212B\" stroke-width=\"1.8\"/><line x1=\"128.0\" y1=\"120.0\" x2=\"232.0\" y2=\"120.0\" stroke=\"#1F6FB2\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"128.0\" x2=\"180.0\" y2=\"112.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"232.0\" y1=\"120.0\" x2=\"232.0\" y2=\"16.0\" stroke=\"#B9470B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"240.0\" y1=\"68.0\" x2=\"224.0\" y2=\"68.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"232.0\" y1=\"16.0\" x2=\"128.0\" y2=\"16.0\" stroke=\"#1F6FB2\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"8.0\" x2=\"180.0\" y2=\"24.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><line x1=\"128.0\" y1=\"16.0\" x2=\"128.0\" y2=\"120.0\" stroke=\"#B9470B\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"68.0\" x2=\"136.0\" y2=\"68.0\" stroke=\"#1D7A4F\" stroke-width=\"3.5\"/><text x=\"180.0\" y=\"146.0\" font-size=\"17.0\" text-anchor=\"middle\" fill=\"#13212B\" font-weight=\"700\">Square</text></svg>",
+      "alt": "A square with four marked right angles and four marked equal sides.",
+      "text": "A square has both extras: 4 right angles and 4 equal sides. So a square is also a rectangle, a rhombus and a parallelogram. A rectangle is a square only when its 4 sides are equal too."
+     },
+     {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 246\" width=\"360\" height=\"246\" font-family=\"Arial, Helvetica, sans-serif\"><rect width=\"360\" height=\"246\" rx=\"12\" fill=\"#FFFFFF\"/><rect x=\"15.0\" y=\"14\" width=\"330.0\" height=\"34\" fill=\"#1B6884\" rx=\"6\"/><text x=\"113.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Look for</text><text x=\"278.0\" y=\"37.0\" font-size=\"15.0\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">Name</text><rect x=\"15.0\" y=\"48.0\" width=\"330.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"87.4\" y=\"71.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">1</text><text x=\"101.9\" y=\"71.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">pair</text><text x=\"236.7\" y=\"71.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">trapezoid</text><rect x=\"15.0\" y=\"84.0\" width=\"330.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"82.8\" y=\"107.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"97.3\" y=\"107.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">pairs</text><text x=\"218.3\" y=\"107.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">parallelogram</text><rect x=\"15.0\" y=\"120.0\" width=\"330.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"19.7\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"34.2\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">pairs</text><text x=\"85.2\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"100.2\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">right</text><text x=\"151.2\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">angles</text><text x=\"236.7\" y=\"143.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">rectangle</text><rect x=\"15.0\" y=\"156.0\" width=\"330.0\" height=\"36.0\" fill=\"#D3E8F0\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"24.3\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"38.8\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">pairs</text><text x=\"89.8\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"104.8\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">equal</text><text x=\"155.8\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">sides</text><text x=\"245.9\" y=\"179.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">rhombus</text><rect x=\"15.0\" y=\"192.0\" width=\"330.0\" height=\"36.0\" fill=\"#FFFFFF\" stroke=\"#9DB2BE\" stroke-width=\"1\"/><text x=\"54.4\" y=\"215.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">2</text><text x=\"68.9\" y=\"215.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">pairs</text><text x=\"119.9\" y=\"215.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">+</text><text x=\"134.9\" y=\"215.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">both</text><text x=\"250.5\" y=\"215.8\" font-size=\"17.0\" text-anchor=\"start\" fill=\"#13212B\">square</text></svg>",
+      "alt": "A table. 1 pair of parallel sides: trapezoid. 2 pairs: parallelogram. 2 pairs and 4 right angles: rectangle. 2 pairs and 4 equal sides: rhombus. 2 pairs and both: square.",
+      "text": "Ask the two questions in this order. How many pairs of parallel sides? Is there anything extra: right angles, equal sides, or both?"
+     }
+    ],
+    "example": {
+     "q": "A door is 3 feet wide and 7 feet tall, with 4 right angles. Which names fit it: parallelogram, rectangle, rhombus, square?",
+     "steps": [
+      "The left and right sides are parallel, and so are the top and bottom. That is 2 pairs, so it is a parallelogram.",
+      "It has 4 right angles, so it is a rectangle too.",
+      "Its sides are 3 feet and 7 feet. They are not all equal, so it is not a rhombus.",
+      "A square needs both extras, so it is not a square."
+     ],
+     "answer": "Parallelogram and rectangle."
+    }
+   }
+  }
+ ],
+ "note": "A short lesson on one new idea. Go through the card first, then use the pictures."
+}
